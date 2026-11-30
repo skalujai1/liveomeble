@@ -126,10 +126,7 @@ class LiveoAssistant {
 
   // ----- montaż ---------------------------------------------------------------
   mount() {
-    if (!document.querySelector('link[data-liveo-fonts]')) {
-      document.head.append(h('link', { rel: 'stylesheet', 'data-liveo-fonts': true,
-        href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Gilda+Display&display=swap' }));
-    }
+    // Kroje deklaruje strona (@font-face w <head>); widżet nie pobiera fontów z zewnętrznych serwerów.
     this.host = h('div', { id: 'liveo-assistant', style: 'visibility:hidden' });
     const root = this.host.attachShadow({ mode: 'open' });
     const css = h('link', { rel: 'stylesheet', href: CFG.cssUrl });

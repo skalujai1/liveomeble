@@ -598,7 +598,7 @@ export function initAdvisor() {
     studio.scrollIntoView({ block: 'start', behavior: 'smooth' });
     try {
       const items = await Promise.all(picked.map(async p => ({
-        image: await toDataUrl(p.img), // miniatura 480 px: mniej danych do wysłania, model i tak widzi mebel
+        image: await toDataUrl(p.imgBig || p.img), // packshot 1000 px: przy miniaturze 480 px model gubił detale (uchwyty, frezy), wizualizacje były gorsze
         name: nameOf(p),
         dims: p.dims || '',
       })));

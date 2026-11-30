@@ -4,6 +4,7 @@
 // nagłówkiem → opis i szczegóły → galeria aranżacji z kart Liveo → meble → kolory → gdzie kupić →
 // inne kolekcje w pasie → doradca → FAQ.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { collectionGround } from '../../lib/collection-ground';
 import CollectionHero from '../../components/CollectionHero.astro';
 import CollectionRail from '../../components/CollectionRail.astro';
 import Media from '../../components/Media.astro';
@@ -86,6 +87,7 @@ const [gWide, gDetail, gAngle, ...gMore] = rest;
     faqPage(path, faq),
   ]}
 >
+  {(() => { const g = collectionGround(c); return g && <style slot="head" is:inline set:html={`.page-collection{--c-ground:${g}}`} />; })()}
   <CollectionHero slot="hero" collection={c} {h1} alt={heroAlt} />
 
   <section class="section collection-intro" id="opis" aria-labelledby="opis-tytul">

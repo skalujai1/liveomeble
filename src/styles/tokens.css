@@ -5,37 +5,39 @@
  */
 :root {
   /* Kolory — kierunek C: ciepła biel, len, orzech, las, wino (kontrasty w komentarzach: tekst na tle) */
-  --color-bg: #fcfbf8;              /* ciepła biel: tło strony */
-  --color-surface: #ece6dc;         /* len: tło packshotów, co druga sekcja */
-  --color-surface-2: #e2d9cc;       /* tło zdjęcia przed załadowaniem */
-  --color-text: #2a2420;            /* ciepła czerń: 15.6:1 na bieli, 12.6:1 na lnie */
-  --color-text-muted: #6e655c;      /* szary orzechowy: 5.7:1 na bieli, 4.6:1 na lnie */
-  --color-line: rgb(42 36 32 / 0.12);
-  --color-line-strong: #8b8278;     /* obrys pól: 3.6:1 na bieli */
-  --color-accent: #4a3427;          /* orzech: tylko elementy akcji — przyciski, lupa, doradca (biały 11.4:1) */
+  /* Kamienne neutralne zamiast żółtawego lnu (arena 30.11.2026). Przyciski zostają w orzechu (Michał 1.12.2026). */
+  --color-bg: #f9f8f6;              /* biel kamienna: tło strony */
+  --color-surface: #edebe6;         /* kamień jasny: tło packshotów (multiply), co druga sekcja */
+  --color-surface-2: #e3e0da;       /* tło zdjęcia przed załadowaniem */
+  --color-text: #221f1c;            /* ciepła czerń: 15.5:1 na tle, 13.8:1 na kamieniu */
+  --color-text-muted: #66615a;      /* szary kamienny: 5.8:1 na tle, 5.2:1 na kamieniu */
+  --color-line: rgb(34 31 28 / 0.12);
+  --color-line-strong: #8a857d;     /* obrys pól: ponad 3:1 na tle */
+  --color-accent: #4a3427;          /* orzech: elementy akcji (przyciski, Gdzie kupić, doradca; biały 11.4:1) */
   --color-accent-hover: #3a291f;
   --color-accent-contrast: #ffffff;
   --color-walnut: #4a3427;
-  --color-forest: #2f4637;          /* las: Gdzie kupić, Dla sklepów, „Nowość” (biały 10.4:1) */
-  --color-dark: #2a2420;               /* ciemny brąz: duże płaszczyzny — pasek górny, pas z doradcą */
-  --color-footer: var(--color-dark); /* stopka: brąz jak pasek ciemny (Michał 20.11.2026: czerń odrzucona) */
-  --color-link: #2a2420;
+  --color-forest: #2e5440;
+  --color-dark: #33271f;            /* orzech: duże ciemne płaszczyzny (pas doradcy, ciemne pasy) */
+  --color-footer: #e9e4db;          /* stopka: jasny beż, ciemny tekst (Michał 1.12.2026: „stopka lepiej, beż, clean”) */
+  --color-link: #221f1c;
   --color-promo: #9e2a35;           /* wino: cena promocyjna, plakietka rabatu (biały 7.4:1, na bieli 7.3:1) */
-  --color-new: #2f4637;
-  --color-success: #2f4637;
+  --color-new: #2e5440;
+  --color-success: #2e5440;
   --color-error: #a3272f;
-  --color-focus: #2f4637;
+  --color-focus: #2e5440;
   --color-focus-on-dark: #ffffff;
   --color-todo-bg: #fff1a8;         /* znaczniki [do potwierdzenia] w wersji demo */
-  --color-demo-bg: #2a2420;
+  --color-demo-bg: #33271f;
   --color-demo-text: #ffffff;
-  --color-placeholder: #ece6dc;
-  --color-placeholder-ink: #6e655c;
-  --scrim: 28 20 14;                /* ciepły cień na zdjęciach pod białym tekstem */
+  --color-placeholder: #edebe6;
+  --color-placeholder-ink: #66615a;
+  --scrim: 26 21 17;                /* cień na zdjęciach pod białym tekstem: ciepły neutralny, bez rudego zabarwienia */
   /* Grading zdjęć wyłączony: aranżacje to fotografie producenta — kolory dekorów muszą zostać wierne */
   --photo-grade: none;
 
-  /* Typografia — Gilda Display (nagłówki) + Inter (tekst i interfejs) + Italiana (nazwy kolekcji; bez polskich znaków, nazwy są ASCII), self-hosted w /fonts */
+  /* Typografia — Gilda Display (nagłówki) + Inter (tekst i interfejs) + Italiana (nazwy kolekcji; bez polskich znaków, nazwy są ASCII), self-hosted w /fonts.
+     Michał 1.12.2026: po arenie zostają te kroje (Zodiak odrzucony). */
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Gilda Display", Didot, "Bodoni 72", Georgia, serif;
   /* Nazwy kolekcji (OLMO, TALVE…) — Didone w duchu Zary; tylko tam */

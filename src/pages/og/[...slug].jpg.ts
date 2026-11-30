@@ -15,7 +15,7 @@ import { collections, defaultVariant, products, rooms } from '../../lib/site';
 
 const W = 1200;
 const H = 630;
-const LINEN = { r: 239, g: 233, b: 225 };
+const LINEN = { r: 237, g: 235, b: 230 }; // kamień jasny (#edebe6, tokens.css --color-surface)
 const LOGO = join(process.cwd(), 'public/brand/liveo-logo.svg');
 
 type Props = { kind: 'room' | 'packshot'; file: string };

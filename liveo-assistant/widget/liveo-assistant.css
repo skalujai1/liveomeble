@@ -1,23 +1,21 @@
-/* Asystent wnętrz Liveo – style małego czatu (ładowane wewnątrz Shadow DOM,
-   więc nie kolidują ze stylami sklepu). Kolory, fonty i kształty jak na stronie Liveo
-   (kierunek A „Jasny katalog kolekcji”, src/styles/tokens.css). Fonty Jost i Newsreader
-   deklaruje strona (@font-face w <head>) — Shadow DOM z nich korzysta. */
+/* Asystent wnętrz Liveo: style małego czatu (Shadow DOM, nie kolidują ze stylami strony). Kolory i kroje jak na stronie
+   (src/styles/tokens.css, kierunek „Pracownia koloru” 1.12.2026): Gilda Display + Inter, deklarowane przez @font-face w <head> strony. */
 
 :host {
   all: initial;
   /* Kierunek C „Ciepłe popołudnie” (src/styles/tokens.css): ostre narożniki, orzech jako główna akcja. */
-  --ink: #2a2420;
-  --ink-hover: #463d36;
-  --muted: #6e655c;
-  --faint: #8b8278;
-  --line: rgb(42 36 32 / .12);
-  --surface: #ece6dc;
-  --surface-2: #e2d9cc;
-  --bg: #fcfbf8;
+  --ink: #221f1c;
+  --ink-hover: #3a3631;
+  --muted: #66615a;
+  --faint: #8a857d;
+  --line: rgb(34 31 28 / .12);
+  --surface: #edebe6;
+  --surface-2: #e3e0da;
+  --bg: #f9f8f6;
   --accent: #4a3427;
   --accent-hover: #3a291f;
   --sale: #9e2a35;
-  --ok: #2f4637;
+  --ok: #2e5440;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-head: "Gilda Display", Georgia, serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
