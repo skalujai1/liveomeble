@@ -16,7 +16,9 @@
 /* ---------- Przejścia między stronami (View Transitions, natywnie w przeglądarce) ---------- */
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: 360ms ease-out both vt-out; }
-::view-transition-new(root) { animation: 900ms var(--ease-morph) both odslona; }
+::view-transition-new(root) { animation: 360ms ease-out both vt-in; }
+/* Odsłona tylko przy wejściu na stronę kolekcji (typ „odslona” ze skryptu w <head>); pozostałe strony przenikają się czysto (Michał 2.12.2026) */
+html:active-view-transition-type(odslona)::view-transition-new(root) { animation: 900ms var(--ease-morph) both odslona; }
 ::view-transition-group(*) { animation-duration: var(--dur-page); animation-timing-function: var(--ease-morph); }
 /* Zdjęcie kolekcji leci do hero (typ ustawia skrypt w <head>): reszta strony tylko się przenika, bez szczeliny,
    żeby za lecącym zdjęciem nie otwierał się ciemny pas. Jeden gest naraz. */
@@ -25,7 +27,7 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
 /* Kliknięcia w trakcie przejścia obsługuje skrypt w <head> (BaseLayout): pierwsze kończy animację i trafia w cel. */
-/* Odsłona: jedyny gest ruchu w serwisie — kadr otwiera się z poziomej szczeliny w połowie wysokości */
+/* Odsłona (tylko strony kolekcji): kadr otwiera się z poziomej szczeliny w połowie wysokości */
 @keyframes odslona { from { clip-path: inset(50% 0 50% 0); } to { clip-path: inset(0); } }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
@@ -1161,16 +1163,20 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 /* Strona mebla: wejście do wizualizacji „w swoim pokoju” (doradca wnętrz z tym meblem w wybranym kolorze, 24.11.2026) */
 .room-view {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-4);
-  padding: var(--space-4); background: var(--color-surface); color: var(--color-text); text-decoration: none;
-  transition: box-shadow var(--dur-fast) var(--ease-out);
+  padding: var(--space-4); background: var(--color-dark); color: #fff; text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 .room-view[hidden] { display: none; }
-.room-view:hover { box-shadow: inset 0 0 0 1px var(--color-text); }
-.room-view__ico { width: 1.75rem; height: 1.75rem; stroke-width: 1.4; color: var(--color-accent); }
+.room-view:hover { background: var(--color-accent-hover); }
+.room-view__ico { box-sizing: content-box; width: 1.5rem; height: 1.5rem; padding: 0.875rem; border-radius: 50%; background: rgb(255 255 255 / 0.12); stroke-width: 1.4; color: #fff; }
 .room-view__text { display: grid; gap: 0.25rem; }
-.room-view__text b { font: var(--weight-display) 1.3125rem/1.2 var(--font-display); }
-.room-view__text span { font-size: var(--text-sm); line-height: 1.45; color: var(--color-text-muted); }
-.room-view__arrow { width: 1.25rem; height: 1.25rem; }
+.room-view__text .room-view__label { font-size: 0.6875rem; font-weight: var(--weight-medium); letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 255 255 / 0.72); }
+.room-view__text b { font: var(--weight-display) 1.3125rem/1.15 var(--font-display); }
+.room-view__text span { font-size: var(--text-sm); line-height: 1.45; color: rgb(255 255 255 / 0.82); }
+.room-view__go { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; color: var(--color-dark); transition: translate var(--dur-fast) var(--ease-out); }
+.room-view__go .ico { width: 1.125rem; height: 1.125rem; }
+.room-view:hover .room-view__go { translate: 0.25rem 0; }
+@media (max-width: 30rem) { .room-view { gap: var(--space-3); } .room-view__ico { display: none; } }
 /* po wejściu z mebla studio staje pod nagłówkiem strony, nie pod nim */
 .advisor-studio { scroll-margin-top: calc(var(--header-h) + 1rem); }
 @media (min-width: 64rem) {
