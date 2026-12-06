@@ -18,7 +18,13 @@
   --color-accent-contrast: #ffffff;
   --color-walnut: #4a3427;
   --color-forest: #2e5440;
-  --color-dark: #33271f;            /* orzech: duże ciemne płaszczyzny (pas doradcy, ciemne pasy) */
+  /* Espresso i mosiądz (6.12.2026): ciemne płaszczyzny są wyraźnie ciemniejsze od orzecha przycisków, żeby kafel
+     wizualizacji i przycisk „Gdzie kupić” się nie zlewały. Mosiądz (uchwyty DANTE) to znak doradcy i wizualizacji. */
+  --color-dark: #1f1915;            /* espresso: pas doradcy, kafel wizualizacji, ciemne pasy (biały 17.4:1) */
+  --color-dark-hover: #2b221c;
+  --color-brass: #d2ad78;           /* mosiądz: akcent na espresso (8.3:1); na jasnym tle tylko jako wypełnienie pod ciemnym tekstem */
+  --color-brass-hover: #dfbd8c;
+  --color-brass-ink: #7d5c2e;       /* mosiądz ciemny: nadtytuły na jasnym tle (5.7:1 na tle, 5.1:1 na kamieniu) */
   --color-footer: #edebe6;          /* stopka: jasny beż, ciemny tekst (Michał 1.12.2026: „stopka lepiej, beż, clean”) */
   --color-link: #221f1c;
   --color-promo: #9e2a35;           /* wino: cena promocyjna, plakietka rabatu (biały 7.4:1, na bieli 7.3:1) */
@@ -28,7 +34,7 @@
   --color-focus: #2e5440;
   --color-focus-on-dark: #ffffff;
   --color-todo-bg: #fff1a8;         /* znaczniki [do potwierdzenia] w wersji demo */
-  --color-demo-bg: #33271f;
+  --color-demo-bg: #1f1915;
   --color-demo-text: #ffffff;
   --color-placeholder: #edebe6;
   --color-placeholder-ink: #66615a;

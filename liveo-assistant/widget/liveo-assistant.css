@@ -14,6 +14,9 @@
   --bg: #f9f8f6;
   --accent: #4a3427;
   --accent-hover: #3a291f;
+  --dark: #1f1915;       /* espresso i mosiądz: przycisk startowy doradcy (tokens.css 6.12.2026) */
+  --dark-hover: #2b221c;
+  --brass: #d2ad78;
   --sale: #9e2a35;
   --ok: #2e5440;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -43,11 +46,11 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   transition: opacity .2s ease, transform .3s var(--ease);
 }
 .launcher::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent);
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--dark);
   transition: background .2s;
 }
-.launcher:hover::before { background: var(--accent-hover); }
-.launcher svg { width: 22px; height: 22px; }
+.launcher:hover::before { background: var(--dark-hover); }
+.launcher svg { width: 22px; height: 22px; color: var(--brass); }
 .launcher:focus-visible { outline-offset: 3px; }
 .panel.open ~ .launcher { opacity: 0; transform: translateY(8px); pointer-events: none; }
 

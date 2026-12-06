@@ -212,6 +212,7 @@ To **ton producenta mebli**, nie agencji. Mówimy jak dobry sprzedawca w salonie
 - **Wejście na stronę: animacja „ostrość” (25.11.2026):** zamiast odsłony ze szczeliny (odrzucona: biały błysk) kadr hero stoi od pierwszej klatki jako rozmyta miniatura 32 px (HeroPicture, `--lqip`), a po wczytaniu zdjęcia łapie ostrość i lekko osiada; tekst slajdu łapie ostrość po kolei, kropki dochodzą na końcu (klasa `is-intro` z `initHero`, blok „Wejście na stronę” w `editorial.css`). Nigdy białe tło pod hero. Kolejne slajdy mają zwykły ruch.
 - **Panele doradcy nie zmieniają wysokości:** komunikaty to karta na zdjęciu (sama znika), studio ma zawsze trzy miejsca na meble i pasek mebli pod zdjęciem. Bez sum cen kompletów.
 - **Zero długich myślników** w tekstach strony i czatu („—” oraz „ – ”): zamiast nich dwukropek, przecinek, kropka albo nawias.
+- **Kolory (6.12.2026):** tła kamienne (`#f9f8f6`, `#edebe6`, także stopka), przyciski w orzechu `#4a3427` (zieleń odrzucona), ciemne płaszczyzny w espresso `#1f1915` (wyraźnie ciemniejsze od przycisków, żeby kafel wizualizacji i „Gdzie kupić” się nie zlewały). Mosiądz `#d2ad78` to znak doradcy i wizualizacji: kafel na stronie mebla, przycisk w pasie doradcy, ikona pływającego przycisku czatu; na jasnym tle tylko ciemny mosiądz `#7d5c2e` w nadtytułach. Mosiądzu nie używać do przycisków zakupowych ani dekoracji.
 
 ## 9. Treści w repozytorium
 

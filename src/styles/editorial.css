@@ -367,6 +367,9 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 .feature-band__text p { max-width: 32rem; color: rgb(255 255 255 / 0.86); font-size: var(--text-lg); line-height: 1.6; }
 .feature-band__text .cta-row { align-items: center; gap: 0.75rem 1.75rem; }
 .feature-band__text .link { color: #fff; text-underline-offset: 5px; }
+/* przycisk doradcy na espresso: mosiądz (ten sam znak co kafel wizualizacji na stronie mebla) */
+.feature-band__text .btn--white { background: var(--color-brass); }
+.feature-band__text .btn--white:hover { background: var(--color-brass-hover); }
 @media (min-width: 60rem) {
   .feature-band { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(52rem, 90svh); }
   .feature-band__media .media { height: 100%; aspect-ratio: auto; }
@@ -719,7 +722,7 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .partner-split__inner { display: grid; gap: var(--space-6); align-items: center; }
 .partner-split__media.media { border-radius: 0; }
 .partner-split__media .media__img { filter: var(--photo-grade); }
-.partner-split__kicker { margin: 0 0 0.75rem; font-size: 0.75rem; font-weight: var(--weight-medium); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); }
+.partner-split__kicker { margin: 0 0 0.75rem; font-size: 0.75rem; font-weight: var(--weight-medium); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-brass-ink); }
 .partner-split__lead { margin-top: 1rem; font-size: var(--text-lg); line-height: 1.6; color: var(--color-text-muted); max-width: 34rem; }
 .partner-split .cta-row { margin-top: var(--space-5); align-items: center; gap: 0.75rem 1.75rem; }
 @media (min-width: 60rem) { .partner-split__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); } }
@@ -767,7 +770,7 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 /* Napisy i przyciski w jednej linii we wszystkich kaflach rzędu (subgrid), nawet gdy nazwa ma dwa wiersze */
 .featured-tile__text { display: contents; }
 .featured-tile:hover { box-shadow: 0 18px 40px rgb(42 36 32 / 0.14); translate: 0 -4px; }
-.featured-tile__kicker { margin: 0; font-size: 0.6875rem; font-weight: var(--weight-medium); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); }
+.featured-tile__kicker { margin: 0; font-size: 0.6875rem; font-weight: var(--weight-medium); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-brass-ink); }
 /* Nazwa mieści się w jednym wierszu („Szafka RTV DANTE DT01”), więc wymiary i przyciski w sąsiednich kaflach stoją na jednej wysokości. */
 .featured-tile__title { margin: 0; font: var(--weight-display) clamp(1.125rem, 0.9rem + 0.6vw, 1.5rem)/1.15 var(--font-display); text-wrap: balance; }
 .featured-tile__sub { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: var(--color-text-muted); }
@@ -954,7 +957,7 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
   background: var(--color-dark); color: rgb(255 255 255 / 0.82); font-style: normal; box-shadow: var(--shadow-overlay);
 }
 .contact-card a { color: #fff; }
-.contact-card__name { margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: var(--weight-medium); letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 255 255 / 0.6); }
+.contact-card__name { margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: var(--weight-medium); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-brass); }
 .contact-card__big { font: var(--weight-display) clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.2 var(--font-display); text-decoration: none; overflow-wrap: anywhere; }
 .contact-card__big:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .contact-card .link { margin-top: 0.5rem; justify-self: start; }
@@ -1140,13 +1143,13 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
   transition: background-color var(--dur-fast) var(--ease-out);
 }
 .room-view[hidden] { display: none; }
-.room-view:hover { background: var(--color-accent-hover); }
-.room-view__ico { box-sizing: content-box; width: 1.5rem; height: 1.5rem; padding: 0.875rem; border-radius: 50%; background: rgb(255 255 255 / 0.12); stroke-width: 1.4; color: #fff; }
+.room-view:hover { background: var(--color-dark-hover); }
+.room-view__ico { box-sizing: content-box; width: 1.5rem; height: 1.5rem; padding: 0.875rem; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brass) 55%, transparent); stroke-width: 1.4; color: var(--color-brass); }
 .room-view__text { display: grid; gap: 0.25rem; }
-.room-view__text .room-view__label { font-size: 0.6875rem; font-weight: var(--weight-medium); letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 255 255 / 0.72); }
+.room-view__text .room-view__label { font-size: 0.6875rem; font-weight: var(--weight-medium); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-brass); }
 .room-view__text b { font: var(--weight-display) 1.3125rem/1.15 var(--font-display); }
 .room-view__text span { font-size: var(--text-sm); line-height: 1.45; color: rgb(255 255 255 / 0.82); }
-.room-view__go { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; color: var(--color-dark); transition: translate var(--dur-fast) var(--ease-out); }
+.room-view__go { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--color-brass); color: var(--color-dark); transition: translate var(--dur-fast) var(--ease-out); }
 .room-view__go .ico { width: 1.125rem; height: 1.125rem; }
 .room-view:hover .room-view__go { translate: 0.25rem 0; }
 @media (max-width: 30rem) { .room-view { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); } .room-view__ico { display: none; } }
