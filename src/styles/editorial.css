@@ -1169,24 +1169,12 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .page-category #lista, .page-products #lista { padding-top: var(--space-5); }
 
 /* ==========================================================================
-   Stopka jasna (Michał 1.12.2026: „stopka lepiej, beż, clean”): jasny beż (--color-footer), ciemny tekst,
-   cienkie kreski; logo w kolorze oryginalnym. Plus tła sekcji kolekcji z drewna (arena 30.11) i cyfry tabelaryczne.
+   Stopka w espresso (Michał 6.12.2026: „stopkę zróbmy też na ten ciemny”): tło --color-footer, biały tekst z theme.css,
+   tytuły kolumn w mosiądzu jak etykiety na innych ciemnych płaszczyznach. Jasna stopka z 1.12 zdjęta.
+   Plus tła sekcji kolekcji z drewna (arena 30.11) i cyfry tabelaryczne.
    ========================================================================== */
-.site-footer { color: var(--color-text); padding-bottom: calc(var(--space-5) + 4.5rem); /* pływający „Doradca wnętrz” nie zasłania linków prawnych */ }
-.site-footer :focus-visible { outline-color: var(--color-focus); }
-.site-footer a { color: var(--color-text); }
-.site-footer a:hover { color: var(--color-text); }
-.site-footer__brand img { filter: none; }
-.site-footer__lead, .site-footer__contact a, .site-footer__cta .link, .site-footer__more a { color: var(--color-text); }
-.site-footer__contact, .site-footer__title, .site-footer__demo, .site-footer__bottom { color: var(--color-text-muted); }
-.site-footer__legal .link-button { color: var(--color-text); }
-.site-footer__bottom { box-shadow: inset 0 1px 0 var(--color-line); }
-.site-footer__cta .btn--light { color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }
-.site-footer__cta .btn--light:hover { background: var(--color-text); color: var(--color-footer); }
-@media (max-width: 63.99rem) {
-  .site-footer__col, .site-footer__collections { box-shadow: inset 0 1px 0 var(--color-line); }
-  .site-footer__fold > summary::after { color: var(--color-text); }
-}
+.site-footer { padding-bottom: calc(var(--space-5) + 4.5rem); /* pływający „Doradca wnętrz” nie zasłania linków prawnych */ }
+.site-footer__title { color: var(--color-brass); }
 /* strona kolekcji: sekcje w kolorze jej drewna (--c-ground z danych, src/lib/collection-ground.ts), karty mebli na bieli */
 .page-collection :is(#meble, .section--alt) { background: var(--c-ground, var(--color-surface)); }
 .page-collection #meble { --color-surface: var(--color-bg); }

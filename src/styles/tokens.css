@@ -25,7 +25,7 @@
   --color-brass: #d2ad78;           /* mosiądz: akcent na espresso (8.3:1); na jasnym tle tylko jako wypełnienie pod ciemnym tekstem */
   --color-brass-hover: #dfbd8c;
   --color-brass-ink: #7d5c2e;       /* mosiądz ciemny: nadtytuły na jasnym tle (5.7:1 na tle, 5.1:1 na kamieniu) */
-  --color-footer: #edebe6;          /* stopka: jasny beż, ciemny tekst (Michał 1.12.2026: „stopka lepiej, beż, clean”) */
+  --color-footer: #1f1915;          /* stopka w espresso jak inne ciemne płaszczyzny (Michał 6.12.2026); jasny beż #edebe6 z 1.12 zdjęty */
   --color-link: #221f1c;
   --color-promo: #9e2a35;           /* wino: cena promocyjna, plakietka rabatu (biały 7.4:1, na bieli 7.3:1) */
   --color-new: #2e5440;
