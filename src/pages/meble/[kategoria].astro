@@ -62,16 +62,22 @@ const headImg = typeSceneImage(t.id, products);
     {guide && <p class="section__more">Więcej na blogu: <a href={url.guide(guide.data.slug)}>{guide.data.title}</a></p>}
   </Section>
 
-  <Section id="pomieszczenia" title={fill(tpl.roomsTitle, vars)}>
+  <Section id="pomieszczenia" title={fill(tpl.roomsTitle, vars)} class="section--links">
     <ul class="link-list">
       {typeRooms.map(r => <li><a href={url.room(r.slug)}>Meble do {r.genitive}</a></li>)}
     </ul>
-  </Section>
-
-  <Section id="kolekcje" title={`${t.plural} w kolekcjach`}>
+    <h3 class="link-list__title" id="kolekcje">{t.plural} w kolekcjach</h3>
     <ul class="link-list">
-      {colls.map(c => <li><a href={url.collection(c.slug)}>Kolekcja {c.name}</a></li>)}
+      {colls.slice(0, 8).map(c => <li><a href={url.collection(c.slug)}>Kolekcja {c.name}</a></li>)}
     </ul>
+    {colls.length > 8 && (
+      <details class="fold fold--links">
+        <summary>Pozostałe kolekcje ({colls.length - 8})</summary>
+        <ul class="link-list">
+          {colls.slice(8).map(c => <li><a href={url.collection(c.slug)}>Kolekcja {c.name}</a></li>)}
+        </ul>
+      </details>
+    )}
   </Section>
 
   <Section id="inne-rodzaje" title="Inne rodzaje mebli" class="section--types">

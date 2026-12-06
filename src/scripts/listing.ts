@@ -25,6 +25,8 @@ function writeForm(form: HTMLFormElement, f: Filters) {
   form.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach(i => {
     i.checked = i.name === 'dostawa' ? f.dostawa : (f.multi[i.name] ?? []).includes(i.value);
   });
+  // zaznaczona opcja schowana pod „Więcej”: rozwiń tę grupę, żeby wybór był widoczny
+  form.querySelectorAll<HTMLDetailsElement>('details.filters__more').forEach(d => { if (d.querySelector('input:checked')) d.open = true; });
   const sort = form.querySelector<HTMLSelectElement>('[data-listing-sort]');
   if (sort && f.sort && [...sort.options].some(o => o.value === f.sort)) sort.value = f.sort;
 }
@@ -111,6 +113,13 @@ function setupListing(root: HTMLElement) {
       if (count.textContent !== text) count.textContent = text;
     }
     if (empty) empty.hidden = shown > 0;
+    // próbki kolorów nie mają podpisów: nazwy wybranych kolorów pod siatką
+    const picked = form.querySelector<HTMLElement>('[data-filter-picked]');
+    if (picked) {
+      const names = [...form.querySelectorAll<HTMLInputElement>('.check--swatch input:checked')].map(i => i.dataset.label ?? i.value);
+      picked.hidden = !names.length;
+      picked.textContent = names.join(', ');
+    }
     if (updateUrl) {
       const sp = new URLSearchParams(location.search);
       FILTER_KEYS.forEach(k => sp.delete(k));

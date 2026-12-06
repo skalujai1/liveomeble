@@ -138,6 +138,9 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
             priority={v.code === dv.code}
             placeholderLabel={t.name}
           />
+          <button class="gallery__zoom" type="button" data-gallery-zoom aria-label={`Powiększ zdjęcie: ${p.name}`}>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6" /></svg>
+          </button>
           <figcaption class="gallery__caption">{v.colorLabel}</figcaption>
         </figure>
       ))}
@@ -165,6 +168,9 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
     </section>
 
     <div class="product__summary summary">
+      {/* Kolejność (2.12.2026): cena zaraz pod nazwą, kolor, wizualizacja w pokoju, przyciski, dopiero potem dane. */}
+      {variants.map(({ v }) => <PriceBlock product={p} code={v.code} size="full" variantOnly hidden={v.code !== dv.code} />)}
+      {p.delivery72 && <p class="stock stock--dostepny">{summary.delivery}</p>}
       <fieldset class="variants" data-variant-picker>
         <legend class="variants__legend">
           <span class="visually-hidden">{summary.colorGroupLabel}. </span>
@@ -193,6 +199,11 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
         </a>
       ))}
 
+      <p class="cta-row">
+        <a class="btn btn--primary" href={summary.ctaPrimary.href}>{summary.ctaPrimary.label}</a>
+        {komplet.length > 0 && <a class="btn btn--secondary" href={summary.ctaSecondary.href}>{fill(summary.ctaSecondary.label, vars)}</a>}
+      </p>
+
       <dl class="summary__facts">
         <div><dt>Szerokość</dt><dd>{num(p.dims.w)} cm</dd></div>
         <div><dt>Wysokość</dt><dd>{num(p.dims.h)} cm</dd></div>
@@ -202,18 +213,12 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
         <div><dt>Kolory</dt><dd>{p.variants.length}</dd></div>
       </dl>
 
-      {variants.map(({ v }) => <PriceBlock product={p} code={v.code} size="full" variantOnly hidden={v.code !== dv.code} />)}
-      {p.delivery72 && <p class="stock stock--dostepny">{summary.delivery}</p>}
       {p.assembly && <p class="summary__assembly">{fill(summary.assembly, vars)}</p>}
       {variants.map(({ v }) => (
         <p class="summary__codes" data-variant-only data-variant={v.code} hidden={v.code !== dv.code}>
           {fill(summary.codes, { sku: v.sku })}{v.ean && <> · {fill(summary.ean, { ean: v.ean })}</>}
         </p>
       ))}
-      <p class="cta-row">
-        <a class="btn btn--primary" href={summary.ctaPrimary.href}>{summary.ctaPrimary.label}</a>
-        {komplet.length > 0 && <a class="btn btn--secondary" href={summary.ctaSecondary.href}>{fill(summary.ctaSecondary.label, vars)}</a>}
-      </p>
     </div>
     <!-- Opis w lewej kolumnie pod galerią (komputer): wypełnia miejsce obok długiej kolumny z danymi -->
     {descriptions.length > 0 && (
@@ -223,7 +228,13 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
         <div class="prose" data-variant-only data-variant={v.code} hidden={descriptions.length > 1 ? v.code !== dv.code : v !== variants.find(x => x.v.description)!.v}>
           {(() => { const d = descriptionBlocks(v.description); return (<>
             {d.lead && <p class="prose__lead">{d.lead}</p>}
-            {d.paragraphs.map(par => <p>{par}</p>)}
+            {d.paragraphs.slice(0, 1).map(par => <p>{par}</p>)}
+            {d.paragraphs.length > 1 && (
+              <details class="prose__more">
+                <summary><span class="prose__more-open">Czytaj cały opis</span><span class="prose__more-close">Zwiń opis</span></summary>
+                {d.paragraphs.slice(1).map(par => <p>{par}</p>)}
+              </details>
+            )}
           </>); })()}
         </div>
       ))}
@@ -231,6 +242,17 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
     )}
   </article>
 
+  {scene && (
+    <section class="product-scene on-dark" aria-labelledby="w-aranzacji">
+      <figure class="product-scene__fig" data-reveal>
+        <Media image={scene} alt={`Kolekcja ${c.name} w aranżacji`} widths={[1280, 2400]} sizes="100vw" ratio="2 / 1" placeholderLabel={`Kolekcja ${c.name}`} />
+      </figure>
+      <div class="container product-scene__caption">
+        <h2 class="product-scene__title" id="w-aranzacji">Kolekcja {c.name} w aranżacji</h2>
+        <a class="link" href={url.collection(c.slug)}>Zobacz całą kolekcję {c.name}</a>
+      </div>
+    </section>
+  )}
 
   <Section id="wymiary" title={dimsSec.title} lead={dimsSec.lead}>
     <div class="dims-layout">
@@ -244,20 +266,23 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
           </tbody>
         </table>
         {packages.length > 0 && (
+          <details class="fold">
+          <summary>{dimsSec.packagesCaption}</summary>
           <table class="data-table data-table--packages">
-            <caption>{dimsSec.packagesCaption}</caption>
+            <caption class="visually-hidden">{dimsSec.packagesCaption}</caption>
             <thead><tr>{dimsSec.packageCols.map((h: string) => <th scope="col">{h}</th>)}</tr></thead>
             <tbody>
               {packages.map((x, i) => (
                 <tr>
                   <th scope="row">{i + 1}</th>
-                  <td>{[x.w, x.h, x.d].some(n => n != null) ? [x.w, x.h, x.d].map(n => num(n)).join(' × ') : '—'}</td>
-                  <td>{x.kg ? `${num(x.kg)} kg` : '—'}</td>
-                  <td>{x.ean ?? '—'}</td>
+                  <td>{[x.w, x.h, x.d].some(n => n != null) ? [x.w, x.h, x.d].map(n => num(n)).join(' × ') : 'brak danych'}</td>
+                  <td>{x.kg ? `${num(x.kg)} kg` : 'brak danych'}</td>
+                  <td>{x.ean ?? 'brak danych'}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          </details>
         )}
       </div>
       {p.drawing && (
@@ -290,17 +315,6 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
     </Section>
   )}
 
-  {scene && (
-    <section class="product-scene on-dark" aria-labelledby="w-aranzacji">
-      <figure class="product-scene__fig" data-reveal>
-        <Media image={scene} alt={`Kolekcja ${c.name} w aranżacji`} widths={[1280, 2400]} sizes="100vw" ratio="2 / 1" placeholderLabel={`Kolekcja ${c.name}`} />
-      </figure>
-      <div class="container product-scene__caption">
-        <h2 class="product-scene__title" id="w-aranzacji">Kolekcja {c.name} w aranżacji</h2>
-        <a class="link" href={url.collection(c.slug)}>Zobacz całą kolekcję {c.name}</a>
-      </div>
-    </section>
-  )}
 
   <Section id="gdzie-kupic" title={fill(shop.title, vars)} lead={fill(shop.lead, vars)} class="section--alt">
     <StoreFinder id="sklepy-mebel" presetCollection={c.slug} limit={shop.limit} more={{ label: shop.more.label, href: fill(shop.more.href, vars) }} note={shop.note} />

@@ -26,6 +26,61 @@ export function initProductPage() {
     fadeIn(main);
   });
 
+  // Powiększenie: zdjęcie główne otwiera się na cały ekran (natywny <dialog>: Esc i fokus obsługuje przeglądarka).
+  // Strzałki i klawisze ←/→ przechodzą po zdjęciach wybranego koloru (miniatury pod zdjęciem głównym).
+  let dlg: HTMLDialogElement | null = null;
+  const zoom = (item: HTMLElement) => {
+    const main = item.querySelector<HTMLImageElement>('.media__img');
+    if (!main) return;
+    const thumbs = [...root.querySelectorAll<HTMLAnchorElement>(`[data-gallery-thumbs][data-variant="${item.dataset.variant}"] a`)];
+    const shots = thumbs.length
+      ? thumbs.map(a => ({ src: a.getAttribute('href')!, alt: a.querySelector('img')?.alt ?? '' }))
+      : [{ src: main.currentSrc || main.src, alt: main.alt }];
+    let i = Math.max(0, thumbs.findIndex(a => a.hasAttribute('aria-current')));
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.className = 'zoom';
+      dlg.innerHTML = '<button class="zoom__close" type="button" data-zoom-close aria-label="Zamknij powiększenie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'
+        + '<button class="zoom__nav zoom__nav--prev" type="button" data-zoom-step="-1" aria-label="Poprzednie zdjęcie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>'
+        + '<button class="zoom__nav zoom__nav--next" type="button" data-zoom-step="1" aria-label="Następne zdjęcie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'
+        + '<p class="zoom__count" aria-live="polite"></p>';
+      // obraz tworzony w skrypcie (bez pustego <img> w kodzie), wstawiony między strzałki
+      const el = document.createElement('img');
+      el.className = 'zoom__img';
+      dlg.querySelector('.zoom__nav--next')!.before(el);
+      document.body.append(dlg);
+    }
+    const d = dlg;
+    const img = d.querySelector<HTMLImageElement>('.zoom__img')!;
+    const count = d.querySelector<HTMLElement>('.zoom__count')!;
+    const show = (n: number) => {
+      i = (n + shots.length) % shots.length;
+      img.src = shots[i].src;
+      img.alt = shots[i].alt;
+      count.textContent = shots.length > 1 ? `${i + 1} / ${shots.length}` : '';
+      fadeIn(img);
+    };
+    d.querySelectorAll<HTMLElement>('.zoom__nav').forEach(b => { b.hidden = shots.length < 2; });
+    d.onclick = e => {
+      const t = e.target as Element;
+      const step = t.closest<HTMLElement>('[data-zoom-step]');
+      if (step) show(i + Number(step.dataset.zoomStep));
+      else if (t === d || t.closest('[data-zoom-close]')) d.close();
+    };
+    d.onkeydown = e => {
+      if (shots.length < 2) return;
+      if (e.key === 'ArrowRight') show(i + 1);
+      if (e.key === 'ArrowLeft') show(i - 1);
+    };
+    show(i);
+    d.showModal();
+  };
+  root.addEventListener('click', e => {
+    const hit = (e.target as Element).closest?.('[data-gallery-zoom], [data-gallery-item] .media');
+    const item = hit?.closest<HTMLElement>('[data-gallery-item]');
+    if (item && typeof HTMLDialogElement !== 'undefined') zoom(item);
+  });
+
   const picker = root.querySelector<HTMLFieldSetElement>('[data-variant-picker]');
   if (!picker) return;
   const def = root.dataset.defaultVariant ?? '';

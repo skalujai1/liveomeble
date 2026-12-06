@@ -104,7 +104,9 @@ export function descriptionBlocks(text: string | undefined | null): { lead: stri
   // „Twojego”, „Ciebie”… to zwroty grzecznościowe w środku tytułu, nie początek zdania
   const m = t.match(/^([^.!?]{3,60}? – [^.!?]{10,90}?[a-ząćęłńóśźż]) (?=[A-ZĄĆĘŁŃÓŚŹŻ])(?!Tw[oó]j|Ciebie |Wasz)/u);
   if (m) { lead = m[1]; t = t.slice(m[0].length); }
-  const ss = sentences(t);
+  // Zasada serwisu: bez długich myślników. W tytule opisu myślnik staje się dwukropkiem, w zdaniach przecinkiem.
+  lead = lead.replace(/\s[–—]\s+(\p{Lu})(?=\p{Ll})/u, (_, ch: string) => `: ${ch.toLocaleLowerCase('pl')}`).replace(/\s[–—]\s/g, ': ');
+  const ss = sentences(t.replace(/\s[–—]\s/g, ', '));
   const paragraphs: string[] = [];
   for (let i = 0; i < ss.length; i += 3) paragraphs.push(ss.slice(i, i + 3).join(' '));
   return { lead, paragraphs };

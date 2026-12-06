@@ -53,6 +53,7 @@ for (const p of list) {
   const g = groups.find(x => p.rooms.includes(x.room.slug)) ?? groups[0];
   g.items.push(p);
 }
+const shown = groups.filter(gr => gr.items.length);
 const typeLinks = types.filter(t => list.some(p => p.type === t.id));
 
 // Pozostałe kolekcje: najpierw podobne (wspólne pomieszczenia +1, ten sam styl +2), potem reszta.
@@ -136,13 +137,26 @@ const [gWide, gDetail, gAngle, ...gMore] = rest;
   </section>
 
   <Section id="meble" title={fill(sec('meble').title, vars)} lead={`W kolekcji: ${productCount(list.length)}.`}>
-    {groups.filter(gr => gr.items.length).map(gr => (
-      <div class="room-group">
-        <h3 class="room-group__title">{gr.room.name}</h3>
-        <ProductGrid products={gr.items} headingLevel={4} />
-        <p class="section__more"><a href={url.room(gr.room.slug)}>Wszystkie meble do {gr.room.genitive}</a></p>
-      </div>
-    ))}
+    {/* Zakładki pomieszczeń (2.12.2026): widać jedną grupę naraz zamiast długiej ściany kart. Bez JS wszystkie grupy
+        stoją jedna pod drugą z nagłówkami, jak wcześniej. */}
+    <div class="room-tabs" data-room-tabs>
+      {shown.length > 1 && (
+        <div class="room-tabs__list" role="tablist" aria-label={`Meble kolekcji ${c.name} według pomieszczeń`} hidden>
+          {shown.map((gr, i) => (
+            <button class="room-tabs__tab" type="button" role="tab" id={`tab-${gr.room.slug}`} aria-controls={`meble-${gr.room.slug}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+              {gr.room.name}<span class="room-tabs__n">{gr.items.length}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {shown.map(gr => (
+        <div class="room-group" id={`meble-${gr.room.slug}`} data-room-panel>
+          <h3 class="room-group__title">{gr.room.name}</h3>
+          <ProductGrid products={gr.items} headingLevel={4} />
+          <p class="section__more"><a href={url.room(gr.room.slug)}>Wszystkie meble do {gr.room.genitive}</a></p>
+        </div>
+      ))}
+    </div>
     <p class="section__note">Rodzaje mebli w kolekcji {c.name}:</p>
     <ul class="link-list">{typeLinks.map(t => <li><a href={url.category(t.slug)}>{t.plural}</a></li>)}</ul>
   </Section>
@@ -181,3 +195,32 @@ const [gWide, gDetail, gAngle, ...gMore] = rest;
 
   <Faq title={fill(tpl.faq.title, vars)} items={faq} />
 </BaseLayout>
+
+<script>
+  // Zakładki pomieszczeń w sekcji „Meble”: jedna grupa naraz; strzałki ←/→ przechodzą po zakładkach.
+  document.querySelectorAll<HTMLElement>('[data-room-tabs]').forEach(root => {
+    const list = root.querySelector<HTMLElement>('[role="tablist"]');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-room-panel]')];
+    if (!list || tabs.length < 2) return;
+    list.hidden = false;
+    root.classList.add('is-tabs');
+    panels.forEach((p, i) => { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); });
+    const pick = (i: number, focus = false) => {
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach((p, k) => { p.hidden = k !== i; });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => pick(i)));
+    list.addEventListener('keydown', e => {
+      const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (i < 0 || !step) return;
+      e.preventDefault();
+      pick((i + step + tabs.length) % tabs.length, true);
+    });
+    // link z kotwicą do grupy (np. #meble-sypialnia) otwiera jej zakładkę
+    const fromHash = panels.findIndex(p => `#${p.id}` === location.hash);
+    pick(fromHash >= 0 ? fromHash : 0);
+  });
+</script>

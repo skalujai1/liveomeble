@@ -5,6 +5,7 @@
 
 import type { ImageMetadata } from 'astro';
 import { collections, productsSorted, type Collection, type Product, type Variant } from './site';
+import hotspots from '../content/hotspots.json';
 
 /** Gotowe pliki WebP w public/: `${base}-${w}.webp` dla każdej szerokości z `widths`; w × h = oryginał. */
 export type PublicImage = { base: string; widths: number[]; w: number; h: number };
@@ -20,6 +21,8 @@ export type ImageRef = {
   title?: string;
   /** true = obraz poglądowy (np. aranżacja kolekcji zamiast zdjęcia tego mebla). */
   approximate?: boolean;
+  /** Punkt zdjęcia (% szerokości i wysokości), który ma zostać w kadrze po przycięciu (object-position). */
+  focus?: [number, number];
 };
 
 export const srcsetOf = (img: PublicImage) => img.widths.map(w => `${img.base}-${w}.webp ${w}w`).join(', ');
@@ -113,6 +116,20 @@ const TYPE_ROOM: Record<string, string> = {
   lustro: 'przedpokoj', biurko: 'biuro', szafka_na_buty: 'przedpokoj', wieszak: 'przedpokoj', kuchnia: 'kuchnia',
 };
 export function typeSceneImage(typeId: string, list: Product[]): ImageRef | null {
+  // Najpierw zdjęcie, o którym wiemy, że ten rodzaj mebla na nim jest: kropki z hero (hotspots.json) wskazują
+  // mebel i jego miejsce w kadrze. Nagłówek „Komody” pokazywał wcześniej szafkę RTV (2.12.2026).
+  const spotted = (Object.entries(hotspots) as [string, { image?: string; spots?: { sku: string; x: number; y: number }[] }][])
+    .flatMap(([slug, h]) => {
+      const c = collections.find(x => x.slug === slug);
+      const a = c && (c.arrangements as PublicImage[]).find(x => x.base.split('/').pop() === h.image);
+      const s = a && (h.spots ?? []).find(sp => list.some(p => p.sku === sp.sku && p.collection === slug && p.type === typeId));
+      return c && a && s ? [{ c, a, s }] : [];
+    });
+  if (spotted.length) {
+    const i = Object.keys(TYPE_ROOM).indexOf(typeId);
+    const { c, a, s } = spotted[Math.max(0, i) % spotted.length];
+    return { ...ref(a, `Kolekcja ${c.name} w aranżacji`)!, focus: [s.x, s.y] };
+  }
   const room = TYPE_ROOM[typeId] ?? 'salon';
   const withType = new Set(list.filter(p => p.type === typeId).map(p => p.collection));
   const order = [...collections].sort((a, b) => Number(withType.has(b.slug)) - Number(withType.has(a.slug)));

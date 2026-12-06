@@ -38,6 +38,7 @@ const pub = image?.pub;
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
       fetchpriority={priority ? 'high' : 'auto'}
+      style={image?.focus ? `object-position: ${image.focus[0]}% ${image.focus[1]}%` : undefined}
     />
   ) : src ? (
     <Picture

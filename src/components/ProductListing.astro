@@ -37,6 +37,13 @@ const multi = ['pokoj', 'typ', 'kolekcja', 'kolor'].filter(x => !hide.includes(x
 const dostawa = g('dostawa');
 const anyDelivery = products.some(p => p.delivery72);
 const total = productCount(products.length);
+// Zwarte filtry (2.12.2026): kolory jako okrągłe próbki w siatce, długie grupy pokazują początek, reszta pod „Więcej”.
+const VISIBLE: Record<string, number> = { kolor: 15, kolekcja: 8 };
+const split = (key: string) => {
+  const n = VISIBLE[key] ?? 99;
+  const all = options[key];
+  return all.length > n + 2 ? { head: all.slice(0, n), rest: all.slice(n) } : { head: all, rest: [] };
+};
 ---
 <div class="listing" id={id} data-listing data-action={action}>
   <button class="btn btn--secondary listing__filters-toggle" type="button" aria-expanded="false" aria-controls={`${id}-filtry`} data-listing-toggle hidden>
@@ -48,17 +55,36 @@ const total = productCount(products.length);
         <fieldset class="filters__group" data-filter={key}>
           <legend class="filters__legend">{g(key).label}</legend>
           {'hint' in g(key) && <p class="filters__hint">{(g(key) as { hint?: string }).hint}</p>}
-          <ul class="filters__options">
-            {options[key].map(o => (
-              <li>
-                <label class="check">
-                  <input type="checkbox" name={g(key).param} value={o.value} />
-                  {key === 'kolor' && <span class="swatch" style={`--swatch: ${swatch[o.value]}`} aria-hidden="true"></span>}
-                  <span>{o.label}</span>
-                </label>
-              </li>
-            ))}
-          </ul>
+          {[split(key).head, split(key).rest].map((part, i) => {
+            const list = (
+              <ul class:list={['filters__options', { 'filters__options--swatches': key === 'kolor' }]}>
+                {part.map(o => (
+                  <li>
+                    {key === 'kolor' ? (
+                      <label class="check check--swatch" title={o.label}>
+                        <input type="checkbox" name={g(key).param} value={o.value} data-label={o.label} />
+                        <span class="swatch" style={`--swatch: ${swatch[o.value]}`} aria-hidden="true"></span>
+                        <span class="visually-hidden">{o.label}</span>
+                      </label>
+                    ) : (
+                      <label class="check">
+                        <input type="checkbox" name={g(key).param} value={o.value} />
+                        <span>{o.label}</span>
+                      </label>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            );
+            if (!part.length) return null;
+            return i === 0 ? list : (
+              <details class="filters__more">
+                <summary>{key === 'kolor' ? 'Więcej kolorów' : 'Więcej'} ({part.length})</summary>
+                {list}
+              </details>
+            );
+          })}
+          {key === 'kolor' && <p class="filters__picked" data-filter-picked hidden></p>}
         </fieldset>
       ))}
       {anyDelivery && (
