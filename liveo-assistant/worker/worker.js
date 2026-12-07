@@ -19,7 +19,7 @@ const IMAGES_URL = 'https://openrouter.ai/api/v1/images';
 // Wizualizacja: model obrazów OpenAI (ten sam co w ChatGPT) przez OpenRouter; zmiana modelu: zmienna IMAGE_MODEL.
 // Limit na IP jest „best effort” (pamięć jednej instancji); twardy limit kosztów to limit wydatków na kluczu OpenRouter.
 // Główny model GPT Image 2 (OpenAI), zapasowo Nano Banana 2 (Google); zmiana: IMAGE_MODEL, IMAGE_FALLBACK, IMAGE_QUALITY.
-const VIS = { model: 'openai/gpt-image-2', fallback: 'google/gemini-3.1-flash-image', locator: 'google/gemini-2.5-flash', fast: 'google/gemini-3.1-flash-lite-image,google/gemini-2.5-flash-image,google/gemini-3.1-flash-image', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000 };
+const VIS = { model: 'openai/gpt-image-2', fallback: 'google/gemini-3.1-flash-image', locator: 'google/gemini-2.5-flash', fast: 'google/gemini-3.1-flash-lite-image,google/gemini-2.5-flash-image,google/gemini-3.1-flash-image', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000, fastMs: 10_000 };
 const ASPECTS = ['1:1', '4:3', '3:4', '3:2', '2:3', '16:9', '9:16'];
 const DATA_URL = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/;
 // Tylko płatne modele (bez :free – darmowe znikają bez ostrzeżenia). Kolejność = kolejność prób.
@@ -249,8 +249,8 @@ async function visualize(req, env, cors) {
   // Liveo zostaje na najlepszej jakości. Demo może wskazać model z listy szybkich (pomiar czasu), spoza listy jest ignorowany.
   const models = visModels(req.headers.get('Origin') || '', input.model, env);
   input.fast = list(env.FAST_ORIGINS).includes(req.headers.get('Origin') || '');
-  let last = { error: 'unavailable', status: 503, detail: '' };
-  for (const model of models) {
+  // Jedna próba modelu: { image, model, ms } albo { fail: { error, status, detail } }.
+  const attempt = async (model, signal) => {
     const started = Date.now();
     try {
       const res = await fetch(IMAGES_URL, {
@@ -262,32 +262,45 @@ async function visualize(req, env, cors) {
           'X-Title': 'Liveo Doradca wnetrz - wizualizacja',
         },
         body: JSON.stringify(visBody(model, input, env)),
-        signal: AbortSignal.timeout(VIS.timeoutMs),
+        signal,
       });
       if (res.ok) {
         const data = await res.json();
         const img = data?.data?.[0];
         const ms = Date.now() - started;
         console.log(JSON.stringify({ event: 'visual', model, status: res.status, ms, cost: data?.usage?.cost ?? null }));
-        if (img?.b64_json) {
-          const image = `data:${img.media_type || 'image/jpeg'};base64,${img.b64_json}`;
-          // kropki osobnym zapytaniem (/wizualizacja/kropki): obraz pokazuje się od razu, bez czekania na drugi model
-          return json({ image, model, ms }, 200, cors.headers);
-        }
-        last = { error: 'unavailable', status: 503, detail: 'pusta odpowiedź modelu' };
-        continue;
+        // kropki osobnym zapytaniem (/wizualizacja/kropki): obraz pokazuje się od razu, bez czekania na drugi model
+        if (img?.b64_json) return { image: `data:${img.media_type || 'image/jpeg'};base64,${img.b64_json}`, model, ms };
+        return { fail: { error: 'unavailable', status: 503, detail: 'pusta odpowiedź modelu' } };
       }
       // powód odrzucenia (bez obrazów): pomaga ustalić, czy to parametr, format, czy moderacja treści
       const detail = String((await res.json().catch(() => null))?.error?.message || '').replace(/data:[^\s"]+/g, '[obraz]').slice(0, 300);
       console.error(JSON.stringify({ event: 'visual_failed', model, status: res.status, ms: Date.now() - started, detail }));
-      if (res.status === 402) return json({ error: 'no_credits' }, 503, cors.headers);
-      last = res.status === 400 || res.status === 422
-        ? { error: 'rejected', status: 422, detail }
-        : { error: 'unavailable', status: 503, detail };
+      if (res.status === 402) return { fail: { error: 'no_credits', status: 503, detail: '' } };
+      return { fail: res.status === 400 || res.status === 422 ? { error: 'rejected', status: 422, detail } : { error: 'unavailable', status: 503, detail } };
     } catch (err) {
       console.error(JSON.stringify({ event: 'visual_failed', model, ms: Date.now() - started, detail: String(err?.name || 'error') }));
-      last = { error: 'unavailable', status: 503, detail: 'brak odpowiedzi modelu' };
+      return { fail: { error: 'unavailable', status: 503, detail: 'brak odpowiedzi modelu' } };
     }
+  };
+  const ok = r => json({ image: r.image, model: r.model, ms: r.ms }, 200, cors.headers);
+
+  // Demo skaluj.ai: dwa pierwsze szybkie modele startują naraz, wygrywa pierwszy obraz, reszta jest przerywana.
+  // Twardy limit VIS.fastMs, żeby demo nigdy nie kazało czekać dłużej (po nim strona pokazuje przykładowy wynik).
+  if (input.fast) {
+    const stop = new AbortController();
+    const signal = AbortSignal.any([stop.signal, AbortSignal.timeout(VIS.fastMs)]);
+    const runs = models.slice(0, 2).map(m => attempt(m, signal).then(r => (r.image ? r : Promise.reject(r))));
+    try { const r = await Promise.any(runs); stop.abort(); return ok(r); }
+    catch (e) { const f = e?.errors?.find(x => x?.fail?.error === 'no_credits')?.fail || e?.errors?.[0]?.fail || { error: 'unavailable', status: 503, detail: '' }; return json({ error: f.error, detail: f.detail }, f.status, cors.headers); }
+  }
+
+  let last = { error: 'unavailable', status: 503, detail: '' };
+  for (const model of models) {
+    const r = await attempt(model, AbortSignal.timeout(VIS.timeoutMs));
+    if (r.image) return ok(r);
+    if (r.fail.error === 'no_credits') return json({ error: 'no_credits' }, 503, cors.headers);
+    last = r.fail;
   }
   return json({ error: last.error, detail: last.detail }, last.status, cors.headers);
 }
