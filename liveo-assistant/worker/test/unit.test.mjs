@@ -220,3 +220,12 @@ test('parseSpots: zły JSON → brak kropek', () => {
   assert.deepEqual(parseSpots('nie wiem', 2), []);
   assert.deepEqual(parseSpots('```json\n{"items":[{"n":2,"x":"40","y":70}]}\n```', 2), [{ n: 2, x: 40, y: 70 }]);
 });
+
+test('visModels: Liveo zostaje na modelu jakosci, skaluj.ai dostaje szybkie modele', async () => {
+  const { visModels } = await import('../worker.js');
+  const env = { IMAGE_MODEL: 'openai/gpt-image-2', IMAGE_FALLBACK: 'google/gemini-3.1-flash-image', FAST_ORIGINS: 'https://skaluj.ai', IMAGE_MODELS_FAST: 'a/fast,b/fast' };
+  assert.deepEqual(visModels('https://liveomeble.pl', 'a/fast', env), ['openai/gpt-image-2', 'google/gemini-3.1-flash-image']);
+  assert.deepEqual(visModels('https://skaluj.ai', '', env), ['a/fast', 'b/fast']);
+  assert.deepEqual(visModels('https://skaluj.ai', 'b/fast', env), ['b/fast', 'a/fast']);
+  assert.deepEqual(visModels('https://skaluj.ai', 'openai/gpt-image-2', env), ['a/fast', 'b/fast']);
+});

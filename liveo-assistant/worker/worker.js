@@ -19,7 +19,7 @@ const IMAGES_URL = 'https://openrouter.ai/api/v1/images';
 // Wizualizacja: model obrazów OpenAI (ten sam co w ChatGPT) przez OpenRouter; zmiana modelu: zmienna IMAGE_MODEL.
 // Limit na IP jest „best effort” (pamięć jednej instancji); twardy limit kosztów to limit wydatków na kluczu OpenRouter.
 // Główny model GPT Image 2 (OpenAI), zapasowo Nano Banana 2 (Google); zmiana: IMAGE_MODEL, IMAGE_FALLBACK, IMAGE_QUALITY.
-const VIS = { model: 'openai/gpt-image-2', fallback: 'google/gemini-3.1-flash-image', locator: 'google/gemini-2.5-flash', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000 };
+const VIS = { model: 'openai/gpt-image-2', fallback: 'google/gemini-3.1-flash-image', locator: 'google/gemini-2.5-flash', fast: 'google/gemini-3.1-flash-lite-image,google/gemini-2.5-flash-image,google/gemini-3.1-flash-image', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000 };
 const ASPECTS = ['1:1', '4:3', '3:4', '3:2', '2:3', '16:9', '9:16'];
 const DATA_URL = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/;
 // Tylko płatne modele (bez :free – darmowe znikają bez ostrzeżenia). Kolejność = kolejność prób.
@@ -153,7 +153,17 @@ export function readVisual(body) {
     if (!name) throw new Error('brak nazwy mebla');
     return { image: image(it.image), name, dims: text(it.dims, 80) };
   });
-  return { room: image(body.room), items, aspect: ASPECTS.includes(body.aspect) ? body.aspect : '4:3' };
+  return { room: image(body.room), items, aspect: ASPECTS.includes(body.aspect) ? body.aspect : '4:3', model: text(body.model, 80) };
+}
+
+const list = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean);
+/** Modele do wizualizacji dla danej strony: szybki profil dla FAST_ORIGINS, inaczej jakość (IMAGE_MODEL, IMAGE_FALLBACK). */
+export function visModels(origin, wanted, env = {}) {
+  const fast = list(env.IMAGE_MODELS_FAST || VIS.fast);
+  if (origin && list(env.FAST_ORIGINS).includes(origin) && fast.length) {
+    return [...new Set([fast.includes(wanted) ? wanted : '', ...fast].filter(Boolean))];
+  }
+  return [...new Set([env.IMAGE_MODEL || VIS.model, env.IMAGE_FALLBACK || VIS.fallback].filter(Boolean))];
 }
 
 /** Gdzie na gotowym obrazie stoją wstawione meble (środek w % szerokości i wysokości) — do kropek z nazwą i linkiem. */
@@ -235,7 +245,10 @@ async function visualize(req, env, cors) {
   }
 
   // Kolejność prób: model główny (IMAGE_MODEL), potem zapasowy (IMAGE_FALLBACK), gdy pierwszy odrzuci albo zawiedzie.
-  const models = [...new Set([env.IMAGE_MODEL || VIS.model, env.IMAGE_FALLBACK || VIS.fallback].filter(Boolean))];
+  // Strony z FAST_ORIGINS (demo skaluj.ai/wizualizacja) dostają szybkie, tańsze modele (IMAGE_MODELS_FAST);
+  // Liveo zostaje na najlepszej jakości. Demo może wskazać model z listy szybkich (pomiar czasu), spoza listy jest ignorowany.
+  const models = visModels(req.headers.get('Origin') || '', input.model, env);
+  input.fast = list(env.FAST_ORIGINS).includes(req.headers.get('Origin') || '');
   let last = { error: 'unavailable', status: 503, detail: '' };
   for (const model of models) {
     const started = Date.now();
@@ -254,11 +267,12 @@ async function visualize(req, env, cors) {
       if (res.ok) {
         const data = await res.json();
         const img = data?.data?.[0];
-        console.log(JSON.stringify({ event: 'visual', model, status: res.status, ms: Date.now() - started, cost: data?.usage?.cost ?? null }));
+        const ms = Date.now() - started;
+        console.log(JSON.stringify({ event: 'visual', model, status: res.status, ms, cost: data?.usage?.cost ?? null }));
         if (img?.b64_json) {
           const image = `data:${img.media_type || 'image/jpeg'};base64,${img.b64_json}`;
           // kropki osobnym zapytaniem (/wizualizacja/kropki): obraz pokazuje się od razu, bez czekania na drugi model
-          return json({ image, model }, 200, cors.headers);
+          return json({ image, model, ms }, 200, cors.headers);
         }
         last = { error: 'unavailable', status: 503, detail: 'pusta odpowiedź modelu' };
         continue;
@@ -286,7 +300,7 @@ export function visBody(model, input, env = {}) {
     input_references: [input.room, ...input.items.map(it => it.image)].map(url => ({ type: 'image_url', image_url: { url } })),
     aspect_ratio: input.aspect,
   };
-  if (model.startsWith('openai/')) Object.assign(body, { quality: env.IMAGE_QUALITY || VIS.quality, output_format: 'jpeg' });
+  if (model.startsWith('openai/')) Object.assign(body, { quality: input.fast ? 'low' : env.IMAGE_QUALITY || VIS.quality, output_format: 'jpeg' });
   if (model.startsWith('google/')) body.resolution = '1K';
   return body;
 }
