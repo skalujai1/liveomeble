@@ -19,7 +19,7 @@ const IMAGES_URL = 'https://openrouter.ai/api/v1/images';
 // Wizualizacja: model obrazów OpenAI (ten sam co w ChatGPT) przez OpenRouter; zmiana modelu: zmienna IMAGE_MODEL.
 // Limit na IP jest „best effort” (pamięć jednej instancji); twardy limit kosztów to limit wydatków na kluczu OpenRouter.
 // Główny model GPT Image 2 (OpenAI), zapasowo Nano Banana 2 (Google); zmiana: IMAGE_MODEL, IMAGE_FALLBACK, IMAGE_QUALITY.
-const VIS = { model: 'openai/gpt-image-2', fallback: 'google/gemini-3.1-flash-image', locator: 'google/gemini-2.5-flash', fast: 'google/gemini-3.1-flash-lite-image,google/gemini-2.5-flash-image,google/gemini-3.1-flash-image', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000, fastMs: 10_000 };
+const VIS = { model: 'openai/gpt-image-2', fallback: 'google/gemini-3.1-flash-image', locator: 'google/gemini-2.5-flash', fast: 'google/gemini-3.1-flash-image,google/gemini-2.5-flash-image', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000, fastMs: 12_000 };
 const ASPECTS = ['1:1', '4:3', '3:4', '3:2', '2:3', '16:9', '9:16'];
 const DATA_URL = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/;
 // Tylko płatne modele (bez :free – darmowe znikają bez ostrzeżenia). Kolejność = kolejność prób.
