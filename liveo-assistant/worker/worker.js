@@ -156,6 +156,21 @@ export function readVisual(body) {
   return { room: image(body.room), items, aspect: ASPECTS.includes(body.aspect) ? body.aspect : '4:3', model: text(body.model, 80) };
 }
 
+// Tryb testów: nagłówek X-Bench, którego SHA-256 = BENCH_SHA256 (sam klucz jest tylko u nas, nie w repo).
+async function isBench(req, env) {
+  const key = req.headers.get('X-Bench');
+  if (!key || !env.BENCH_SHA256) return false;
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key)));
+  return [...hash].map(b => b.toString(16).padStart(2, '0')).join('') === env.BENCH_SHA256;
+}
+/** { model, prompt?, params? } z ciała zapytania testowego; params to proste pola przekazywane do OpenRouter (resolution, quality…). */
+export function readBench(b) {
+  if (!b || typeof b.model !== 'string' || !/^[a-z0-9-]+\/[a-z0-9.:-]+$/.test(b.model)) throw new Error('bench: zły model');
+  const params = {};
+  for (const [k, v] of Object.entries(b.params || {})) if (/^[a-z_]+$/.test(k) && ['string', 'number', 'boolean'].includes(typeof v)) params[k] = v;
+  return { model: b.model, prompt: typeof b.prompt === 'string' ? b.prompt.slice(0, 6000) : '', params };
+}
+
 const list = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean);
 /** Modele do wizualizacji dla danej strony: szybki profil dla FAST_ORIGINS, inaczej jakość (IMAGE_MODEL, IMAGE_FALLBACK). */
 export function visModels(origin, wanted, env = {}) {
@@ -230,7 +245,8 @@ async function visualize(req, env, cors) {
   if (!cors.allowed) return json({ error: 'origin_not_allowed' }, 403, cors.headers);
   if (!env.OPENROUTER_API_KEY) return json({ error: 'not_configured' }, 503, cors.headers);
   const ip = req.headers.get('CF-Connecting-IP') || 'local';
-  if (!visLimit(ip)) return json({ error: 'rate_limited' }, 429, { ...cors.headers, 'Retry-After': '600' });
+  const bench = await isBench(req, env);
+  if (!bench && !visLimit(ip)) return json({ error: 'rate_limited' }, 429, { ...cors.headers, 'Retry-After': '600' });
 
   let input;
   try {
@@ -240,6 +256,7 @@ async function visualize(req, env, cors) {
     let body;
     try { body = JSON.parse(raw); } catch { throw new Error('niepoprawny JSON'); }
     input = readVisual(body);
+    if (bench) input.bench = readBench(body.bench);
   } catch (err) {
     return json({ error: 'bad_request', message: err.message }, 400, cors.headers);
   }
@@ -267,10 +284,10 @@ async function visualize(req, env, cors) {
       if (res.ok) {
         const data = await res.json();
         const img = data?.data?.[0];
-        const ms = Date.now() - started;
-        console.log(JSON.stringify({ event: 'visual', model, status: res.status, ms, cost: data?.usage?.cost ?? null }));
+        const ms = Date.now() - started, cost = data?.usage?.cost ?? null;
+        console.log(JSON.stringify({ event: 'visual', model, status: res.status, ms, cost }));
         // kropki osobnym zapytaniem (/wizualizacja/kropki): obraz pokazuje się od razu, bez czekania na drugi model
-        if (img?.b64_json) return { image: `data:${img.media_type || 'image/jpeg'};base64,${img.b64_json}`, model, ms };
+        if (img?.b64_json) return { image: `data:${img.media_type || 'image/jpeg'};base64,${img.b64_json}`, model, ms, cost };
         return { fail: { error: 'unavailable', status: 503, detail: 'pusta odpowiedź modelu' } };
       }
       // powód odrzucenia (bez obrazów): pomaga ustalić, czy to parametr, format, czy moderacja treści
@@ -284,6 +301,12 @@ async function visualize(req, env, cors) {
     }
   };
   const ok = r => json({ image: r.image, model: r.model, ms: r.ms }, 200, cors.headers);
+
+  // Testy porównawcze (nagłówek X-Bench): jeden wskazany model, własny prompt i parametry, bez limitu na IP.
+  if (input.bench) {
+    const r = await attempt(input.bench.model, AbortSignal.timeout(180_000));
+    return r.image ? json({ image: r.image, model: r.model, ms: r.ms, cost: r.cost }, 200, cors.headers) : json({ error: r.fail.error, detail: r.fail.detail }, r.fail.status, cors.headers);
+  }
 
   // Demo skaluj.ai: dwa pierwsze szybkie modele startują naraz, wygrywa pierwszy obraz, reszta jest przerywana.
   // Twardy limit VIS.fastMs, żeby demo nigdy nie kazało czekać dłużej (po nim strona pokazuje przykładowy wynik).
@@ -309,10 +332,11 @@ async function visualize(req, env, cors) {
 export function visBody(model, input, env = {}) {
   const body = {
     model,
-    prompt: VIS_PROMPT(input.items),
+    prompt: input.bench?.prompt || VIS_PROMPT(input.items),
     input_references: [input.room, ...input.items.map(it => it.image)].map(url => ({ type: 'image_url', image_url: { url } })),
     aspect_ratio: input.aspect,
   };
+  if (input.bench) return Object.assign(body, input.bench.params);
   if (model.startsWith('openai/')) Object.assign(body, { quality: input.fast ? 'low' : env.IMAGE_QUALITY || VIS.quality, output_format: 'jpeg' });
   if (model.startsWith('google/')) body.resolution = '1K';
   return body;

@@ -229,3 +229,13 @@ test('visModels: Liveo zostaje na modelu jakosci, skaluj.ai dostaje szybkie mode
   assert.deepEqual(visModels('https://skaluj.ai', 'b/fast', env), ['b/fast', 'a/fast']);
   assert.deepEqual(visModels('https://skaluj.ai', 'openai/gpt-image-2', env), ['a/fast', 'b/fast']);
 });
+
+test('readBench + visBody: tryb testow podmienia model, prompt i parametry, odrzuca zly model', async () => {
+  const { readBench, visBody } = await import('../worker.js');
+  assert.throws(() => readBench({ model: 'zly model' }));
+  const bench = readBench({ model: 'google/x-1.5', prompt: 'P', params: { resolution: '2K', 'bad key': 1, obj: {} } });
+  const body = visBody('google/x-1.5', { room: 'data:image/png;base64,AA==', items: [], aspect: '3:2', bench });
+  assert.equal(body.prompt, 'P');
+  assert.equal(body.resolution, '2K');
+  assert.equal(body.obj, undefined);
+});
