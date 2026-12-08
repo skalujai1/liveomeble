@@ -127,7 +127,6 @@ Do not add any other furniture, decorations, people, text, watermarks or logos.`
 
 // Demo skaluj.ai: prompt z testów porównawczych 08.12 (FLUX 3.1, 4 pokoje × 4 zestawy): typ mebla i miejsce z nazwy,
 // twarde zasady wierności i skali, meble w bliższej połowie pokoju, żeby były duże i wyraźne w kadrze.
-// demo = przykładowy pokój ze strony (assets/wizualizacja-pusty-salon.webp): wolna jest długa lewa ściana.
 const KINDS = [
   [/rtv|\btv\b/i, 'low TV cabinet', 'against a free wall, centred on it, as the main piece of the room'],
   [/komod/i, 'chest of drawers', 'against a free wall, not in front of a window or door'],
@@ -135,7 +134,7 @@ const KINDS = [
   [/witryn/i, 'tall glass display cabinet', 'against a wall, e.g. near a corner or next to the TV cabinet'],
   [/ław|stolik/i, 'coffee table', 'free-standing on the floor in the middle of the seating area, in front of the TV cabinet, not against a wall'],
 ];
-export const FAST_PROMPT = (items, demo) => `Image 1 is a photo of a customer's room. Images 2${items.length > 1 ? `–${items.length + 1}` : ''} are catalogue product photos of furniture.
+export const FAST_PROMPT = items => `Image 1 is a photo of a customer's room. Images 2${items.length > 1 ? `–${items.length + 1}` : ''} are catalogue product photos of furniture.
 Create a photorealistic photo of THE SAME room with these products delivered and set up in it, as if shot by an interior photographer from the exact same spot.
 
 Products:
@@ -151,9 +150,7 @@ Rules:
 3. Correct real-world scale from the given sizes (a door is about 200 cm high, a ceiling about 260 cm), following the perspective of the floor and walls.
 4. Every product stands firmly on the floor with soft contact shadows; wall-standing pieces touch the wall and run parallel to it. Nothing floats, nothing overlaps, nothing blocks a door or window.
 5. Do not add anything else: no TV, decorations, plants, rugs, people, text or logos.
-6. Composition: ${demo
-    ? 'put the products together along the long LEFT wall, in its front half close to the camera (not at the far end of the room)'
-    : 'place the products in the NEAR half of the room, on the free wall closest to the camera (often a side wall in the foreground), grouped together like a designer would stage them'}, so they appear large and detailed in the photo. Their size must still match the real dimensions relative to the room.`;
+6. Composition: place the products in the NEAR half of the room, on the free wall closest to the camera (often a side wall in the foreground), grouped together like a designer would stage them, so they appear large and detailed in the photo. Their size must still match the real dimensions relative to the room.`;
 
 const visHits = new Map();
 function visLimit(ip) {
@@ -183,7 +180,7 @@ export function readVisual(body) {
     if (!name) throw new Error('brak nazwy mebla');
     return { image: image(it.image), name, dims: text(it.dims, 80) };
   });
-  return { room: image(body.room), items, aspect: ASPECTS.includes(body.aspect) ? body.aspect : '4:3', model: text(body.model, 80), demo: body.demo === true };
+  return { room: image(body.room), items, aspect: ASPECTS.includes(body.aspect) ? body.aspect : '4:3', model: text(body.model, 80) };
 }
 
 // Tryb testów: nagłówek X-Bench, którego SHA-256 = BENCH_SHA256 (sam klucz jest tylko u nas, nie w repo).
@@ -356,7 +353,7 @@ async function visualize(req, env, cors) {
 export function visBody(model, input, env = {}) {
   const body = {
     model,
-    prompt: input.bench?.prompt || (input.fast ? FAST_PROMPT : VIS_PROMPT)(input.items, input.demo),
+    prompt: input.bench?.prompt || (input.fast ? FAST_PROMPT : VIS_PROMPT)(input.items),
     input_references: [input.room, ...input.items.map(it => it.image)].map(url => ({ type: 'image_url', image_url: { url } })),
     aspect_ratio: input.aspect,
   };

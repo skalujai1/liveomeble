@@ -242,7 +242,6 @@ test('demo skaluj.ai: FLUX z promptem typu mebla, Gemini tylko gdy FLUX zawiedzi
   assert.match(calls[0].body.prompt, /image 2: coffee table "Ława REMI LA07", real size W 101\.5 × H 46\.5 × D 67\.5 cm/);
   assert.match(calls[0].body.prompt, /image 3: low TV cabinet "Szafka RTV VERO VR01"; place it/);
   assert.match(calls[0].body.prompt, /NEAR half/);
-  assert.match((await import('../worker.js')).FAST_PROMPT(items, true), /long LEFT wall/);
   calls = mockOpenRouter((body, n) => n === 1 ? new Response('{}', { status: 400 }) : new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
   res = await worker.fetch(sreq(), env, {});
   assert.equal((await res.json()).model, 'google/gemini-3.1-flash-image');
