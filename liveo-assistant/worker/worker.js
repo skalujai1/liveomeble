@@ -19,7 +19,7 @@ const IMAGES_URL = 'https://openrouter.ai/api/v1/images';
 // Wizualizacja: model obrazów OpenAI (ten sam co w ChatGPT) przez OpenRouter; zmiana modelu: zmienna IMAGE_MODEL.
 // Limit na IP jest „best effort” (pamięć jednej instancji); twardy limit kosztów to limit wydatków na kluczu OpenRouter.
 // Główny model GPT Image 2 (OpenAI), zapasowo Nano Banana 2 (Google); zmiana: IMAGE_MODEL, IMAGE_FALLBACK, IMAGE_QUALITY.
-const VIS = { model: 'openai/gpt-image-2', fallback: 'google/gemini-3.1-flash-image', locator: 'google/gemini-2.5-flash', fast: 'google/gemini-3.1-flash-image,google/gemini-2.5-flash-image', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000, fastMs: 12_000 };
+const VIS = { model: 'openai/gpt-image-2', fallback: 'google/gemini-3.1-flash-image', locator: 'google/gemini-2.5-flash', fast: 'black-forest-labs/flux-3-1-image,google/gemini-3.1-flash-image', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000, fastMs: 15_000 };
 const ASPECTS = ['1:1', '4:3', '3:4', '3:2', '2:3', '16:9', '9:16'];
 const DATA_URL = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/;
 // Tylko płatne modele (bez :free – darmowe znikają bez ostrzeżenia). Kolejność = kolejność prób.
@@ -124,6 +124,33 @@ Keep everything else exactly as it is: walls, floor, windows, lighting, camera a
 Place each piece in its own natural, free spot (for example against a free wall, standing on the floor), at a realistic scale for its real size, with correct perspective, contact shadows and lighting that matches the room. Pieces must not overlap.
 Keep each piece's design, colours, materials, handles, legs and proportions exactly as in its product photo.
 Do not add any other furniture, decorations, people, text, watermarks or logos.`;
+
+// Demo skaluj.ai: prompt z testów porównawczych 08.12 (FLUX 3.1, 4 pokoje × 4 zestawy): typ mebla i miejsce z nazwy,
+// twarde zasady wierności i skali, meble w bliższej połowie pokoju, żeby były duże i wyraźne w kadrze.
+const KINDS = [
+  [/rtv|\btv\b/i, 'low TV cabinet', 'against a free wall, centred on it, as the main piece of the room'],
+  [/komod/i, 'chest of drawers', 'against a free wall, not in front of a window or door'],
+  [/rega/i, 'tall bookcase', 'against a wall, e.g. near a corner or next to another cabinet'],
+  [/witryn/i, 'tall glass display cabinet', 'against a wall, e.g. near a corner or next to the TV cabinet'],
+  [/ław|stolik/i, 'coffee table', 'free-standing on the floor in the middle of the seating area, in front of the TV cabinet, not against a wall'],
+];
+export const FAST_PROMPT = items => `Image 1 is a photo of a customer's room. Images 2${items.length > 1 ? `–${items.length + 1}` : ''} are catalogue product photos of furniture.
+Create a photorealistic photo of THE SAME room with these products delivered and set up in it, as if shot by an interior photographer from the exact same spot.
+
+Products:
+${items.map((it, i) => {
+    const [, kind, spot] = KINDS.find(k => k[0].test(it.name)) || [, 'furniture', 'against a free wall'];
+    const dims = it.dims ? `, real size ${it.dims.replace('szer.', 'W').replace('wys.', 'H').replace('gł.', 'D').replace(/,/g, '.')}` : '';
+    return `- image ${i + 2}: ${kind} "${it.name}"${dims}; place it ${spot}.`;
+  }).join('\n')}
+
+Rules:
+1. The room itself does not change: same camera position, lens, framing, walls, floor, windows, doors, light and every existing object. Only the products are added.
+2. Each product is an exact copy of its product photo: the same shape, proportions, colours, wood grain, fronts, handles and legs. Do not redesign, recolour, simplify or mirror it.
+3. Correct real-world scale from the given sizes (a door is about 200 cm high, a ceiling about 260 cm), following the perspective of the floor and walls.
+4. Every product stands firmly on the floor with soft contact shadows; wall-standing pieces touch the wall and run parallel to it. Nothing floats, nothing overlaps, nothing blocks a door or window.
+5. Do not add anything else: no TV, decorations, plants, rugs, people, text or logos.
+6. Composition: place the products in the NEAR half of the room, on the free wall closest to the camera (often a side wall in the foreground), grouped together like a designer would stage them, so they appear large and detailed in the photo. Their size must still match the real dimensions relative to the room.`;
 
 const visHits = new Map();
 function visLimit(ip) {
@@ -308,19 +335,13 @@ async function visualize(req, env, cors) {
     return r.image ? json({ image: r.image, model: r.model, ms: r.ms, cost: r.cost }, 200, cors.headers) : json({ error: r.fail.error, detail: r.fail.detail }, r.fail.status, cors.headers);
   }
 
-  // Demo skaluj.ai: dwa pierwsze szybkie modele startują naraz, wygrywa pierwszy obraz, reszta jest przerywana.
-  // Twardy limit VIS.fastMs, żeby demo nigdy nie kazało czekać dłużej (po nim strona pokazuje przykładowy wynik).
-  if (input.fast) {
-    const stop = new AbortController();
-    const signal = AbortSignal.any([stop.signal, AbortSignal.timeout(VIS.fastMs)]);
-    const runs = models.slice(0, 2).map(m => attempt(m, signal).then(r => (r.image ? r : Promise.reject(r))));
-    try { const r = await Promise.any(runs); stop.abort(); return ok(r); }
-    catch (e) { const f = e?.errors?.find(x => x?.fail?.error === 'no_credits')?.fail || e?.errors?.[0]?.fail || { error: 'unavailable', status: 503, detail: '' }; return json({ error: f.error, detail: f.detail }, f.status, cors.headers); }
-  }
-
+  // Demo skaluj.ai: FLUX (5–9 s w testach), zapasowy model tylko gdy pierwszy zawiedzie; razem najwyżej VIS.fastMs,
+  // żeby demo nigdy nie kazało czekać dłużej (po nim strona pokazuje przykładowy wynik).
+  const cap = input.fast ? AbortSignal.timeout(VIS.fastMs) : null;
   let last = { error: 'unavailable', status: 503, detail: '' };
   for (const model of models) {
-    const r = await attempt(model, AbortSignal.timeout(VIS.timeoutMs));
+    if (cap?.aborted) break;
+    const r = await attempt(model, cap || AbortSignal.timeout(VIS.timeoutMs));
     if (r.image) return ok(r);
     if (r.fail.error === 'no_credits') return json({ error: 'no_credits' }, 503, cors.headers);
     last = r.fail;
@@ -332,13 +353,15 @@ async function visualize(req, env, cors) {
 export function visBody(model, input, env = {}) {
   const body = {
     model,
-    prompt: input.bench?.prompt || VIS_PROMPT(input.items),
+    prompt: input.bench?.prompt || (input.fast ? FAST_PROMPT : VIS_PROMPT)(input.items),
     input_references: [input.room, ...input.items.map(it => it.image)].map(url => ({ type: 'image_url', image_url: { url } })),
     aspect_ratio: input.aspect,
   };
   if (input.bench) return Object.assign(body, input.bench.params);
   if (model.startsWith('openai/')) Object.assign(body, { quality: input.fast ? 'low' : env.IMAGE_QUALITY || VIS.quality, output_format: 'jpeg' });
   if (model.startsWith('google/')) body.resolution = '1K';
+  // FLUX: każdy obraz wejściowy musi mieć min. 256 px boku (strona wysyła duże packshoty); quality high nie dawało widocznej różnicy
+  if (model.startsWith('black-forest-labs/')) Object.assign(body, { resolution: '1K', output_format: 'jpeg', quality: 'low' });
   return body;
 }
 

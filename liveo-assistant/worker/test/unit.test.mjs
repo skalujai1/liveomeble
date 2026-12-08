@@ -230,6 +230,23 @@ test('visModels: Liveo zostaje na modelu jakosci, skaluj.ai dostaje szybkie mode
   assert.deepEqual(visModels('https://skaluj.ai', 'openai/gpt-image-2', env), ['a/fast', 'b/fast']);
 });
 
+test('demo skaluj.ai: FLUX z promptem typu mebla, Gemini tylko gdy FLUX zawiedzie', async () => {
+  const env = { ...ENV, ALLOWED_ORIGINS: 'https://skaluj.ai', FAST_ORIGINS: 'https://skaluj.ai', IMAGE_MODELS_FAST: 'black-forest-labs/flux-3-1-image,google/gemini-3.1-flash-image' };
+  const items = [{ image: IMG, name: 'Ława REMI LA07', dims: 'szer. 101,5 × wys. 46,5 × gł. 67,5 cm' }, { image: IMG, name: 'Szafka RTV VERO VR01', dims: '' }];
+  const sreq = () => new Request('https://w.test/wizualizacja', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://skaluj.ai', 'CF-Connecting-IP': String(Math.random()) }, body: JSON.stringify({ room: IMG, items, aspect: '3:2', consent: true }) });
+  let calls = mockOpenRouter(() => new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
+  let res = await worker.fetch(sreq(), env, {});
+  assert.equal((await res.json()).model, 'black-forest-labs/flux-3-1-image');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].body.quality, 'low'); assert.equal(calls[0].body.resolution, '1K');
+  assert.match(calls[0].body.prompt, /image 2: coffee table "Ława REMI LA07", real size W 101\.5 × H 46\.5 × D 67\.5 cm/);
+  assert.match(calls[0].body.prompt, /image 3: low TV cabinet "Szafka RTV VERO VR01"; place it/);
+  calls = mockOpenRouter((body, n) => n === 1 ? new Response('{}', { status: 400 }) : new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
+  res = await worker.fetch(sreq(), env, {});
+  assert.equal((await res.json()).model, 'google/gemini-3.1-flash-image');
+  assert.equal(calls.length, 2);
+});
+
 test('readBench + visBody: tryb testow podmienia model, prompt i parametry, odrzuca zly model', async () => {
   const { readBench, visBody } = await import('../worker.js');
   assert.throws(() => readBench({ model: 'zly model' }));

@@ -14,9 +14,10 @@ SITE_URL = "https://liveomeble.pl"
 IMAGE_MODEL = "openai/gpt-image-2"
 IMAGE_FALLBACK = "google/gemini-3.1-flash-image"
 IMAGE_QUALITY = "medium"
-# Demo na skaluj.ai/wizualizacja: szybkie, tańsze modele (pierwszy główny, kolejne zapasowe). Liveo zostaje na IMAGE_MODEL.
+# Demo na skaluj.ai/wizualizacja: szybki model (pierwszy główny, kolejne zapasowe). Liveo zostaje na IMAGE_MODEL.
+# FLUX 3.1 wygrał testy 08.12 (5–9 s, wierne meble, realna skala); Gemini tylko gdy FLUX zawiedzie.
 FAST_ORIGINS = "https://skaluj.ai"
-IMAGE_MODELS_FAST = "google/gemini-3.1-flash-image,google/gemini-2.5-flash-image"
+IMAGE_MODELS_FAST = "black-forest-labs/flux-3-1-image,google/gemini-3.1-flash-image"
 # Testy porównawcze modeli (nagłówek X-Bench): tu tylko SHA-256 klucza, sam klucz jest poza repo.
 BENCH_SHA256 = "b71d54b50b8ea49d6414fd1daa86e5961f154631cad8edf35f44bf9fb8a8d2fb"
 # Kolejność modeli (pierwszy główny, kolejne zapasowe). Tylko płatne – bez ":free".
