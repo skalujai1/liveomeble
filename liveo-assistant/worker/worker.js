@@ -126,7 +126,7 @@ Keep each piece's design, colours, materials, handles, legs and proportions exac
 Do not add any other furniture, decorations, people, text, watermarks or logos.`;
 
 // Demo skaluj.ai: prompt z testów porównawczych 08.12 (FLUX 3.1, 4 pokoje × 4 zestawy): typ mebla i miejsce z nazwy,
-// twarde zasady wierności i skali, meble w bliższej połowie pokoju, żeby były duże i wyraźne w kadrze.
+// twarde zasady wierności i skali; najpierw wolna ściana na wprost (fronty do aparatu), inaczej najbliższa wolna ściana boczna.
 const KINDS = [
   [/rtv|\btv\b/i, 'low TV cabinet', 'against a free wall, centred on it, as the main piece of the room'],
   [/komod/i, 'chest of drawers', 'against a free wall, not in front of a window or door'],
@@ -150,7 +150,7 @@ Rules:
 3. Correct real-world scale from the given sizes (a door is about 200 cm high, a ceiling about 260 cm), following the perspective of the floor and walls.
 4. Every product stands firmly on the floor with soft contact shadows; wall-standing pieces touch the wall and run parallel to it. Nothing floats, nothing overlaps, nothing blocks a door or window.
 5. Do not add anything else: no TV, decorations, plants, rugs, people, text or logos.
-6. Composition: place the products in the NEAR half of the room, on the free wall closest to the camera (often a side wall in the foreground), grouped together like a designer would stage them, so they appear large and detailed in the photo. Their size must still match the real dimensions relative to the room.`;
+6. Composition: if the wall facing the camera has free space, put the products against that wall, facing the camera so their fronts are fully visible, staged like a designer would stage a TV wall (TV cabinet centred, tall pieces beside it, coffee table on the floor in front of the seating). Otherwise use the nearest free side wall in the near half of the room. Their size must still match the real dimensions relative to the room.`;
 
 const visHits = new Map();
 function visLimit(ip) {
