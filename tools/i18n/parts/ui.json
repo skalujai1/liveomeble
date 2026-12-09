@@ -1,0 +1,1450 @@
+[
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Jaśniejsze"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Jak wnętrze"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Salon z meblami ATE"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Wczytuję zdjęcie"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Sprawdzam, co jest na zdjęciu"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Rozpoznaję styl i kolory"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Wszystkie sklepy i mapa"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Doradca wnętrz w czterech krokach"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Upuść zdjęcie"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Zacznij od nowa"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Bez zdjęcia"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Dodaj zdjęcie"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Kolory z Twojego zdjęcia"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Pomieszczenie"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Meble względem wnętrza"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Pokaż komplety"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Inne zdjęcie"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Dodaj inne zdjęcie"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "To jest pomieszczenie"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Zmień"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Ton i rodzaj mebla"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Budżet na jeden mebel"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Bez limitu"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Rodzaj mebla"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Cały komplet"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Najpierw tańsze komplety"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Ustawienia propozycji"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Twoje zdjęcie pokoju"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Meble na wizualizacji"
+ },
+ {
+  "f": "src/components/ArticleCard.astro",
+  "s": "Czytaj artykuł"
+ },
+ {
+  "f": "src/components/AssistantLoader.astro",
+  "s": "Doradca wnętrz"
+ },
+ {
+  "f": "src/components/CollectionHero.astro",
+  "s": "Meble w kolekcji"
+ },
+ {
+  "f": "src/components/CollectionHero.astro",
+  "s": "Gdzie kupić"
+ },
+ {
+  "f": "src/components/CollectionRail.astro",
+  "s": "Kolekcja ${c.name}"
+ },
+ {
+  "f": "src/components/CollectionRail.astro",
+  "s": "Poprzednie kolekcje"
+ },
+ {
+  "f": "src/components/CollectionRail.astro",
+  "s": "Następne kolekcje"
+ },
+ {
+  "f": "src/components/CollectionSpread.astro",
+  "s": "Aranżacja poglądowa: ${img.title}"
+ },
+ {
+  "f": "src/components/CollectionSpread.astro",
+  "s": "Kolekcja ${c.name}, ${what.toLocaleLowerCase('pl')}"
+ },
+ {
+  "f": "src/components/CollectionSpread.astro",
+  "s": "Aranżacja"
+ },
+ {
+  "f": "src/components/CollectionSpread.astro",
+  "s": "Kolekcja ${c.name}"
+ },
+ {
+  "f": "src/components/CollectionSpread.astro",
+  "s": "Zbliżenie"
+ },
+ {
+  "f": "src/components/CollectionSpread.astro",
+  "s": "Kolekcja"
+ },
+ {
+  "f": "src/components/CollectionSpread.astro",
+  "s": "Pomieszczenia"
+ },
+ {
+  "f": "src/components/CollectionSpread.astro",
+  "s": "Kolory"
+ },
+ {
+  "f": "src/components/CollectionSpread.astro",
+  "s": "Meble"
+ },
+ {
+  "f": "src/components/CollectionSpread.astro",
+  "s": "Gdzie kupić"
+ },
+ {
+  "f": "src/components/ConsentBanner.astro",
+  "s": "Niezbędne (zawsze włączone)"
+ },
+ {
+  "f": "src/components/ConsentBanner.astro",
+  "s": "Zapisz wybór"
+ },
+ {
+  "f": "src/components/CountryPicker.astro",
+  "s": "Skąd oglądasz stronę?"
+ },
+ {
+  "f": "src/components/Faq.astro",
+  "s": "Nie ma tu Twojego pytania? Napisz albo zadzwoń."
+ },
+ {
+  "f": "src/components/Faq.astro",
+  "s": "Pytania i odpowiedzi"
+ },
+ {
+  "f": "src/components/Faq.astro",
+  "s": "Kontakt z Liveo"
+ },
+ {
+  "f": "src/components/FeaturedTiles.astro",
+  "s": "Kolory: ${p.variants.map(x => x.colorLabel).join(', ')}"
+ },
+ {
+  "f": "src/components/Form.astro",
+  "s": "Wpisz pełny adres strony, np. https://sklep.pl."
+ },
+ {
+  "f": "src/components/Form.astro",
+  "s": "Zaznacz, że znasz zasady przetwarzania danych."
+ },
+ {
+  "f": "src/components/Form.astro",
+  "s": "adres z zakładki Kontakt"
+ },
+ {
+  "f": "src/components/Form.astro",
+  "s": "Wersja demonstracyjna: dane są poprawne, ale formularz niczego nie wysłał."
+ },
+ {
+  "f": "src/components/Form.astro",
+  "s": "Nie wypełniaj tego pola"
+ },
+ {
+  "f": "src/components/Form.astro",
+  "s": "Zapoznałem(-am) się z informacją o przetwarzaniu danych osobowych."
+ },
+ {
+  "f": "src/components/HomeHero.astro",
+  "s": "Meble z kolekcji ${c.name} w aranżacji"
+ },
+ {
+  "f": "src/components/HomeHero.astro",
+  "s": "${i + 1} z ${slides.length}: kolekcja ${s.c.name}"
+ },
+ {
+  "f": "src/components/HomeHero.astro",
+  "s": "Meble na zdjęciu kolekcji ${s.c.name}"
+ },
+ {
+  "f": "src/components/HomeHero.astro",
+  "s": "Zobacz mebel"
+ },
+ {
+  "f": "src/components/HomeHero.astro",
+  "s": "Kolekcja"
+ },
+ {
+  "f": "src/components/HomeHero.astro",
+  "s": "Gdzie kupić"
+ },
+ {
+  "f": "src/components/HomeHero.astro",
+  "s": "Kolekcje Liveo"
+ },
+ {
+  "f": "src/components/HomeHero.astro",
+  "s": "Wybierz kolekcję"
+ },
+ {
+  "f": "src/components/LangSwitch.astro",
+  "s": "Język · Language · Sprache"
+ },
+ {
+  "f": "src/components/Media.astro",
+  "s": "${alt}, zdjęcie w przygotowaniu"
+ },
+ {
+  "f": "src/components/PolandMap.astro",
+  "s": "Mapa salonów partnerskich Liveo w Polsce"
+ },
+ {
+  "f": "src/components/PolandMap.astro",
+  "s": "{n} salonów"
+ },
+ {
+  "f": "src/components/PolandMap.astro",
+  "s": "salon partnerski"
+ },
+ {
+  "f": "src/components/PolandMap.astro",
+  "s": "salony partnerskie"
+ },
+ {
+  "f": "src/components/PolandMap.astro",
+  "s": "salonów partnerskich"
+ },
+ {
+  "f": "src/components/PolandMap.astro",
+  "s": " · ${salony(abroad.length)} w Słowenii"
+ },
+ {
+  "f": "src/components/PolandMap.astro",
+  "s": "${label}: ${salony(pl.length)}. Województwa prowadzą do list salonów."
+ },
+ {
+  "f": "src/components/PolandMap.astro",
+  "s": "Raniżów"
+ },
+ {
+  "f": "src/components/ProductCard.astro",
+  "s": "${p.name}, aranżacja kolekcji ${col.name}"
+ },
+ {
+  "f": "src/components/ProductCard.astro",
+  "s": "Kolory: ${p.variants.map(x => x.colorLabel).join(', ')}"
+ },
+ {
+  "f": "src/components/ProductListing.astro",
+  "s": "Więcej kolorów"
+ },
+ {
+  "f": "src/components/ProductListing.astro",
+  "s": "Więcej"
+ },
+ {
+  "f": "src/components/ProductListing.astro",
+  "s": "Pokaż meble"
+ },
+ {
+  "f": "src/components/ProductListing.astro",
+  "s": "Pokaż więcej"
+ },
+ {
+  "f": "src/components/RoomCard.astro",
+  "s": "Aranżacja: ${img.title}"
+ },
+ {
+  "f": "src/components/SiteFooter.astro",
+  "s": "${s.name} (otwiera się w nowej karcie)"
+ },
+ {
+  "f": "src/components/SiteFooter.astro",
+  "s": "Gdzie kupić"
+ },
+ {
+  "f": "src/components/SiteFooter.astro",
+  "s": "Doradca wnętrz"
+ },
+ {
+  "f": "src/components/SiteFooter.astro",
+  "s": "Liveo Meble"
+ },
+ {
+  "f": "src/components/SiteFooter.astro",
+  "s": "Liveo w mediach społecznościowych"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Dla sklepów"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Blog"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Kontakt"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Meble"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Rodzaje mebli"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Pozostałe"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Według pomieszczenia"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Wszystkie meble"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Kolekcje"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Lista kolekcji"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Wszystkie kolekcje"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Pomieszczenia"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Doradca wnętrz"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Szukaj mebla albo salonu"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Szukaj"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Gdzie kupić"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "np. DT04, biała komoda, 35-060"
+ },
+ {
+  "f": "src/components/StoreDirectory.astro",
+  "s": "Słowenia"
+ },
+ {
+  "f": "src/components/StoreDirectory.astro",
+  "s": ", Słowenia"
+ },
+ {
+  "f": "src/components/StoreDirectory.astro",
+  "s": "Wyznacz trasę do: ${s.name} (otwiera mapę w nowej karcie)"
+ },
+ {
+  "f": "src/components/StoreDirectory.astro",
+  "s": "Wyznacz trasę"
+ },
+ {
+  "f": "src/components/StoreFinder.astro",
+  "s": "Salony w największych miastach"
+ },
+ {
+  "f": "src/config.ts",
+  "s": "Meble Przykładowe s.c. (DEMO)"
+ },
+ {
+  "f": "src/layouts/BaseLayout.astro",
+  "s": "Liveo Meble — kolekcje mebli do całego domu"
+ },
+ {
+  "f": "src/lib/articles.ts",
+  "s": "Poradnik ${a.id}: slug \"${a.data.slug}\" musi być równy nazwie pliku"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "${img.base}-${w}.webp ${w}w"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "Kolekcja ${c.name} w aranżacji"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "Kolekcja ${c.name} ${roomLocative(roomSlug)}"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "[images] ROOM_PICKS: brak aranżacji „${pick.name}” dla pomieszczenia ${roomSlug} — po zmianie kart popraw nazwę pliku"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "Kolekcja REMI w pokoju młodzieżowym"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "Biurko z kolekcji KUBO"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "w salonie"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "w jadalni"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "w sypialni"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "w pokoju młodzieżowym"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "w przedpokoju"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "w domowym biurze"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "w kuchni"
+ },
+ {
+  "f": "src/lib/images.ts",
+  "s": "Kolekcja ${c.name} ${roomLocative(room)}"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "> Liveo Meble sp. z o.o. to polski producent mebli skrzyniowych i systemowych z Raniżowa (Podkarpacie)."
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "> Meble są projektowane w kolekcjach: szafka RTV, komoda, witryna czy szafa z jednej kolekcji mają te same kolory."
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "> Liveo nie ma własnych salonów i nie sprzedaje mebli na tej stronie: meble kupuje się w salonach partnerskich, które podają cenę i termin dostawy."
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "## Jak kupić"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "- [Gdzie kupić](${abs('/gdzie-kupic/')}): wyszukiwarka salonów partnerskich po kodzie pocztowym."
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "- [O nas](${abs('/o-nas/')}): kim jest Liveo i dlaczego meble w kolekcjach."
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "- [Kontakt](${abs('/kontakt/')}): dane producenta; zakup i reklamacje załatwia sklep partnerski."
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "- [Dla partnerów](${abs('/dla-partnerow/')}): współpraca dla sklepów meblowych."
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "- [Doradca wnętrz](${abs('/doradca-wnetrz/')}): asystent AI, który dobiera komplet z jednej kolekcji do zdjęcia pokoju; zdjęcie zostaje na urządzeniu."
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "- [Polityka prywatności](${abs('/polityka-prywatnosci/')})"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "- [Pełna treść artykułów z bloga i FAQ](${abs('/llms-full.txt')})"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "# Liveo Meble: blog i najczęstsze pytania"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "Strona główna"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "Kolekcje"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "Meble"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "Gdzie kupić"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "Doradca wnętrz"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "Dla partnerów"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "Kontakt"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "## Najczęstsze pytania"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "## Artykuły z bloga"
+ },
+ {
+  "f": "src/lib/llms.ts",
+  "s": "Źródło: ${abs("
+ },
+ {
+  "f": "src/lib/pricing.js",
+  "s": "${neg ? '−' : ''}${grouped}${dec === '00' ? '' : ',' + dec}${NBSP}zł"
+ },
+ {
+  "f": "src/lib/site.ts",
+  "s": "LIVEO_NOW: nieprawidłowa data \"${process.env.LIVEO_NOW}\""
+ },
+ {
+  "f": "src/lib/site.ts",
+  "s": "Brak sekcji \"${id}\" w treści strony"
+ },
+ {
+  "f": "src/pages/[legal].astro",
+  "s": "Strona prawna ${doc.id}: slug \"${doc.data.slug}\" musi być równy nazwie pliku"
+ },
+ {
+  "f": "src/pages/[legal].astro",
+  "s": "Strona prawna ${doc.id} ma status \"${doc.data.status}\" — do publikacji potrzebny „zatwierdzony” (weryfikacja prawnika)."
+ },
+ {
+  "f": "src/pages/[legal].astro",
+  "s": "Spis treści"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "Meble z kolekcji ${heroCol.name} w aranżacji salonu"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "salon partnerski"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "salony partnerskie"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "salonów partnerskich"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "w ${new Set(pl.map(r => r.voivodeship)).size} województwach i w Słowenii"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "meble do salonu, jadalni, sypialni i przedpokoju"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "${pieces(products.length, 'mebel', 'meble', 'mebli')} w katalogu"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "z wymiarami, paczkami i kodami EAN"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "Dla partnerów"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "Meble z kolekcji ${sideCol.name} w aranżacji"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "Dla salonów meblowych"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "Zgłoś sklep"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "Zobacz mapę salonów"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "Wolisz porozmawiać?"
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "Zadzwoń do biura Liveo albo napisz, a przekażemy zgłoszenie do działu handlowego."
+ },
+ {
+  "f": "src/pages/dla-partnerow.astro",
+  "s": "Liveo w liczbach"
+ },
+ {
+  "f": "src/pages/doradca-wnetrz.astro",
+  "s": "Doradca wnętrz działa w przeglądarce i wymaga włączonego JavaScriptu. Bez niego przejrzyj"
+ },
+ {
+  "f": "src/pages/doradca-wnetrz.astro",
+  "s": "albo wybierz pomieszczenie poniżej."
+ },
+ {
+  "f": "src/pages/gdzie-kupic.astro",
+  "s": "Gdzie kupić"
+ },
+ {
+  "f": "src/pages/gdzie-kupic.astro",
+  "s": "Salony partnerskie według województw"
+ },
+ {
+  "f": "src/pages/index.astro",
+  "s": "Meble z kolekcji ${first.name}"
+ },
+ {
+  "f": "src/pages/index.astro",
+  "s": "Wszystkie salony na mapie"
+ },
+ {
+  "f": "src/pages/index.astro",
+  "s": "Wszystkie kolekcje"
+ },
+ {
+  "f": "src/pages/index.astro",
+  "s": "Wszystkie meble"
+ },
+ {
+  "f": "src/pages/index.astro",
+  "s": "Pokaż pokój, a dobierzemy komplet"
+ },
+ {
+  "f": "src/pages/index.astro",
+  "s": "Doradca wnętrz rozpozna pomieszczenie i jego kolory, a potem zaproponuje meble z jednej kolekcji, które do nich pasują. Zdjęcie zostaje na Twoim urządzeniu."
+ },
+ {
+  "f": "src/pages/index.astro",
+  "s": "Otwórz doradcę wnętrz"
+ },
+ {
+  "f": "src/pages/index.astro",
+  "s": "Jak to działa"
+ },
+ {
+  "f": "src/pages/index.astro",
+  "s": "Polecane meble"
+ },
+ {
+  "f": "src/pages/index.astro",
+  "s": "Znajdź salon partnerski"
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "wszystkie meble"
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "Kolekcja ${c.name}, aranżacja"
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "Kolekcje"
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "Kolekcja ${c.name} w aranżacji"
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "Kolekcja ${c.name}"
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "Kolekcja ${c.name}, kolejna aranżacja"
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "W kolekcji: ${productCount(list.length)}."
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "Meble kolekcji ${c.name} według pomieszczeń"
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "Więcej sklepów z tą kolekcją"
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "Aranżacje z materiałów Liveo. Kolory na ekranie mogą nieco różnić się od rzeczywistych."
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "Wszystkie kolekcje"
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "Otwórz doradcę wnętrz"
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "Nie wiesz, który kolor wybrać?"
+ },
+ {
+  "f": "src/pages/kolekcje/index.astro",
+  "s": "Pokazane kolekcje: ${n}"
+ },
+ {
+  "f": "src/pages/kolekcje/index.astro",
+  "s": " mebli Liveo"
+ },
+ {
+  "f": "src/pages/kolekcje/index.astro",
+  "s": "Kolekcja ${c.name}"
+ },
+ {
+  "f": "src/pages/kontakt.astro",
+  "s": "Kupujesz albo reklamujesz mebel?"
+ },
+ {
+  "f": "src/pages/kontakt.astro",
+  "s": "Najszybciej pomoże salon, w którym go kupujesz."
+ },
+ {
+  "f": "src/pages/kontakt.astro",
+  "s": "Znajdź salon"
+ },
+ {
+  "f": "src/pages/meble/[kategoria].astro",
+  "s": "Brak treści kategorii ${t.slug} w kategorie.json"
+ },
+ {
+  "f": "src/pages/meble/[kategoria].astro",
+  "s": "Meble"
+ },
+ {
+  "f": "src/pages/meble/[kategoria].astro",
+  "s": "Aranżacja: ${headImg.title}"
+ },
+ {
+  "f": "src/pages/meble/[kategoria].astro",
+  "s": "Inne rodzaje mebli"
+ },
+ {
+  "f": "src/pages/meble/index.astro",
+  "s": "Meble"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "Aranżacja: ${heroImg.title}"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "mebel w katalogu"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "meble w katalogu"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "mebli w katalogu"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "salon partnerski"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "salony partnerskie"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "salonów partnerskich"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "mebel z dostawą w 72 h"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "meble z dostawą w 72 h"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "mebli z dostawą w 72 h"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "Kolekcja ${c.name}"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "salonów"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "Liveo w liczbach"
+ },
+ {
+  "f": "src/pages/o-nas.astro",
+  "s": "Przykładowe kolekcje"
+ },
+ {
+  "f": "src/pages/pomieszczenia/[slug].astro",
+  "s": "Brak treści pomieszczenia ${r.slug} w pomieszczenia.json"
+ },
+ {
+  "f": "src/pages/pomieszczenia/[slug].astro",
+  "s": "${r.name}, meble Liveo"
+ },
+ {
+  "f": "src/pages/pomieszczenia/[slug].astro",
+  "s": "Pomieszczenia"
+ },
+ {
+  "f": "src/pages/pomieszczenia/[slug].astro",
+  "s": "Aranżacja: ${img.title}"
+ },
+ {
+  "f": "src/pages/pomieszczenia/[slug].astro",
+  "s": "Aranżacja: ${r.name}"
+ },
+ {
+  "f": "src/pages/pomieszczenia/[slug].astro",
+  "s": "Pytania o meble do ${r.genitive}"
+ },
+ {
+  "f": "src/pages/pomieszczenia/[slug].astro",
+  "s": "Zobacz meble"
+ },
+ {
+  "f": "src/pages/pomieszczenia/[slug].astro",
+  "s": "Kolekcje"
+ },
+ {
+  "f": "src/pages/pomieszczenia/[slug].astro",
+  "s": "Wszystkie kolekcje"
+ },
+ {
+  "f": "src/pages/pomieszczenia/[slug].astro",
+  "s": "Wstęp"
+ },
+ {
+  "f": "src/pages/pomieszczenia/index.astro",
+  "s": "Pomieszczenia"
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": " : '';\n\nconst vars: Record<string, string | number | null | undefined> = {\n  name: p.name, colorLabel: dv.colorLabel, collectionName: c.name, collection: c.slug, dimsLong: dimsLong(p),\n  w: num(p.dims.w), h: num(p.dims.h), d: num(p.dims.d), weightKg: p.weightKg ? num(p.weightKg) : null,\n  assembly: p.assembly, equipment: p.equipment ?? 'instrukcja montażu i akcesoria montażowe', colorLabels,\n  siblingTypesList: listJoin(siblingTypes), description: p.description, sku: dv.sku, ean: dv.ean, packagesText,\n  weightSentence: p.weightKg ? "
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": " o łącznej wadze ok. ${num(Math.round(packagesGross * 10) / 10)} kg"
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": "].filter(Boolean);\nlet description = descParts.join(' ');\nif (description.length > tpl.seo.descriptionMax) description = descParts.slice(0, 2).join(' ');\nif (description.length > tpl.seo.descriptionMax) description = descParts[0];\n\nconst faq = tpl.faq.items\n  .filter(it => !('showIf' in it) || (it.showIf === 'packages' ? packages.length > 0 : p.assembly === 'do samodzielnego montażu'))\n  .filter(it => !it.a.includes('{siblingTypesList}') || siblingTypes.length > 0)\n  .map(it => ({ q: fill(it.q, vars), a: fill(it.a, vars) }));\n\n\nconst hex = (id?: string | null) => (id && finishById.get(id)?.hex) || '#ccc';\nconst variants = p.variants.map(v => {\n  const img = packshotFor(p, v);\n  const alt = img?.approximate\n    ? "
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": "Meble"
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": "Powiększ zdjęcie: ${p.name}"
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": "Kolekcja ${c.name} w aranżacji"
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": "Kolekcja ${c.name}"
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": "Szerokość"
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": "Wysokość"
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": "Kolory"
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": "Czytaj cały opis"
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": "Zwiń opis"
+ },
+ {
+  "f": "src/pages/robots.txt.ts",
+  "s": "# Liveo Meble — ${SITE_URL}\nUser-agent: *\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# Boty wyszukiwania AI (odpowiedzi z cytowaniem źródła)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# [do decyzji klienta] boty trenujące modele (GPTBot, ClaudeBot, Google-Extended, CCBot):\n# aby zablokować, dopisz dla każdego:  User-agent: GPTBot  +  Disallow: /\n\nSitemap: ${SITE_URL}/sitemap-index.xml\n"
+ },
+ {
+  "f": "src/pages/strefa-partnera.astro",
+  "s": "Salon Meblowy Przykład (DEMO)"
+ },
+ {
+  "f": "src/pages/strefa-partnera.astro",
+  "s": "ul. Przykładowa 1"
+ },
+ {
+  "f": "src/pages/strefa-partnera.astro",
+  "s": "Przykładowo"
+ },
+ {
+  "f": "src/pages/strefa-partnera.astro",
+  "s": "ul. Magazynowa 2, 00-000 Przykładowo (DEMO)"
+ },
+ {
+  "f": "src/pages/strefa-partnera.astro",
+  "s": "Strefa partnera działa w przeglądarce i wymaga włączonego JavaScriptu."
+ },
+ {
+  "f": "src/pages/strefa-partnera.astro",
+  "s": "Katalog z symbolami, kodami EAN i paczkami, dostępność i zamówienia w jednym miejscu."
+ },
+ {
+  "f": "src/pages/strefa-partnera.astro",
+  "s": "Usuń"
+ },
+ {
+  "f": "src/pages/strefa-partnera.astro",
+  "s": "Potwierdź zamówienie (DEMO)"
+ },
+ {
+  "f": "src/pages/strefa-partnera.astro",
+  "s": "Wróć do edycji"
+ },
+ {
+  "f": "src/pages/strefa-partnera.astro",
+  "s": "W wersji produkcyjnej zamówienie trafi do Navireo (ERP Liveo). Tu nic nie jest wysyłane."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "budynek z zewnątrz"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "ogród albo taras"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "samochód lub ulicę"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Widzę na zdjęciu osobę, ale nie widzę wnętrza."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Na tym zdjęciu jest zwierzę, ale nie widzę wnętrza."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "To zdjęcie jedzenia, a nie pomieszczenia."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "To wygląda na dokument, rysunek albo zrzut ekranu. Do takiego zdjęcia nie dobiorę mebli."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Zaznacz zgodę na przetwarzanie zdjęcia."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "To nie jest zdjęcie. Wybierz plik JPG, PNG albo WEBP."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Nie udało się uruchomić analizy zdjęć. Sprawdź połączenie z internetem albo wybierz pomieszczenie obok."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Nie udało się otworzyć tego zdjęcia. Jeśli to plik HEIC z iPhone’a, zapisz go jako JPG albo zrób zrzut ekranu zdjęcia."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Nie udało się teraz przeanalizować zdjęcia. Sprawdź połączenie z internetem i spróbuj ponownie albo wybierz pomieszczenie poniżej."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Twoje zdjęcie pokoju"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Analizuję zdjęcie w Twojej przeglądarce…"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Bez zdjęcia doradca dobiera meble w uniwersalnej, jasnej kolorystyce. Zdjęcie możesz dodać w każdej chwili."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": " w stylu **${style.label}**"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": ", w ${locative(a.palette.words)} barwach"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Widzę **kuchnię**${styleTxt}${pal}. Do kuchni z częścią jadalną pasują meble z jadalni, czyli stoły i kredensy, więc zaznaczyłem jadalnię."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Widzę **${ROOMS[d.room]?.acc ?? 'pomieszczenie'}**, ale nie mam do tego pomieszczenia propozycji. Wybierz inne poniżej."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": " Jeśli to raczej ${ROOMS[d.alternatives[0]].name}, wybierz to poniżej."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Widzę **${ROOMS[d.room].acc}**${styleTxt}${pal}.${alt}"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "To **puste pomieszczenie**${pal}. Wybierz, czym ma być."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Nie mam pewności, jakie to pomieszczenie. Wybierz je poniżej."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Widzę na zdjęciu pojedynczy mebel. Najlepiej działam ze zdjęciem całego pomieszczenia, ale mogę dobrać meble w podobnej kolorystyce. Wybierz pomieszczenie."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "To **garaż**, tutaj nasze meble raczej się nie sprawdzą. Dodaj zdjęcie innego pomieszczenia."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "To **łazienka**, a w ofercie Liveo nie ma mebli łazienkowych. Dodaj zdjęcie innego pomieszczenia."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": " : OBJECTS[d.scene?.key] || 'Na tym zdjęciu nie widzę wnętrza.'} Liveo tworzy meble do wnętrz. Dodaj zdjęcie pomieszczenia, które urządzasz."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Cały komplet"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "kolory z Twojego zdjęcia"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "bez zdjęcia"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Cena regularna: "
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Najniższa cena z 30 dni przed obniżką: ${formatPrice(p.lowest30 ?? p.regular)}"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "✓ W pokoju"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Masz już 3 meble"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "+ Dodaj do pokoju"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "${nameOf(p)}: usuń z pokoju"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "${nameOf(p)}: dodaj do pokoju"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Inne meble niżej"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Wizualizacja: ${ST.made.map(nameOf).join(', ')} we wnętrzu z Twojego zdjęcia"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Zobacz mebel →"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Usuń"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Pokaż wizualizację"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Pokaż moje zdjęcie"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Zaznacz zgodę."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Wstawiam meble do Twojego zdjęcia."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Wizualizacja jest chwilowo niedostępna."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Nie udało się wczytać katalogu mebli. Sprawdź połączenie z internetem."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Spróbuj ponownie"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "do Twojego wnętrza"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Usuń limit ceny"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Dodaj z listy"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": " : ''}, które najlepiej pasują ${forWhom}"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Wróć do całych kompletów"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "To już wszystkie kolekcje, które pasują do tych ustawień."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Pokaż od najlepiej dopasowanej"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Nie ma kompletów${S.maxPrice ? "
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Kolekcja ${main.collection}"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Meble z jednej kolekcji ${forWhom}."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Twój pokój"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Cała kolekcja ${main.collection}"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Gdzie kupić ${main.collection}"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Też pasują ${forWhom}"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Kolekcja ${s.collection}"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Pokaż ten komplet"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Pokaż kolejne kolekcje (${alts.length - shown.length})"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "pusta odpowiedź"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "[Liveo] asystent AI niedostępny — tryb lokalny"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Kontakt z Liveo"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Ceny podaje salon partnerski, więc doradca nie dobiera mebli po cenie."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "W ofercie Liveo nie ma mebli łazienkowych."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Do garażu nasze meble raczej się nie sprawdzą."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Liveo tworzy meble do wnętrz i nie ma w ofercie mebli ogrodowych ani balkonowych."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "W sprawach zamówień, dostawy, montażu i gwarancji pomoże obsługa klienta Liveo."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "do ${formatPrice(q.maxPrice)} za mebel"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "najpierw tańsze"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "jaśniejsze meble"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "ciemniejsze meble"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "inna kolekcja"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "${NO_PRICE} Mogę zawęzić meble do pomieszczenia, rodzaju albo tonu."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Gdzie kupić"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Napisz, czego szukasz, np. „biała komoda”, „jaśniejsze” albo „szafa do przedpokoju”. Możesz też użyć ustawień poniżej."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Nie zrozumiałem tego polecenia. Spróbuj np. „biała komoda”, „jaśniejsze” albo „szafa do przedpokoju”."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Twój komplet: kolekcja ${set.collection}"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Wróć do kompletów"
+ },
+ {
+  "f": "src/scripts/analytics.ts",
+  "s": "kod pocztowy"
+ },
+ {
+  "f": "src/scripts/assistant.ts",
+  "s": "Nie udało się wczytać doradcy wnętrz"
+ },
+ {
+  "f": "src/scripts/assistant.ts",
+  "s": "Doradca wnętrz nie odpowiada"
+ },
+ {
+  "f": "src/scripts/forms.ts",
+  "s": "Dane są poprawne (DEMO)"
+ },
+ {
+  "f": "src/scripts/listing.ts",
+  "s": "Pokaż więcej (${rest > PAGE ? "
+ },
+ {
+  "f": "src/scripts/motion.ts",
+  "s": "Odtwórz"
+ },
+ {
+  "f": "src/scripts/partner-demo.ts",
+  "s": "Ilość: ${r.name}, ${r.color}"
+ },
+ {
+  "f": "src/scripts/partner-demo.ts",
+  "s": "Dodaj do zamówienia: ${r.name}, ${r.color}"
+ },
+ {
+  "f": "src/scripts/partner-demo.ts",
+  "s": "Pozycji w katalogu: ${list.length}"
+ },
+ {
+  "f": "src/scripts/partner-demo.ts",
+  "s": "Kolor"
+ },
+ {
+  "f": "src/scripts/partner-demo.ts",
+  "s": "Kolekcja"
+ },
+ {
+  "f": "src/scripts/partner-demo.ts",
+  "s": "Dostawa w 72 h"
+ },
+ {
+  "f": "src/scripts/partner-demo.ts",
+  "s": "Nie znamy tego symbolu ani kodu EAN. Wybierz symbol z listy."
+ },
+ {
+  "f": "src/scripts/partner-demo.ts",
+  "s": "Usuń"
+ },
+ {
+  "f": "src/scripts/partner-demo.ts",
+  "s": " · dostawa ${deliveryText(r)}"
+ },
+ {
+  "f": "src/scripts/partner-demo.ts",
+  "s": "Dodaj co najmniej jedną pozycję z katalogu."
+ },
+ {
+  "f": "src/scripts/partner-demo.ts",
+  "s": "W wersji produkcyjnej zamówienie trafi do Navireo, a jego numer i status zobaczysz w zakładce „Zamówienia”."
+ },
+ {
+  "f": "src/scripts/search.ts",
+  "s": "Pokaż salony przy ${q}"
+ },
+ {
+  "f": "src/scripts/search.ts",
+  "s": "Brak mebli dla „${q}”. Wpisz nazwę kolekcji, rodzaj albo symbol, np. DT04, albo kod pocztowy."
+ },
+ {
+  "f": "src/scripts/search.ts",
+  "s": "i jeszcze ${hits.length - 6} ${forms(hits.length - 6)}. Doprecyzuj, np. dodaj kolor albo kolekcję."
+ }
+]

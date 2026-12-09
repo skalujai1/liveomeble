@@ -7,8 +7,9 @@
 // src/i18n/locale.js z LOCALE = '<lang>' i kursem EUR (NBP z dnia budowy, zapasowo stały), dane i treści przetłumaczone
 // słownikiem tools/i18n/<lang>/part-*.json, pliki .md podmienione z tools/i18n/<lang>/src/content/. Astro buduje kopię;
 // wynik trafia do dist/<lang>/ z przedrostkiem /<lang> w linkach do stron i skryptów (zdjęcia, fonty, obrazy OG
-// zostają wspólne pod starym adresem). Na końcu słownik napisów interfejsu (tools/i18n/<lang>/ui.json) na tekście
-// stron i skryptów. Brak tłumaczenia = tekst po polsku (lista w .i18n/<lang>/brakuje.json).
+// zostają wspólne pod starym adresem). Napisy interfejsu wpisane w kod (tools/i18n/<lang>/ui.json, z ui-extract.mjs) są
+// podmieniane w źródłach kopii przed budową; ostatnie poprawki na gotowym tekście: tools/i18n/<lang>/out.json (opcjonalnie).
+// Brak tłumaczenia = tekst po polsku (lista w .i18n/<lang>/brakuje.json; resztę pokazuje leftovers.mjs).
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -80,6 +81,21 @@ for (const lang of langs) {
   const mdDir = join(I18N, lang, 'src/content');
   if (existsSync(mdDir) && !opts.includes('--no-md')) for (const f of list(mdDir).filter(f => f.endsWith('.md'))) { cpSync(f, join(W, 'src/content', relative(mdDir, f))); md++; }
 
+  // napisy interfejsu w kodzie: literały '…', "…", `…`, tekst między znacznikami i wartości atrybutów
+  let uiN = 0;
+  const uiFile = join(I18N, lang, 'ui.json');
+  if (existsSync(uiFile)) for (const [file, map] of Object.entries(JSON.parse(readFileSync(uiFile, 'utf8')))) {
+    const p = join(W, file); if (!existsSync(p)) continue;
+    let src = readFileSync(p, 'utf8');
+    for (const [from, to] of Object.entries(map).filter(([a, b]) => a && b && a !== b).sort((a, b) => b[0].length - a[0].length)) {
+      const before = src;
+      src = src.split(`'${from}'`).join(`'${to.replace(/'/g, '’')}'`).split(`"${from}"`).join(`"${to.replace(/"/g, '”')}"`).split(`\`${from}\``).join(`\`${to.replace(/`/g, '’')}\``);
+      src = src.replace(new RegExp(`(>\\s*)${esc(from)}(\\s*<)`, 'g'), (_, a, b) => a + to + b);
+      if (src !== before) uiN++;
+    }
+    writeFileSync(p, src);
+  }
+
   // budowa (bez prebuild: dane i zdjęcia są już gotowe w kopii)
   execFileSync(process.execPath, [join(W, 'node_modules/astro/bin/astro.mjs'), 'build', '--silent'], { cwd: W, stdio: 'inherit', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' } });
 
@@ -88,13 +104,32 @@ for (const lang of langs) {
   rmSync(to, { recursive: true, force: true });
   const roots = readdirSync(from).filter(n => statSync(join(from, n)).isDirectory() && !ASSET.test('/' + n));
   const PAGE = new RegExp(`(^|[\\s"'\`(,=])\\/(${roots.map(esc).join('|')})(?=[\\/"'\`?#)\\s,;]|$)`, 'g');
-  const ui = existsSync(join(I18N, lang, 'ui.json')) ? Object.entries(JSON.parse(readFileSync(join(I18N, lang, 'ui.json'), 'utf8'))).filter(([k, v]) => k && v && k !== v).sort((a, b) => b[0].length - a[0].length) : [];
+  // ostatnie poprawki na gotowym tekście (out.json): dokładnie albo szablonem, w którym nazwy kolekcji to {@1}…, a liczby {#1}…
+  const out = new Map(existsSync(join(I18N, lang, 'out.json')) ? Object.entries(JSON.parse(readFileSync(join(I18N, lang, 'out.json'), 'utf8'))).filter(([k, v]) => k && v && k !== v) : []);
+  const names = JSON.parse(readFileSync(join(ROOT, 'src/data/collections.json'), 'utf8')).map(c => c.name).filter(Boolean).sort((a, b) => b.length - a.length);
+  const NAME = new RegExp(`(?<![\\w-])(${names.map(esc).join('|')})(?![\\w-])`, 'g'), NUM = /\d+(?:[ \u00a0]\d{3})*(?:,\d+)?/g;
+  const num = n => {
+    if (lang !== 'en') return n;
+    const m = /^([\d \u00a0]+?)(?:,(\d+))?$/.exec(n); if (!m) return n;
+    return m[1].replace(/[ \u00a0]/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (m[2] ? '.' + m[2] : '');
+  };
+  const trOut = s => {
+    if (out.has(s)) return out.get(s);
+    const nm = [], nu = [];
+    const key = s.replace(NUM, m => `{#${nu.push(m)}}`).replace(NAME, m => `{@${nm.push(m)}}`); // najpierw liczby: znacznik {@1} ma cyfrę
+    const t = key !== s && out.get(key);
+    return t ? t.replace(/\{@(\d+)\}/g, (_, i) => nm[i - 1]).replace(/\{#(\d+)\}/g, (_, i) => num(nu[i - 1])) : null;
+  };
+  // tekst między znacznikami (poza <script> i <style>) i wartości atrybutów z tekstem dla człowieka
   const applyUi = (s, ext) => {
-    for (const [k, v] of ui) {
-      if (ext === '.html') s = s.split(`>${k}<`).join(`>${v}<`).split(`="${k}"`).join(`="${v.replace(/"/g, '&quot;')}"`).split(`"${k}"`).join(`"${v.replace(/"/g, '\\"')}"`);
-      else s = s.split(`"${k}"`).join(`"${v.replace(/"/g, '\\"')}"`).split(`'${k}'`).join(`'${v.replace(/'/g, "\\'")}'`).split(`\`${k}\``).join(`\`${v}\``);
-    }
-    return s;
+    if (!out.size) return s;
+    if (ext !== '.html') { for (const [k, v] of out) if (!/\{[@#]\d/.test(k)) s = s.split(`"${k}"`).join(`"${v.replace(/"/g, '\\"')}"`).split(`\`${k}\``).join(`\`${v}\``); return s; }
+    return s.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/).map((part, i) => i % 2
+      ? (/^<script[^>]*type="application\/(ld\+)?json"/.test(part) ? part.replace(/"((?:[^"\\]|\\.)*)"/g, (m, v) => { const t = trOut(v); return t ? JSON.stringify(t).replace(/</g, '\\u003c') : m; }) : part)
+      : part
+      .replace(/>([^<>]*[A-Za-zĄ-ż][^<>]*)</g, (m, txt) => { const k = txt.trim(), t = trOut(k); return t ? m.replace(k, t) : m; })
+      .replace(/(\s(?:alt|title|aria-label|placeholder|data-label|content)=")([^"]*[A-Za-zĄ-ż][^"]*)"/g, (m, a, v) => { const t = trOut(v.trim()); return t ? `${a}${t.replace(/"/g, '&quot;')}"` : m; })
+    ).join('');
   };
   let pages = 0;
   for (const f of list(from)) {
@@ -116,6 +151,15 @@ for (const lang of langs) {
     mkdirSync(dirname(join(to, rel)), { recursive: true });
     writeFileSync(join(to, rel), s);
   }
+  // mapa strony języka: adresy z kopii z przedrostkiem, jako sitemap-<n>.xml obok polskiej i wpis w sitemap-index.xml
+  const smSrc = join(from, 'sitemap-0.xml'), smIdx = join(DIST, 'sitemap-index.xml');
+  if (existsSync(smSrc) && existsSync(smIdx)) {
+    const n = { en: 1, de: 2 }[lang] ?? 9, name = `sitemap-${n}.xml`, origin = (/<loc>(https?:\/\/[^/<]+)\//.exec(readFileSync(smSrc, 'utf8')) || [])[1];
+    writeFileSync(join(DIST, name), readFileSync(smSrc, 'utf8').replace(/<loc>(https?:\/\/[^/<]+)\//g, `<loc>$1/${lang}/`));
+    let idx = readFileSync(smIdx, 'utf8');
+    if (origin && !idx.includes(`/${name}<`)) idx = idx.replace('</sitemapindex>', `<sitemap><loc>${origin}/${name}</loc></sitemap></sitemapindex>`);
+    writeFileSync(smIdx, idx);
+  }
   writeFileSync(join(W, 'brakuje.json'), JSON.stringify([...miss], null, 1));
-  console.log(`${lang}: ${pages} stron → dist/${lang}/ · słownik ${dict.size} · brak tłumaczenia ${miss.size} · pliki .md ${md} · interfejs ${ui.length} · kurs EUR ${rate ? `${rate.rate} (NBP ${rate.date})` : 'zapasowy z locale.js'} · ${Math.round((Date.now() - t0) / 1000)} s`);
+  console.log(`${lang}: ${pages} stron → dist/${lang}/ · słownik ${dict.size} · brak tłumaczenia ${miss.size} · pliki .md ${md} · interfejs w kodzie ${uiN} · poprawki ${out.size} · kurs EUR ${rate ? `${rate.rate} (NBP ${rate.date})` : 'zapasowy z locale.js'} · ${Math.round((Date.now() - t0) / 1000)} s`);
 }

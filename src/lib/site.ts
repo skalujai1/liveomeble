@@ -1,6 +1,7 @@
 // Dane i treści strony w jednym miejscu (czytane przy budowie).
 // Dane: src/data/*.json (katalog z kart produktu Liveo, salony z liveomeble.pl). Teksty: src/content/pages/*.json.
 
+import { LOCALE } from '../i18n/locale.js';
 import collectionsJson from '../data/collections.json';
 import finishesJson from '../data/finishes.json';
 import metaJson from '../data/meta.json';
@@ -160,7 +161,7 @@ export { formatPrice };
 export const dims = (p: Product) => fill(site.dims.format, { w: num(p.dims.w), h: num(p.dims.h), d: num(p.dims.d) });
 export const dimsLong = (p: Product) => fill(p.dims.d ? site.dims.formatLong : site.dims.formatLongNoDepth, { w: num(p.dims.w), h: num(p.dims.h), d: num(p.dims.d) });
 /** 39.5 → „39,5”, 41.480000000000004 → „41,48”; brak → „—”. */
-export const num = (n: number | null | undefined) => (n == null ? '—' : String(Math.round(n * 100) / 100).replace('.', ','));
+export const num = (n: number | null | undefined) => (n == null ? '—' : String(Math.round(n * 100) / 100).replace('.', LOCALE === 'en' ? '.' : ','));
 
 export const colorCount = (p: Product) => plural(site.plural.colors, p.variants.length);
 export const colorsCount = (n: number) => plural(site.plural.colors, n);

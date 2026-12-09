@@ -8,7 +8,7 @@ import { LANG_NAMES, LOCALE, LOCALES, localizePath } from '../i18n/locale.js';
 interface Props { path: string }
 const { path } = Astro.props;
 ---
-{LOCALES.length > 1 && (
+{LOCALES.length > 1 && path !== '/404/' && (
   <nav class="lang-switch" aria-label="Język · Language · Sprache">
     <ul>
       {LOCALES.map(l => (

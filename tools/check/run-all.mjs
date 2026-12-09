@@ -43,7 +43,10 @@ function walk(dir, out = []) {
 }
 const allFiles = walk(DIST);
 const htmlFiles = allFiles.filter(f => f.endsWith('.html'));
-const pathOf = f => '/' + relative(DIST, f).replace(/\\/g, '/').replace(/index\.html$/, '').replace(/^404\.html$/, '404');
+const pathOf = f => '/' + relative(DIST, f).replace(/\\/g, '/').replace(/index\.html$/, '').replace(/^((?:[a-z]{2}\/)?)404\.html$/, '$1404');
+// wersje językowe (tools/i18n): /en/…, /de/… — własny lang, strona główna i 404 pod przedrostkiem
+const LANG_OF = { en: 'en-GB', de: 'de-DE' };
+const langPrefix = p => (/^\/(en|de)\//.exec(p) || [])[1] || '';
 
 /** Czy adres (ścieżka bez parametrów) istnieje w dist/. */
 function resolveTarget(pathname) {
@@ -68,7 +71,7 @@ for (const file of htmlFiles) {
     ids.add(id);
   }
   const robots = doc.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '';
-  pages.set(path, { file, html, doc, ids, robots, noindex: /noindex/.test(robots) || path === '/404' });
+  pages.set(path, { file, html, doc, ids, robots, noindex: /noindex/.test(robots) || /^\/([a-z]{2}\/)?404$/.test(path) });
 }
 
 const titles = new Map();
@@ -97,7 +100,8 @@ const REQUIRED_LD = [
 let redirects = 0;
 for (const [path, page] of pages) {
   const { doc } = page;
-  const is404 = path === '/404';
+  const is404 = /^\/([a-z]{2}\/)?404$/.test(path);
+  const lp = langPrefix(path), isHome = path === '/' || path === `/${lp}/`;
 
   // Przekierowanie ze starego adresu (astro.config.mjs → redirects): meta refresh + noindex + canonical do celu.
   const refresh = doc.querySelector('meta[http-equiv="refresh"]')?.getAttribute('content');
@@ -111,7 +115,8 @@ for (const [path, page] of pages) {
   }
 
   // ── meta ──
-  if (doc.querySelector('html')?.getAttribute('lang') !== 'pl') err(path, 'brak <html lang="pl">');
+  const wantLang = lp ? LANG_OF[lp] : 'pl';
+  if (doc.querySelector('html')?.getAttribute('lang') !== wantLang) err(path, `brak <html lang="${wantLang}">`);
   const title = norm(doc.querySelector('title')?.text);
   const desc = norm(doc.querySelector('meta[name="description"]')?.getAttribute('content'));
   if (!title) err(path, 'brak <title>');
@@ -186,7 +191,7 @@ for (const [path, page] of pages) {
     a: norm(it.querySelector('[data-faq-answer]')?.text),
   }));
   // Poradnik: FAQ to sekcja Markdown „Najczęstsze pytania” (H3 = pytanie, akapity do następnego H3 = odpowiedź).
-  const faqH2 = doc.querySelectorAll('[data-article-body] h2').find(h => /Najczęstsze pytania/.test(h.text));
+  const faqH2 = doc.querySelectorAll('[data-article-body] h2').find(h => /Najczęstsze pytania|Frequently asked questions|Häufig gestellte Fragen/.test(h.text));
   for (let el = faqH2?.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
     if (el.tagName === 'H3') faqHtml.push({ q: norm(el.text), a: '' });
     else if (faqHtml.length) faqHtml[faqHtml.length - 1].a = norm(`${faqHtml[faqHtml.length - 1].a} ${el.text}`);
@@ -209,7 +214,7 @@ for (const [path, page] of pages) {
     return { name: norm(li.text), url: a ? SITE + a.getAttribute('href') : SITE + path };
   });
   const bc = nodes.find(n => n['@type'] === 'BreadcrumbList');
-  if (path !== '/' && !is404 && !page.noindex && !bc) err(path, 'brak BreadcrumbList');
+  if (!isHome && !is404 && !page.noindex && !bc) err(path, 'brak BreadcrumbList');
   if (bc || crumbsHtml.length) {
     breadcrumbsChecked++;
     const ld = (bc?.itemListElement || []).map(i => ({ name: norm(i.name), url: i.item }));
@@ -227,7 +232,8 @@ for (const [path, page] of pages) {
     for (const v of variants) {
       // Ceny ze sklepu liveomeble.pl: Offer tylko z ceną w PLN; promocja (cena przekreślona) z datą końca → priceValidUntil.
       const o = v.offers || p.offers;
-      if (o && (!(Number(o.price) > 0) || o.priceCurrency !== 'PLN')) err(path, `Offer ${v.sku}: brak ceny w PLN`);
+      const cur = lp ? 'EUR' : 'PLN'; // wersje językowe: ceny przeliczone na euro (src/i18n/locale.js)
+      if (o && (!(Number(o.price) > 0) || o.priceCurrency !== cur)) err(path, `Offer ${v.sku}: brak ceny w ${cur}`);
       if (o?.priceSpecification && !(Number(o.priceSpecification.price) > Number(o.price))) err(path, `Offer ${v.sku}: cena przekreślona nie wyższa niż cena`);
       if (v.gtin13 && !/^\d{13}$/.test(v.gtin13)) err(path, `Product ${v.sku}: gtin13 „${v.gtin13}” nie ma 13 cyfr`);
       if (!v.color) err(path, `Product ${v.sku}: brak koloru`);

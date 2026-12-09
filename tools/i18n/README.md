@@ -12,8 +12,17 @@ stron tłumaczą się same.
 2. Tłumaczenie części → `tools/i18n/<lang>/part-XX.json` (obiekt `{ "tekst PL": "tłumaczenie" }`, te same klucze co w części)
    albo, dla części z plikami `.md`, przetłumaczony plik pod tą samą ścieżką w `tools/i18n/<lang>/` (np.
    `tools/i18n/en/src/content/poradnik/jak-dobrac-szafke-rtv.md`).
-3. Budowa wersji językowej (dane i treści podmienione z tłumaczeń, ceny w EUR) i ostatnia mała część: napisy z komponentów
-   (`node tools/i18n/extract.mjs` na zbudowanej wersji językowej pokazuje, co zostało po polsku).
+3. `node tools/i18n/ui-extract.mjs` — napisy interfejsu wpisane w kod (komponenty, strony, skrypty) → `parts/ui.json`;
+   tłumaczenie → `tools/i18n/<lang>/ui.json` (`{ "plik": { "napis": "tłumaczenie" } }`), podmieniane w kopii projektu
+   przed budową (szablony z `${…}` tłumaczą się raz dla wszystkich stron).
+4. `npm run build` — po stronie polskiej `tools/i18n/build-locales.mjs` buduje każdy język, który ma katalog
+   `tools/i18n/<lang>/`: kopia projektu w `.i18n/<lang>/` z `LOCALE` = język, kursem EUR z NBP (zapasowo
+   `src/i18n/locale.js`), przetłumaczonymi danymi i treściami → `dist/<lang>/` (linki z przedrostkiem `/<lang>`,
+   zdjęcia i fonty wspólne).
+5. `node tools/i18n/leftovers.mjs <lang>` — co na stronach języka zostało identyczne jak po polsku (do dotłumaczenia).
+   Ostatnie poprawki na gotowym tekście (opcjonalnie): `tools/i18n/<lang>/out.json` (`{ "tekst": "tłumaczenie" }`).
+
+Nowy język: dodać go do `LOCALES` w `src/i18n/locale.js` (flagi, okno wyboru kraju, hreflang) i katalog z tłumaczeniami.
 
 ## Zasady tłumaczenia
 

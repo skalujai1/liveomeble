@@ -17,7 +17,7 @@ This English version is a translation provided for convenience. The Polish versi
 
 This policy explains what personal data we collect on the liveomeble.pl website, why, how long we keep it and what rights you have. We write plainly, but precisely. If anything is unclear, write to us.
 
-## 1. Who is the data controller?
+<h2 id="1-kto-jest-administratorem-danych">1. Who is the data controller?</h2>
 
 The controller of your personal data is **Liveo Meble sp. z o.o.**, with its registered office in Raniżów, ul. Borki 5, 36-130 Raniżów, entered in the register of entrepreneurs of the National Court Register (KRS) under number [do uzupełnienia], tax identification number (NIP) [do uzupełnienia], statistical number (REGON) [do uzupełnienia] (‘**Liveo**’, ‘**we**’).
 
@@ -25,11 +25,11 @@ For matters concerning personal data, write to: [do uzupełnienia: e-mail], or b
 
 Data Protection Officer: [do uzupełnienia: whether Liveo has appointed a Data Protection Officer (IOD); if so, their name or company name and contact details; if not, remove this paragraph].
 
-## 2. What data do we collect and why?
+<h2 id="2-jakie-dane-zbieramy-i-po-co">2. What data do we collect and why?</h2>
 
 We collect only the data needed for a specific feature of the website. Each one is described separately below.
 
-### Browsing the website
+<h3 id="przegladanie-strony">Browsing the website</h3>
 
 When you open the website, the server and the content delivery network [do uzupełnienia: hosting and CDN provider, e.g. Cloudflare] automatically process your device's IP address, the date and time, the address of the page you open and information about your browser. Without this, the website could not be displayed.
 
@@ -37,7 +37,7 @@ When you open the website, the server and the content delivery network [do uzupe
 - **Legal basis:** our legitimate interest: ensuring that the website works and is secure (Art. 6(1)(f) GDPR).
 - **How long:** [do uzupełnienia: log retention period at the provider, e.g. X days].
 
-### Store finder (‘Where to buy’)
+<h3 id="wyszukiwarka-sklepow">Store finder (‘Where to buy’)</h3>
 
 - **The postcode** you enter in the store finder is processed only in your browser; we do not send it to our server and we do not store it.
 - **Location from your browser**: only if you click ‘Use my location’ and give your consent in the browser window. The coordinates are used only to sort the stores starting from the nearest one; they are processed in your browser and are not stored anywhere. You can withdraw your consent at any time in your browser settings.
@@ -45,21 +45,21 @@ When you open the website, the server and the content delivery network [do uzupe
 
 The details of partner stores shown in the store finder are published with their consent [do uzupełnienia: confirm the basis for publishing partners' details].
 
-### Contact form
+<h3 id="formularz-kontaktowy">Contact form</h3>
 
 - **Data:** first name, e-mail address, optionally phone number and furniture name, message content.
 - **Purpose:** replying to your message and further correspondence on the matter.
 - **Legal basis:** our legitimate interest: answering questions (Art. 6(1)(f) GDPR).
 - **How long:** until the matter is closed, and then for [do uzupełnienia: e.g. the limitation period for any claims].
 
-### ‘Register your store’ form (for partners)
+<h3 id="formularz-zglos-swoj-sklep">‘Register your store’ form (for partners)</h3>
 
 - **Data:** company name, tax identification number (NIP), first name and surname of the contact person, e-mail, phone, the store's postcode and town, website, message content.
 - **Purpose:** replying to your submission and discussing cooperation.
 - **Legal basis:** steps taken at your request before entering into a contract (Art. 6(1)(b) GDPR) and our legitimate interest: developing our sales network (Art. 6(1)(f) GDPR).
 - **How long:** until the talks end, and if we do not sign a contract, for [do uzupełnienia].
 
-### Partner zone
+<h3 id="strefa-partnera">Partner zone</h3>
 
 - **Data:** first name and surname, e-mail address and role of the person with access, the partner's company details, login history (date, time, IP address), orders placed. We store passwords only in the form of a secure hash.
 - **Purpose:** maintaining the account, accepting and fulfilling orders, account security.
@@ -68,7 +68,7 @@ The details of partner stores shown in the store finder are published with their
 
 Orders placed in the partner zone are transferred to our ERP system (Navireo) [do uzupełnienia: who hosts and maintains the system].
 
-### Interior adviser (AI chat)
+<h3 id="doradca-wnetrz">Interior adviser (AI chat)</h3>
 
 The interior adviser is an assistant based on artificial intelligence. It works in two parts:
 
@@ -80,7 +80,7 @@ The interior adviser is an assistant based on artificial intelligence. It works 
 
 Every reply from the adviser is labelled as a reply from an AI assistant.
 
-### AI visualisation (furniture in your photo)
+<h3 id="wizualizacja-ai">AI visualisation (furniture in your photo)</h3>
 
 The visualisation feature in the interior adviser places selected Liveo furniture (up to 3 pieces at a time) into a photo of your room and marks on the finished image where each piece stands. It is optional: it works only if you tick the box consenting to the processing of your photo and click ‘Place in photo’. Without consent, you can still use the adviser by choosing a room instead of a photo.
 
@@ -97,7 +97,7 @@ The visualisation feature in the interior adviser places selected Liveo furnitur
 - **Your rights:** you have the rights described in section 5, including the right to lodge a complaint with the President of the Personal Data Protection Office (Prezes Urzędu Ochrony Danych Osobowych). As we do not store photos, once the visualisation has been generated we have no copy of them that we could provide or delete.
 - **Minors:** people under the age of 16 may use the visualisation only with the consent of a parent or guardian.
 
-### Cookies and browser storage
+<h3 id="pliki-cookie-i-pamiec-przegladarki">Cookies and browser storage</h3>
 
 The website uses your browser's storage (cookies, `localStorage`) as follows:
 
@@ -111,7 +111,7 @@ The website uses your browser's storage (cookies, `localStorage`) as follows:
 
 You can change your consent to cookies that require consent at any time in ‘Cookie settings’ in the website footer. You can also delete cookies and website data in your browser settings. These rules follow from the Electronic Communications Law (Prawo komunikacji elektronicznej) [do weryfikacji: current provision].
 
-## 3. Who do we share data with?
+<h2 id="3-komu-przekazujemy-dane">3. Who do we share data with?</h2>
 
 We do not sell data. We share it only with companies that help us run the website and act on our behalf, under data processing agreements (Art. 28 GDPR):
 
@@ -124,11 +124,11 @@ We do not sell data. We share it only with companies that help us run the websit
 
 We do not pass data from the store finder to partner stores. If a matter raised in the contact form concerns a purchase in a specific store, we may, with your knowledge, pass the content of your message to that store so that it can help [do uzupełnienia: whether this is how we operate].
 
-## 4. Does data leave the European Economic Area?
+<h2 id="4-czy-dane-trafiaja-poza-europejski-obszar-gospodarczy">4. Does data leave the European Economic Area?</h2>
 
 [do uzupełnienia: requires checking the contracts with providers.] Some providers (e.g. OpenRouter and Cloudflare) are based in the USA or use servers outside the EEA. In such cases, we transfer data on the basis of [do uzupełnienia: the European Commission's adequacy decision (EU–US Data Privacy Framework) for companies that participate in it, or standard contractual clauses]. You can obtain a copy of the safeguards by writing to us.
 
-## 5. What are your rights?
+<h2 id="5-jakie-masz-prawa">5. What are your rights?</h2>
 
 You have the right to:
 
@@ -143,19 +143,19 @@ You have the right to:
 
 To exercise your rights, write to the address given in section 1.
 
-## 6. Do you have to provide data?
+<h2 id="6-czy-musisz-podac-dane">6. Do you have to provide data?</h2>
 
 No. Providing data is voluntary. Without it, however, we will not be able to reply to your message, consider a store registration or set up a partner zone account. Browsing the website, the store finder and the interior adviser all work without you providing any contact details.
 
-## 7. Do we make automated decisions?
+<h2 id="7-czy-podejmujemy-decyzje-automatycznie">7. Do we make automated decisions?</h2>
 
 We do not make decisions about you based solely on automated processing that would produce legal effects concerning you or similarly significantly affect you (Art. 22 GDPR). The interior adviser only suggests furniture; the decision is always yours.
 
-## 8. How do we protect data?
+<h2 id="8-jak-chronimy-dane">8. How do we protect data?</h2>
 
 The connection to the website is encrypted (HTTPS). We store system access keys as secured secrets, not in the website code. Only people who need data for their work have access to it. [do uzupełnienia: other organisational and technical measures].
 
-## 9. Changes to the privacy policy
+<h2 id="9-zmiany-polityki-prywatnosci">9. Changes to the privacy policy</h2>
 
 When we change the way we process data, we will update this policy and change the date below. We will inform partners by e-mail of any significant changes concerning partner zone accounts.
 
