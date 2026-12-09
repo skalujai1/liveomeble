@@ -113,8 +113,9 @@ main { display: block; padding-bottom: var(--space-8); }
 .media { position: relative; aspect-ratio: var(--media-ratio, 4 / 3); background: var(--color-placeholder); overflow: hidden; }
 .media picture, .media__img { width: 100%; height: 100%; }
 .media__img { object-fit: cover; }
-/* zdjęcie mebla nigdy większe niż plik (małe oryginały stoją pośrodku ramki zamiast się rozmywać): max-width/height w Media.astro */
-.media--contain { display: grid; place-items: center; }
+/* Małe zdjęcie mebla nigdy większe niż plik: stoi pośrodku ramki (max-width/height w Media.astro).
+   Ramka zostaje zwykłym blokiem: siatka na .media psuła height: 100% i wysokie zdjęcia (witryny, szafy) były ucinane. */
+.media--contain .media__img--native { position: absolute; inset: 0; margin: auto; }
 .media--contain .media__img { object-fit: contain; }
 .media__placeholder {
   position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 8% 8% 12%;
