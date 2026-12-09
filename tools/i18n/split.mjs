@@ -19,7 +19,7 @@ const OUT = join(ROOT, 'tools/i18n/parts');
 const args = process.argv.slice(2);
 const WORDS = Number(args[args.indexOf('--words') + 1]) || 4500;
 const SKIP_FILES = /(resellers|postcodes)\.json$/;
-const SKIP_KEYS = /^(@.*|_.*|comment|note|uwaga|group|status|source|jsonLd|schema|style|heroRoom|room|assistantKey|variant|autocomplete|inputmode|groupBy|param|showIf|id|slug|sku|ean|gtin|code|key|type|collection|layout|rooms|base|url|href|src|image|images|icon|lat|lng|lon|postcode|phone|email|www|nip|finish|body|front|accent|widths|w|h|d|startsAt|endsAt|date|updated|published)$/i;
+export const SKIP_KEYS = /^(@.*|_.*|comment|note|uwaga|group|status|source|jsonLd|schema|style|heroRoom|room|assistantKey|variant|autocomplete|inputmode|groupBy|param|showIf|id|slug|sku|ean|gtin|code|key|type|collection|layout|rooms|base|url|href|src|image|images|icon|lat|lng|lon|postcode|phone|email|www|nip|finish|body|front|accent|widths|w|h|d|startsAt|endsAt|date|updated|published)$/i;
 
 const LETTER = /[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]/;
 /** Tekst dla człowieka (nie klucz, adres, kod produktu). */
@@ -35,8 +35,10 @@ export function human(s) {
   return true;
 }
 /** Wszystkie teksty z pliku JSON (z pominięciem kluczy technicznych). */
+/** Czy tekst pod tym kluczem idzie do tłumaczenia (bez kluczy technicznych i identyfikatorów pól). */
+export const wanted = (s, key) => !SKIP_KEYS.test(key) && human(s) && !(/^(name|value|region)$/.test(key) && /^[a-z][a-zA-Z0-9_]*$/.test(s));
 export function collect(v, onStr, key = '') {
-  if (typeof v === 'string') { if (!SKIP_KEYS.test(key) && human(v) && !(/^(name|value|region)$/.test(key) && /^[a-z][a-zA-Z0-9_]*$/.test(v))) onStr(v, key); }
+  if (typeof v === 'string') { if (wanted(v, key)) onStr(v, key); }
   else if (Array.isArray(v)) v.forEach(x => collect(x, onStr, key));
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!SKIP_KEYS.test(k)) collect(x, onStr, k);
 }

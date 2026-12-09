@@ -3,13 +3,15 @@
 // bez ocen, opinii, liczby pracowników i roku założenia.
 
 import { SITE_URL } from '../config';
+import { INTL, localizePath } from '../i18n/locale.js';
+import { DISPLAY_CURRENCY, toDisplay } from './pricing.js';
 import { plainText } from './text';
 import { site, type FaqItem } from './site';
 
 export type Node = Record<string, unknown>;
 export type Crumb = { name: string; url: string };
 
-export const abs = (path: string) => new URL(path, SITE_URL).href;
+export const abs = (path: string) => new URL(localizePath(path), SITE_URL).href;
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
@@ -46,7 +48,7 @@ export function website(): Node {
     '@id': WEBSITE_ID,
     url: abs('/'),
     name: brand.name,
-    inLanguage: 'pl-PL',
+    inLanguage: INTL,
     publisher: { '@id': ORG_ID },
   };
 }
@@ -60,7 +62,7 @@ export function webPage(type: string, o: { path: string; title: string; descript
     url,
     name: o.title,
     ...(o.description ? { description: o.description } : {}),
-    inLanguage: 'pl-PL',
+    inLanguage: INTL,
     isPartOf: { '@id': WEBSITE_ID },
     ...(o.hasBreadcrumb ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
     ...(o.extra || {}),
@@ -119,7 +121,7 @@ export function article(o: {
     description: o.description,
     datePublished: o.datePublished,
     dateModified: o.dateModified || o.datePublished,
-    inLanguage: 'pl-PL',
+    inLanguage: INTL,
     // Autor = organizacja, dopóki podpis autora nie jest potwierdzony (docs/ia.md, 3.15).
     author: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
@@ -148,13 +150,13 @@ function offer(o: OfferInput, url: string): Node {
   return {
     '@type': 'Offer',
     url: abs(url),
-    price: o.price.toFixed(2),
-    priceCurrency: 'PLN',
+    price: toDisplay(o.price).toFixed(2),
+    priceCurrency: DISPLAY_CURRENCY,
     availability: 'https://schema.org/InStoreOnly',
     itemCondition: 'https://schema.org/NewCondition',
     ...(o.validUntil ? { priceValidUntil: o.validUntil } : {}),
     ...(o.regular
-      ? { priceSpecification: { '@type': 'UnitPriceSpecification', priceType: 'https://schema.org/StrikethroughPrice', price: o.regular.toFixed(2), priceCurrency: 'PLN' } }
+      ? { priceSpecification: { '@type': 'UnitPriceSpecification', priceType: 'https://schema.org/StrikethroughPrice', price: toDisplay(o.regular).toFixed(2), priceCurrency: DISPLAY_CURRENCY } }
       : {}),
   };
 }

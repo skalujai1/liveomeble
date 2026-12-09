@@ -1,0 +1,45 @@
+---
+// Okno przy pierwszym wejściu: „Skąd oglądasz stronę?” (napisane naraz we wszystkich językach strony, bo nie wiemy
+// jeszcze, jaki zna gość). Wybór kraju ustawia język i jest zapamiętany w localStorage; potem okno się nie pokazuje,
+// a wejście na stronę w innym języku przenosi do zapamiętanego (scripts/country.ts). Bez JS okna nie ma.
+import Flag from './Flag.astro';
+import { LOCALES } from '../i18n/locale.js';
+
+interface Props { path: string }
+const { path } = Astro.props;
+const has = (l: string) => (LOCALES as string[]).includes(l);
+const de = has('de') ? 'de' : 'en';
+// kraj → język strony; Niemcy, Austria i Szwajcaria po niemiecku, gdy jest wersja niemiecka (do tego czasu po angielsku)
+const countries = [
+  { code: 'PL', name: 'Polska', lang: 'pl', flag: 'pl' },
+  { code: 'DE', name: 'Deutschland', lang: de, flag: 'de' },
+  { code: 'AT', name: 'Österreich', lang: de, flag: 'de' },
+  { code: 'CH', name: 'Schweiz', lang: de, flag: 'de' },
+  { code: 'GB', name: 'United Kingdom', lang: 'en', flag: 'en' },
+  { code: 'XX', name: 'Inny kraj · Other country', lang: 'en', flag: 'en' },
+] as const;
+const heading = ['Skąd oglądasz stronę?', 'Where are you visiting from?', ...(has('de') ? ['Woher besuchen Sie uns?'] : [])];
+---
+{LOCALES.length > 1 && (
+  <dialog class="country-picker" aria-labelledby="kraj-tytul" data-country-picker data-path={path} data-no-translate translate="no">
+    <form method="dialog" class="country-picker__box">
+      <h2 class="country-picker__title" id="kraj-tytul">
+        {heading.map((h, i) => <span lang={['pl', 'en', 'de'][i]}>{h}</span>)}
+      </h2>
+      <ul class="country-picker__list">
+        {countries.map(c => (
+          <li>
+            <button type="submit" value={c.lang} data-country={c.code} class="country-picker__btn">
+              <Flag lang={c.flag as 'pl' | 'en' | 'de'} class="country-picker__flag" />
+              <span>{c.name}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </form>
+  </dialog>
+)}
+<script>
+  import { initCountry } from '../scripts/country';
+  initCountry();
+</script>

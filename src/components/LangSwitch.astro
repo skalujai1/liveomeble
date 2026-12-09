@@ -1,0 +1,24 @@
+---
+// Przełącznik języka w nagłówku: flagi wersji, które mają tłumaczenie (LOCALES). Link prowadzi do tej samej strony
+// w innym języku. Kliknięcie zapamiętuje wybór (scripts/country.ts), żeby okno wyboru kraju już się nie pokazywało.
+// data-lang-link: build-locales.mjs nie dokłada do tych adresów przedrostka języka (są już docelowe).
+import Flag from './Flag.astro';
+import { LANG_NAMES, LOCALE, LOCALES, localizePath } from '../i18n/locale.js';
+
+interface Props { path: string }
+const { path } = Astro.props;
+---
+{LOCALES.length > 1 && (
+  <nav class="lang-switch" aria-label="Język · Language · Sprache">
+    <ul>
+      {LOCALES.map(l => (
+        <li>
+          <a href={localizePath(path, l)} hreflang={l} lang={l} data-lang-link={l} aria-current={l === LOCALE ? 'true' : undefined} title={LANG_NAMES[l]}>
+            <Flag lang={l} />
+            <span class="visually-hidden">{LANG_NAMES[l]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

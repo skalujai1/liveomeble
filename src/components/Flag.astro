@@ -1,0 +1,26 @@
+---
+// Flaga języka w SVG (emoji flag nie działają w Windows: pokazują same litery). EN = flaga Wielkiej Brytanii.
+interface Props { lang: 'pl' | 'en' | 'de'; class?: string }
+const { lang, class: cls } = Astro.props;
+// identyfikatory przycinania muszą być unikalne na stronie (flaga jest w nagłówku i w oknie wyboru)
+const id = `fl-${Math.random().toString(36).slice(2, 8)}`;
+---
+{lang === 'pl' && (
+  <svg class:list={['flag', cls]} viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="5" fill="#fff" /><rect y="5" width="16" height="5" fill="#dc143c" /></svg>
+)}
+{lang === 'de' && (
+  <svg class:list={['flag', cls]} viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000" /><rect y="1" width="5" height="1" fill="#dd0000" /><rect y="2" width="5" height="1" fill="#ffce00" /></svg>
+)}
+{lang === 'en' && (
+  <svg class:list={['flag', cls]} viewBox="0 0 60 30" aria-hidden="true">
+    <clipPath id={`${id}-s`}><path d="M0 0v30h60V0z" /></clipPath>
+    <clipPath id={`${id}-t`}><path d="M30 15h30v15zv15H0zH0V0zV0h30z" /></clipPath>
+    <g clip-path={`url(#${id}-s)`}>
+      <path d="M0 0v30h60V0z" fill="#012169" />
+      <path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6" />
+      <path d="M0 0l60 30m0-30L0 30" clip-path={`url(#${id}-t)`} stroke="#c8102e" stroke-width="4" />
+      <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10" />
+      <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6" />
+    </g>
+  </svg>
+)}

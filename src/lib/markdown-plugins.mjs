@@ -29,7 +29,8 @@ export function keyTakeawayClass() {
       visit(node, ctx) {
         const first = node.children?.find(c => c.type === 'element' || (c.type === 'text' && c.value.trim()));
         if (!first || first.type !== 'element' || first.tagName !== 'strong') return;
-        if (!/^Najważniejsze w jednym zdaniu:?$/.test(ctx.textContent(first).trim())) return;
+        // to samo w wersjach językowych (tools/i18n): EN i DE
+        if (!/^(Najważniejsze w jednym zdaniu|The key point in one sentence|Das Wichtigste in einem Satz):?$/.test(ctx.textContent(first).trim())) return;
         ctx.setProperty(node, 'className', ['key-takeaway']);
       },
     },

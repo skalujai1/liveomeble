@@ -5,12 +5,15 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/theme.css';
 import '../styles/editorial.css';
+import '../styles/i18n.css';
 import SeoHead from '../components/SeoHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import AssistantLoader from '../components/AssistantLoader.astro';
+import CountryPicker from '../components/CountryPicker.astro';
+import { HTML_LANG } from '../i18n/locale.js';
 import { breadcrumbList, organization, website, type Crumb, type Node } from '../lib/jsonld';
 import { site } from '../lib/site';
 
@@ -44,7 +47,7 @@ const crumbs: Crumb[] | null = breadcrumbs?.length ? [{ name: site.breadcrumbs.h
 const ld: Node[] = [website(), organization(), ...jsonLd, ...(crumbs ? [breadcrumbList(path, crumbs)] : [])];
 ---
 <!doctype html>
-<html lang="pl" class="no-js">
+<html lang={HTML_LANG} class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -151,6 +154,7 @@ const ld: Node[] = [website(), organization(), ...jsonLd, ...(crumbs ? [breadcru
       <slot />
     </main>
     <SiteFooter />
+    <CountryPicker {path} />
     <ConsentBanner />
     {assistant && <AssistantLoader />}
     <script>

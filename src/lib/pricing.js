@@ -26,7 +26,13 @@
 //     najniższa cena z 30 dni PRZED rozpoczęciem obniżki; brak historii → cena regularna.
 //     Promocja może podać lowest30 ze źródła (sklep liveomeble.pl, Navireo) — wtedy ma pierwszeństwo.
 
+import { LOCALE, EUR_RATE, INTL } from '../i18n/locale.js';
+
 export const CURRENCY = 'PLN';
+/** Waluta wyświetlana: złote na stronie polskiej, euro w wersjach językowych (przeliczone kursem EUR_RATE). */
+export const DISPLAY_CURRENCY = LOCALE === 'pl' ? 'PLN' : 'EUR';
+/** Kwota w walucie wyświetlanej (euro: przeliczone i zaokrąglone do pełnych euro). */
+export const toDisplay = n => (LOCALE === 'pl' ? Number(n) : Math.round(Number(n) / EUR_RATE));
 const DAY = 86400000;
 
 // ---------------------------------------------------------------------------
@@ -198,6 +204,10 @@ const NBSP = ' ';
 
 /** 1299 → "1 299 zł", 1299.5 → "1 299,50 zł" (spacje niełamliwe). */
 export function formatPrice(n) {
+  if (LOCALE !== 'pl') {
+    const e = toDisplay(n);
+    return Number.isFinite(e) ? new Intl.NumberFormat(INTL, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(e) : '';
+  }
   const v = Math.round(Number(n) * 100) / 100;
   if (!Number.isFinite(v)) return '';
   const neg = v < 0;

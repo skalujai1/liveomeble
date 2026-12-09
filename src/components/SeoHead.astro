@@ -3,6 +3,7 @@
 import { SITE_URL } from '../config';
 import { graph, type Node } from '../lib/jsonld';
 import { site } from '../lib/site';
+import { LOCALE, LOCALES, OG_LOCALE, localizePath } from '../i18n/locale.js';
 
 export interface Props {
   title: string;
@@ -19,8 +20,15 @@ export interface Props {
   canonical?: boolean;
 }
 
-const { title, description, path, robots = 'index, follow', ogType = 'website', ogImage, ogImageAlt, jsonLd = [], canonical: withCanonical = true } = Astro.props;
-const canonical = new URL(path, SITE_URL).href;
+const { title: rawTitle, description: rawDescription, path, robots = 'index, follow', ogType = 'website', ogImage, ogImageAlt, jsonLd = [], canonical: withCanonical = true } = Astro.props;
+// Tłumaczenie bywa dłuższe od polskiego: w wersjach językowych tytuł do 60 znaków (najpierw bez „ | Liveo”, potem
+// skrócony na granicy słowa), opis do 155 (skrócony na granicy zdania albo słowa). Polska wersja bez zmian.
+const cut = (s: string, max: number) => { if ([...s].length <= max) return s; const t = s.slice(0, max - 1); const dot = t.lastIndexOf('. '); return dot > max * 0.6 ? t.slice(0, dot + 1) : t.slice(0, t.lastIndexOf(' ')).replace(/[,:;–—-]+$/, '') + '…'; };
+const title = LOCALE === 'pl' || [...rawTitle].length <= 60 ? rawTitle : cut(rawTitle.replace(/\s+\|\s+[^|]+$/, ''), 60);
+const description = LOCALE === 'pl' ? rawDescription : cut(rawDescription, 155);
+const canonical = new URL(localizePath(path), SITE_URL).href;
+// ta sama strona w innych językach (hreflang); x-default = polska
+const alternates = withCanonical && LOCALES.length > 1 ? LOCALES.map(l => ({ l, href: new URL(localizePath(path, l), SITE_URL).href })) : [];
 const image = ogImage ? new URL(ogImage, SITE_URL).href : null;
 // Escapowanie „<”, żeby tekst nie zamknął znacznika <script>.
 const ld = jsonLd.length ? JSON.stringify(graph(jsonLd)).replace(/</g, '\\u003c') : null;
@@ -28,9 +36,11 @@ const ld = jsonLd.length ? JSON.stringify(graph(jsonLd)).replace(/</g, '\\u003c'
 <title>{title}</title>
 <meta name="description" content={description} />
 {withCanonical && <link rel="canonical" href={canonical} />}
+{alternates.map(a => <link rel="alternate" hreflang={a.l} href={a.href} />)}
+{alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
 <meta name="robots" content={robots} />
 <meta property="og:type" content={ogType} />
-<meta property="og:locale" content="pl_PL" />
+<meta property="og:locale" content={OG_LOCALE} />
 <meta property="og:site_name" content={site.brand.name} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

@@ -2,6 +2,7 @@
 // Konwencje treści: docs/ia.md, rozdz. 6.1.
 
 import { warsawDay } from './pricing.js';
+import { INTL, LOCALE } from '../i18n/locale.js';
 
 const PL: Record<string, string> = { ą: 'a', ć: 'c', ę: 'e', ł: 'l', ń: 'n', ó: 'o', ś: 's', ź: 'z', ż: 'z' };
 /** „Warmińsko-mazurskie” → „warminsko-mazurskie” (kotwice, adresy). */
@@ -27,7 +28,7 @@ export const lowerFirst = (s: string) => (s ? s[0].toLocaleLowerCase('pl') + s.s
 export const upperFirst = (s: string) => (s ? s[0].toLocaleUpperCase('pl') + s.slice(1) : s);
 
 /** „a, b i c” */
-export function listJoin(items: string[], last = ' i '): string {
+export function listJoin(items: string[], last = LOCALE === 'pl' ? ' i ' : LOCALE === 'de' ? ' und ' : ' and '): string {
   const xs = items.filter(Boolean);
   if (xs.length <= 1) return xs.join('');
   return `${xs.slice(0, -1).join(', ')}${last}${xs.at(-1)}`;
@@ -115,8 +116,8 @@ export function descriptionBlocks(text: string | undefined | null): { lead: stri
 /** Pierwsze zdanie tekstu. */
 export const firstSentence = (text: string) => sentences(text)[0] ?? '';
 
-const DATE_LONG = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' });
-const DATE_TIME = new Intl.DateTimeFormat('pl-PL', {
+const DATE_LONG = new Intl.DateTimeFormat(INTL, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' });
+const DATE_TIME = new Intl.DateTimeFormat(INTL, {
   day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw',
 });
 

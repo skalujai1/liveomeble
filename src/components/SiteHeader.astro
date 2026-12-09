@@ -5,6 +5,7 @@
 // popover) i przycisk „Gdzie kupić”. Strefa partnera jest na razie bez linków (strona zostaje pod swoim adresem).
 // Bez JS: „Meble” i „Kolekcje” są zwykłymi linkami, menu mobilne jest listą pod nagłówkiem.
 import Thumb from './Thumb.astro';
+import LangSwitch from './LangSwitch.astro';
 import { typeImage, collectionImage } from '../lib/images';
 import { collections, productCount, products, productsByCollection, rooms, site, types, url } from '../lib/site';
 
@@ -117,6 +118,8 @@ const more = [
           </ul>
         </div>
       </nav>
+
+      <LangSwitch {path} />
 
       <button class="site-header__search" type="button" popovertarget="naglowek-szukaj">
         <span class="visually-hidden">Szukaj mebla albo salonu</span>

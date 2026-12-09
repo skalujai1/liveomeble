@@ -7,3 +7,6 @@ dist/
 public/liveo-assistant/
 public/media/produkty/
 public/katalog/
+
+# Kopie projektu do budowy wersji językowych (tools/i18n/build-locales.mjs)
+.i18n/
