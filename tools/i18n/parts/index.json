@@ -1,0 +1,121 @@
+[
+ {
+  "part": "part-01.json",
+  "kind": "glossary",
+  "items": 1570,
+  "words": 5604,
+  "note": "słowniczek: kolory, rodzaje mebli, nazwy produktów, etykiety — tłumaczyć jako pierwszy"
+ },
+ {
+  "part": "part-02.json",
+  "kind": "products",
+  "items": 47,
+  "words": 4418,
+  "note": "opisy produktów (według kolekcji)"
+ },
+ {
+  "part": "part-03.json",
+  "kind": "products",
+  "items": 40,
+  "words": 4373,
+  "note": "opisy produktów (według kolekcji)"
+ },
+ {
+  "part": "part-04.json",
+  "kind": "products",
+  "items": 36,
+  "words": 4486,
+  "note": "opisy produktów (według kolekcji)"
+ },
+ {
+  "part": "part-05.json",
+  "kind": "products",
+  "items": 50,
+  "words": 4408,
+  "note": "opisy produktów (według kolekcji)"
+ },
+ {
+  "part": "part-06.json",
+  "kind": "products",
+  "items": 35,
+  "words": 4440,
+  "note": "opisy produktów (według kolekcji)"
+ },
+ {
+  "part": "part-07.json",
+  "kind": "products",
+  "items": 49,
+  "words": 4459,
+  "note": "opisy produktów (według kolekcji)"
+ },
+ {
+  "part": "part-08.json",
+  "kind": "products",
+  "items": 43,
+  "words": 4481,
+  "note": "opisy produktów (według kolekcji)"
+ },
+ {
+  "part": "part-09.json",
+  "kind": "products",
+  "items": 42,
+  "words": 4446,
+  "note": "opisy produktów (według kolekcji)"
+ },
+ {
+  "part": "part-10.json",
+  "kind": "products",
+  "items": 48,
+  "words": 4436,
+  "note": "opisy produktów (według kolekcji)"
+ },
+ {
+  "part": "part-11.json",
+  "kind": "products",
+  "items": 44,
+  "words": 4208,
+  "note": "opisy produktów (według kolekcji)"
+ },
+ {
+  "part": "part-12.json",
+  "kind": "pages",
+  "items": 254,
+  "words": 4486,
+  "note": "dłuższe teksty stron, kolekcji, pomieszczeń i kategorii"
+ },
+ {
+  "part": "part-13.json",
+  "kind": "pages",
+  "items": 246,
+  "words": 3537,
+  "note": "dłuższe teksty stron, kolekcji, pomieszczeń i kategorii"
+ },
+ {
+  "part": "part-14.json",
+  "kind": "markdown",
+  "items": 2,
+  "words": 3509,
+  "note": "wpisy bloga i strony prawne (.md w całości)"
+ },
+ {
+  "part": "part-15.json",
+  "kind": "markdown",
+  "items": 2,
+  "words": 3153,
+  "note": "wpisy bloga i strony prawne (.md w całości)"
+ },
+ {
+  "part": "part-16.json",
+  "kind": "markdown",
+  "items": 3,
+  "words": 4447,
+  "note": "wpisy bloga i strony prawne (.md w całości)"
+ },
+ {
+  "part": "part-17.json",
+  "kind": "markdown",
+  "items": 3,
+  "words": 4267,
+  "note": "wpisy bloga i strony prawne (.md w całości)"
+ }
+]
