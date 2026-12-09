@@ -13,7 +13,7 @@ import ProductGrid from '../../components/ProductGrid.astro';
 import StoreFinder from '../../components/StoreFinder.astro';
 import Faq from '../../components/Faq.astro';
 import Rich from '../../components/Rich.astro';
-import { collectionImage, collectionImages } from '../../lib/images';
+import { collectionImage, collectionImages, isSharp } from '../../lib/images';
 import { faqPage, itemList, webPage } from '../../lib/jsonld';
 import {
   collections, colorsCount, finishById, finishLabels, finishLabelsSentence, pages, productCount,
@@ -71,7 +71,10 @@ const finishDots = c.finishes.map(f => ({ label: f.label, a: swatch(f.front) ?? 
 // Galeria: aranżacje z kart Liveo (bez pierwszej — jest w hero); układ wide / detal / pod kątem, reszta w rzędzie.
 const all = collectionImages(c);
 const rest = all.length > 1 ? all.slice(1) : all;
-const [gWide, gDetail, gAngle, ...gMore] = rest;
+// Duże kadry (pełna szerokość, pod kątem) tylko dla zdjęć od 1600 × 900 px; mniejsze idą do rzędu po dwa, gdzie są ostre.
+const big = rest.filter(i => isSharp(i.pub));
+const [gWide, gDetail, gAngle, ...bigMore] = big;
+const gMore = [...bigMore, ...rest.filter(i => !big.includes(i))];
 ---
 <BaseLayout
   {title}

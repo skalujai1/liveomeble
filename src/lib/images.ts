@@ -28,6 +28,9 @@ export type ImageRef = {
 export const srcsetOf = (img: PublicImage) => img.widths.map(w => `${img.base}-${w}.webp ${w}w`).join(', ');
 export const srcOf = (img: PublicImage, prefer = 1000) =>
   `${img.base}-${img.widths.reduce((a, w) => (Math.abs(w - prefer) < Math.abs(a - prefer) ? w : a), img.widths[0])}.webp`;
+/** Zdjęcie nadaje się do dużego kadru (hero, pas na pełną szerokość): od 1600 × 900 px. Mniejsze (aranżacje, które
+ *  Liveo ma tylko w 720 px) pokazujemy w ramce nie większej niż plik: nigdy rozciągnięte. */
+export const isSharp = (p?: PublicImage | null) => !!p && p.w >= 1600 && p.h >= 900;
 export const widthOf = (img: ImageRef) => img.pub?.w ?? img.src?.width ?? 0;
 export const heightOf = (img: ImageRef) => img.pub?.h ?? img.src?.height ?? 0;
 
@@ -69,8 +72,11 @@ export function collectionImages(c: Collection): ImageRef[] {
 
 /** Aranżacja pomieszczenia: zdjęcie z kart, na którym jest to pomieszczenie (kolejne `index` — inne kolekcje). */
 export function roomImage(roomSlug: string, _frame: 'wide' | 'tall' = 'wide', index = 0): ImageRef | null {
-  const hits = collections.flatMap(c => (c.arrangements as (PublicImage & { room: string })[])
-    .filter(a => a.room === roomSlug).slice(0, 1).map(a => ({ a, c })));
+  // duże kadry (nagłówki, pasy na pełną szerokość): tylko zdjęcia od 1600 px; mniejsze dopiero, gdy innych nie ma
+  const of = (onlySharp: boolean) => collections.flatMap(c => (c.arrangements as (PublicImage & { room: string })[])
+    .filter(a => a.room === roomSlug && (!onlySharp || isSharp(a))).slice(0, 1).map(a => ({ a, c })));
+  const sharp = of(true);
+  const hits = sharp.length ? sharp : of(false);
   if (hits.length) {
     const { a, c } = hits[index % hits.length];
     return ref(a, `Kolekcja ${c.name} ${roomLocative(roomSlug)}`);
@@ -136,7 +142,7 @@ export function typeSceneImage(typeId: string, list: Product[]): ImageRef | null
   // różne rodzaje z tego samego pokoju dostają różne zdjęcia (przesunięcie według kolejności rodzaju)
   const shift = Object.keys(TYPE_ROOM).filter(k => TYPE_ROOM[k] === room).indexOf(typeId);
   const hits = order.filter(c => withType.has(c.slug)).flatMap(c => (c.arrangements as (PublicImage & { room: string })[])
-    .filter(a => a.room === room && a.w >= 1600).slice(0, 1).map(a => ({ a, c })));
+    .filter(a => a.room === room && isSharp(a)).slice(0, 1).map(a => ({ a, c })));
   if (hits.length) {
     const { a, c } = hits[Math.max(0, shift) % hits.length];
     return ref(a, `Kolekcja ${c.name} ${roomLocative(room)}`);

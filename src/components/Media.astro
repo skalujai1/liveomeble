@@ -24,6 +24,11 @@ const format = src?.format;
 const fitted = src ? widths.filter(w => w <= src.width) : [];
 if (src && !fitted.length) fitted.push(src.width);
 const pub = image?.pub;
+// Kadr „cover” węższy niż zdjęcie (np. poziome zdjęcie w ramce 4:5) pokazuje je szerzej niż sama ramka.
+// Przeglądarka wybiera plik według `sizes`, więc mnożymy szerokości przez ten zapas: inaczej bierze za mały plik i go rozciąga.
+const [rw, rh] = ratio.split('/').map(Number);
+const spill = pub && fit === 'cover' && rw && rh ? (pub.w / pub.h) / (rw / rh) : 1;
+const sized = spill > 1.05 ? sizes.split(',').map(s => s.trim().replace(/\S+$/, len => `calc(${len} * ${spill.toFixed(2)})`)).join(', ') : sizes;
 ---
 <div class:list={['media', `media--${fit}`, { 'media--placeholder': !image, 'media--approx': image?.approximate }, cls]} style={`--media-ratio: ${ratio}`}>
   {pub ? (
@@ -31,14 +36,15 @@ const pub = image?.pub;
       class="media__img"
       src={srcOf(pub, Math.max(...widths.filter(w => w <= 1400)))}
       srcset={srcsetOf(pub)}
-      {sizes}
+      sizes={sized}
       width={pub.w}
       height={pub.h}
       {alt}
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
       fetchpriority={priority ? 'high' : 'auto'}
-      style={image?.focus ? `object-position: ${image.focus[0]}% ${image.focus[1]}%` : undefined}
+      style={image?.focus ? `object-position: ${image.focus[0]}% ${image.focus[1]}%`
+        : fit === 'contain' ? `max-width: ${pub.w}px; max-height: ${pub.h}px` : undefined}
     />
   ) : src ? (
     <Picture

@@ -8,7 +8,7 @@ import Form from '../components/Form.astro';
 import Faq from '../components/Faq.astro';
 import Media from '../components/Media.astro';
 import Rich from '../components/Rich.astro';
-import { collectionImage } from '../lib/images';
+import { collectionImage, isSharp, type PublicImage } from '../lib/images';
 import { faqPage, webPage } from '../lib/jsonld';
 import { collections, pages, products, resellers, section, site, url } from '../lib/site';
 
@@ -16,7 +16,7 @@ const page = pages.dlaPartnerow;
 const path = url.partners;
 const hero = section(page, 'hero');
 // Zdjęcia: aranżacje z kart Liveo w wysokiej rozdzielczości (nagłówek i sekcja „Kogo szukamy”).
-const big = collections.filter(c => c.arrangements.length && (c.arrangements[0] as { w: number }).w >= 1600);
+const big = collections.filter(c => isSharp(c.arrangements[0] as PublicImage | undefined));
 const heroCol = big.find(c => c.slug === 'aris') ?? big[1] ?? big[0];
 const sideCol = big.find(c => c.slug === 'milton' && c !== heroCol) ?? big.find(c => c !== heroCol) ?? heroCol;
 const heroImg = collectionImage(heroCol, 'wide');

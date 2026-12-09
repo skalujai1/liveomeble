@@ -61,7 +61,9 @@
         "base": "/katalog/fb094f978a-dante_01_antracyt_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3600,
         "h": 2160,
@@ -72,6 +74,7 @@
         "base": "/katalog/5b2d9eddb9-dante_02_antracyt_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -83,6 +86,7 @@
         "base": "/katalog/f69dde3353-dante_05_antracyt_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -94,6 +98,7 @@
         "base": "/katalog/f9580ddc11-dante_04_antracyt_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -105,6 +110,7 @@
         "base": "/katalog/be686dec2a-dante_06_antracyt_2160px",
         "widths": [
           1280,
+          1920,
           2160
         ],
         "w": 2160,
@@ -116,6 +122,7 @@
         "base": "/katalog/cf2db1d62a-dante_03_antracyt",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -127,6 +134,7 @@
         "base": "/katalog/6bc399de7b-dante_01_bialy_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -138,6 +146,7 @@
         "base": "/katalog/d219d6e24c-dante_02_bialy_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -207,6 +216,7 @@
         "base": "/katalog/8cfe9ced35-remi_rm01_bialy-evoke_2160px",
         "widths": [
           1280,
+          1920,
           2144
         ],
         "w": 2144,
@@ -218,6 +228,7 @@
         "base": "/katalog/7b1256f6be-remi_rm02_bialy-evoke_2160px",
         "widths": [
           1280,
+          1920,
           2144
         ],
         "w": 2144,
@@ -229,6 +240,7 @@
         "base": "/katalog/21469e7c73-remi_rm03_bialy-evoke_2160px",
         "widths": [
           1280,
+          1920,
           2309
         ],
         "w": 2309,
@@ -240,6 +252,7 @@
         "base": "/katalog/ba8c0c0ff7-remi_03_bialy-evoke_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3540,
@@ -251,6 +264,7 @@
         "base": "/katalog/f417387bbc-remi_rm04_bialy-evoke_2160px",
         "widths": [
           1280,
+          1920,
           2144
         ],
         "w": 2144,
@@ -262,6 +276,7 @@
         "base": "/katalog/389b44eb04-remi_rm05_bialy-evoke_2160px",
         "widths": [
           1280,
+          1920,
           2144
         ],
         "w": 2144,
@@ -273,6 +288,7 @@
         "base": "/katalog/9e0c6d2009-remi_rm06_bialy-evoke_2160px",
         "widths": [
           1280,
+          1920,
           2144
         ],
         "w": 2144,
@@ -284,6 +300,7 @@
         "base": "/katalog/ea829eeb04-remi_rm11_bialy-evoke_2160px",
         "widths": [
           1280,
+          1920,
           2144
         ],
         "w": 2144,
@@ -350,7 +367,9 @@
         "base": "/katalog/8d6587069a-milton_01_antracyt_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3600,
         "h": 2160,
@@ -361,6 +380,7 @@
         "base": "/katalog/4c36287ead-milton_02_antracyt_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -372,6 +392,7 @@
         "base": "/katalog/e3194cd4b3-milton_03_antracyt_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -383,6 +404,7 @@
         "base": "/katalog/4d2cf0bc14-milton_01_bialy_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -394,6 +416,7 @@
         "base": "/katalog/d977a9c491-milton_02_bialy_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -405,6 +428,7 @@
         "base": "/katalog/3c85d93c3b-milton_03_bialy_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -416,6 +440,7 @@
         "base": "/katalog/cf27f89759-milton_01_kaszmir_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -427,6 +452,7 @@
         "base": "/katalog/2081b4458c-milton_02_kaszmir_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -556,7 +582,9 @@
         "base": "/katalog/37652503ca-g-te_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3278,
         "h": 2160,
@@ -567,6 +595,7 @@
         "base": "/katalog/42ebfc45bb-g-te_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3175,
@@ -616,7 +645,9 @@
         "base": "/katalog/54fea29f6c-ate_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          2863
         ],
         "w": 2863,
         "h": 2160,
@@ -627,6 +658,7 @@
         "base": "/katalog/eb3db16e69-ate_05_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 2588,
@@ -638,6 +670,7 @@
         "base": "/katalog/9315ec6ea9-ate_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 2995,
@@ -649,6 +682,7 @@
         "base": "/katalog/74bdc26584-ate_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3482,
@@ -660,6 +694,7 @@
         "base": "/katalog/c561a6f0ea-ate_04_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3423,
@@ -708,7 +743,9 @@
         "base": "/katalog/78144835ba-mati_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3600,
         "h": 2160,
@@ -719,6 +756,7 @@
         "base": "/katalog/0a4582c714-mati_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -730,6 +768,7 @@
         "base": "/katalog/76df29a010-mati_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -741,6 +780,7 @@
         "base": "/katalog/60206ba5fe-mati_04_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -752,6 +792,7 @@
         "base": "/katalog/f4ed064d97-mati_05_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -894,7 +935,9 @@
         "base": "/katalog/5f2a2e784b-ferro_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3600,
         "h": 2160,
@@ -905,6 +948,7 @@
         "base": "/katalog/a075f453ad-ferro_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -916,6 +960,7 @@
         "base": "/katalog/3a913688cb-ferro_04_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -927,6 +972,7 @@
         "base": "/katalog/994bb8c0bb-ferro_05_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -938,6 +984,7 @@
         "base": "/katalog/b60a8b6acb-ferro_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -1079,7 +1126,9 @@
         "base": "/katalog/00baf3871e-aris_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3614,
         "h": 2160,
@@ -1090,6 +1139,7 @@
         "base": "/katalog/d97d40e348-aris_04_2160px",
         "widths": [
           1280,
+          1920,
           2373
         ],
         "w": 2373,
@@ -1101,6 +1151,7 @@
         "base": "/katalog/d1c8d91c6a-aris_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3461,
@@ -1112,6 +1163,7 @@
         "base": "/katalog/b05d6434d1-aris_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3240,
@@ -1151,7 +1203,9 @@
         "base": "/katalog/70479e11c7-forrest_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3257,
         "h": 2160,
@@ -1162,6 +1216,7 @@
         "base": "/katalog/e328da0ba2-forrest_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3431,
@@ -1173,6 +1228,7 @@
         "base": "/katalog/3ff5c0ca61-forrest_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3365,
@@ -1184,6 +1240,7 @@
         "base": "/katalog/2cfbff3d4c-forrest_05_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3811,
@@ -1195,6 +1252,7 @@
         "base": "/katalog/267a8548bc-forrest_06_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3588,
@@ -1241,7 +1299,9 @@
         "base": "/katalog/d200a65755-besto_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3240,
         "h": 2160,
@@ -1252,6 +1312,7 @@
         "base": "/katalog/b82f111de7-besto_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3273,
@@ -1263,6 +1324,7 @@
         "base": "/katalog/bd3bd2de88-besto_04_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3094,
@@ -1274,6 +1336,7 @@
         "base": "/katalog/61291359df-besto_05_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3294,
@@ -1285,6 +1348,7 @@
         "base": "/katalog/a63b5b02f1-besto_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3240,
@@ -1331,7 +1395,9 @@
         "base": "/katalog/1896b328c7-dorian_r01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3600,
         "h": 2160,
@@ -1342,6 +1408,7 @@
         "base": "/katalog/91b7aeb4ea-dorian_r02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -1353,6 +1420,7 @@
         "base": "/katalog/b3ad36e82f-dorian_r04_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -1364,6 +1432,7 @@
         "base": "/katalog/af179250bd-dorian_r03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -1375,6 +1444,7 @@
         "base": "/katalog/4c0ca336ae-dorian_r05_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3602,
@@ -1422,7 +1492,9 @@
         "base": "/katalog/39c203abbd-aston_r01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3600,
         "h": 2160,
@@ -1433,6 +1505,7 @@
         "base": "/katalog/b950c57096-aston_r03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -1444,6 +1517,7 @@
         "base": "/katalog/46de712a90-aston_r02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -1495,7 +1569,9 @@
         "base": "/katalog/92da153b8f-tiffany_z200_bialy-bialy-bialy_1440px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          2418
         ],
         "w": 2418,
         "h": 1440,
@@ -1506,6 +1582,7 @@
         "base": "/katalog/ebaa1b8bfa-tiffany_z220_bialy-bialy-bialy_1440px",
         "widths": [
           1280,
+          1920,
           2171
         ],
         "w": 2171,
@@ -1517,6 +1594,7 @@
         "base": "/katalog/b972456442-tiffany_z240_bialy-bialy-bialy_1440px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 2560,
@@ -1528,6 +1606,7 @@
         "base": "/katalog/efbd9fb095-tiffany_z240_bialy-bialy-craft_1440px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 2560,
@@ -1539,6 +1618,7 @@
         "base": "/katalog/845e1f7d09-tiffany_z260_bialy-bialy-bialy_1440px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 2560,
@@ -1550,6 +1630,7 @@
         "base": "/katalog/b1fcdf8af9-tiffany_z260_bialy-bialy-craft_1440px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 2560,
@@ -1561,6 +1642,7 @@
         "base": "/katalog/8f6fb838c1-tiffany_z180_bialy-bialy-bialy_1440px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 2560,
@@ -1572,6 +1654,7 @@
         "base": "/katalog/05e183af8d-tiffany_z200_szary-bialy-bialy_1440px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 2418,
@@ -1609,52 +1692,63 @@
     ],
     "arrangements": [
       {
-        "base": "/katalog/1e5b8c42fd-snobi_01_720px",
+        "base": "/katalog/f2b51de2c5-snobi_01_2160px",
         "widths": [
-          1081
+          1280,
+          1920,
+          2400,
+          3200
         ],
-        "w": 1081,
-        "h": 720,
+        "w": 3244,
+        "h": 2160,
         "url": "https://upload.liveomeble.pl/img/snobi/SNOBI_01_720px.jpg",
         "room": "salon"
       },
       {
-        "base": "/katalog/55b20156da-snobi_02_720px",
+        "base": "/katalog/27925d816f-snobi_02_2160px",
         "widths": [
-          1014
+          1280,
+          1920,
+          2400
         ],
-        "w": 1014,
-        "h": 720,
+        "w": 3042,
+        "h": 2160,
         "url": "https://upload.liveomeble.pl/img/snobi/SNOBI_02_720px.jpg",
         "room": "salon"
       },
       {
-        "base": "/katalog/a2145b9dfa-snobi_05_720px",
+        "base": "/katalog/f2f065b6ab-snobi_05_2160px",
         "widths": [
-          799
+          1280,
+          1920,
+          2398
         ],
-        "w": 799,
-        "h": 720,
+        "w": 2398,
+        "h": 2160,
         "url": "https://upload.liveomeble.pl/img/snobi/SNOBI_05_720px.jpg",
         "room": "salon"
       },
       {
-        "base": "/katalog/d3ab022646-snobi_04_720px",
+        "base": "/katalog/2aead56c6b-snobi_04_2160px",
         "widths": [
-          970
+          1280,
+          1920,
+          2400
         ],
-        "w": 970,
-        "h": 720,
+        "w": 2910,
+        "h": 2160,
         "url": "https://upload.liveomeble.pl/img/snobi/SNOBI_04_720px.jpg",
         "room": "salon"
       },
       {
-        "base": "/katalog/181cc18403-snobi_03_720px",
+        "base": "/katalog/53a4b06fe6-snobi_03_2160px",
         "widths": [
-          1082
+          1280,
+          1920,
+          2400
         ],
-        "w": 1082,
-        "h": 720,
+        "w": 3245,
+        "h": 2160,
         "url": "https://upload.liveomeble.pl/img/snobi/SNOBI_03_720px.jpg",
         "room": "salon"
       }
@@ -1691,7 +1785,9 @@
         "base": "/katalog/dad3f13b49-intenso_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3832,
         "h": 2160,
@@ -1702,6 +1798,7 @@
         "base": "/katalog/b36f528ad2-intenso_04_1448px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 2560,
@@ -1713,6 +1810,7 @@
         "base": "/katalog/8aa6d7e0aa-intenso_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3832,
@@ -1724,6 +1822,7 @@
         "base": "/katalog/94eeadf894-intenso_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3832,
@@ -1908,7 +2007,9 @@
         "base": "/katalog/21f4e82281-kris_02_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3401,
         "h": 2160,
@@ -1919,6 +2020,7 @@
         "base": "/katalog/5a016fcb46-kris_01_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3171,
@@ -1966,7 +2068,9 @@
         "base": "/katalog/6fb6de67ee-kubo_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3231,
         "h": 2160,
@@ -1977,6 +2081,7 @@
         "base": "/katalog/d46be1531b-kubo_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3285,
@@ -1988,6 +2093,7 @@
         "base": "/katalog/3b5254b3ec-kubo_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3240,
@@ -2026,7 +2132,9 @@
         "base": "/katalog/ba38299dd4-marco_r01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3600,
         "h": 2160,
@@ -2037,6 +2145,7 @@
         "base": "/katalog/4c373c9cdd-marco_r04_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -2048,6 +2157,7 @@
         "base": "/katalog/d527aba268-marco_r03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -2103,7 +2213,9 @@
         "base": "/katalog/345117cf93-vero_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3519,
         "h": 2160,
@@ -2114,6 +2226,7 @@
         "base": "/katalog/e87aebacaf-vero_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3328,
@@ -2125,6 +2238,7 @@
         "base": "/katalog/cb6a7612dc-vero_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 2700,
@@ -2164,7 +2278,9 @@
         "base": "/katalog/ef3de6dac1-luxor_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3600,
         "h": 2160,
@@ -2175,6 +2291,7 @@
         "base": "/katalog/f8b6bc82d2-luxor_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -2186,6 +2303,7 @@
         "base": "/katalog/6ae0a0e0fd-luxor_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -2233,7 +2351,9 @@
         "base": "/katalog/a3e691d69f-noel_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          2838
         ],
         "w": 2838,
         "h": 2160,
@@ -2244,6 +2364,7 @@
         "base": "/katalog/59e6a756c8-noel_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 2583,
@@ -2255,6 +2376,7 @@
         "base": "/katalog/f34ac2b6a5-noel_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3226,
@@ -2301,7 +2423,9 @@
         "base": "/katalog/116ff15534-s-line_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3380,
         "h": 2160,
@@ -2312,6 +2436,7 @@
         "base": "/katalog/84f2090de1-s-line_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3136,
@@ -2323,6 +2448,7 @@
         "base": "/katalog/e4a023e0dd-s-line_04_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 2557,
@@ -2334,6 +2460,7 @@
         "base": "/katalog/6e10cc4bc5-s-line_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3019,
@@ -2373,7 +2500,9 @@
         "base": "/katalog/cfb41612bf-sandy_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          2998
         ],
         "w": 2998,
         "h": 2160,
@@ -2384,6 +2513,7 @@
         "base": "/katalog/453172977e-sandy_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3673,
@@ -2395,6 +2525,7 @@
         "base": "/katalog/9000bf9f47-sandy_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3080,
@@ -2518,7 +2649,9 @@
         "base": "/katalog/a91fccf9e2-prisco_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3240,
         "h": 2160,
@@ -2529,6 +2662,7 @@
         "base": "/katalog/5eb10c3932-prisco_03_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 2792,
@@ -2540,6 +2674,7 @@
         "base": "/katalog/5d3f6941ad-prisco_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3140,
@@ -2577,7 +2712,9 @@
         "base": "/katalog/73c643f37b-vigo_02_kc_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3600,
         "h": 2160,
@@ -2588,6 +2725,7 @@
         "base": "/katalog/10f2fe016c-vigo_01_kc_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3600,
@@ -2599,6 +2737,7 @@
         "base": "/katalog/d9262ddfe6-vigo_03_kc_2160px",
         "widths": [
           1280,
+          1920,
           2160
         ],
         "w": 2160,
@@ -2645,7 +2784,9 @@
         "base": "/katalog/ea18c55a8c-montana_mt01_bialy_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3240,
         "h": 2160,
@@ -2656,6 +2797,7 @@
         "base": "/katalog/6113966489-montana_mt01_evoke_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3240,
@@ -2667,6 +2809,7 @@
         "base": "/katalog/05662a16f5-montana_mt02_bialy_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3240,
@@ -2678,6 +2821,7 @@
         "base": "/katalog/e48e8e8c32-montana_mt02_evoke_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3240,
@@ -2689,6 +2833,7 @@
         "base": "/katalog/ff5eacc722-montana_mt03_bialy_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3240,
@@ -2700,6 +2845,7 @@
         "base": "/katalog/c310a3da39-montana_mt03_evoke_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3240,
@@ -2711,6 +2857,7 @@
         "base": "/katalog/905ec56fe9-montana_mt04_bialy_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3240,
@@ -2722,6 +2869,7 @@
         "base": "/katalog/860a7b4151-montana_mt04_evoke_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3240,
@@ -2762,7 +2910,9 @@
         "base": "/katalog/37652503ca-g-te_01_2160px",
         "widths": [
           1280,
-          2400
+          1920,
+          2400,
+          3200
         ],
         "w": 3278,
         "h": 2160,
@@ -2773,6 +2923,7 @@
         "base": "/katalog/42ebfc45bb-g-te_02_2160px",
         "widths": [
           1280,
+          1920,
           2400
         ],
         "w": 3175,

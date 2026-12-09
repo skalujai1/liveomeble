@@ -4,21 +4,23 @@
 // (rozkładówka, pas kolekcji) płynnie powiększa się do hero: nazwa przejścia „kolekcja” w editorial.css i initMorph.
 import HeroPicture from './HeroPicture.astro';
 import Rich from './Rich.astro';
-import { collectionImage } from '../lib/images';
+import { collectionImage, isSharp } from '../lib/images';
 import { colorsCount, finishById, productCount, productsByCollection, type Collection } from '../lib/site';
 
 interface Props { collection: Collection; h1: string; alt: string }
 const { collection: c, h1, alt } = Astro.props;
 const wide = collectionImage(c, 'cinema')!;
+// Aranżacje, które Liveo udostępnia tylko w 720 px wysokości: zdjęcie w ramce nie większej niż plik, obok tekstu.
+const nat = wide.pub && !isSharp(wide.pub) ? wide.pub : null;
 // Telefon dostaje to samo zdjęcie co desktop: środek kadru to meble (osobny pionowy kadr bywał wycinkiem bez mebli).
 const items = productsByCollection(c.slug);
 // "Kolekcja DANTE" → małe "Kolekcja" nad nazwą w skali plakatu (jedno H1)
 const [, prefix, name] = h1.match(/^(Kolekcja)\s+(.+)$/) ?? [null, null, h1];
 const dots = c.finishes.map(f => ({ label: f.label, a: finishById.get(f.front)?.hex ?? '#ccc', b: finishById.get(f.body ?? f.front)?.hex ?? '#ccc' }));
 ---
-<section class="collection-hero on-dark" aria-labelledby="h1" data-overlay-hero>
+<section class:list={['collection-hero on-dark', { 'collection-hero--framed': nat }]} style={nat ? `--nat-w: ${nat.w}px; --nat-ar: ${nat.w} / ${nat.h}` : undefined} aria-labelledby="h1" data-overlay-hero>
   <div class="collection-hero__media">
-    <HeroPicture wide={wide} {alt} class="collection-hero__pic" sizes="100vw" />
+    <HeroPicture wide={wide} {alt} class="collection-hero__pic" sizes={nat ? `(min-width: 60rem) min(46vw, ${nat.w}px), 100vw` : '100vw'} />
   </div>
   <div class="container collection-hero__copy">
     <h1 class="collection-hero__title" id="h1">{prefix && <span class="visually-hidden">{prefix} </span>}<Rich text={name} /></h1>

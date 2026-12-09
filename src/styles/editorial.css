@@ -393,6 +393,23 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
     linear-gradient(to top, rgb(var(--scrim) / 0.74), rgb(var(--scrim) / 0.2) 38%, rgb(var(--scrim) / 0) 60%);
 }
 .collection-hero__copy { position: absolute; left: 0; right: 0; bottom: clamp(2.5rem, 6vh, 4.5rem); }
+/* Aranżacja poniżej 1600 px (Liveo ma ją tylko w 720 px, 9.12.2026): zdjęcie w ramce nie większej niż plik, na espresso,
+   tekst obok. Nigdy rozciągnięte na cały ekran. Po dograniu zdjęć 2160 px hero samo wraca do pełnego kadru. */
+.collection-hero--framed .collection-hero__media {
+  inset: auto; top: calc(50% + var(--header-h) / 2); translate: 0 -50%;
+  right: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  width: min(46vw, var(--nat-w)); aspect-ratio: var(--nat-ar);
+}
+.collection-hero--framed .collection-hero__media::after { content: none; }
+.collection-hero--framed .collection-hero__pic .media__img { object-position: 50% 50%; }
+.collection-hero--framed .collection-hero__copy > * { max-width: min(34rem, 40vw); }
+.collection-hero--framed .collection-hero__title { font-size: clamp(3.5rem, 1rem + 7vw, 8.5rem); }
+@media (max-width: 59.99rem) {
+  .collection-hero--framed { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; padding-top: var(--header-h); }
+  .collection-hero--framed .collection-hero__media { position: relative; top: auto; right: auto; translate: none; width: 100%; }
+  .collection-hero--framed .collection-hero__copy { position: relative; bottom: auto; padding-block: var(--space-6) var(--space-7); }
+  .collection-hero--framed .collection-hero__copy > * { max-width: none; }
+}
 .collection-hero__title { color: #fff; font-size: var(--text-poster); line-height: 0.86; letter-spacing: -0.025em; }
 .collection-hero__prefix { display: block; margin: 0 0 0.75rem; font: var(--weight-medium) var(--text-sm)/1.2 var(--font-sans); letter-spacing: 0.02em; }
 .collection-hero__lead { max-width: 34rem; margin-top: 1.25rem; font-size: var(--text-lg); line-height: 1.5; color: rgb(255 255 255 / 0.92); }
@@ -458,6 +475,19 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 .product-scene__title { color: #fff; font-size: var(--text-4xl); line-height: 1; letter-spacing: -0.02em; }
 .product-scene__caption .link { margin-top: 0.75rem; color: #fff; text-underline-offset: 5px; }
 @media (max-width: 47.9rem) { .product-scene__fig .media { aspect-ratio: 4 / 5 !important; } }
+/* Aranżacja poniżej 1600 px: pas espresso, zdjęcie w swoich proporcjach i nie większe niż plik, podpis obok. */
+.product-scene--framed {
+  display: grid; gap: var(--space-5); align-items: end; background: var(--color-dark);
+  padding: var(--space-8) max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+}
+.product-scene--framed::after { content: none; }
+.product-scene--framed .product-scene__caption { position: static; max-width: none; margin: 0; padding: 0; }
+.product-scene--framed .product-scene__title { text-wrap: balance; }
+.product-scene--framed .product-scene__fig .media { aspect-ratio: var(--nat-ar) !important; }
+@media (min-width: 60rem) {
+  .product-scene--framed { grid-template-columns: minmax(0, 1fr) minmax(0, min(52vw, var(--nat-w))); column-gap: var(--space-7); }
+  .product-scene--framed .product-scene__caption { order: -1; }
+}
 
 /* Numery kroków bez zaokrągleń (styl C: ostre narożniki) */
 .buy-steps li::before, .steps__item::before { border-radius: 0; }

@@ -18,7 +18,7 @@ export function initProductPage() {
     e.preventDefault();
     list.querySelectorAll('a[aria-current]').forEach(a => a.removeAttribute('aria-current'));
     link.setAttribute('aria-current', 'true');
-    if (main.getAttribute('src') === link.getAttribute('href')) return;
+    if ((main.currentSrc || main.src) === link.href) return;
     main.removeAttribute('srcset');
     main.src = link.getAttribute('href')!;
     main.alt = thumb.alt;
@@ -35,7 +35,7 @@ export function initProductPage() {
     const thumbs = [...root.querySelectorAll<HTMLAnchorElement>(`[data-gallery-thumbs][data-variant="${item.dataset.variant}"] a`)];
     const shots = thumbs.length
       ? thumbs.map(a => ({ src: a.getAttribute('href')!, alt: a.querySelector('img')?.alt ?? '' }))
-      : [{ src: main.currentSrc || main.src, alt: main.alt }];
+      : [{ src: main.srcset.split(',').pop()?.trim().split(' ')[0] || main.currentSrc || main.src, alt: main.alt }];
     let i = Math.max(0, thumbs.findIndex(a => a.hasAttribute('aria-current')));
     if (!dlg) {
       dlg = document.createElement('dialog');

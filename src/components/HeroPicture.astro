@@ -15,6 +15,9 @@ import { srcOf, srcsetOf, type ImageRef } from '../lib/images';
 interface Props { wide: ImageRef; tall?: ImageRef | null; alt: string; class?: string; sizes?: string; priority?: boolean }
 const { wide, tall, alt, class: cls, sizes = '(min-width: 80rem) 76rem, 100vw', priority = true } = Astro.props;
 const lazy = !priority;
+// Hero na cały ekran: zdjęcie wypełnia wysokość okna, więc na telefonie jest dużo szersze niż ekran.
+// `sizes="100vw"` kazało wtedy brać plik 1280 px i go rozciągać; liczymy faktyczną szerokość zdjęcia w kadrze.
+const fill = (p: { w: number; h: number }) => `max(100vw, calc(100vh * ${(p.w / p.h).toFixed(2)}))`;
 const MOBILE = '(max-width: 59.99rem)';
 
 // Pierwszy kadr bez białej plamy: zanim przyjdzie zdjęcie, w ramce leży jego miniatura 32 px (ok. 0,5 KB w HTML),
@@ -36,8 +39,8 @@ let sources: { media?: string; type: string; srcset: string; sizes: string }[] =
 let fallback = '';
 let width = 0, height = 0;
 if (wide.pub) {
-  if (tall?.pub && tall.pub !== wide.pub) sources.push({ media: MOBILE, type: 'image/webp', srcset: srcsetOf(tall.pub), sizes: '100vw' });
-  sources.push({ type: 'image/webp', srcset: srcsetOf(wide.pub), sizes });
+  if (tall?.pub && tall.pub !== wide.pub) sources.push({ media: MOBILE, type: 'image/webp', srcset: srcsetOf(tall.pub), sizes: fill(tall.pub) });
+  sources.push({ type: 'image/webp', srcset: srcsetOf(wide.pub), sizes: sizes === '100vw' ? fill(wide.pub) : sizes });
   fallback = srcOf(wide.pub, 1280);
   ({ w: width, h: height } = wide.pub);
 } else if (wide.src) {

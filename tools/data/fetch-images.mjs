@@ -5,8 +5,11 @@
 //
 // Nie trzymamy zdjęć w repozytorium: karty (tools/data/karty-liveo.json) wskazują oryginały na serwerze Liveo,
 // a ten skrypt przed buildem pobiera tylko to, czego jeszcze nie ma w public/katalog/ (lokalnie i w CI — cache).
-// Packshot wariantu: 480 i 1000 px szerokości. Aranżacje kolekcji: 1280 i 2400 px (oryginały mają ~2,4 MB).
-// Dodatkowe zdjęcia wariantu (do 3): 1000 px. Rysunek wymiarowy: 1200 px. Instrukcje PDF i animacje strona linkuje do serwera Liveo.
+// Packshot wariantu: 480, 1000 i 1600 px szerokości. Aranżacje kolekcji: 1280, 1920 i 2400 px (oryginały mają ~2,4 MB).
+// Dodatkowe zdjęcia wariantu (do 3): 1000 i 1600 px. Rysunek wymiarowy: 1200 px. Plik nigdy nie jest większy niż oryginał
+// (bez sztucznego powiększania). Instrukcje PDF i animacje strona linkuje do serwera Liveo.
+// Aranżacje, które karta podaje w wersji „_720px”: najpierw próbujemy „_2160px” z tego samego katalogu (SNOBI ją ma,
+// 9.12.2026), a gdy jej nie ma, zostaje 720 px. Po dograniu większych plików przez Liveo: `--force`.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
@@ -22,28 +25,43 @@ export const ARRANGEMENTS_PER_COLLECTION = 8;
 
 export const https = u => u.replace(/^http:\/\//, 'https://');
 
-// lista zadań: [url, szerokości, zapasowe adresy] — gdy pierwsze zdjęcie wariantu nie istnieje (404), próbujemy kolejnych
+// lista zadań: url → [szerokości, zapasowe adresy, adres do sprawdzenia w pierwszej kolejności]
+// — gdy pierwsze zdjęcie wariantu nie istnieje (404), próbujemy kolejnych
 const jobs = new Map();
 for (const p of karty.products) {
-  for (const v of p.variants) if (v.photos[0]) jobs.set(https(v.photos[0]), [480, 1000, v.photos.slice(1).map(https)]);
+  for (const v of p.variants) if (v.photos[0]) jobs.set(https(v.photos[0]), [[480, 1000, 1600], v.photos.slice(1).map(https)]);
 }
 export const GALLERY_PER_VARIANT = 3;
 for (const p of karty.products) {
-  for (const v of p.variants) for (const u of v.photos.slice(1, 1 + GALLERY_PER_VARIANT)) if (!jobs.has(https(u))) jobs.set(https(u), [1000, null, []]);
-  if (p.drawing) jobs.set(https(p.drawing), [1200, null, []]);
+  for (const v of p.variants) for (const u of v.photos.slice(1, 1 + GALLERY_PER_VARIANT)) if (!jobs.has(https(u))) jobs.set(https(u), [[1000, 1600], []]);
+  if (p.drawing) jobs.set(https(p.drawing), [[1200], []]);
 }
 for (const list of Object.values(karty.arrangements)) {
-  for (const u of list.slice(0, ARRANGEMENTS_PER_COLLECTION)) jobs.set(https(u), [1280, 2400, []]);
+  // pierwsza aranżacja kolekcji to jej hero na cały ekran: dostaje też 3200 px (ekrany o podwójnej gęstości)
+  list.slice(0, ARRANGEMENTS_PER_COLLECTION).forEach((u, i) => {
+    const big = /_720px\.jpe?g$/i.test(u) ? https(u).replace(/_720px(\.jpe?g)$/i, '_2160px$1') : null;
+    jobs.set(https(u), [[1280, 1920, 2400, ...(i === 0 ? [3200] : [])], [], big]);
+  });
 }
 
 mkdirSync(OUT, { recursive: true });
 const manifest = existsSync(MANIFEST) && !force ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {};
-const ok = u => manifest[u] && (manifest[u].alias ? ok(manifest[u].alias) : manifest[u].widths.every(w => existsSync(join(OUT, `${manifest[u].key}-${w}.webp`))));
-const todo = [...jobs].map(([u, [a, b, fallbacks]]) => [u, [a, b].filter(Boolean), fallbacks]).filter(([u]) => !ok(u));
+// gotowe = są wszystkie szerokości, o które prosimy (przycięte do szerokości oryginału), nie tylko te z manifestu
+const ok = (u, want = []) => {
+  const e = manifest[u];
+  if (!e) return false;
+  if (e.alias) return ok(e.alias, want);
+  const need = new Set([...e.widths, ...want.map(w => Math.min(w, e.w))]);
+  return [...need].every(w => e.widths.includes(w) && existsSync(join(OUT, `${e.key}-${w}.webp`)));
+};
+// aranżacja 720 px: większej wersji szukamy raz (znacznik `tried` w manifeście), nie przy każdej budowie
+const retry = (u, first) => first && !manifest[u]?.alias && manifest[u]?.tried !== first;
+const todo = [...jobs].filter(([u, [widths, , first]]) => !ok(u, widths) || retry(u, first)).map(([u, [widths, fallbacks, first]]) => [u, widths, fallbacks, first]);
 console.log(`Zdjęcia katalogu: ${jobs.size} w kartach, do pobrania ${todo.length}`);
 
 let done = 0, failed = 0;
-async function one([url, widths, fallbacks = []], original = url) {
+async function one([url, widths, fallbacks = [], first], original = url, tried = null) {
+  if (first) return one([first, widths, [url, ...fallbacks]], original, first);
   const key = createHash('sha1').update(url).digest('hex').slice(0, 10) + '-' + url.split('/').pop().replace(/\.[a-z]+$/i, '').replace(/[^a-z0-9_-]+/gi, '').slice(0, 40).toLowerCase();
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(60_000) });
@@ -58,10 +76,10 @@ async function one([url, widths, fallbacks = []], original = url) {
       await img.clone().resize({ width: tw, withoutEnlargement: true }).webp({ quality: tw > 1500 ? 72 : 78, effort: 5 }).toFile(join(OUT, `${key}-${tw}.webp`));
       made.push(tw);
     }
-    manifest[url] = { key, w: width, h: height, widths: made };
+    manifest[url] = { key, w: width, h: height, widths: made, ...(tried && url === original ? { tried } : {}) };
     if (original !== url) manifest[original] = { alias: url };
   } catch (e) {
-    if (fallbacks.length) return one([fallbacks[0], widths, fallbacks.slice(1)], original);
+    if (fallbacks.length) return one([fallbacks[0], widths, fallbacks.slice(1)], original, tried);
     failed++;
     console.warn(`  ! ${original}: ${e.message}`);
   }
