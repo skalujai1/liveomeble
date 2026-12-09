@@ -34,7 +34,8 @@ export function organization(extra: Node = {}): Node {
       addressCountry: brand.country,
     },
     // Adres, telefon i e-mail biura: oficjalna strona liveomeble.pl (21.10.2026).
-    // sameAs (profile społecznościowe) — po potwierdzeniu przez klienta (docs/do-potwierdzenia.md).
+    // Profile społecznościowe: te same, do których linkuje oficjalna strona liveomeble.pl (site.json → brand.social).
+    sameAs: brand.social.map((s: { href: string }) => s.href),
     ...extra,
   };
 }

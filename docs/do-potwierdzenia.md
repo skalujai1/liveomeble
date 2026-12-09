@@ -74,7 +74,7 @@ Lista otwartych pytań i założeń przyjętych na czas prac na danych demonstra
 
 31. **Dane kontaktowe** — telefon, e-mail ogólny i działu handlowego, godziny pracy biura, czas odpowiedzi; czy w Raniżowie jest ekspozycja dla klientów.
 32. **Odbiorcy formularzy** — na jakie adresy trafiają wiadomości z formularza kontaktowego i zgłoszenia sklepu.
-33. **Social media** — adresy profili (stopka, `sameAs` w danych strukturalnych) albo informacja, że ich nie prowadzicie.
+33. **Social media**: wpisane 9.12.2026: Facebook `MebleLIVEO` i Instagram `liveomeble`, te same, do których linkuje liveomeble.pl (stopka i `sameAs`). Do dopisania, jeśli prowadzicie inne (YouTube, TikTok, Pinterest).
 
 ## Strona, domena, prawo
 

@@ -18,7 +18,12 @@
     "streetAddress": "ul. Borki 5",
     "postalCode": "36-130",
     "telephone": "+48 17 58 18 000",
-    "email": "biuro@liveomeble.pl"
+    "email": "biuro@liveomeble.pl",
+    "_social": "Profile podlinkowane z oficjalnej strony liveomeble.pl (sprawdzone 9.12.2026). Stopka i sameAs w danych strukturalnych.",
+    "social": [
+      { "name": "Facebook", "href": "https://www.facebook.com/MebleLIVEO" },
+      { "name": "Instagram", "href": "https://www.instagram.com/liveomeble/" }
+    ]
   },
   "skipLink": "Przejdź do treści",
   "nav": {
