@@ -20,7 +20,7 @@ const CHROME = process.env.CHROME_PATH || '/opt/pw-browsers/chromium-1194/chrome
 
 const PAGES = [
   '/', '/kolekcje/', '/kolekcje/dante/', '/meble/', '/meble/komody/', '/pomieszczenia/', '/pomieszczenia/salon/',
-  '/produkt/komoda-dante-dt03/', '/produkt/lozko-160-z-pojemnikiem-ate-at15/', '/pomieszczenia/kuchnia/', '/gdzie-kupic/', '/dla-partnerow/', '/strefa-partnera/',
+  '/produkt/komoda-dante-dt03/', '/produkt/lozko-160-z-pojemnikiem-ate-at15/', '/produkt/witryna-dante-dt13/', '/pomieszczenia/kuchnia/', '/gdzie-kupic/', '/dla-partnerow/', '/strefa-partnera/',
   '/doradca-wnetrz/', '/o-nas/', '/kontakt/', '/blog/', '/blog/jak-dobrac-szafke-rtv/',
   '/polityka-prywatnosci/', '/404.html',
 ];
@@ -74,6 +74,12 @@ for (const path of PAGES) {
     result.forEach(v => fail(where, `axe ${v}`));
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (overflow > 0) fail(where, `poziomy scroll ${overflow}px`);
+    // zdjęcie mebla (contain) mieści się w ramce, nic ucięte: 9.12.2026 wysokie witryny wychodziły poza kadr („zoom”)
+    const cut = await page.evaluate(() => [...document.querySelectorAll('.media--contain .media__img')].filter(i => {
+      const m = i.closest('.media').getBoundingClientRect(), b = i.getBoundingClientRect();
+      return b.width && (m.left - b.left > 1 || b.right - m.right > 1 || m.top - b.top > 1 || b.bottom - m.bottom > 1);
+    }).length);
+    if (cut) fail(where, `zdjęcie mebla ucięte w ramce: ${cut}×`);
     errors.forEach(e => fail(where, `błąd JS: ${e}`));
     await ctx.close();
   }
