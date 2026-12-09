@@ -20,7 +20,7 @@ const dots = c.finishes.map(f => ({ label: f.label, a: finishById.get(f.front)?.
 ---
 <section class:list={['collection-hero on-dark', { 'collection-hero--framed': nat }]} style={nat ? `--nat-w: ${nat.w}px; --nat-ar: ${nat.w} / ${nat.h}` : undefined} aria-labelledby="h1" data-overlay-hero>
   <div class="collection-hero__media">
-    <HeroPicture wide={wide} {alt} class="collection-hero__pic" sizes={nat ? `(min-width: 60rem) min(46vw, ${nat.w}px), 100vw` : '100vw'} />
+    <HeroPicture wide={wide} {alt} class="collection-hero__pic" sizes={nat ? `(min-width: 60rem) min(42vw, ${nat.w}px), 100vw` : '100vw'} />
   </div>
   <div class="container collection-hero__copy">
     <h1 class="collection-hero__title" id="h1">{prefix && <span class="visually-hidden">{prefix} </span>}<Rich text={name} /></h1>

@@ -398,11 +398,13 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 .collection-hero--framed .collection-hero__media {
   inset: auto; top: calc(50% + var(--header-h) / 2); translate: 0 -50%;
   right: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
-  width: min(46vw, var(--nat-w)); aspect-ratio: var(--nat-ar);
+  /* nie szersze niż plik i nie szersze niż miejsce obok tekstu w siatce strony (tekst 32rem + odstęp 3rem) */
+  width: min(42vw, var(--nat-w), calc(min(100vw, var(--container)) - 2 * var(--gutter) - min(32rem, 38vw) - 3rem));
+  aspect-ratio: var(--nat-ar);
 }
 .collection-hero--framed .collection-hero__media::after { content: none; }
 .collection-hero--framed .collection-hero__pic .media__img { object-position: 50% 50%; }
-.collection-hero--framed .collection-hero__copy > * { max-width: min(34rem, 40vw); }
+.collection-hero--framed .collection-hero__copy > * { max-width: min(32rem, 38vw); }
 .collection-hero--framed .collection-hero__title { font-size: clamp(3.5rem, 1rem + 7vw, 8.5rem); }
 @media (max-width: 59.99rem) {
   .collection-hero--framed { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; padding-top: var(--header-h); }
@@ -478,14 +480,14 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 /* Aranżacja poniżej 1600 px: pas espresso, zdjęcie w swoich proporcjach i nie większe niż plik, podpis obok. */
 .product-scene--framed {
   display: grid; gap: var(--space-5); align-items: end; background: var(--color-dark);
-  padding: var(--space-8) max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  padding: var(--space-8) max(var(--gutter), calc((100vw - 96rem) / 2 + var(--gutter)));
 }
 .product-scene--framed::after { content: none; }
 .product-scene--framed .product-scene__caption { position: static; max-width: none; margin: 0; padding: 0; }
-.product-scene--framed .product-scene__title { text-wrap: balance; }
+.product-scene--framed .product-scene__title { text-wrap: balance; overflow-wrap: normal; word-break: normal; hyphens: manual; }
 .product-scene--framed .product-scene__fig .media { aspect-ratio: var(--nat-ar) !important; }
 @media (min-width: 60rem) {
-  .product-scene--framed { grid-template-columns: minmax(0, 1fr) minmax(0, min(52vw, var(--nat-w))); column-gap: var(--space-7); }
+  .product-scene--framed { grid-template-columns: minmax(18rem, 1fr) minmax(0, min(52vw, var(--nat-w))); column-gap: var(--space-7); }
   .product-scene--framed .product-scene__caption { order: -1; }
 }
 
