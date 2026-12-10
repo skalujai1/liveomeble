@@ -8,7 +8,7 @@
 .lang-switch a[aria-current]::after { content: ''; position: absolute; left: 0.4375rem; right: 0.4375rem; bottom: 0.5rem; height: 2px; background: currentColor; }
 @media (min-width: 60rem) { .lang-switch { order: 0; } }
 
-.country-picker { width: min(26rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: var(--border); background: var(--color-bg); color: var(--color-text); }
+.country-picker { width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: var(--border); background: var(--color-bg); color: var(--color-text); }
 .country-picker::backdrop { background: rgb(31 25 21 / 0.6); }
 .country-picker__box { display: grid; gap: var(--space-4, 1rem); padding: 1.5rem; }
 .country-picker__title { display: grid; gap: 0.25rem; margin: 0; font-size: 1.375rem; line-height: 1.2; }
@@ -19,6 +19,7 @@
 .country-picker__btn:hover { border-color: var(--color-line-strong); background: var(--color-surface); }
 .country-picker__btn[data-guess] { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
 .country-picker__btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.country-picker__flags { display: flex; gap: 0.25rem; flex: none; }
 .country-picker__flag { width: 1.75rem; height: 1.125rem; flex: none; }
 /* Telefon: flagi węższe, a na najwęższych ekranach „Gdzie kupić” zostaje samą ikoną (napis dla czytników ekranu),
    żeby logo, flagi, „Gdzie kupić” i „Menu” zmieściły się w jednym wierszu. */

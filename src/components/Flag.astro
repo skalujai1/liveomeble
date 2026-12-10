@@ -1,6 +1,7 @@
 ---
-// Flaga języka w SVG (emoji flag nie działają w Windows: pokazują same litery). EN = flaga Wielkiej Brytanii.
-interface Props { lang: 'pl' | 'en' | 'de'; class?: string }
+// Flaga w SVG (emoji flag nie działają w Windows: pokazują same litery). EN = flaga Wielkiej Brytanii; at i ch tylko w oknie
+// wyboru kraju (Austria, Szwajcaria).
+interface Props { lang: 'pl' | 'en' | 'de' | 'at' | 'ch'; class?: string }
 const { lang, class: cls } = Astro.props;
 // identyfikatory przycinania muszą być unikalne na stronie (flaga jest w nagłówku i w oknie wyboru)
 const id = `fl-${Math.random().toString(36).slice(2, 8)}`;
@@ -10,6 +11,12 @@ const id = `fl-${Math.random().toString(36).slice(2, 8)}`;
 )}
 {lang === 'de' && (
   <svg class:list={['flag', cls]} viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000" /><rect y="1" width="5" height="1" fill="#dd0000" /><rect y="2" width="5" height="1" fill="#ffce00" /></svg>
+)}
+{lang === 'at' && (
+  <svg class:list={['flag', cls]} viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#c8102e" /><rect y="0.6667" width="3" height="0.6667" fill="#fff" /></svg>
+)}
+{lang === 'ch' && (
+  <svg class:list={['flag', cls]} viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#da291c" /><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff" /></svg>
 )}
 {lang === 'en' && (
   <svg class:list={['flag', cls]} viewBox="0 0 60 30" aria-hidden="true">

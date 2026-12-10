@@ -26,9 +26,9 @@ export function initCountry() {
     const dlg = document.querySelector<HTMLDialogElement>('[data-country-picker]');
     if (!dlg || typeof dlg.showModal !== 'function') return;
 
-    // podpowiedź z języka przeglądarki (pl, de-AT, de-CH, de, en-GB, reszta: inny kraj)
+    // podpowiedź z języka przeglądarki (pl, de — także de-AT i de-CH, en-GB, reszta: inny kraj)
     const nav = (navigator.language || '').toLowerCase();
-    const guess = nav.startsWith('pl') ? 'PL' : nav.startsWith('de') ? (nav.endsWith('-at') ? 'AT' : nav.endsWith('-ch') ? 'CH' : 'DE') : nav === 'en-gb' ? 'GB' : 'XX';
+    const guess = nav.startsWith('pl') ? 'PL' : nav.startsWith('de') ? 'DE' : nav === 'en-gb' ? 'GB' : 'XX';
     const hint = dlg.querySelector<HTMLButtonElement>(`[data-country="${guess}"]`);
     hint?.setAttribute('data-guess', '');
     dlg.addEventListener('close', () => { const l = dlg.returnValue; go(l && links.has(l) ? l : here); }, { once: true });

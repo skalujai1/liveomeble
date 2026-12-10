@@ -9,14 +9,13 @@ interface Props { path: string }
 const { path } = Astro.props;
 const has = (l: string) => (LOCALES as string[]).includes(l);
 const de = has('de') ? 'de' : 'en';
-// kraj → język strony; Niemcy, Austria i Szwajcaria po niemiecku, gdy jest wersja niemiecka (do tego czasu po angielsku)
+// kraj → język strony; kraje niemieckojęzyczne jednym przyciskiem (każdy ze swoją flagą), po niemiecku, gdy jest wersja
+// niemiecka (do tego czasu po angielsku)
 const countries = [
-  { code: 'PL', name: 'Polska', lang: 'pl', flag: 'pl' },
-  { code: 'DE', name: 'Deutschland', lang: de, flag: 'de' },
-  { code: 'AT', name: 'Österreich', lang: de, flag: 'de' },
-  { code: 'CH', name: 'Schweiz', lang: de, flag: 'de' },
-  { code: 'GB', name: 'United Kingdom', lang: 'en', flag: 'en' },
-  { code: 'XX', name: 'Inny kraj · Other country', lang: 'en', flag: 'en' },
+  { code: 'PL', name: 'Polska', lang: 'pl', flags: ['pl'] },
+  { code: 'DE', name: 'Deutschland · Österreich · Schweiz', lang: de, flags: ['de', 'at', 'ch'] },
+  { code: 'GB', name: 'United Kingdom', lang: 'en', flags: ['en'] },
+  { code: 'XX', name: 'Inny kraj · Other country', lang: 'en', flags: ['en'] },
 ] as const;
 const heading = ['Skąd oglądasz stronę?', 'Where are you visiting from?', ...(has('de') ? ['Woher besuchen Sie uns?'] : [])];
 ---
@@ -30,7 +29,7 @@ const heading = ['Skąd oglądasz stronę?', 'Where are you visiting from?', ...
         {countries.map(c => (
           <li>
             <button type="submit" value={c.lang} data-country={c.code} class="country-picker__btn">
-              <Flag lang={c.flag as 'pl' | 'en' | 'de'} class="country-picker__flag" />
+              <span class="country-picker__flags">{c.flags.map(f => <Flag lang={f} class="country-picker__flag" />)}</span>
               <span>{c.name}</span>
             </button>
           </li>
