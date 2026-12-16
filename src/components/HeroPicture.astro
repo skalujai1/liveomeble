@@ -35,11 +35,20 @@ function lqip(src: string) {
   return lqipCache.get(src)!;
 }
 
-let sources: { media?: string; type: string; srcset: string; sizes: string }[] = [];
+let sources: { media?: string; type: string; srcset: string; sizes: string; hd?: string }[] = [];
 let fallback = '';
 let width = 0, height = 0;
 if (wide.pub) {
-  if (tall?.pub && tall.pub !== wide.pub) sources.push({ media: MOBILE, type: 'image/webp', srcset: srcsetOf(tall.pub), sizes: fill(tall.pub) });
+  // Telefon: kadr pionowy (tall), jeśli jest, inaczej to samo zdjęcie co na komputerze.
+  const phone = tall?.pub && tall.pub !== wide.pub ? tall.pub : null;
+  const onPhone = phone ?? wide.pub;
+  // Obraz LCP na telefonie: najpierw najlżejszy plik z zestawu (zwykle 1280 px, ok. 100 KB zamiast ok. 500 KB przy 3200 px).
+  // Pełny zestaw czeka w data-hd-srcset i podmienia go skrypt po wczytaniu strony (motion.ts → initHeroHd); przeglądarka
+  // trzyma lżejszy obraz na ekranie, dopóki ostry się nie wczyta, więc nic nie miga. Przez pierwsze sekundy kadr bywa
+  // lekko miękki: świadomy wyjątek od zasady „żadne zdjęcie nie jest rozciągane ponad swój plik” (9.12), tylko na start.
+  const lightest = Math.min(...onPhone.widths);
+  const light = priority && onPhone.widths.length > 1 ? `${onPhone.base}-${lightest}.webp ${lightest}w` : null;
+  if (phone || light) sources.push({ media: MOBILE, type: 'image/webp', srcset: light ?? srcsetOf(onPhone), hd: light ? srcsetOf(onPhone) : undefined, sizes: phone ? fill(phone) : sizes === '100vw' ? fill(wide.pub) : sizes });
   sources.push({ type: 'image/webp', srcset: srcsetOf(wide.pub), sizes: sizes === '100vw' ? fill(wide.pub) : sizes });
   fallback = srcOf(wide.pub, 1280);
   ({ w: width, h: height } = wide.pub);
@@ -66,7 +75,7 @@ const placeholder = priority && wide.pub ? await lqip(fallback) : null;
 ---
 <div class:list={['media', cls, { 'media--lqip': placeholder }]} style={placeholder ? `--lqip: url(${placeholder}); background: var(--lqip) 50% 58% / cover no-repeat` : undefined}>
   <picture>
-    {sources.map(s => <source media={s.media} type={s.type} srcset={lazy ? undefined : s.srcset} data-srcset={lazy ? s.srcset : undefined} sizes={s.sizes} />)}
+    {sources.map(s => <source media={s.media} type={s.type} srcset={lazy ? undefined : s.srcset} data-srcset={lazy ? s.srcset : undefined} data-hd-srcset={s.hd} sizes={s.sizes} />)}
     {/* onload w znaczniku, nie w skrypcie strony: działa też, gdy zdjęcie wczyta się przed skryptami (animacja „ostrość”, editorial.css) */}
     <img class="media__img" src={lazy ? undefined : fallback} data-src={lazy ? fallback : undefined} {width} {height} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" fetchpriority={priority ? 'high' : 'auto'} onload={placeholder ? "this.closest('.media').classList.add('is-in')" : undefined} />
   </picture>

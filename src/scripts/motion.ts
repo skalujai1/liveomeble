@@ -381,8 +381,20 @@ function initMorph() {
   });
 }
 
+// Zdjęcie hero na telefonie (HeroPicture): najpierw lżejszy plik, pełny zestaw czeka w data-hd-srcset. Podmieniamy go
+// po wczytaniu strony, w wolnej chwili przeglądarki; przy włączonym oszczędzaniu danych zostaje lżejszy plik.
+function initHeroHd() {
+  const sources = document.querySelectorAll<HTMLSourceElement>('source[data-hd-srcset]');
+  if (!sources.length || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  const swap = () => sources.forEach(s => { s.srcset = s.dataset.hdSrcset ?? s.srcset; delete s.dataset.hdSrcset; });
+  const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 200));
+  if (document.readyState === 'complete') idle(swap);
+  else addEventListener('load', () => idle(swap), { once: true });
+}
+
 export function initMotion() {
   document.documentElement.classList.add('motion-ready');
+  initHeroHd();
   initReveal();
   initHeader();
   initHotspots(); // przed initHero: słucha zdarzeń slajdów
