@@ -21,26 +21,33 @@ const OUT = join(ROOT, 'public/katalog');
 const MANIFEST = join(OUT, 'manifest.json');
 const force = process.argv.includes('--force');
 const karty = JSON.parse(readFileSync(join(ROOT, 'tools/data/karty-liveo.json'), 'utf8'));
+// tools/data/serwer-liveo.mjs: naprawione linki z kart, aranżacje z serwera spoza kart, zdjęcia MARGO ze sklepu
+const SERWER_PATH = join(ROOT, 'tools/data/serwer-liveo.json');
+const SERWER = existsSync(SERWER_PATH) ? JSON.parse(readFileSync(SERWER_PATH, 'utf8')) : {};
 export const ARRANGEMENTS_PER_COLLECTION = 8;
 
 export const https = u => u.replace(/^http:\/\//, 'https://');
+const fixed = u => SERWER.fix?.[https(u)] ?? https(u);
+const photosOf = v => SERWER.photos?.[v.symbol] ?? v.photos;
 
 // lista zadań: url → [szerokości, zapasowe adresy, adres do sprawdzenia w pierwszej kolejności]
 // — gdy pierwsze zdjęcie wariantu nie istnieje (404), próbujemy kolejnych
 const jobs = new Map();
 for (const p of karty.products) {
-  for (const v of p.variants) if (v.photos[0]) jobs.set(https(v.photos[0]), [[480, 1000, 1600], v.photos.slice(1).map(https)]);
+  for (const v of p.variants) { const ph = photosOf(v); if (ph[0]) jobs.set(fixed(ph[0]), [[480, 1000, 1600], ph.slice(1).map(fixed)]); }
 }
 export const GALLERY_PER_VARIANT = 3;
 for (const p of karty.products) {
-  for (const v of p.variants) for (const u of v.photos.slice(1, 1 + GALLERY_PER_VARIANT)) if (!jobs.has(https(u))) jobs.set(https(u), [[1000, 1600], []]);
-  if (p.drawing) jobs.set(https(p.drawing), [[1200], []]);
+  for (const v of p.variants) for (const u of photosOf(v).slice(1, 1 + GALLERY_PER_VARIANT)) if (!jobs.has(fixed(u))) jobs.set(fixed(u), [[1000, 1600], []]);
+  if (p.drawing) jobs.set(fixed(p.drawing), [[1200], []]);
 }
-for (const list of Object.values(karty.arrangements)) {
+// aranżacje kolekcji: najpierw z kart, potem z serwera Liveo (spoza kart)
+for (const coll of new Set([...Object.keys(karty.arrangements), ...Object.keys(SERWER.arrangements ?? {})])) {
+  const list = [...(karty.arrangements[coll] ?? []), ...(SERWER.arrangements?.[coll] ?? [])].map(fixed);
   // pierwsza aranżacja kolekcji to jej hero na cały ekran: dostaje też 3200 px (ekrany o podwójnej gęstości)
-  list.slice(0, ARRANGEMENTS_PER_COLLECTION).forEach((u, i) => {
-    const big = /_720px\.jpe?g$/i.test(u) ? https(u).replace(/_720px(\.jpe?g)$/i, '_2160px$1') : null;
-    jobs.set(https(u), [[1280, 1920, 2400, ...(i === 0 ? [3200] : [])], [], big]);
+  [...new Set(list)].slice(0, ARRANGEMENTS_PER_COLLECTION).forEach((u, i) => {
+    const big = /_720px\.jpe?g$/i.test(u) ? u.replace(/_720px(\.jpe?g)$/i, '_2160px$1') : null;
+    jobs.set(u, [[1280, 1920, 2400, ...(i === 0 ? [3200] : [])], [], big]);
   });
 }
 
@@ -64,7 +71,8 @@ async function one([url, widths, fallbacks = [], first], original = url, tried =
   if (first) return one([first, widths, [url, ...fallbacks]], original, first);
   const key = createHash('sha1').update(url).digest('hex').slice(0, 10) + '-' + url.split('/').pop().replace(/\.[a-z]+$/i, '').replace(/[^a-z0-9_-]+/gi, '').slice(0, 40).toLowerCase();
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+    // aranżacje PANDORA są w TIFF po ok. 230 MB — dłuższy limit czasu
+    const res = await fetch(url, { signal: AbortSignal.timeout(/\.tiff?$/i.test(url) ? 600_000 : 60_000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const buf = Buffer.from(await res.arrayBuffer());
     const img = sharp(buf, { failOn: 'none' }).rotate();

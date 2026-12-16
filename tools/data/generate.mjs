@@ -38,6 +38,11 @@ const CENY = existsSync(CENY_PATH) ? JSON.parse(readFileSync(CENY_PATH, 'utf8'))
 const IMAGES = existsSync(join(ROOT, 'public/katalog/manifest.json'))
   ? JSON.parse(readFileSync(join(ROOT, 'public/katalog/manifest.json'), 'utf8'))
   : {};
+// tools/data/serwer-liveo.mjs: naprawione linki z kart (wielkość liter, literówki), aranżacje i animacje 360° z serwera
+// Liveo spoza kart, zdjęcia wariantów MARGO ze sklepu (karta podaje tylko miniatury na Dysku Google)
+const SERWER_PATH = join(ROOT, 'tools/data/serwer-liveo.json');
+const SERWER = existsSync(SERWER_PATH) ? JSON.parse(readFileSync(SERWER_PATH, 'utf8')) : {};
+const ON_SERVER = new Set([...Object.values(SERWER.fix ?? {}), ...Object.values(SERWER.animations ?? {})]);
 
 // ---------------------------------------------------------------------------
 // Narzędzia
@@ -47,16 +52,20 @@ const slugify = s => s.toLowerCase().replace(/[ąćęłńóśźż]/g, c => PL[c]
 const cap = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const joinPl = list => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} i ${list.at(-1)}`);
 const https = u => (u ? u.replace(/^http:\/\//, 'https://') : u);
+/** Link z karty → działający adres z serwer-liveo.json (ten sam plik, poprawna wielkość liter) albo bez zmian. */
+const fixed = u => (u ? SERWER.fix?.[https(u)] ?? https(u) : u);
+const photosOf = v => SERWER.photos?.[v.symbol] ?? v.photos;
 // Linki do plików (instrukcje, animacje, rysunki): w eksporcie bywają martwe (404) albo sklejone po dwa w jednym polu.
-// Bierzemy pierwszy działający adres według tools/data/links-ok.json (node tools/data/check-links.mjs); bez listy — pierwszy adres.
+// Bierzemy pierwszy działający adres według tools/data/links-ok.json (node tools/data/check-links.mjs) albo spisu plików
+// serwera Liveo (serwer-liveo.json); bez listy — pierwszy adres.
 const LINKS_OK = (() => { try { return new Set(JSON.parse(readFileSync(new URL('./links-ok.json', import.meta.url), 'utf8')).ok); } catch { return null; } })();
 const live = u => {
-  const all = String(u || '').split(/\s+/).filter(x => /^https?:\/\//.test(x)).map(https);
-  return (LINKS_OK ? all.find(x => LINKS_OK.has(x)) : all[0]) ?? null;
+  const all = String(u || '').split(/\s+/).filter(x => /^https?:\/\//.test(x)).map(fixed);
+  return (LINKS_OK ? all.find(x => LINKS_OK.has(x) || ON_SERVER.has(x)) : all[0]) ?? null;
 };
 /** Zdjęcie z manifestu (pobrane i przeskalowane) — albo null, gdy go nie ma. */
 const image = u => {
-  let e = u && IMAGES[https(u)];
+  let e = u && IMAGES[fixed(u)];
   while (e?.alias) e = IMAGES[e.alias];
   return e ? { base: `/katalog/${e.key}`, widths: e.widths, w: e.w, h: e.h } : null;
 };
@@ -73,7 +82,9 @@ const EN_PL = [
 const toPl = v => EN_PL.reduce((s, [re, pl]) => s.replace(re, pl), String(v));
 /** Opis marketingowy po angielsku (karta VIGO) — lepiej bez opisu niż z obcojęzycznym. */
 const isEnglish = s => /\b(the|and|with|is)\b/i.test(s || '');
-const tidy = v => toPl(v).replace(/podświetlnia/gi, 'PODŚWIETLENIA').trim().replace(/\s+/g, ' ').replace(/(\d)\s*(MM|CM)\b/gi, (_, n, u) => `${n} ${u.toLowerCase()}`)
+// literówki z kart (ALVARO, PANDORA, MARGO i stare „PEŁNY WYSÓW”): „PLASRYKOWA REGÓLOWANA”, „WIOROWA”, „HDF2,5”
+const TYPO = [[/plasrykow/gi, 'PLASTIKOW'], [/rególow/gi, 'REGULOW'], [/wysów/gi, 'WYSUW'], [/\bwiorow/gi, 'WIÓROW'], [/\bhdf(?=\d)/gi, 'HDF ']];
+const tidy = v => TYPO.reduce((s, [re, ok]) => s.replace(re, ok), toPl(v)).replace(/podświetlnia/gi, 'PODŚWIETLENIA').trim().replace(/\s+/g, ' ').replace(/(\d)\s*(MM|CM)\b/gi, (_, n, u) => `${n} ${u.toLowerCase()}`)
   .toLowerCase().replace(/\b(led|hdf|mdf|abs|pcv|pvc|rtv)\b/g, s => s.toUpperCase()).replace(/\s*\(\s*/g, ' (').replace(/\s+,/g, ',');
 const num = n => String(Math.round(n * 10) / 10).replace('.', ',');
 
@@ -132,6 +143,9 @@ const DECOR_HEX = {
   'dąb grandson': '#a8835a', 'dąb april': '#bc965f', 'dąb kamienny': '#a59584', 'dąb craft złoty': '#c18f4f',
   'dąb sonoma': '#c8a670', 'dąb sonoma truflowy': '#7c6047', 'dąb castello': '#8d6c4e', 'dąb nagano': '#c49f72',
   'dąb milano': '#b79770', 'dąb magia': '#b99b74', 'dąb': '#b58f62',
+  // ALVARO, VENA, PANDORA, MARGO (karty z 15.12.2026; próbki ze zdjęć mebli)
+  'dąb mavelie': '#b7976d', 'dąb artisan': '#b08a5e', 'dąb barokowy': '#a0714e', 'dąb santana': '#a6937c', 'dąb tabacco': '#7b5b43',
+  'wiąz jasny': '#bdb0a3', 'ribeck jasny': '#a9a6a0',
   'orzech': '#6b4a32', 'orzech ciemny': '#4f3527', 'orzech opera': '#6c4c36', 'orzech opera mat': '#6c4c36', 'wenge': '#3d2b22',
   'listwa drewno sosnowe': '#d3b184',
   'czarny': '#202020', 'czarny połysk': '#141414', 'grafit': '#3b3d40', 'antracyt mat': '#3d4044',
@@ -139,7 +153,7 @@ const DECOR_HEX = {
   'kaszmir': '#cdbfad', 'kaszmir mat': '#cbbca8', 'szary mat': '#9b9b97', 'szary połysk': '#a7a8a9',
   'zielony mat': '#5e6a54', 'beton': '#9c9a94',
 };
-const WOOD = /dąb|orzech|wenge|drewno/;
+const WOOD = /dąb|orzech|wenge|drewno|wiąz|ribeck/;
 function lightness(hex) {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -239,7 +253,8 @@ for (const [collName, list] of collMap) {
     const t = T[k.type];
     const kind = (k.kind || '').toUpperCase();
     let base = t.name;
-    if (/[ŁL]AWOST[ÓO][ŁL]/.test(kind)) base = 'Ławostół';
+    // ławostół: w karcie rodzaj „ławostół” albo stół z nazwy handlowej z rodzajem „ława” (ALVARO LA15)
+    if (/[ŁL]AWOST[ÓO][ŁL]/.test(kind) || (k.type === 'stol' && /^[ŁL]AWA\b/.test(kind))) base = 'Ławostół';
     for (const [rx, forms] of ADJ) if (rx.test(kind) && k.type !== 'lozko') { base += ` ${forms[G[t.gender]]}`; break; }
     let name;
     if (k.type === 'lozko') {
@@ -266,14 +281,14 @@ for (const [collName, list] of collMap) {
       let code = slugify(v.label || 'standard');
       while (seen.has(code)) code += '-2';
       seen.add(code);
-      const photo = v.photos.map(image).find(Boolean) ?? null;
+      const photo = photosOf(v).map(image).find(Boolean) ?? null;
       const scene = v.arrangements.map(image).find(Boolean) ?? null;
       return {
         code, sku: v.symbol, ean: v.ean, colorLabel: v.label || 'Standard',
         finish: { body: parts[0] ? decorId(parts[0]) : null, front: decorId(parts[1] ?? parts[0] ?? 'dąb'), accent: parts[2] ? decorId(parts[2]) : null },
         images: { packshot: photo ?? scene, packshotIsScene: !photo && !!scene },
         // dodatkowe zdjęcia z karty (do 3, pobrane lokalnie); brakujące na serwerze Liveo pomijamy
-        gallery: v.photos.slice(1, 4).map(image).filter(Boolean),
+        gallery: photosOf(v).slice(1, 4).map(image).filter(Boolean),
         description: v.description && !isEnglish(v.description) ? v.description : null,
       };
     });
@@ -296,7 +311,12 @@ for (const [collName, list] of collMap) {
       equipment: k.equipment ? tidy(k.equipment) : null,
       packages: packages.map(x => ({ ean: x.ean ?? null, w: x.w ?? null, h: x.h ?? null, d: x.d ?? null, kg: x.kg ?? null })),
       drawing: image(k.drawing),
-      documents: { instruction: live(k.instruction), animation: live(k.animation), drawing: image(k.drawing) ? null : live(k.drawing) },
+      documents: {
+        instruction: live(k.instruction),
+        // animacja 360°: z karty, gdy plik jest na serwerze Liveo; inaczej z serwera (spis w serwer-liveo.json), na końcu Dysk Google
+        animation: SERWER.animations?.[`${collName} ${k.code}`] ?? live(k.animation),
+        drawing: image(k.drawing) ? null : live(k.drawing),
+      },
       bed: k.bed ?? null, kitchenLength: k.kitchenLength ?? null,
       style: k.style === 'glamour' ? 'glamour' : 'nowoczesny',
       images: { packshot: def.images.packshot },
@@ -329,12 +349,14 @@ const collections = [...collMap.keys()].map(collName => {
   // aranżacja → pomieszczenie: najczęstsze główne pomieszczenie mebli, które ją podają w karcie
   const arrRoom = new Map();
   for (const k of collMap.get(collName)) for (const v of k.variants) for (const a of v.arrangements) {
-    const m = arrRoom.get(https(a)) || new Map();
+    const m = arrRoom.get(fixed(a)) || new Map();
     const r = TYPE_ROOM[k.type];
     m.set(r, (m.get(r) || 0) + 1);
-    arrRoom.set(https(a), m);
+    arrRoom.set(fixed(a), m);
   }
-  const arrangements = (KARTY.arrangements[collName] || []).map(https).map(u => {
+  // aranżacje z kart, potem z serwera Liveo (spoza kart, np. BESTO_06, FORREST_04)
+  const arrUrls = [...new Set([...(KARTY.arrangements[collName] || []), ...(SERWER.arrangements?.[collName] || [])].map(fixed))];
+  const arrangements = arrUrls.map(u => {
     const img = image(u);
     if (!img) return null;
     const votes = [...(arrRoom.get(u) || new Map())].sort((a, b) => b[1] - a[1]);
@@ -353,11 +375,15 @@ const collections = [...collMap.keys()].map(collName => {
   const n = items.length;
   const meble = n === 1 ? 'mebel' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'meble' : 'mebli';
   const roomGen = collRooms.slice(0, 3).map(r => ROOMS.find(x => x.slug === r).genitive);
+  // kolekcja z jednym meblem w wielu kolorach (MARGO: komoda MG01 w 10 kolorach) — bez „1 mebel”
+  const single = n === 1 && finishes.length > 2;
   return {
     slug, name: collName,
-    tagline: `${cap(colorPhrase)}. ${n} ${meble} do ${joinPl(roomGen)}.`,
+    tagline: single ? `${T[items[0].type].name} w ${finishes.length} kolorach do ${joinPl(roomGen)}.` : `${cap(colorPhrase)}. ${n} ${meble} do ${joinPl(roomGen)}.`,
     description: sentences.slice(0, 2).join(' ')
-      || `Kolekcja ${collName} to ${n} ${meble} do ${joinPl(collRooms.map(r => ROOMS.find(x => x.slug === r).genitive))} w kolorach: ${joinPl(finishes.map(f => f.label.toLowerCase()))}.`,
+      || (single
+        ? `${items[0].name} w ${finishes.length} kolorach: ${joinPl(finishes.map(f => f.label.toLowerCase()))}. Do ${joinPl(collRooms.map(r => ROOMS.find(x => x.slug === r).genitive))}.`
+        : `Kolekcja ${collName} to ${n} ${meble} do ${joinPl(collRooms.map(r => ROOMS.find(x => x.slug === r).genitive))} w kolorach: ${joinPl(finishes.map(f => f.label.toLowerCase()))}.`),
     style: items.some(p => p.style === 'glamour') ? 'glamour' : 'nowoczesny',
     rooms: collRooms, heroRoom: mostCommon(arrangements.map(a => a.room)) ?? collRooms[0], finishes, arrangements,
     productCount: n, isNew: false, demo: false,
@@ -406,7 +432,8 @@ const shopColors = it => {
 // Model: pierwsze słowo indeksu wariantu („BT12/160”, „DT01”); rozmiar łóżka i pojemnik na pościel (S.P.)
 const token = v => String(v.sku).split(' ')[0];
 const baseOf = s => modelKey(String(s ?? '').split('/')[0]);
-const SIZE = /(?:\/|\b)(80|90|120|140|160|180|200)\b/;
+// po rozmiarze bywa podkreślenie z kodem koloru (VENA: „VN10/140_K810PW S.P.”)
+const SIZE = /(?:\/|\b)(80|90|120|140|160|180|200)(?![0-9])/;
 const variantSize = v => SIZE.exec(token(v))?.[1] ?? null;
 const shopSize = it => SIZE.exec(`${it.model ?? ''} ${it.name ?? ''}`)?.[1] ?? null;
 const hasSP = s => /\bS\s?[./]?\s?P\b/i.test(s ?? '');
@@ -492,7 +519,10 @@ for (const p of products) {
         label: 'Promocja',
         kind: 'fixedPrice',
         value: c.price,
-        scope: { skus: [v.sku] },
+        // ten sam indeks bywa w kilku kolekcjach (ława LA11 w ASTON, FERRO i MILTON), a sklep ma dla nich osobne strony
+        // z różną ceną (16.12.2026: „LA11 dąb cremona” 399 zł, „LA11 dąb cremona torro” 329 zł w promocji) —
+        // promocja dotyczy mebla w tej kolekcji, której strona sklepu ją podaje
+        scope: { skus: [v.sku], collections: [p.collection] },
         startsAt: shopDate(c.from),
         endsAt: shopDate(c.to, true),
         // Omnibus ze sklepu („Najniższa cena tego produktu z ostatnich 30 dni”) — 1:1, gdy sklep ją podaje

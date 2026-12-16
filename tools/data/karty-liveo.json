@@ -1,10 +1,11 @@
 {
- "source": "Google Drive: „karty produktu dla białegostoku” (Liveo, udostępnione 28.10.2026), eksport Navireo",
- "imported": "2026-10-28",
+ "source": "Google Drive: „karty produktu dla białegostoku” (Liveo, udostępnione 28.10.2026; ALVARO, VENA, MARGO i PANDORA dodane 15.12.2026), eksport Navireo",
+ "imported": "2026-12-16",
  "files": [
   "ARIS KARTA PRODUKTU (1).xlsx",
   "ASTON KARTA PRODUKTU.xlsx",
   "ATE KARTA PRODUKTU (1).xlsx",
+  "Alvaro.xlsx",
   "BESTO KARTA PRODUKTU.xlsx",
   "BRANDO KARTA PRODUKTU (1).xlsx",
   "DANTE ANTRACYT KARTA PRODUKTU.xlsx",
@@ -33,10 +34,12 @@
   "MILTON KASZMIR KARTA PRODUKTU (1).xlsx",
   "MILTON SZARY KARTA PRODUKTU (1).xlsx",
   "MONTANA KARTA PRODUKTU.xlsx",
+  "Margo.xlsx",
   "NAOMI KARTA PRODUKTU.xlsx",
   "NOEL KARTA PRODUKTU.xlsx",
   "PATI KARTA PRODUKTU.xlsx",
   "PRISCO KARTA PRODUKTU.xlsx",
+  "Pandora_Pl.xlsx",
   "REMI BIALY_DAB EVOKE KARTA PRODUKTU (1).xlsx",
   "REMI DAB CASTELLO KARTA PRODUKTU.xlsx",
   "REMI DAB EVOKE KARTA PRODUKTU.xlsx",
@@ -47,6 +50,7 @@
   "TIFFANY KARTA PRODUKTU (1).xlsx",
   "VERO KARTA PRODUKTU.xlsx",
   "VIGO PRODUCT CARD.xlsx",
+  "Vena Karta Produktu.xlsx",
   "YORK KARTA PRODUKTU (1).xlsx"
  ],
  "arrangements": {
@@ -67,6 +71,12 @@
    "http://upload.liveomeble.pl/img/ate/ATE_02_2160px.jpg",
    "http://upload.liveomeble.pl/img/ate/ATE_03_2160px.jpg",
    "http://upload.liveomeble.pl/img/ate/ATE_04_2160px.jpg"
+  ],
+  "ALVARO": [
+   "https://upload.liveomeble.pl/img/alvaro/ALVARO_R01_2160px.jpg",
+   "https://upload.liveomeble.pl/img/alvaro/ALVARO_R02_2160px.jpg",
+   "https://upload.liveomeble.pl/img/alvaro/ALVARO_R04_2160px.jpg",
+   "https://upload.liveomeble.pl/img/alvaro/ALVARO_R05_2160px.jpg"
   ],
   "BESTO": [
    "http://upload.liveomeble.pl/img/besto/BESTO_01_2160px.jpg",
@@ -220,6 +230,35 @@
    "https://upload.liveomeble.pl/img/montana/MONTANA_MT04_bialy_2160px.jpg",
    "https://upload.liveomeble.pl/img/montana/MONTANA_MT04_evoke_2160px.jpg"
   ],
+  "MARGO": [
+   "https://drive.google.com/file/d/1sk-pnyRD0wosAiq1xxfBYTYp_GDP6hEv/view?usp=drive_link",
+   "https://drive.google.com/file/d/19we1OuOkLHOuhQ3rdlUGMf1j6ke8WLmN/view?usp=drive_link",
+   "https://drive.google.com/file/d/1MMdq5wEiKKt3iWF_VxTWaAjkTh46_c20/view?usp=drive_link",
+   "https://drive.google.com/file/d/1RgWt5bcuuaACxpTcTBDg5gM1-Km-nvU4/view?usp=drive_link",
+   "https://drive.google.com/file/d/1lVB_I9pGbKgYSzfLhYoc4P1_dN_XuQEP/view?usp=drive_link",
+   "https://drive.google.com/file/d/1WjjmabZNMUcvSCNU_XwrMbHUjeffLSs_/view?usp=drive_link",
+   "https://drive.google.com/file/d/1fA26wDuc3muPzgBNVotzMQaqnQP-Z8s1/view?usp=drive_link",
+   "https://drive.google.com/file/d/1EPeYlyiq5UUGOCLFN4UT-uSXzOTPBq_r/view?usp=drive_link",
+   "https://drive.google.com/file/d/144MVHbQIrw3K4Al5DbclRz91ukxO-p6Q/view?usp=drive_link",
+   "https://drive.google.com/file/d/19wIP6aTK-oYZfN80huP_rQhHFl6NOQTa/view?usp=drive_link",
+   "https://drive.google.com/file/d/1ItLn3NRXtsNNOsEMGNTYDLuaVy_ML6lB/view?usp=drive_link",
+   "https://drive.google.com/file/d/106WIbH-aMYLyoViPdlQzqxw9AGw0RbTt/view?usp=drive_link",
+   "https://drive.google.com/file/d/1mpGCXuYYvg9aTu0JBe1djN5L7ihHr76I/view?usp=drive_link",
+   "https://drive.google.com/file/d/12qkHDJ65NpOpw7PYFVmIH5JIDMjt8IqF/view?usp=drive_link",
+   "https://drive.google.com/file/d/1hTpnJ8t5dPUdNgAFztVTMfGnowqOsee8/view?usp=drive_link",
+   "https://drive.google.com/file/d/1ABLdDvTYziDdVB4xZsYXBROmOoROTYjs/view?usp=drive_link",
+   "https://drive.google.com/file/d/1jsHpFWG1__0qjqOXaQlytD4qYFNV0Xar/view?usp=drive_link",
+   "https://drive.google.com/file/d/1jCNTLd5CgimH4yv19J1f4ll3fREhCMWu/view?usp=drive_link",
+   "https://drive.google.com/file/d/1WJAZWJQ9g_LXvP1fYkaT_kjCQ7DSYYMA/view?usp=drive_link",
+   "https://drive.google.com/file/d/1CADyfEpdJ-yYgzxnb7Y2EYJ693y4KdBe/view?usp=drive_link",
+   "https://drive.google.com/file/d/1oFn2lMZ8Rn7EFcgCg0QYS9X-SB_6Ia2v/view?usp=drive_link",
+   "https://drive.google.com/file/d/1k95CJQhwAMuZMhOHJ1s4VCNdF6UYK4y1/view?usp=drive_link",
+   "https://drive.google.com/file/d/1hoEZyK-1hv_03CSXvnIG1o4-8bAcpoOT/view?usp=drive_link",
+   "https://drive.google.com/file/d/1NT3Q07VBsGTYVWm7JgArCIBqxf4QGDpP/view?usp=drive_link",
+   "https://drive.google.com/file/d/1hRxzd1XCPsFg0q0DIjcx9YsA7e5s9yEh/view?usp=drive_link",
+   "https://drive.google.com/file/d/1Y1d8jEOnj20IN1hdxDFhX_J3Q1f1xrhB/view?usp=drive_link",
+   "https://drive.google.com/file/d/1Ry93nYwCpUI1yeonVuVLTUIr_YddLXqx/view?usp=drive_link"
+  ],
   "NAOMI": [
    "http://upload.liveomeble.pl/img/naomi/NAOMI_03_720px.jpg",
    "http://upload.liveomeble.pl/img/naomi/NAOMI_01_720px.jpg",
@@ -234,6 +273,11 @@
    "http://upload.liveomeble.pl/img/prisco/PRISCO_01_2160px.jpg",
    "http://upload.liveomeble.pl/img/prisco/PRISCO_03_2160px.jpg",
    "http://upload.liveomeble.pl/img/prisco/PRISCO_02_2160px.jpg"
+  ],
+  "PANDORA": [
+   "https://upload.liveomeble.pl/img/pandora/PANDORA_01_008.tif",
+   "https://upload.liveomeble.pl/img/pandora/PANDORA_04_011.tif",
+   "https://upload.liveomeble.pl/img/pandora/PANDORA%209.jpg"
   ],
   "REMI": [
    "http://upload.liveomeble.pl/img/remi/REMI_RM01_bialy-evoke_2160px.jpg",
@@ -302,6 +346,11 @@
    "https://upload.liveomeble.pl/img/vigo/VIGO_01_KC_2160px.jpg",
    "https://upload.liveomeble.pl/img/vigo/VIGO_03_KC_2160px.jpg"
   ],
+  "VENA": [
+   "https://upload.liveomeble.pl/img/vena/VENA_R02_2160px.jpg",
+   "https://upload.liveomeble.pl/img/vena/VENA_R01_2160px.jpg",
+   "https://upload.liveomeble.pl/img/vena/VENA_R03_2160px.jpg"
+  ],
   "YORK": [
    "http://upload.liveomeble.pl/img/york/YORK_01_720px.jpg",
    "http://upload.liveomeble.pl/img/york/YORK_03_720px.jpg",
@@ -311,6 +360,1238 @@
   ]
  },
  "products": [
+  {
+   "collection": "ALVARO",
+   "code": "AV01",
+   "model": "AV01",
+   "type": "rtv",
+   "kind": "rtv",
+   "layout": "3d",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 162.4,
+    "h": 50.6,
+    "d": 39.6
+   },
+   "netKg": 34.081,
+   "grossKg": 36.1,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - klient",
+   "equipment": "instrukcja montażu, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Alvaro/AV01.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Alvaro/Instrukcja_AV01.pdf",
+   "animation": "https://upload.liveomeble.pl/anim/alvaro/AV01_2160px.mp4",
+   "packages": [
+    {
+     "ean": "5902505076403",
+     "w": 182,
+     "h": 8,
+     "d": 39.5,
+     "kg": 26.05
+    },
+    {
+     "ean": "5902505076410",
+     "w": 171.5,
+     "h": 4.5,
+     "d": 27,
+     "kg": 10.05
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "extraFoot": "tak",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "AV01 K810/5981 KPL",
+     "ean": "5902505076731",
+     "label": "Dąb mavelie / kaszmir",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "kaszmir",
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/AV01_led_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV01_led_a_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV01_led_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV01_led_b_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV01_led_c.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV01_c_o.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R01_2160px.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R02_2160px.jpg"
+     ],
+     "description": "ALVARO AV01 – subtelna elegancja w nowoczesnym wydaniu Odkryj wyjątkowe połączenie naturalnego piękna drewna, subtelnej kolorystyki i nowoczesnego wzornictwa. Szafka RTV ALVARO AV01 to propozycja dla osób ceniących elegancję, harmonię oraz funkcjonalność w codziennym użytkowaniu. Wyjątkowy design i harmonijna kolorystyka Połączenie ciepłego dekoru dębu Mavelie z kaszmirowymi frontami tworzy niezwykle elegancką kompozycję, która nadaje wnętrzu przytulności i ponadczasowego charakteru. Delikatnie profilowane fronty oraz dekoracyjna wstawka w kolorze drewna podkreślają indywidualny charakter mebla, tworząc efektowną, poziomą linię. Bezuchwytowa stylistyka, geometryczna forma oraz subtelne detale sprawiają, że szafka doskonale wpisuje się w najnowsze trendy aranżacyjne. Funkcjonalność w eleganckiej formie Szafka RTV o szerokości 162,4 cm wyposażona została w troje drzwi, za którymi znajdują się trzy przestronne komory. To idealne miejsce do przechowywania akcesoriów multimedialnych, dokumentów oraz innych przedmiotów codziennego użytku. Szeroki blat zapewnia przestrzeń na telewizor, dekoracje i elementy wyposażenia salonu, natomiast zamknięta konstrukcja pozwala zachować porządek i estetykę wnętrza. Oświetlenie LED – wyjątkowy klimat Twojego wnętrza Opcjonalne oświetlenie LED w technologii COB o ciepłej białej barwie subtelnie podkreśla linię frontów, eksponując charakterystyczne detale mebla. Delikatna, jednolita linia światła nadaje bryle wizualnej lekkości i tworzy przyjemną atmosferę podczas wieczornego wypoczynku. Oświetlenie stanowi nie tylko efektowny element dekoracyjny, ale również doskonałe uzupełnienie nowoczesnej aranżacji salonu. Starannie dobrane materiały Korpus oraz blat wykonano z laminowanej płyty wiórowej o grubości 16 mm. Fronty z płyty MDF o grubości 16 mm, wykończone folią PVC w kolorze kaszmiru, podkreślają estetykę mebla i jego nowoczesny charakter. Regulowane stopki umożliwiają wypoziomowanie bryły, a dodatkowa stopka wspiera jej konstrukcję. Stwórz wnętrze pełne harmonii ALVARO AV01 doskonale odnajdzie się we wnętrzach urządzonych w stylu nowoczesnym, japandi, skandynawskim oraz organic modern. Naturalna kolorystyka świetnie współgra z jasnymi tkaninami, drewnianymi dodatkami, kamieniem i minimalistycznymi dekoracjami. Połącz szafkę RTV z komodami, witrynami oraz pozostałymi elementami kolekcji ALVARO, tworząc spójną, elegancką przestrzeń dopasowaną do Twojego stylu życia.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "ALVARO",
+   "code": "AV02",
+   "model": "AV02",
+   "type": "komoda",
+   "kind": "komoda",
+   "layout": "3s1d",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 106.5,
+    "h": 87,
+    "d": 39.6
+   },
+   "netKg": 43.902,
+   "grossKg": 46.6,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - klient",
+   "equipment": "instrukcja montażu, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Alvaro/AV02.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Alvaro/Instrukcja_AV02.pdf",
+   "animation": "https://upload.liveomeble.pl/anim/alvaro/AV02_2160px.mp4",
+   "packages": [
+    {
+     "ean": "5902505076427",
+     "w": 132,
+     "h": 8.5,
+     "d": 44,
+     "kg": 23
+    },
+    {
+     "ean": "5902505076434",
+     "w": 93,
+     "h": 7.5,
+     "d": 39.5,
+     "kg": 12.25
+    },
+    {
+     "ean": "5902505076441",
+     "w": 117,
+     "h": 6,
+     "d": 45,
+     "kg": 11.35
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 5,
+    "shelfQty": 1,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "runners": "kulkowa",
+    "drawerBottom": "hdf 2,5 mm",
+    "drawers": 4,
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "extraFoot": "tak",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "AV02 K810/5981 KPL",
+     "ean": "5902505076748",
+     "label": "Dąb mavelie / kaszmir",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "kaszmir",
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/AV02_led_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV02_led_a_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV02_led_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV02_led_b_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV02_led_c.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV02_c_o.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R01_2160px.jpg"
+     ],
+     "description": "ALVARO AV02 – elegancja, która porządkuje przestrzeń Komoda ALVARO AV02 to harmonijne połączenie nowoczesnego wzornictwa, naturalnej kolorystyki i przemyślanych rozwiązań użytkowych. Subtelna elegancja oraz wyjątkowa dbałość o detale sprawiają, że mebel doskonale uzupełni aranżację współczesnego salonu, jadalni czy pokoju dziennego. Wyjątkowy design inspirowany naturą Ciepły dekor dębu Mavelie w zestawieniu z kaszmirowymi frontami tworzy ponadczasową kompozycję, wprowadzając do wnętrza spokój, harmonię i przytulność. Charakterystycznie profilowane fronty oraz dekoracyjne wstawki w kolorze drewna nadają bryle indywidualnego charakteru. Bezuchwytowa stylistyka podkreśla minimalistyczną formę mebla, jednocześnie zapewniając spójny i elegancki wygląd. Przemyślana przestrzeń do przechowywania Komoda o szerokości 106,5 cm została wyposażona w cztery praktyczne szuflady oraz jednodrzwiową szafkę z półką, dzielącą jej wnętrze na dwie przestronne komory. Szuflady wyposażone w prowadnice kulkowe umożliwiają wygodne przechowywanie dokumentów, tekstyliów oraz drobnych przedmiotów codziennego użytku. Zamykana szafka doskonale sprawdzi się jako miejsce na większe akcesoria, zastawę stołową czy inne elementy wyposażenia domu. Funkcjonalny blat stanowi idealną przestrzeń do wyeksponowania rodzinnych fotografii, dekoracji, roślin lub designerskiego oświetlenia. Oświetlenie LED – subtelny detal, wyjątkowy efekt Opcjonalne oświetlenie LED w technologii COB o ciepłej białej barwie tworzy efektowną, jednolitą linię światła w górnej części mebla. Delikatne podświetlenie podkreśla kaszmirowe fronty oraz naturalny charakter dekoru dębowego, nadając komodzie wizualnej lekkości i tworząc przyjemną atmosferę we wnętrzu. Starannie dobrane materiały Korpus, blat oraz półkę wykonano z laminowanej płyty wiórowej o grubości 16 mm. Fronty z płyty MDF o grubości 16 mm, wykończone folią PVC w kolorze kaszmiru, podkreślają elegancki charakter kolekcji. Prowadnice kulkowe zapewniają płynne wysuwanie szuflad, natomiast regulowane stopki umożliwiają odpowiednie wypoziomowanie mebla. Dodatkowa stopka wspiera jego konstrukcję. Harmonia i funkcjonalność w Twoim domu ALVARO AV02 doskonale komponuje się z wnętrzami urządzonymi w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Stonowana kolorystyka świetnie współgra z naturalnymi materiałami, jasnymi tkaninami i minimalistycznymi dodatkami. Zestaw komodę z szafką RTV, witrynami oraz pozostałymi elementami kolekcji ALVARO, tworząc spójną przestrzeń, w której estetyka spotyka się z funkcjonalnością.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "ALVARO",
+   "code": "AV03",
+   "model": "AV03",
+   "type": "komoda",
+   "kind": "komoda",
+   "layout": "3s3d",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 162.4,
+    "h": 87,
+    "d": 39.6
+   },
+   "netKg": 60.33,
+   "grossKg": 63.65,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - klient",
+   "equipment": "instrukcja montażu, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Alvaro/AV03.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Alvaro/Instrukcja_AV03.pdf",
+   "animation": "https://upload.liveomeble.pl/anim/alvaro/AV03_2160px.mp4",
+   "packages": [
+    {
+     "ean": "5902505076458",
+     "w": 173,
+     "h": 6.5,
+     "d": 43,
+     "kg": 24.75
+    },
+    {
+     "ean": "5902505076465",
+     "w": 93,
+     "h": 10.5,
+     "d": 49,
+     "kg": 21
+    },
+    {
+     "ean": "5902505076472",
+     "w": 169,
+     "h": 4,
+     "d": 17,
+     "kg": 5.3
+    },
+    {
+     "ean": "5902505076489",
+     "w": 72,
+     "h": 6,
+     "d": 55,
+     "kg": 12.6
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 3,
+    "shelfQty": 5,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "runners": "kulkowa",
+    "drawerBottom": "hdf 2,5 mm",
+    "drawers": 3,
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "extraFoot": "tak",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "AV03 K810/5981 KPL",
+     "ean": "5902505076755",
+     "label": "Dąb mavelie / kaszmir",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "kaszmir",
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/AV03_led_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV03_led_a_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV03_led_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV03_led_b_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV03_led_c.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV03_c_o.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R02_2160px.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R04_2160px.jpg"
+     ],
+     "description": "ALVARO AV03 – przestrzeń, elegancja i ponadczasowy design Komoda ALVARO AV03 to wyjątkowe połączenie nowoczesnej estetyki, naturalnej kolorystyki oraz funkcjonalności. Szeroka, harmonijnie zaprojektowana bryła stanowi doskonałe uzupełnienie salonu, jadalni oraz pokoju dziennego, nadając wnętrzu elegancki i przytulny charakter. Wyjątkowy design inspirowany naturą Połączenie ciepłego dekoru dębu Mavelie z subtelnymi, kaszmirowymi frontami tworzy elegancką kompozycję, która zachwyca naturalnością i ponadczasowym wzornictwem. Charakterystycznie profilowane fronty oraz dekoracyjna wstawka w kolorze drewna tworzą efektowną, poziomą linię, podkreślając indywidualny charakter kolekcji. Symetryczny układ frontów oraz bezuchwytowa stylistyka nadają komodzie nowoczesny, minimalistyczny wygląd. Przestronne wnętrze – więcej możliwości Komoda o szerokości 162,4 cm została wyposażona w trzy praktyczne szuflady oraz troje drzwi, za którymi znajduje się przestrzeń do przechowywania podzielona półkami. Trzy szuflady umieszczone w górnej części mebla, wyposażone w prowadnice kulkowe, zapewniają wygodny dostęp do dokumentów, sztućców oraz drobnych przedmiotów codziennego użytku. Pojemne wnętrze za drzwiami doskonale sprawdzi się podczas przechowywania zastawy stołowej, tekstyliów, książek oraz innych elementów wyposażenia domu. Szeroki blat pozwala na swobodne tworzenie dekoracyjnych kompozycji z wykorzystaniem roślin, wazonów, fotografii czy stylowych dodatków. Oświetlenie LED – elegancja podkreślona światłem Opcjonalne oświetlenie LED w technologii COB o ciepłej białej barwie tworzy subtelną, jednolitą linię światła w górnej części komody. Delikatne podświetlenie eksponuje kaszmirowe fronty, podkreśla proporcje mebla oraz naturalne piękno dekoru dębowego. Nadaje bryle wizualnej lekkości, wprowadzając do wnętrza wyjątkowy nastrój, szczególnie podczas wieczornego wypoczynku. Starannie dobrane materiały Korpus, blat oraz półki wykonano z laminowanej płyty wiórowej o grubości 16 mm. Fronty z płyty MDF o grubości 16 mm, wykończone folią PVC w kolorze kaszmiru, podkreślają elegancki charakter mebla. Prowadnice kulkowe zapewniają płynne wysuwanie szuflad, natomiast regulowane stopki umożliwiają odpowiednie wypoziomowanie bryły. Dodatkowa stopka wspiera konstrukcję szerokiej komody. Stwórz przestrzeń pełną harmonii ALVARO AV03 doskonale odnajdzie się we wnętrzach urządzonych w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Naturalna kolorystyka świetnie współgra z jasnymi tkaninami, drewnianymi dodatkami, kamieniem oraz minimalistycznymi dekoracjami. Połącz komodę z szafką RTV, witrynami oraz pozostałymi elementami kolekcji ALVARO, tworząc spójną i elegancką przestrzeń, w której piękno spotyka się z funkcjonalnością.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "ALVARO",
+   "code": "AV04",
+   "model": "AV04",
+   "type": "komoda",
+   "kind": "komoda",
+   "layout": "2s2d",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 85.6,
+    "h": 107.4,
+    "d": 39.6
+   },
+   "netKg": 37.79,
+   "grossKg": 39.65,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - klient",
+   "equipment": "instrukcja montażu, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Alvaro/AV04.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Alvaro/Instrukcja_AV04.pdf",
+   "animation": "https://upload.liveomeble.pl/anim/alvaro/AV04_2160px.mp4",
+   "packages": [
+    {
+     "ean": "5902505076496",
+     "w": 122,
+     "h": 11.5,
+     "d": 43.5,
+     "kg": 28.45
+    },
+    {
+     "ean": "5902505076502",
+     "w": 96.5,
+     "h": 6.5,
+     "d": 44,
+     "kg": 11.2
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 1,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "runners": "kulkowa",
+    "drawerBottom": "hdf 2,5 mm",
+    "drawers": 2,
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "AV04 K810/5981 KPL",
+     "ean": "5902505076762",
+     "label": "Dąb mavelie / kaszmir",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "kaszmir",
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/AV04_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV04_a_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV04_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV04_b_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV04_c.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV04_c_o.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R05_2160px.jpg"
+     ],
+     "description": "ALVARO AV04 – kompaktowa forma, wyjątkowa funkcjonalność Komoda ALVARO AV04 to harmonijne połączenie nowoczesnego wzornictwa, subtelnej elegancji i praktycznych rozwiązań użytkowych. Smukła, proporcjonalna bryła doskonale sprawdzi się zarówno w przestronnych, jak i mniejszych wnętrzach, pozwalając efektywnie wykorzystać dostępną przestrzeń. Wyjątkowy design inspirowany naturą Ciepły dekor dębu Mavelie w połączeniu z eleganckimi, kaszmirowymi frontami tworzy ponadczasową kompozycję, wprowadzając do wnętrza harmonię, spokój i przytulność. Charakterystycznie profilowane fronty oraz dekoracyjne wstawki w kolorze drewna podkreślają indywidualny charakter kolekcji. Bezuchwytowa stylistyka nadaje komodzie minimalistyczny i nowoczesny wygląd, zachowując jednocześnie jej wyjątkową funkcjonalność. Praktyczne rozwiązania na co dzień Komoda o szerokości 85,6 cm i wysokości 107,4 cm została wyposażona w dwie pojemne szuflady oraz dwudrzwiową szafkę z półką, dzielącą jej wnętrze na dwie przestronne komory. Szuflady umieszczone w górnej części mebla, wyposażone w prowadnice kulkowe, zapewniają wygodny dostęp do dokumentów, drobnych akcesoriów oraz przedmiotów codziennego użytku. Przestronne wnętrze za drzwiami doskonale sprawdzi się jako miejsce do przechowywania zastawy stołowej, tekstyliów, książek oraz innych elementów wyposażenia domu. Półka o dopuszczalnym obciążeniu do 10 kg zwiększa możliwości praktycznego wykorzystania mebla. Oświetlenie LED – subtelna elegancja Opcjonalne oświetlenie LED w technologii COB o ciepłej białej barwie tworzy delikatną, jednolitą linię światła w górnej części komody. Podświetlenie podkreśla nowoczesną stylistykę frontów, eksponuje naturalną kolorystykę mebla oraz wprowadza do wnętrza wyjątkowy, przytulny nastrój. Starannie dobrane materiały Korpus, blat oraz półkę wykonano z laminowanej płyty wiórowej o grubości 16 mm. Fronty z płyty MDF o grubości 16 mm, wykończone folią PVC w kolorze kaszmiru, podkreślają elegancki charakter kolekcji. Prowadnice kulkowe zapewniają płynne wysuwanie szuflad, natomiast regulowane stopki umożliwiają odpowiednie wypoziomowanie mebla. Elegancja dopasowana do Twojej przestrzeni ALVARO AV04 doskonale odnajdzie się we wnętrzach urządzonych w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Dzięki kompaktowej szerokości i przemyślanej organizacji wnętrza stanowi idealne rozwiązanie do salonu, jadalni oraz pokoju dziennego. Połącz komodę z szafką RTV, witrynami oraz pozostałymi elementami kolekcji ALVARO, tworząc spójną, elegancką przestrzeń, w której estetyka spotyka się z funkcjonalnością.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "ALVARO",
+   "code": "AV05",
+   "model": "AV05",
+   "type": "witryna",
+   "kind": "witryna niska",
+   "layout": "4d",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 85.6,
+    "h": 127.4,
+    "d": 39.6
+   },
+   "netKg": 43.235,
+   "grossKg": 45.4,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - klient",
+   "equipment": "instrukcja montażu, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Alvaro/AV05.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Alvaro/Instrukcja_AV05.pdf",
+   "animation": "https://upload.liveomeble.pl/anim/alvaro/AV05_2160px.mp4",
+   "packages": [
+    {
+     "ean": "5902505076519",
+     "w": 97,
+     "h": 6,
+     "d": 46,
+     "kg": 14.9
+    },
+    {
+     "ean": "5902505076526",
+     "w": 96,
+     "h": 5.5,
+     "d": 44.5,
+     "kg": 20.3
+    },
+    {
+     "ean": "5902505076533",
+     "w": 96,
+     "h": 6,
+     "d": 44.5,
+     "kg": 10.2
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 2,
+    "glassShelf": "bezbarwny",
+    "glassShelfMm": "6mm",
+    "glassShelfLoad": 2.5,
+    "glassShelfQty": 1,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "glassFront": "Hartowane Antisol grafit",
+    "glassFrontMm": "4 mm",
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "AV05 K810/5981 KPL",
+     "ean": "5902505076779",
+     "label": "Dąb mavelie / kaszmir",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "kaszmir",
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/AV05_led_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV05_led_a_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV05_led_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV05_led_b_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV05_led_c.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV05_c_o.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R04_2160px.jpg"
+     ],
+     "description": "ALVARO AV05 – elegancja, która eksponuje piękno Witryna niska ALVARO AV05 to harmonijne połączenie nowoczesnego wzornictwa, subtelnej elegancji i funkcjonalności. Efektowne przeszklenia, naturalna kolorystyka oraz starannie dopracowane detale sprawiają, że mebel stanowi wyjątkowy element wyposażenia salonu, jadalni oraz pokoju dziennego. Wyjątkowy design inspirowany naturą Ciepły dekor dębu Mavelie w zestawieniu z eleganckimi, kaszmirowymi frontami tworzy ponadczasową kompozycję, wprowadzając do wnętrza harmonię, spokój i przytulność. Charakterystycznie profilowane fronty, dekoracyjna wstawka w kolorze drewna oraz bezuchwytowa stylistyka podkreślają indywidualny charakter kolekcji. Przeszklenia wykonane z hartowanego szkła Antisol w kolorze grafitowym nadają bryle wizualnej lekkości i wyrafinowanej elegancji. Efektowna ekspozycja i funkcjonalne przechowywanie Witryna o szerokości 85,6 cm i wysokości 127,4 cm została wyposażona w czworo drzwi – dwoje przeszklonych w górnej części oraz dwoje pełnych w części dolnej. Przeszklona przestrzeń ze szklaną półką stanowi idealne miejsce do wyeksponowania eleganckiej porcelany, kieliszków, dekoracji oraz rodzinnych pamiątek. Grafitowe przeszklenia subtelnie podkreślają charakter prezentowanych przedmiotów, nadając całej kompozycji wyjątkowej głębi. Dolna, zamknięta część witryny zapewnia praktyczną przestrzeń do przechowywania zastawy stołowej, tekstyliów oraz innych elementów wyposażenia domu, pomagając utrzymać porządek we wnętrzu. Oświetlenie LED – piękno wydobyte światłem Opcjonalne oświetlenie LED w technologii COB o ciepłej białej barwie efektownie podświetla przeszkloną część witryny, eksponując dekor dębowy oraz umieszczone wewnątrz przedmioty. Subtelna linia światła w połączeniu z grafitowym szkłem tworzy wyjątkowy efekt dekoracyjny, nadając wnętrzu elegancki i przytulny charakter. To doskonały sposób na podkreślenie aranżacji salonu oraz stworzenie nastrojowej atmosfery podczas wieczornego wypoczynku. Starannie dobrane materiały Korpus, blat oraz pełne półki wykonano z laminowanej płyty wiórowej o grubości 16 mm. Fronty z płyty MDF o grubości 16 mm, wykończone folią PVC w kolorze kaszmiru, podkreślają elegancki charakter kolekcji. Przeszklenia wykonano z hartowanego szkła Antisol w kolorze grafitowym o grubości 4 mm, natomiast transparentna półka szklana o grubości 6 mm stanowi estetyczne uzupełnienie przestrzeni ekspozycyjnej. Regulowane stopki umożliwiają odpowiednie wypoziomowanie mebla. Stwórz wnętrze o wyjątkowym charakterze ALVARO AV05 doskonale odnajdzie się we wnętrzach urządzonych w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Połączenie naturalnego dekoru drewna, kaszmirowych frontów, grafitowego szkła i subtelnego oświetlenia pozwala stworzyć elegancką przestrzeń o niepowtarzalnym charakterze. Zestaw witrynę z komodami, szafką RTV oraz pozostałymi elementami kolekcji ALVARO, tworząc spójną aranżację, w której estetyka spotyka się z funkcjonalnością.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "ALVARO",
+   "code": "AV06",
+   "model": "AV06",
+   "type": "witryna",
+   "kind": "witryna lewa",
+   "layout": "2d",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 54,
+    "h": 193.6,
+    "d": 39.6
+   },
+   "netKg": 41.179,
+   "grossKg": 44.15,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - klient",
+   "equipment": "instrukcja montażu, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Alvaro/AV06.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Alvaro/Instrukcja_AV06_AV07.pdf",
+   "animation": "https://upload.liveomeble.pl/anim/alvaro/AV06_2160px.mp4",
+   "packages": [
+    {
+     "ean": "5902505076540",
+     "w": 75,
+     "h": 8.5,
+     "d": 41.5,
+     "kg": 13.8
+    },
+    {
+     "ean": "5902505076557",
+     "w": 200.5,
+     "h": 5.5,
+     "d": 54,
+     "kg": 23.75
+    },
+    {
+     "ean": "5902505076564",
+     "w": 69,
+     "h": 4.5,
+     "d": 55,
+     "kg": 6.6
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 3,
+    "glassShelf": "bezbarwny",
+    "glassShelfMm": "5mm",
+    "glassShelfLoad": 2.5,
+    "glassShelfQty": 2,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "glassFront": "Hartowane Antisol grafit",
+    "glassFrontMm": "5 mm",
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "AV06 K810/5981 KPL",
+     "ean": "5902505076786",
+     "label": "Dąb mavelie / kaszmir",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "kaszmir",
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/AV06_led_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV06_led_a_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV06_led_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV06_led_b_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV06_led_c.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV06_c_o.jpg"
+     ],
+     "arrangements": [],
+     "description": "ALVARO AV06 – smukła elegancja w wyjątkowym świetle Witryna wysoka ALVARO AV06 to harmonijne połączenie nowoczesnego wzornictwa, naturalnej kolorystyki oraz wyjątkowej funkcjonalności. Smukła, elegancka bryła pozwala efektownie zagospodarować przestrzeń, nadając wnętrzu lekkości, przytulności i ponadczasowego charakteru. Wyjątkowy design inspirowany naturą Ciepły dekor dębu Mavelie w zestawieniu z eleganckimi, kaszmirowymi frontami tworzy harmonijną kompozycję, która doskonale wpisuje się w nowoczesne trendy aranżacyjne. Charakterystycznie profilowany front, dekoracyjna wstawka w kolorze drewna oraz bezuchwytowa stylistyka podkreślają indywidualny charakter kolekcji. Duże przeszklenie wykonane z hartowanego szkła Antisol w kolorze grafitowym nadaje bryle wizualnej lekkości i wyrafinowanej elegancji. Efektowna ekspozycja i praktyczne przechowywanie Witryna o szerokości 54 cm i wysokości 193,6 cm została wyposażona w dwoje drzwi otwieranych na lewą stronę – przeszklone w górnej części oraz pełne w części dolnej. Dwie transparentne półki szklane tworzą trzy poziomy ekspozycyjne, pozwalając efektownie zaprezentować elegancką porcelanę, kieliszki, dekoracje oraz rodzinne pamiątki. Dolna, zamknięta część witryny wyposażona w półkę zapewnia dodatkową przestrzeń do przechowywania przedmiotów codziennego użytku, pomagając zachować porządek i estetykę wnętrza. Oświetlenie LED – wyjątkowa gra światła Opcjonalne oświetlenie LED w technologii COB o ciepłej białej barwie efektownie podświetla dwie szklane półki, eksponując naturalne usłojenie dekoru dębowego oraz prezentowane wewnątrz przedmioty. Połączenie grafitowego szkła i subtelnego światła tworzy wyjątkowy efekt dekoracyjny, nadając wnętrzu przytulności oraz eleganckiego charakteru. Witryna staje się nie tylko funkcjonalnym meblem, ale również efektownym elementem dekoracyjnym. Starannie dobrane materiały Korpus, blat oraz pełne półki wykonano z laminowanej płyty wiórowej o grubości 16 mm. Fronty z płyty MDF o grubości 16 mm, wykończone folią PVC w kolorze kaszmiru, podkreślają elegancki charakter kolekcji. Hartowane szkło Antisol w kolorze grafitowym oraz bezbarwne półki szklane o grubości 5 mm stanowią estetyczne uzupełnienie przestrzeni ekspozycyjnej. Regulowane stopki umożliwiają odpowiednie wypoziomowanie mebla. Harmonia dopasowana do Twojego wnętrza ALVARO AV06 doskonale odnajdzie się we wnętrzach urządzonych w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Dzięki smukłej konstrukcji świetnie sprawdzi się również w pomieszczeniach o ograniczonej przestrzeni. Zestaw witrynę lewą AV06 z witryną prawą AV07, szafką RTV lub komodami z kolekcji ALVARO, tworząc harmonijną i efektowną aranżację salonu.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "ALVARO",
+   "code": "AV07",
+   "model": "AV07",
+   "type": "witryna",
+   "kind": "witryna prawa",
+   "layout": "2d",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 54,
+    "h": 193.6,
+    "d": 39.6
+   },
+   "netKg": 41.178,
+   "grossKg": 44.15,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - klient",
+   "equipment": "instrukcja montażu, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Alvaro/AV07.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Alvaro/Instrukcja_AV06_AV07.pdf",
+   "animation": "https://upload.liveomeble.pl/anim/alvaro/AV07_2160px.mp4",
+   "packages": [
+    {
+     "ean": "5902505076571",
+     "w": 75,
+     "h": 8.5,
+     "d": 41.5,
+     "kg": 13.8
+    },
+    {
+     "ean": "5902505076588",
+     "w": 200.5,
+     "h": 5.5,
+     "d": 54,
+     "kg": 23.75
+    },
+    {
+     "ean": "5902505076595",
+     "w": 69,
+     "h": 4.5,
+     "d": 55,
+     "kg": 6.6
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 3,
+    "glassShelf": "bezbarwny",
+    "glassShelfMm": "5mm",
+    "glassShelfLoad": 2.5,
+    "glassShelfQty": 2,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "glassFront": "Hartowane Antisol grafit",
+    "glassFrontMm": "6 mm",
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "AV07 K810/5981 KPL",
+     "ean": "5902505076793",
+     "label": "Dąb mavelie / kaszmir",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "kaszmir",
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/AV07_led_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV07_led_a_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV07_led_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV07_led_b_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV07_led_c.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV07_c_o.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R02_2160px.jpg"
+     ],
+     "description": "ALVARO AV07 – ponadczasowa elegancja i piękno detali Witryna wysoka ALVARO AV07 to wyjątkowe połączenie naturalnej kolorystyki, nowoczesnego designu oraz przemyślanych rozwiązań użytkowych. Smukła forma, efektowne przeszklenie i subtelne detale sprawiają, że mebel stanowi eleganckie uzupełnienie salonu, jadalni oraz pokoju dziennego. Wyjątkowy design inspirowany naturą Połączenie ciepłego dekoru dębu Mavelie z subtelnymi, kaszmirowymi frontami tworzy ponadczasową kompozycję, wprowadzając do wnętrza harmonię, spokój i przytulność. Charakterystycznie profilowany front oraz dekoracyjna wstawka w kolorze drewna podkreślają indywidualny charakter kolekcji. Bezuchwytowa stylistyka w połączeniu z dużym przeszkleniem z hartowanego szkła Antisol w kolorze grafitowym nadaje witrynie nowoczesnego i eleganckiego wyglądu. Przestrzeń, która eksponuje to, co wyjątkowe Witryna o szerokości 54 cm i wysokości 193,6 cm została wyposażona w dwoje drzwi otwieranych na prawą stronę – przeszklone w górnej części oraz pełne w części dolnej. Dwie bezbarwne półki szklane dzielą przestrzeń ekspozycyjną na trzy poziomy, zapewniając idealne miejsce do prezentacji dekoracji, porcelany, szkła użytkowego oraz wyjątkowych przedmiotów o wartości sentymentalnej. Zamykana dolna część witryny z praktyczną półką pozwala wygodnie przechowywać przedmioty, które nie muszą pozostawać na widoku, łącząc walory dekoracyjne z codzienną funkcjonalnością. Oświetlenie LED – elegancja podkreślona światłem Opcjonalne oświetlenie LED w technologii COB o ciepłej białej barwie tworzy efektowne linie światła w przestrzeni ekspozycyjnej. Podświetlenie dwóch szklanych półek wydobywa naturalne piękno dekoru dębowego, podkreśla charakter prezentowanych dekoracji oraz tworzy wyjątkową atmosferę podczas wieczornego wypoczynku. Subtelna gra światła i grafitowego szkła nadaje bryle głębi oraz wyrafinowanego charakteru. Starannie dobrane materiały Korpus, blat oraz pełne półki wykonano z laminowanej płyty wiórowej o grubości 16 mm. Fronty z płyty MDF o grubości 16 mm, wykończone folią PVC w kolorze kaszmiru, podkreślają estetykę i nowoczesny charakter mebla. Hartowane szkło Antisol w kolorze grafitowym oraz transparentne półki szklane o grubości 5 mm doskonale uzupełniają elegancką stylistykę witryny. Regulowane stopki umożliwiają odpowiednie wypoziomowanie bryły. Stwórz przestrzeń pełną harmonii ALVARO AV07 doskonale komponuje się z wnętrzami urządzonymi w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Smukła forma pozwala efektywnie wykorzystać przestrzeń, nie przytłaczając aranżacji. Połącz witrynę prawą AV07 z witryną lewą AV06, tworząc symetryczną kompozycję wokół szafki RTV lub komody z kolekcji ALVARO.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "ALVARO",
+   "code": "AV08",
+   "model": "AV08",
+   "type": "witryna",
+   "kind": "witryna",
+   "layout": "4d",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 85.6,
+    "h": 193.6,
+    "d": 39.6
+   },
+   "netKg": 62.641,
+   "grossKg": 66.35,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - klient",
+   "equipment": "instrukcja montażu, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Alvaro/AV08.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Alvaro/Instrukcja_AV08.pdf",
+   "animation": "https://upload.liveomeble.pl/anim/alvaro/AV08_2160px.mp4",
+   "packages": [
+    {
+     "ean": "5902505076601",
+     "w": 97,
+     "h": 8.5,
+     "d": 52,
+     "kg": 19.6
+    },
+    {
+     "ean": "5902505076618",
+     "w": 201,
+     "h": 7,
+     "d": 55,
+     "kg": 32.15
+    },
+    {
+     "ean": "5902505076625",
+     "w": 132,
+     "h": 4.5,
+     "d": 55,
+     "kg": 14.6
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 4,
+    "glassShelf": "bezbarwny",
+    "glassShelfMm": "5mm",
+    "glassShelfLoad": 2.5,
+    "glassShelfQty": 2,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "glassFront": "Hartowane Antisol grafit",
+    "glassFrontMm": "7 mm",
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "AV08 K810/5981 KPL",
+     "ean": "5902505076809",
+     "label": "Dąb mavelie / kaszmir",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "kaszmir",
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/AV08_led_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV08_led_a_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV08_led_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV08_led_b_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV08_led_c.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV08_c_o.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R01_2160px.jpg"
+     ],
+     "description": "ALVARO AV08 – wyjątkowa elegancja i przestrzeń pełna możliwości Witryna wysoka ALVARO AV08 to harmonijne połączenie nowoczesnego wzornictwa, naturalnej kolorystyki oraz przemyślanych rozwiązań użytkowych. Efektowne przeszklenie, eleganckie proporcje i przestronne wnętrze sprawiają, że mebel stanowi wyjątkowy element wyposażenia salonu, jadalni oraz pokoju dziennego. Wyjątkowy design inspirowany naturą Ciepły dekor dębu Mavelie w zestawieniu z subtelnymi, kaszmirowymi frontami tworzy ponadczasową kompozycję, wprowadzając do wnętrza harmonię, spokój i przytulność. Charakterystycznie profilowane fronty oraz dekoracyjna wstawka w kolorze drewna podkreślają indywidualny charakter kolekcji. Asymetryczne połączenie pełnych frontów z dużym przeszkleniem wykonanym z hartowanego szkła Antisol w kolorze grafitowym nadaje witrynie wizualnej lekkości i wyrafinowanej elegancji. Efektowna ekspozycja i przestronne wnętrze Witryna o szerokości 85,6 cm i wysokości 193,6 cm została wyposażona w czworo drzwi – jedne przeszklone oraz troje pełnych. Przeszklona część witryny z dwiema transparentnymi półkami szklanymi tworzy trzy poziomy ekspozycyjne, pozwalając efektownie zaprezentować elegancką porcelanę, szkło użytkowe, ulubione dekoracje oraz rodzinne pamiątki. Zamknięta przestrzeń w górnej prawej części mebla, wyposażona w praktyczne półki, doskonale sprawdzi się podczas przechowywania książek, dokumentów oraz przedmiotów codziennego użytku. Dolna, dwudrzwiowa szafka zapewnia dodatkową przestrzeń do przechowywania zastawy stołowej, tekstyliów i większych akcesoriów, pomagając zachować porządek oraz estetykę wnętrza. Oświetlenie LED – wyjątkowa gra światła Opcjonalne oświetlenie LED w technologii COB o ciepłej białej barwie efektownie podświetla dwie szklane półki, eksponując naturalne usłojenie dekoru dębowego oraz prezentowane wewnątrz przedmioty. Połączenie grafitowego szkła, ciepłego dekoru drewna i subtelnych linii światła nadaje witrynie wyjątkowej głębi. Delikatne podświetlenie tworzy przyjemną atmosferę podczas wieczornego wypoczynku, czyniąc mebel efektownym elementem dekoracyjnym wnętrza. Starannie dobrane materiały Korpus, blat oraz pełne półki wykonano z laminowanej płyty wiórowej o grubości 16 mm. Fronty z płyty MDF o grubości 16 mm, wykończone folią PVC w kolorze kaszmiru, podkreślają elegancki charakter kolekcji. Hartowane szkło Antisol w kolorze grafitowym oraz dwie bezbarwne półki szklane o grubości 5 mm doskonale uzupełniają przestrzeń ekspozycyjną. Lakierowana ściana tylna w kolorze dębu stanowi estetyczne tło dla prezentowanych dekoracji. Regulowane stopki umożliwiają odpowiednie wypoziomowanie mebla. Stwórz wnętrze pełne harmonii ALVARO AV08 doskonale odnajdzie się we wnętrzach urządzonych w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Harmonijna kolorystyka, efektowne przeszklenie i przemyślana organizacja wnętrza pozwalają połączyć walory dekoracyjne z codzienną funkcjonalnością. Zestaw witrynę z komodami, szafką RTV oraz pozostałymi elementami kolekcji ALVARO, tworząc spójną, elegancką przestrzeń dopasowaną do Twojego stylu życia.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "ALVARO",
+   "code": "AV09",
+   "model": "AV09",
+   "type": "szafa",
+   "kind": "szafa lewa",
+   "layout": "2d",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 54,
+    "h": 193.6,
+    "d": 39.6
+   },
+   "netKg": 42.626,
+   "grossKg": 45.6,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - klient",
+   "equipment": "instrukcja montażu, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Alvaro/AV09.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Alvaro/Instrukcja_AV09_AV10.pdf",
+   "animation": "https://upload.liveomeble.pl/anim/alvaro/AV09_2160px.mp4",
+   "packages": [
+    {
+     "ean": "5902505076632",
+     "w": 75,
+     "h": 10.5,
+     "d": 40,
+     "kg": 13.4
+    },
+    {
+     "ean": "5902505076649",
+     "w": 201,
+     "h": 5.5,
+     "d": 40,
+     "kg": 18.25
+    },
+    {
+     "ean": "5902505076656",
+     "w": 131,
+     "h": 4.5,
+     "d": 55,
+     "kg": 13.95
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 5,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5"
+   },
+   "variants": [
+    {
+     "symbol": "AV09 K810/5981 KPL",
+     "ean": "5902505076816",
+     "label": "Dąb mavelie / kaszmir",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "kaszmir",
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/AV09_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV09_a_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV09_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV09_b_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV09_c.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV09_c_o.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R04_2160px.jpg"
+     ],
+     "description": "ALVARO AV09 – minimalistyczna elegancja i doskonała organizacja przestrzeni Szafa lewa ALVARO AV09 to harmonijne połączenie nowoczesnego wzornictwa, naturalnej kolorystyki oraz przemyślanych rozwiązań użytkowych. Smukła, elegancka bryła pozwala efektywnie wykorzystać przestrzeń, zapewniając dużą pojemność przy zachowaniu kompaktowych wymiarów. Wyjątkowy design inspirowany naturą Ciepły dekor dębu Mavelie w zestawieniu z subtelnymi, kaszmirowymi frontami tworzy ponadczasową kompozycję, wprowadzając do wnętrza harmonię, spokój i przytulność. Charakterystycznie profilowany dolny front oraz dekoracyjna wstawka w kolorze drewna podkreślają indywidualny charakter kolekcji. Gładkie powierzchnie frontów i bezuchwytowa stylistyka nadają szafie minimalistyczny, elegancki wygląd, doskonale wpisujący się w nowoczesne aranżacje wnętrz. Przemyślana przestrzeń do przechowywania Szafa o szerokości 54 cm i wysokości 193,6 cm została wyposażona w dwoje pełnych drzwi otwieranych na lewą stronę. Wnętrze mebla podzielono na dwie niezależnie zamykane strefy. Górna część zapewnia trzy przestronne poziomy przechowywania, natomiast dolna szafka oferuje dwie dodatkowe komory. Funkcjonalny układ półek pozwala wygodnie przechowywać odzież, tekstylia, książki, dokumenty oraz inne przedmioty codziennego użytku. Dopuszczalne obciążenie półki wynoszące 10 kg zwiększa możliwości praktycznego wykorzystania mebla. Pełne fronty umożliwiają ukrycie przechowywanych przedmiotów, pomagając zachować porządek i estetykę wnętrza. Smukła forma – maksymalne wykorzystanie przestrzeni Dzięki niewielkiej szerokości oraz wysokiej konstrukcji szafa ALVARO AV09 doskonale sprawdzi się również w pomieszczeniach o ograniczonej przestrzeni. Jej proporcje pozwalają wykorzystać przestrzeń w pionie, bez nadmiernego zajmowania powierzchni użytkowej pomieszczenia. Uniwersalna stylistyka sprawia, że mebel stanowi praktyczne uzupełnienie salonu, jadalni, pokoju dziennego, a także sypialni. Starannie dobrane materiały Korpus, blat oraz półki wykonano z laminowanej płyty wiórowej o grubości 16 mm. Fronty z płyty MDF o grubości 16 mm, wykończone folią PVC w kolorze kaszmiru, podkreślają elegancki charakter kolekcji. Wnętrze w dekorze dębu Mavelie zapewnia spójność kolorystyczną mebla, natomiast regulowane stopki umożliwiają jego odpowiednie wypoziomowanie. Stwórz wnętrze pełne harmonii ALVARO AV09 doskonale odnajdzie się we wnętrzach urządzonych w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Naturalna kolorystyka świetnie współgra z jasnymi tkaninami, drewnianymi dodatkami, kamieniem i minimalistycznymi dekoracjami. Zestaw szafę lewą AV09 z szafą prawą AV10, witrynami, komodami lub szafką RTV z kolekcji ALVARO, tworząc spójną i elegancką aranżację, w której estetyka spotyka się z funkcjonalnością.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "ALVARO",
+   "code": "AV10",
+   "model": "AV10",
+   "type": "szafa",
+   "kind": "szafa prawa",
+   "layout": "2d",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 54,
+    "h": 193.6,
+    "d": 39.6
+   },
+   "netKg": 42.626,
+   "grossKg": 45.6,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - klient",
+   "equipment": "instrukcja montażu, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Alvaro/AV09.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Alvaro/Instrukcja_AV09_AV10.pdf",
+   "animation": "https://upload.liveomeble.pl/anim/alvaro/AV10_2160px.mp4",
+   "packages": [
+    {
+     "ean": "5902505076663",
+     "w": 75,
+     "h": 10.5,
+     "d": 40,
+     "kg": 13.4
+    },
+    {
+     "ean": "5902505076670",
+     "w": 201,
+     "h": 5.5,
+     "d": 40,
+     "kg": 18.25
+    },
+    {
+     "ean": "5902505076687",
+     "w": 131,
+     "h": 4.5,
+     "d": 55,
+     "kg": 13.95
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 5,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5"
+   },
+   "variants": [
+    {
+     "symbol": "AV10 K810/5981 KPL",
+     "ean": "5902505076823",
+     "label": "Dąb mavelie / kaszmir",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "kaszmir",
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/AV10_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV10_a_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV10_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV10_b_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV10_c.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV10_c_o.jpg"
+     ],
+     "arrangements": [],
+     "description": "ALVARO AV10 – ponadczasowa elegancja i funkcjonalność w smukłej formie Szafa prawa ALVARO AV10 to harmonijne połączenie nowoczesnego wzornictwa, naturalnej kolorystyki oraz praktycznych rozwiązań użytkowych. Smukła, elegancka bryła zapewnia przestronne wnętrze do przechowywania, pozwalając efektywnie zagospodarować przestrzeń nawet w mniejszych pomieszczeniach. Wyjątkowy design inspirowany naturą Ciepły dekor dębu Mavelie w zestawieniu z subtelnymi, kaszmirowymi frontami tworzy ponadczasową kompozycję, wprowadzając do wnętrza harmonię, spokój i przytulność. Charakterystycznie profilowany dolny front oraz dekoracyjna wstawka w kolorze drewna podkreślają indywidualny charakter kolekcji. Gładkie powierzchnie frontów i bezuchwytowa stylistyka nadają szafie minimalistyczny i elegancki wygląd, doskonale wpisujący się w nowoczesne trendy aranżacyjne. Przemyślana przestrzeń do przechowywania Szafa o szerokości 54 cm i wysokości 193,6 cm została wyposażona w dwoje pełnych drzwi otwieranych na prawą stronę. Wnętrze mebla podzielono na dwie niezależnie zamykane strefy. Górna część oferuje trzy przestronne poziomy przechowywania, natomiast dolna szafka zapewnia dwie dodatkowe komory. Funkcjonalny układ półek pozwala wygodnie przechowywać odzież, tekstylia, książki, dokumenty oraz inne przedmioty codziennego użytku. Dopuszczalne obciążenie półki wynoszące 10 kg zwiększa możliwości praktycznego wykorzystania mebla. Pełne fronty pozwalają ukryć przechowywane przedmioty, pomagając zachować porządek i estetykę wnętrza. Smukła konstrukcja – więcej możliwości aranżacyjnych Dzięki kompaktowej szerokości oraz wysokiej konstrukcji szafa ALVARO AV10 pozwala maksymalnie wykorzystać przestrzeń w pionie, nie zajmując nadmiernie powierzchni użytkowej pomieszczenia. Uniwersalna stylistyka sprawia, że mebel doskonale sprawdzi się w salonie, jadalni, pokoju dziennym, a także sypialni, stanowiąc praktyczne i eleganckie uzupełnienie wyposażenia. Starannie dobrane materiały Korpus, blat oraz półki wykonano z laminowanej płyty wiórowej o grubości 16 mm. Fronty z płyty MDF o grubości 16 mm, wykończone folią PVC w kolorze kaszmiru, podkreślają elegancki charakter kolekcji. Wnętrze w dekorze dębu Mavelie zapewnia spójność kolorystyczną mebla, natomiast regulowane stopki umożliwiają jego odpowiednie wypoziomowanie. Stwórz wnętrze pełne harmonii ALVARO AV10 doskonale odnajdzie się we wnętrzach urządzonych w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Naturalna kolorystyka świetnie współgra z jasnymi tkaninami, drewnianymi dodatkami, kamieniem oraz minimalistycznymi dekoracjami. Połącz szafę prawą AV10 z szafą lewą AV09, tworząc symetryczną kompozycję. Zestaw ją z witrynami, komodami lub szafką RTV z kolekcji ALVARO, aby uzyskać spójną, elegancką i funkcjonalną aranżację wnętrza. ALVARO – naturalne piękno, subtelna elegancja i funkcjonalność każdego dnia.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "ALVARO",
+   "code": "AV11",
+   "model": "AV11",
+   "type": "szafa",
+   "kind": "szafa",
+   "layout": "4d",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 85.6,
+    "h": 193.6,
+    "d": 55.6
+   },
+   "netKg": 66.53,
+   "grossKg": 70.2,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - klient",
+   "equipment": "instrukcja montażu, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Alvaro/AV11.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Alvaro/Instrukcja_AV11.pdf",
+   "animation": "https://upload.liveomeble.pl/anim/alvaro/AV11_2160px.mp4",
+   "packages": [
+    {
+     "ean": "5902505076694",
+     "w": 108.5,
+     "h": 6,
+     "d": 55.5,
+     "kg": 13.85
+    },
+    {
+     "ean": "5902505076700",
+     "w": 201,
+     "h": 6.5,
+     "d": 55.5,
+     "kg": 35
+    },
+    {
+     "ean": "5902505076717",
+     "w": 133,
+     "h": 5.5,
+     "d": 51.5,
+     "kg": 21.35
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 2,
+    "wardrobe": "1 x drążek",
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5"
+   },
+   "variants": [
+    {
+     "symbol": "AV11 K810/5981 KPL",
+     "ean": "5902505076830",
+     "label": "Dąb mavelie / kaszmir",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "kaszmir",
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/AV11_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV11_a_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV11_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV11_b_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV11_c.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV11_c_o.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R05_2160px.jpg"
+     ],
+     "description": "ALVARO AV11 – elegancja i przestrzeń doskonale zorganizowana Szafa ALVARO AV11 to harmonijne połączenie nowoczesnego wzornictwa, naturalnej kolorystyki oraz przemyślanych rozwiązań użytkowych. Elegancka, proporcjonalna bryła kryje przestronne wnętrze, które zapewnia komfort przechowywania i pomaga zachować porządek w domowej przestrzeni. Wyjątkowy design inspirowany naturą Ciepły dekor dębu Mavelie w zestawieniu z subtelnymi, kaszmirowymi frontami tworzy ponadczasową kompozycję, wprowadzając do wnętrza harmonię, spokój i przytulność. Charakterystycznie profilowane dolne fronty oraz dekoracyjna wstawka w kolorze drewna tworzą efektowną, poziomą linię, podkreślając indywidualny charakter kolekcji. Gładkie powierzchnie frontów i bezuchwytowa stylistyka nadają szafie minimalistyczny i elegancki wygląd. Przestronne wnętrze – komfort przechowywania Szafa o szerokości 85,6 cm, wysokości 193,6 cm i głębokości 55,6 cm została wyposażona w czworo pełnych drzwi, które skrywają dwie niezależnie zamykane strefy przechowywania. Górna, przestronna część szafy wyposażona została w drążek na ubrania, umożliwiający wygodne przechowywanie koszul, marynarek, sukienek oraz odzieży wierzchniej. Dolna, dwudrzwiowa szafka z praktyczną półką stanowi idealne miejsce do przechowywania złożonej odzieży, obuwia, tekstyliów oraz innych przedmiotów codziennego użytku. Przemyślany podział wnętrza pozwala efektywnie organizować przechowywane rzeczy, natomiast pełne fronty pomagają zachować estetyczny i uporządkowany wygląd pomieszczenia. Funkcjonalność dopasowana do Twoich potrzeb Głębokość wynosząca 55,6 cm umożliwia komfortowe przechowywanie odzieży na wieszakach. Dzięki kompaktowej szerokości oraz wysokiej konstrukcji szafa pozwala optymalnie wykorzystać dostępną przestrzeń. Uniwersalna stylistyka sprawia, że ALVARO AV11 doskonale sprawdzi się zarówno w salonie i pokoju dziennym, jak również w sypialni, garderobie czy przedpokoju. Starannie dobrane materiały Korpus, blat oraz półki wykonano z laminowanej płyty wiórowej o grubości 16 mm. Fronty z płyty MDF o grubości 16 mm, wykończone folią PVC w kolorze kaszmiru, podkreślają elegancki i nowoczesny charakter kolekcji. Wnętrze w dekorze dębu Mavelie zapewnia spójność kolorystyczną mebla. Regulowane stopki umożliwiają odpowiednie wypoziomowanie bryły, natomiast dopuszczalne obciążenie półki wynoszące 10 kg zwiększa możliwości praktycznego wykorzystania szafy. Stwórz wnętrze pełne harmonii ALVARO AV11 doskonale odnajdzie się we wnętrzach urządzonych w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Naturalna kolorystyka świetnie współgra z jasnymi tkaninami, drewnianymi dodatkami, kamieniem oraz minimalistycznymi dekoracjami. Połącz szafę z komodami, witrynami oraz pozostałymi elementami kolekcji ALVARO, tworząc spójną, elegancką przestrzeń, w której estetyka spotyka się z funkcjonalnością.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "ALVARO",
+   "code": "AV14",
+   "model": "AV14",
+   "type": "polka",
+   "kind": "półka",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 152,
+    "h": 21.8,
+    "d": 23.4
+   },
+   "netKg": 7.888,
+   "grossKg": 8.5,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - klient",
+   "equipment": "instrukcja montażu, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Alvaro/AV14.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Alvaro/Instrukcja_AV14.pdf",
+   "animation": "https://upload.liveomeble.pl/anim/alvaro/AV14_2160px.mp4",
+   "packages": [
+    {
+     "ean": "5902505076724",
+     "w": 167,
+     "h": 4.5,
+     "d": 23.5,
+     "kg": 8.5
+    }
+   ],
+   "materials": {
+    "body": "mdf 16mm",
+    "bodyFinish": "mdf",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 3,
+    "shelfQty": 1
+   },
+   "variants": [
+    {
+     "symbol": "AV14 K810/5981 KPL",
+     "ean": "5902505076847",
+     "label": "Dąb mavelie / kaszmir",
+     "bodyColor": "dąb mavelie",
+     "frontColor": null,
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/AV14_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV14_a_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV14_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV14_b_o.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV14_c.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/AV14_c_o.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R04_2160px.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R05_2160px.jpg"
+     ],
+     "description": "ALVARO AV14 – subtelny detal, wyjątkowe możliwości aranżacyjne Półka wisząca ALVARO AV14 to harmonijne połączenie nowoczesnego wzornictwa, naturalnej kolorystyki oraz funkcjonalności. Minimalistyczna, pozioma forma stanowi doskonałe uzupełnienie wyposażenia salonu, jadalni oraz pokoju dziennego, pozwalając efektownie zagospodarować przestrzeń na ścianie. Wyjątkowy design inspirowany naturą Połączenie ciepłego dekoru dębu Mavelie z eleganckim, kaszmirowym panelem tylnym tworzy ponadczasową kompozycję, wprowadzając do wnętrza harmonię, spokój i przytulność. Prosta, geometryczna forma oraz subtelnie wysunięta półka w kolorze drewna podkreślają indywidualny charakter kolekcji. Stonowana kolorystyka i minimalistyczne wzornictwo nadają bryle wizualnej lekkości, doskonale wpisując się w nowoczesne aranżacje wnętrz. Przestrzeń do eksponowania wyjątkowych przedmiotów Półka o szerokości 152 cm i głębokości 23,4 cm zapewnia przestrzeń do wyeksponowania ulubionych dekoracji, rodzinnych fotografii, niewielkich roślin oraz innych ozdobnych elementów wyposażenia domu. Kaszmirowy panel tylny stanowi eleganckie tło dla prezentowanych przedmiotów, podkreślając ich indywidualny charakter. Wisząca konstrukcja pozwala wykorzystać przestrzeń na ścianie bez zajmowania powierzchni podłogi, zapewniając jednocześnie dodatkowe możliwości aranżacyjne. Starannie dobrane materiały Panel tylny wykonano z płyty MDF o grubości 16 mm, natomiast powierzchnię użytkową półki z laminowanej płyty wiórowej o grubości 16 mm w dekorze dębu Mavelie. Dopuszczalne obciążenie półki wynoszące 3 kg pozwala na tworzenie lekkich kompozycji dekoracyjnych, stanowiących efektowne uzupełnienie wystroju wnętrza. Idealne uzupełnienie kolekcji ALVARO Półka ALVARO AV14 doskonale odnajdzie się we wnętrzach urządzonych w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Naturalna kolorystyka świetnie współgra z jasnymi tkaninami, drewnianymi dodatkami, kamieniem oraz minimalistycznymi dekoracjami. Dzięki szerokiej, poziomej konstrukcji półka doskonale prezentuje się nad szafką RTV AV01, komodą AV03 lub innymi elementami kolekcji ALVARO, tworząc spójną i harmonijną kompozycję.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "ALVARO",
+   "code": "LA15",
+   "model": "LA15",
+   "type": "stol",
+   "kind": "ława",
+   "layout": null,
+   "rooms": [
+    "salon"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 160,
+    "h": 75.5,
+    "d": 67.4,
+    "len": 126.0
+   },
+   "netKg": 41.28,
+   "grossKg": 44.2,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Uniwersalne%20Lawy_stoly/Instrukcja_LA15.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074348",
+     "w": 78.5,
+     "h": 7.5,
+     "d": 65,
+     "kg": 15.45
+    },
+    {
+     "ean": "5902505074355",
+     "w": 101,
+     "h": 8,
+     "d": 42.5,
+     "kg": 15.3
+    },
+    {
+     "ean": "5902505074362",
+     "w": 111,
+     "h": 7,
+     "d": 27,
+     "kg": 8.55
+    },
+    {
+     "ean": "5902505074379",
+     "w": 76,
+     "h": 14,
+     "d": 38.5,
+     "kg": 4.9
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm/22 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 22 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "legs": "ślizgacz",
+    "tableTop": "płyta wiórowa 22 mm",
+    "extendable": "tak",
+    "tableRunner": "kulkowa"
+   },
+   "variants": [
+    {
+     "symbol": "LA15 DM_K810PW KPL",
+     "ean": "5902505074553",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": null,
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/ST14_mauvella_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/ST14_mauvella_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/ST14_mauvella_c.jpg"
+     ],
+     "arrangements": [],
+     "description": "Ławostół LA15 – nowoczesny design, który dopasowuje się do Twoich potrzeb Odkryj wyjątkowe połączenie naturalnej elegancji, nowoczesnego wzornictwa i praktycznych rozwiązań. Ławostół LA15 w kolorze dąb Mavelie to wielofunkcyjny mebel stworzony z myślą o współczesnych wnętrzach, w których estetyka idzie w parze z komfortem codziennego życia. Dwa meble w jednym – nieograniczone możliwości Ławostół LA15 dzięki możliwości regulacji wysokości oraz rozkładania blatu z łatwością dopasowuje się do aktualnych potrzeb domowników. W niższej konfiguracji doskonale sprawdzi się jako elegancka ława kawowa, natomiast po podniesieniu blatu może pełnić funkcję pełnowymiarowego stołu. To idealne rozwiązanie zarówno do przestronnych salonów, jak i mniejszych mieszkań, w których liczy się funkcjonalne wykorzystanie każdego metra powierzchni. Regulacja wysokości za pomocą podnośnika gazowego Zastosowany podnośnik gazowy umożliwia wygodną regulację wysokości blatu w zakresie od 59,5 do 75,5 cm. Dzięki temu możesz dostosować wysokość ławostołu do rodzaju wykonywanych czynności – od popołudniowej kawy przy sofie, przez pracę z laptopem, aż po wspólne posiłki z rodziną. Rozkładany blat – więcej miejsca, gdy go potrzebujesz Funkcja rozkładania pozwala zwiększyć długość blatu ze 126 do 160 cm, zapewniając dodatkową przestrzeń podczas spotkań rodzinnych i wizyt gości. Zastosowanie prowadnic kulkowych ułatwia rozkładanie mebla i zwiększa komfort jego codziennego użytkowania. Naturalna elegancja i nowoczesna forma Ciepła kolorystyka dębu Mavelie, efektowne usłojenie oraz geometryczna, centralna podstawa tworzą harmonijną kompozycję. Kontrastowy czarny detal podkreśla nowoczesny charakter mebla, nadając mu wyjątkowej wyrazistości. Centralna konstrukcja podstawy stanowi ciekawą alternatywę dla tradycyjnych stołów na czterech nogach i zapewnia swobodę aranżacji przestrzeni wokół mebla. Starannie dobrane materiały Blat wykonany z laminowanej płyty wiórowej o grubości 22 mm oraz konstrukcja wykorzystująca płyty o grubości 16 i 22 mm tworzą estetyczną, spójną całość, przystosowaną do codziennego użytkowania. Stwórz harmonijną przestrzeń z kolekcją VENA Ławostół LA15 doskonale odnajdzie się we wnętrzach nowoczesnych, skandynawskich, japandi oraz organic modern. Naturalna kolorystyka świetnie komponuje się z jasnymi tkaninami, beżami, kamieniem i dodatkami inspirowanymi naturą. Zestawiony z pozostałymi elementami kolekcji VENA pozwoli stworzyć spójne, eleganckie i funkcjonalne wnętrze. LA15 – jeden mebel, wiele możliwości, komfort każdego dnia.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "ALVARO",
+   "code": "ST14",
+   "model": "ST14",
+   "type": "stol",
+   "kind": "stół",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 200,
+    "h": 76,
+    "d": 90,
+    "len": 160.0
+   },
+   "netKg": 45.89,
+   "grossKg": 48.75,
+   "delivery72": false,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Uniwersalne%20Lawy_stoly/Instrukcja_ST14.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074386",
+     "w": 101,
+     "h": 7.5,
+     "d": 82,
+     "kg": 25.6
+    },
+    {
+     "ean": "5902505074393",
+     "w": 162,
+     "h": 7.5,
+     "d": 27.5,
+     "kg": 12.05
+    },
+    {
+     "ean": "5902505074409",
+     "w": 84,
+     "h": 7.5,
+     "d": 38.5,
+     "kg": 11.1
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm/22 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 22 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "legs": "ślizgacz",
+    "tableTop": "płyta wiórowa 22 mm",
+    "extendable": "tak",
+    "tableRunner": "kulkowa"
+   },
+   "variants": [
+    {
+     "symbol": "ST14 DM_K810PW KPL",
+     "ean": "5902505074560",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": null,
+     "photos": [
+      "https://upload.liveomeble.pl/img/alvaro/ST14_mauvella_a.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/ST14_mauvella_b.jpg",
+      "https://upload.liveomeble.pl/img/alvaro/ST14_mauvella_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/alvaro/ALVARO_R04_2160px.jpg"
+     ],
+     "description": "Stół rozkładany ST14 – naturalna elegancja, która łączy pokolenia Stwórz wyjątkowe miejsce do wspólnych posiłków, rodzinnych rozmów i niezapomnianych spotkań. Stół rozkładany ST14 z kolekcji ALVARO łączy naturalne piękno dekoru dębu Mavelie z ponadczasowym wzornictwem oraz praktycznymi rozwiązaniami, które odpowiadają na potrzeby współczesnych wnętrz. Ponadczasowy design inspirowany naturą Ciepła kolorystyka dębu Mavelie, efektowne usłojenie oraz geometryczna forma sprawiają, że stół ST14 doskonale komponuje się zarówno z nowoczesnymi, jak i bardziej klasycznymi aranżacjami. Prostokątny blat oraz cztery masywne nogi tworzą harmonijną kompozycję, która wprowadza do wnętrza elegancję, spokój i przytulność. Rozkładany blat – więcej przestrzeni, gdy jej potrzebujesz Dzięki funkcji rozkładania długość stołu można zwiększyć ze 160 do 200 cm, zyskując dodatkowe 40 cm powierzchni użytkowej. Szerokość blatu wynosząca 90 cm zapewnia komfortową przestrzeń na zastawę stołową, dekoracje i serwowane potrawy. Zastosowanie prowadnic kulkowych ułatwia rozkładanie i składanie stołu, pozwalając wygodnie dostosować jego wielkość do codziennych potrzeb oraz wyjątkowych okazji. Komfort i funkcjonalność każdego dnia Wysokość stołu wynosząca 76 cm oraz klasyczna konstrukcja oparta na czterech nogach zapewniają wygodną przestrzeń do siedzenia. ST14 doskonale sprawdzi się podczas codziennych posiłków, rodzinnych uroczystości, świątecznych spotkań, a także pracy czy wspólnego spędzania czasu. Starannie dobrane materiały Blat wykonany z laminowanej płyty wiórowej o grubości 22 mm oraz konstrukcja wykorzystująca płyty o grubości 16 i 22 mm tworzą estetyczną, spójną całość. Laminowane wykończenie ułatwia codzienną pielęgnację, a naturalny rysunek drewna podkreśla elegancki charakter mebla. Serce Twojego domu Stół VENA ST14 doskonale odnajdzie się we wnętrzach urządzonych w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Ciepły dekor dębowy świetnie współgra z tapicerowanymi krzesłami, jasnymi tkaninami, naturalnymi materiałami i subtelnymi dodatkami. Zestaw stół ST14 z komodami, witrynami oraz pozostałymi elementami kolekcji VENA, tworząc harmonijną przestrzeń, w której estetyka spotyka się z funkcjonalnością.",
+     "file": "Alvaro.xlsx"
+    }
+   ]
+  },
   {
    "collection": "ARIS",
    "code": "AS01",
@@ -27794,6 +29075,288 @@
    ]
   },
   {
+   "collection": "MARGO",
+   "code": "MG01",
+   "model": "MG01",
+   "type": "komoda",
+   "kind": "komoda 2D3S",
+   "layout": "2D3S",
+   "rooms": [
+    "salon",
+    "jadalnia",
+    "sypialnia",
+    "pokoj-mlodziezowy",
+    "przedpokoj"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 138,
+    "h": 80.9,
+    "d": 40
+   },
+   "netKg": 59.888,
+   "grossKg": 62.75,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - klient",
+   "equipment": "instrukcja montażu, akcesoria montażowe",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Margo/Instrukcja_MG01.pdf",
+   "animation": "https://drive.google.com/file/d/1QWYiCkxxoJ7AyvsMmSCkMiVBLM5sV9bV/view?usp=drive_link",
+   "packages": [
+    {
+     "ean": "5902505074607",
+     "w": 149,
+     "h": 8.5,
+     "d": 44,
+     "kg": 26.7
+    },
+    {
+     "ean": "5902505074614",
+     "w": 78,
+     "h": 10,
+     "d": 50.5,
+     "kg": 17.9
+    },
+    {
+     "ean": "5902505074621",
+     "w": 77,
+     "h": 10.5,
+     "d": 55,
+     "kg": 18.15
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 22 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 22 mm",
+    "topFinish": "laminat",
+    "topColor": "Biały",
+    "backFinish": "lakierowany",
+    "backColor": "Biały",
+    "shelf": "płyta wiórowa 22 mm",
+    "shelfLoad": 10,
+    "shelfQty": 2,
+    "front": "płyta wiórowa 22 mm",
+    "frontFinish": "laminat",
+    "handle": "metalowe",
+    "runners": "kulkowa, pełny wysów",
+    "drawerBottom": "hdf, 2,5 mm",
+    "drawers": 3,
+    "legs": "ślizgacz plastikowy"
+   },
+   "variants": [
+    {
+     "symbol": "MG01 BI_0110SM KPL",
+     "ean": "5902505074881",
+     "label": "Biały",
+     "bodyColor": "Biały",
+     "frontColor": "Biały",
+     "photos": [
+      "https://drive.google.com/file/d/12DQT3uMYt_YQdqgf7MQnnxft4h7zYsI2/view?usp=drive_link",
+      "https://drive.google.com/file/d/1g8BFt0WP1HvyCN_7WowwtiDMwqWqR9Ix/view?usp=drive_link",
+      "https://drive.google.com/file/d/1_t8OZJ37Q3G3i18oLhmc1cDr5l6dptHp/view?usp=drive_link",
+      "https://drive.google.com/file/d/1YBGns0qHSb4OcEQ3fjx4YpYWCGvs9QC8/view?usp=drive_link",
+      "https://drive.google.com/file/d/12m_RPiojgQVf3CPnGiBswG2n-ofQbrue/view?usp=drive_link",
+      "https://drive.google.com/file/d/1BQyK15tFxX7j3QY2wme294mcudIkLKft/view?usp=drive_link"
+     ],
+     "arrangements": [
+      "https://drive.google.com/file/d/1sk-pnyRD0wosAiq1xxfBYTYp_GDP6hEv/view?usp=drive_link",
+      "https://drive.google.com/file/d/19we1OuOkLHOuhQ3rdlUGMf1j6ke8WLmN/view?usp=drive_link",
+      "https://drive.google.com/file/d/1MMdq5wEiKKt3iWF_VxTWaAjkTh46_c20/view?usp=drive_link"
+     ],
+     "description": null,
+     "file": "Margo.xlsx"
+    },
+    {
+     "symbol": "MG01 DA_5307LN KPL",
+     "ean": "5902505074874",
+     "label": "Dąb artisan",
+     "bodyColor": "Dąb Artisan",
+     "frontColor": "Dąb Artisan",
+     "photos": [
+      "https://drive.google.com/file/d/1ZbEXHZo5zBOBwCCRtY9KqFK57KjoPxJ0/view?usp=drive_link",
+      "https://drive.google.com/file/d/1q3ojUFSdGrZEcbhTr3-6TCVjNV8no4gm/view?usp=drive_link",
+      "https://drive.google.com/file/d/1CJ6FwpqNTEYWBwtnYfiNih6piSnJgTCY/view?usp=drive_link",
+      "https://drive.google.com/file/d/1T8weEEiY-pwkpOviWAAIhOb6mxeuAK_Y/view?usp=drive_link",
+      "https://drive.google.com/file/d/1EVtF9efpXkb2NSIlqi-bgTtRuqN4eIFP/view?usp=drive_link",
+      "https://drive.google.com/file/d/1QeYX9k32x_E-y5D3NBGhKJ5lqF3CszJ4/view?usp=drive_link"
+     ],
+     "arrangements": [
+      "https://drive.google.com/file/d/1RgWt5bcuuaACxpTcTBDg5gM1-Km-nvU4/view?usp=drive_link",
+      "https://drive.google.com/file/d/1lVB_I9pGbKgYSzfLhYoc4P1_dN_XuQEP/view?usp=drive_link",
+      "https://drive.google.com/file/d/1WjjmabZNMUcvSCNU_XwrMbHUjeffLSs_/view?usp=drive_link"
+     ],
+     "description": null,
+     "file": "Margo.xlsx"
+    },
+    {
+     "symbol": "MG01 DB_K536RW KPL",
+     "ean": "5902505074904",
+     "label": "Dąb barokowy",
+     "bodyColor": "Dąb Barokowy",
+     "frontColor": "Dąb Barokowy",
+     "photos": [
+      "https://drive.google.com/file/d/1bj7AYiNQa0bd-guKqJx0uAPs1X2eHo92/view?usp=drive_link",
+      "https://drive.google.com/file/d/1s4QmIaClnh_P7-0VIdyNE8g_6cKk1CKF/view?usp=drive_link",
+      "https://drive.google.com/file/d/19WMjY2WlwFccSzsvyElJ9Jizoz50-oe9/view?usp=drive_link",
+      "https://drive.google.com/file/d/19TSG3X88svjIWbOYHFQ68kKGafczHAqX/view?usp=drive_link",
+      "https://drive.google.com/file/d/1Abz3Gtd49EE-16tg9zuWpPWxAdWP0pmQ/view?usp=drive_link",
+      "https://drive.google.com/file/d/1wsrAkPmxzsSA0povzCC5quwDqJwOypjS/view?usp=drive_link"
+     ],
+     "arrangements": [
+      "https://drive.google.com/file/d/1fA26wDuc3muPzgBNVotzMQaqnQP-Z8s1/view?usp=drive_link",
+      "https://drive.google.com/file/d/1EPeYlyiq5UUGOCLFN4UT-uSXzOTPBq_r/view?usp=drive_link",
+      "https://drive.google.com/file/d/144MVHbQIrw3K4Al5DbclRz91ukxO-p6Q/view?usp=drive_link"
+     ],
+     "description": null,
+     "file": "Margo.xlsx"
+    },
+    {
+     "symbol": "MG01 DC_K359PW KPL",
+     "ean": "5902505074911",
+     "label": "Dąb castello",
+     "bodyColor": "Dąb Castello",
+     "frontColor": "Dąb Castello",
+     "photos": [
+      "https://drive.google.com/file/d/1p9BYZ9jFhW9SeBViVGnsG5bbP1qnLE2X/view?usp=drive_link",
+      "https://drive.google.com/file/d/1ny8EPxa9L1EKichu4DaZlmU6RbUKzlxp/view?usp=drive_link",
+      "https://drive.google.com/file/d/11tc3UZXRULLGwGa3Mnu5fXTAcdUxytkC/view?usp=drive_link",
+      "https://drive.google.com/file/d/114w1HvPdi28PGCOSNgHwLbnzWTSQ6hKd/view?usp=drive_link",
+      "https://drive.google.com/file/d/1JMpnnOnjLb8EhsTxt7ZxVWrhnU1osaWv/view?usp=drive_link",
+      "https://drive.google.com/file/d/1VKhQYTFJSSGs4Ck02AmYc7WLjm_41bNG/view?usp=drive_link"
+     ],
+     "arrangements": [
+      "https://drive.google.com/file/d/19wIP6aTK-oYZfN80huP_rQhHFl6NOQTa/view?usp=drive_link",
+      "https://drive.google.com/file/d/1ItLn3NRXtsNNOsEMGNTYDLuaVy_ML6lB/view?usp=drive_link",
+      "https://drive.google.com/file/d/106WIbH-aMYLyoViPdlQzqxw9AGw0RbTt/view?usp=drive_link"
+     ],
+     "description": null,
+     "file": "Margo.xlsx"
+    },
+    {
+     "symbol": "MG01 DS_8351SU KPL",
+     "ean": "5902505074935",
+     "label": "Dąb santana",
+     "bodyColor": "Dąb Santana",
+     "frontColor": "Dąb Santana",
+     "photos": [
+      "https://drive.google.com/file/d/1_n3iBFSAkMCoaiCq3syywZHtdqBz_COP/view?usp=drive_link",
+      "https://drive.google.com/file/d/1mY0G_A27T5d-F-LYTMfCAhigwJ4MALJz/view?usp=drive_link",
+      "https://drive.google.com/file/d/1LGRBl43cmr3J36t1L0lUQKsqpIUcpZIU/view?usp=drive_link",
+      "https://drive.google.com/file/d/1N_H0BgX53FnsgCe7roxsyrMTKaig0HJj/view?usp=drive_link",
+      "https://drive.google.com/file/d/1i8N3ZPGXjuclwmiu9xRnp1D4aH-V5Jn9/view?usp=drive_link",
+      "https://drive.google.com/file/d/1jv9ZqTi8LJ4v27pDZ84P3ehXUYxlLcfN/view?usp=drive_link"
+     ],
+     "arrangements": [
+      "https://drive.google.com/file/d/1mpGCXuYYvg9aTu0JBe1djN5L7ihHr76I/view?usp=drive_link",
+      "https://drive.google.com/file/d/12qkHDJ65NpOpw7PYFVmIH5JIDMjt8IqF/view?usp=drive_link",
+      "https://drive.google.com/file/d/1hTpnJ8t5dPUdNgAFztVTMfGnowqOsee8/view?usp=drive_link"
+     ],
+     "description": null,
+     "file": "Margo.xlsx"
+    },
+    {
+     "symbol": "MG01 DT_5712SU KPL",
+     "ean": "5902505074942",
+     "label": "Dąb tabacco",
+     "bodyColor": "Dąb Tabacco",
+     "frontColor": "Dąb Tabacco",
+     "photos": [
+      "https://drive.google.com/file/d/15Zy47j2XvyrPkPH1p2RFTZ2PjbfMuULC/view?usp=drive_link",
+      "https://drive.google.com/file/d/1Wv1lfoKBEMbBJT-DBAnv3Wm4nKfFU1a_/view?usp=drive_link",
+      "https://drive.google.com/file/d/1opPsWWgEwDRz8rI0a0A_4fwGCY1Eh_s2/view?usp=drive_link",
+      "https://drive.google.com/file/d/1yfwR1Vco1zjippPiUNy3mTRKUA2NkHRa/view?usp=drive_link",
+      "https://drive.google.com/file/d/1DiRHcp-tyq90z_-5nxBQMfwPEDq3k_Q8/view?usp=drive_link",
+      "https://drive.google.com/file/d/130xjgGk5hCr3N8MFjkyPLTCIPCQFyM2_/view?usp=drive_link"
+     ],
+     "arrangements": [
+      "https://drive.google.com/file/d/1ABLdDvTYziDdVB4xZsYXBROmOoROTYjs/view?usp=drive_link",
+      "https://drive.google.com/file/d/1jsHpFWG1__0qjqOXaQlytD4qYFNV0Xar/view?usp=drive_link",
+      "https://drive.google.com/file/d/1jCNTLd5CgimH4yv19J1f4ll3fREhCMWu/view?usp=drive_link"
+     ],
+     "description": null,
+     "file": "Margo.xlsx"
+    },
+    {
+     "symbol": "MG01 OO_K481BS KPL",
+     "ean": "5902505074898",
+     "label": "Orzech opera",
+     "bodyColor": "Orzech Opera",
+     "frontColor": "Orzech Opera",
+     "photos": [
+      "https://drive.google.com/file/d/1X04yL4IaZypOXoFNcTWhQ6xDPvO6F9Gq/view?usp=drive_link",
+      "https://drive.google.com/file/d/1RpdT-0dcr_lrBamdeJ-SoOLxozNUTJeM/view?usp=drive_link",
+      "https://drive.google.com/file/d/1zcrjFa0j2FPsRUpGlub_4nAdMoaxIWli/view?usp=drive_link",
+      "https://drive.google.com/file/d/1Gm51QSYPLGeTHCidWBYeTQrnBAgwXESP/view?usp=drive_link",
+      "https://drive.google.com/file/d/1ylvajvj5DoR66W9wQ2ZW2oouK-dpA9Mz/view?usp=drive_link",
+      "https://drive.google.com/file/d/1dyOr88gKQGad9ZBHgbrlPqX_olU0Aiem/view?usp=drive_link"
+     ],
+     "arrangements": [
+      "https://drive.google.com/file/d/1WJAZWJQ9g_LXvP1fYkaT_kjCQ7DSYYMA/view?usp=drive_link",
+      "https://drive.google.com/file/d/1CADyfEpdJ-yYgzxnb7Y2EYJ693y4KdBe/view?usp=drive_link",
+      "https://drive.google.com/file/d/1oFn2lMZ8Rn7EFcgCg0QYS9X-SB_6Ia2v/view?usp=drive_link"
+     ],
+     "description": null,
+     "file": "Margo.xlsx"
+    },
+    {
+     "symbol": "MG01 OR_2626RW KPL",
+     "ean": "5902505074959",
+     "label": "Orzech",
+     "bodyColor": "Orzech",
+     "frontColor": "Orzech",
+     "photos": [
+      "https://drive.google.com/file/d/1ZvjwjpnWWQ2_dHIr16hwV3juN8VD6iXR/view?usp=drive_link",
+      "https://drive.google.com/file/d/1sW5mq1EfNP6NosKWryNUO7XXfNtL74q4/view?usp=drive_link",
+      "https://drive.google.com/file/d/1J97t5YkUZLpI5l1VeKonDx_ohu9HAFMk/view?usp=drive_link",
+      "https://drive.google.com/file/d/1eT8Ca0JzhfbBbvQXiQSNIM4IvSnej_si/view?usp=drive_link",
+      "https://drive.google.com/file/d/1ftzIiWMSbAwuL9BHxRCEVbuSAEjwLs9h/view?usp=drive_link",
+      "https://drive.google.com/file/d/1Nl7LF7EWuH7iKiBEAYDguk21QFJanayR/view?usp=drive_link"
+     ],
+     "arrangements": [
+      "https://drive.google.com/file/d/1k95CJQhwAMuZMhOHJ1s4VCNdF6UYK4y1/view?usp=drive_link",
+      "https://drive.google.com/file/d/1hoEZyK-1hv_03CSXvnIG1o4-8bAcpoOT/view?usp=drive_link",
+      "https://drive.google.com/file/d/1NT3Q07VBsGTYVWm7JgArCIBqxf4QGDpP/view?usp=drive_link"
+     ],
+     "description": null,
+     "file": "Margo.xlsx"
+    },
+    {
+     "symbol": "MG01 WJ_K017PW KPL",
+     "ean": "5902505074928",
+     "label": "Wiąz jasny",
+     "bodyColor": "Wiąz Jasny",
+     "frontColor": "Wiąz Jasny",
+     "photos": [
+      "https://drive.google.com/file/d/1Mm8_aCb7WuEvsXjVbc5w65sTHT7QgcHC/view?usp=drive_link",
+      "https://drive.google.com/file/d/1N5kSN5DH9NZlGiJU1zPJWj_MyS89aaUn/view?usp=drive_link",
+      "https://drive.google.com/file/d/1OUqKV6B1yOtYmN-OGK6Xu7HjBo4yLgwV/view?usp=drive_link",
+      "https://drive.google.com/file/d/1C4zGLNMoHsllRPNEao5yKVZY2H50-njs/view?usp=drive_link",
+      "https://drive.google.com/file/d/18Zz0pK9s1c5uB3FNm-fqgw8Dembv6q7C/view?usp=drive_link",
+      "https://drive.google.com/file/d/11rf80tyfxTNrZsZcYgJ-G4hZlvUSju8Y/view?usp=drive_link"
+     ],
+     "arrangements": [
+      "https://drive.google.com/file/d/1hRxzd1XCPsFg0q0DIjcx9YsA7e5s9yEh/view?usp=drive_link",
+      "https://drive.google.com/file/d/1Y1d8jEOnj20IN1hdxDFhX_J3Q1f1xrhB/view?usp=drive_link",
+      "https://drive.google.com/file/d/1Ry93nYwCpUI1yeonVuVLTUIr_YddLXqx/view?usp=drive_link"
+     ],
+     "description": null,
+     "file": "Margo.xlsx"
+    },
+    {
+     "symbol": "MG01 RJ_K518SM KPL",
+     "ean": "5902505074966",
+     "label": "Ribeck jasny",
+     "bodyColor": "Ribeck Jasny",
+     "frontColor": "Ribeck Jasny",
+     "photos": [],
+     "arrangements": [],
+     "description": null,
+     "file": "Margo.xlsx"
+    }
+   ]
+  },
+  {
    "collection": "MATI",
    "code": "LA13",
    "model": "LA13",
@@ -33847,6 +35410,743 @@
      ],
      "description": "Stół rozkładany ST04 to ponadczasowy i elegancki mebel, który swoim wyglądem idealnie wpiszę się w dzisiejsze standardy aranżacji wnętrz. To element nie tylko służący do podania i zjedzenia pysznego posiłku w gronie najbliższych. To również ozdoba kuchni czy jadalni, ale także domowego biura. Stół nierozłożony mierzy 160 cm szerokości. Dzięki wkładce możesz go rozłożyć do 200 cm. Laminat, imitujący wyraźną strukturę drewna dębowego w kolorze evoke ociepla wnętrze i nadaje mu rustykalny charakter. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS, S-LINE, NOEL, INTENSO lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
      "file": "NOEL KARTA PRODUKTU.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "PANDORA",
+   "code": "PA01",
+   "model": "PA01",
+   "type": "rtv",
+   "kind": "RTV 2D1S",
+   "layout": "1S2D",
+   "rooms": [
+    "salon"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 186.5,
+    "h": 55.1,
+    "d": 40
+   },
+   "netKg": 38.45,
+   "grossKg": 40.1,
+   "delivery72": true,
+   "assembly": "DO SAMODZIELNEGO MONTAŻU - KLIENT",
+   "equipment": "INSTRUKCJA MONTAŻU",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Pandora/Instrukcja_PA01.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505070524",
+     "w": 45,
+     "h": 8.6,
+     "d": 95.8,
+     "kg": 14.76
+    },
+    {
+     "ean": "5902505070531",
+     "w": 47.1,
+     "h": 6,
+     "d": 193.1,
+     "kg": 23.69
+    }
+   ],
+   "materials": {
+    "body": "PŁYTA WIÓROWA 16 MM",
+    "bodyFinish": "LAMINAT",
+    "top": "PŁYTA WIÓROWA 16 MM",
+    "topFinish": "LAMINAT",
+    "topColor": "KASZMIR",
+    "backFinish": "LAKIEROWANA",
+    "backColor": "KASZMIR",
+    "shelf": "PŁYTA WIÓROWA 16 MM",
+    "shelfLoad": 5,
+    "shelfQty": 1,
+    "front": "PŁYTA WIÓROWA 16 MM",
+    "frontFinish": "LAMINAT",
+    "handle": "PLASTIKOWY",
+    "runners": "TELESKOPOWA / PEŁNY WYSUW",
+    "drawerBottom": "HDF2,5 MM",
+    "drawers": 1,
+    "legs": "nóżka metalowa",
+    "legH": 12,
+    "extraFoot": "TAK"
+   },
+   "variants": [
+    {
+     "symbol": "PA01 K/DM KPL",
+     "ean": "5902505070708",
+     "label": "Kaszmir / dąb mavelie",
+     "bodyColor": "KASZMIR",
+     "frontColor": "KASZMIR/DĄB MAVELIE",
+     "photos": [
+      "https://upload.liveomeble.pl/img/pandora/PA01_a.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA01_b.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA01_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_01_008.tif",
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_04_011.tif"
+     ],
+     "description": "Szafka RTV to elegancka propozycja do nowoczesnego salonu, łącząca minimalistyczną formę z ciepłym, naturalnym akcentem dekoru drewna. Jasna kolorystyka frontów nadaje bryle lekkości, a kontrastowa, otwarta wnęka pod sprzęt RTV podkreśla jej nowoczesny charakter. Model wyposażony jest w dwie pojemne zamykane szafki, praktyczną szufladę oraz otwartą półkę z otworem na przewody, dzięki czemu z łatwością uporządkujesz dekoder, konsolę, piloty i inne akcesoria. Smukłe nóżki dodają meblowi subtelności, a jednocześnie ułatwiają utrzymanie porządku pod szafką. To funkcjonalny i stylowy mebel, który doskonale sprawdzi się jako centralny element strefy telewizyjnej, wprowadzając do wnętrza harmonię, elegancję i przytulny charakter.",
+     "file": "Pandora_Pl.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "PANDORA",
+   "code": "PA02",
+   "model": "PA02",
+   "type": "komoda",
+   "kind": "KOMODA 1D3S",
+   "layout": "3S1D",
+   "rooms": [
+    "salon"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 128,
+    "h": 75.4,
+    "d": 40
+   },
+   "netKg": 39.617,
+   "grossKg": 41.9,
+   "delivery72": true,
+   "assembly": "DO SAMODZIELNEGO MONTAŻU - KLIENT",
+   "equipment": "INSTRUKCJA MONTAŻU",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Pandora/Instrukcja_PA02.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505070548",
+     "w": 45.7,
+     "h": 11.2,
+     "d": 135.5,
+     "kg": 26.76
+    },
+    {
+     "ean": "5902505070555",
+     "w": 66.2,
+     "h": 6.2,
+     "d": 79.3,
+     "kg": 12.86
+    }
+   ],
+   "materials": {
+    "body": "PŁYTA WIÓROWA 16 MM",
+    "bodyFinish": "LAMINAT",
+    "top": "PŁYTA WIÓROWA 16 MM",
+    "topFinish": "LAMINAT",
+    "topColor": "KASZMIR",
+    "backFinish": "LAKIEROWANA",
+    "backColor": "KASZMIR",
+    "shelf": "PŁYTA WIÓROWA 16 MM",
+    "shelfLoad": 5,
+    "shelfQty": 1,
+    "front": "PŁYTA WIÓROWA 16 MM",
+    "frontFinish": "LAMINAT",
+    "handle": "PLASTIKOWY",
+    "runners": "TELESKOPOWA / PEŁNY WYSUW",
+    "drawerBottom": "HDF2,5 MM",
+    "drawers": 3,
+    "legs": "nóżka metalowa",
+    "legH": 12,
+    "extraFoot": "TAK"
+   },
+   "variants": [
+    {
+     "symbol": "PA02 K/DM KPL",
+     "ean": "5902505070715",
+     "label": "Kaszmir / dąb mavelie",
+     "bodyColor": "KASZMIR",
+     "frontColor": "KASZMIR/DĄB MAVELIE",
+     "photos": [
+      "https://upload.liveomeble.pl/img/pandora/PA02_a.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA02_b.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA02_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_01_008.tif",
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_04_011.tif"
+     ],
+     "description": "Komoda 1D2S z kolekcji Pandora to stylowy i funkcjonalny mebel, który doskonale łączy nowoczesną prostotę z naturalnym urokiem dekoru drewna. Jasny korpus i gładki front nadają całości elegancki, lekki charakter, a drewniane szuflady wprowadzają do wnętrza ciepło i przytulność. Model wyposażony jest w pojemną szafkę oraz trzy praktyczne szuflady, które ułatwiają przechowywanie dokumentów, tekstyliów, akcesoriów lub codziennych drobiazgów. Subtelne uchwyty oraz smukłe nóżki podkreślają nowoczesną formę mebla i sprawiają, że całość prezentuje się wyjątkowo lekko. To uniwersalna propozycja do salonu, jadalni, sypialni, pokoju młodzieżowego lub domowego biura. Szafka PANDORA 2 świetnie sprawdzi się zarówno jako samodzielny element aranżacji, jak i część większego zestawu mebli.",
+     "file": "Pandora_Pl.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "PANDORA",
+   "code": "PA03",
+   "model": "PA03",
+   "type": "komoda",
+   "kind": "KOMODA 2D3S",
+   "layout": "3S2D",
+   "rooms": [
+    "salon"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 188,
+    "h": 75.4,
+    "d": 40
+   },
+   "netKg": 55.41,
+   "grossKg": 57.4,
+   "delivery72": true,
+   "assembly": "DO SAMODZIELNEGO MONTAŻU - KLIENT",
+   "equipment": "INSTRUKCJA MONTAŻU",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Pandora/Instrukcja_PA03.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505070562",
+     "w": 66.4,
+     "h": 10,
+     "d": 93.6,
+     "kg": 23.95
+    },
+    {
+     "ean": "5902505070579",
+     "w": 45.8,
+     "h": 7.3,
+     "d": 194.9,
+     "kg": 31.47
+    }
+   ],
+   "materials": {
+    "body": "PŁYTA WIÓROWA 16 MM",
+    "bodyFinish": "LAMINAT",
+    "top": "PŁYTA WIÓROWA 16 MM",
+    "topFinish": "LAMINAT",
+    "topColor": "KASZMIR",
+    "backFinish": "LAKIEROWANA",
+    "backColor": "KASZMIR",
+    "shelf": "PŁYTA WIÓROWA 16 MM",
+    "shelfLoad": 5,
+    "shelfQty": 2,
+    "front": "PŁYTA WIÓROWA 16 MM",
+    "frontFinish": "LAMINAT",
+    "handle": "PLASTIKOWY",
+    "runners": "TELESKOPOWA / PEŁNY WYSUW",
+    "drawerBottom": "HDF2,5 MM",
+    "drawers": 3,
+    "legs": "nóżka metalowa",
+    "legH": 12,
+    "extraFoot": "TAK"
+   },
+   "variants": [
+    {
+     "symbol": "PA03 K/DM KPL",
+     "ean": "5902505070722",
+     "label": "Kaszmir / dąb mavelie",
+     "bodyColor": "KASZMIR",
+     "frontColor": "KASZMIR/DĄB MAVELIE",
+     "photos": [
+      "https://upload.liveomeble.pl/img/pandora/PA03_a.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA03_b.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA03_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_01_008.tif",
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_04_011.tif"
+     ],
+     "description": "Komoda PANDORA 2D3S to nowoczesny i elegancki mebel, który łączy prostą formę z praktycznym układem przechowywania. Jasne, gładkie fronty nadają bryle subtelności i lekkości, natomiast trzy szuflady w dekorze drewna wprowadzają do wnętrza naturalne ciepło oraz przytulny charakter. Model wyposażony jest w dwie pojemne szafki oraz trzy funkcjonalne szuflady, dzięki czemu doskonale sprawdzi się do przechowywania zastawy, dokumentów, tekstyliów, akcesoriów domowych lub innych codziennych drobiazgów. Smukłe nóżki i delikatne uchwyty podkreślają nowoczesny design, a jednocześnie sprawiają, że mebel prezentuje się lekko i stylowo. Komoda Pandora 2D3S będzie doskonałym wyborem do salonu, jadalni, sypialni lub przestronnego przedpokoju. To propozycja dla osób, które cenią funkcjonalność, estetykę i ponadczasowe połączenie jasnych kolorów z naturalnym dekorem drewna.",
+     "file": "Pandora_Pl.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "PANDORA",
+   "code": "PA04",
+   "model": "PA04",
+   "type": "kredens",
+   "kind": "KOMODA 3D3S",
+   "layout": "3S3D",
+   "rooms": [
+    "salon"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 128,
+    "h": 135.2,
+    "d": 40
+   },
+   "netKg": 67.579,
+   "grossKg": 69.5,
+   "delivery72": true,
+   "assembly": "DO SAMODZIELNEGO MONTAŻU - KLIENT",
+   "equipment": "INSTRUKCJA MONTAŻU",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Pandora/Instrukcja_PA04.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505070586",
+     "w": 41.6,
+     "h": 12.9,
+     "d": 105.5,
+     "kg": 22.17
+    },
+    {
+     "ean": "5902505070593",
+     "w": 45.9,
+     "h": 8.7,
+     "d": 134.4,
+     "kg": 26.18
+    },
+    {
+     "ean": "5902505070609",
+     "w": 66.6,
+     "h": 8.5,
+     "d": 72,
+     "kg": 19.9
+    }
+   ],
+   "materials": {
+    "body": "PŁYTA WIÓROWA 16 MM",
+    "bodyFinish": "LAMINAT",
+    "top": "PŁYTA WIÓROWA 16 MM",
+    "topFinish": "LAMINAT",
+    "topColor": "KASZMIR",
+    "backFinish": "LAKIEROWANA",
+    "backColor": "KASZMIR",
+    "shelf": "PŁYTA WIÓROWA 16 MM",
+    "shelfLoad": 5,
+    "shelfQty": 3,
+    "front": "PŁYTA WIÓROWA 16 MM",
+    "frontFinish": "LAMINAT",
+    "handle": "PLASTIKOWY",
+    "runners": "TELESKOPOWA / PEŁNY WYSUW",
+    "drawerBottom": "HDF2,5 MM",
+    "drawers": 3,
+    "legs": "nóżka metalowa",
+    "legH": 12,
+    "extraFoot": "TAK"
+   },
+   "variants": [
+    {
+     "symbol": "PA04 K/DM KPL",
+     "ean": "5902505070739",
+     "label": "Kaszmir / dąb mavelie",
+     "bodyColor": "KASZMIR",
+     "frontColor": "KASZMIR/DĄB MAVELIE",
+     "photos": [
+      "https://upload.liveomeble.pl/img/pandora/PA04_a.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA04_b.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA04_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_01_008.tif",
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_04_011.tif"
+     ],
+     "description": "Szafka Pandora 3D3S to elegancki i pojemny mebel, który doskonale sprawdzi się w nowoczesnych, jasnych aranżacjach. Prosta bryła, subtelna kolorystyka oraz połączenie gładkich frontów z naturalnym dekorem drewna tworzą harmonijną całość o ponadczasowym charakterze. Model wyposażony jest w trzy zamykane szafki oraz trzy praktyczne szuflady, dzięki czemu zapewnia dużo miejsca do przechowywania. Doskonale sprawdzi się na dokumenty, tekstylia, zastawę, akcesoria domowe lub inne przedmioty, które warto mieć uporządkowane i schowane przed wzrokiem. Delikatne uchwyty oraz smukłe nóżki nadają meblowi lekkości, a drewniane fronty szuflad ocieplają całą kompozycję. Szafka Pandora 3D3S będzie stylowym uzupełnieniem salonu, jadalni, sypialni, gabinetu lub przestronnego przedpokoju.",
+     "file": "Pandora_Pl.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "PANDORA",
+   "code": "PA05",
+   "model": "PA05",
+   "type": "witryna",
+   "kind": "WITRYNA NISKA 2W2D",
+   "layout": "4D",
+   "rooms": [
+    "salon"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 128,
+    "h": 135.2,
+    "d": 40
+   },
+   "netKg": 63.003,
+   "grossKg": 64.5,
+   "delivery72": true,
+   "assembly": "DO SAMODZIELNEGO MONTAŻU - KLIENT",
+   "equipment": "INSTRUKCJA MONTAŻU",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Pandora/Instrukcja_PA05.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505070616",
+     "w": 65.5,
+     "h": 15.3,
+     "d": 70.8,
+     "kg": 33.38
+    },
+    {
+     "ean": "5902505070623",
+     "w": 45.2,
+     "h": 10,
+     "d": 134.6,
+     "kg": 29.62
+    }
+   ],
+   "materials": {
+    "body": "PŁYTA WIÓROWA 16 MM",
+    "bodyFinish": "LAMINAT",
+    "top": "PŁYTA WIÓROWA 16 MM",
+    "topFinish": "LAMINAT",
+    "topColor": "KASZMIR",
+    "backFinish": "LAKIEROWANA",
+    "backColor": "KASZMIR",
+    "shelf": "PŁYTA WIÓROWA 16 MM",
+    "shelfLoad": 5,
+    "shelfQty": 2,
+    "glassShelf": "FLOAT BEZBARWNY",
+    "glassShelfMm": "4 mm",
+    "glassShelfLoad": 3,
+    "glassShelfQty": 2,
+    "front": "PŁYTA WIÓROWA 16 MM",
+    "frontFinish": "LAMINAT",
+    "glassFront": "FLOAT BEZBARWNY HARTOWANY",
+    "glassFrontMm": "4 mm",
+    "handle": "PLASTIKOWY",
+    "legs": "nóżka metalowa",
+    "legH": 12,
+    "extraFoot": "TAK",
+    "light": "OPCJA",
+    "lightType": "COB (BARWA CIEPŁA)"
+   },
+   "variants": [
+    {
+     "symbol": "PA05 K/DM KPL",
+     "ean": "5902505070746",
+     "label": "Kaszmir / dąb mavelie",
+     "bodyColor": "KASZMIR",
+     "frontColor": "KASZMIR/DĄB MAVELIE",
+     "photos": [
+      "https://upload.liveomeble.pl/img/pandora/PA05_a.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA05_b.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA05_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_01_008.tif",
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_04_011.tif"
+     ],
+     "description": "Witryna niska Pandora to elegancki mebel, który łączy funkcję przechowywania z efektowną ekspozycją. Nowoczesna, prosta bryła została zestawiona z jasnymi frontami, naturalnym dekorem drewna oraz przeszkloną częścią środkową, dzięki czemu całość prezentuje się lekko, stylowo i bardzo harmonijnie. Model wyposażony jest w cztery zamykane fronty oraz przeszkloną strefę ekspozycyjną, idealną do wyeksponowania dekoracji, szkła, porcelany, książek lub ulubionych dodatków. Dolne zamykane szafki pozwalają ukryć przedmioty codziennego użytku, a górna część w dekorze drewna dodaje meblowi ciepła i przytulnego charakteru. Smukłe nóżki oraz subtelne uchwyty podkreślają nowoczesną formę witryny i nadają jej wizualnej lekkości. Ta niska witryna doskonale sprawdzi się w salonie, jadalni lub eleganckiej przestrzeni dziennej jako praktyczny i dekoracyjny element aranżacji.",
+     "file": "Pandora_Pl.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "PANDORA",
+   "code": "PA06",
+   "model": "PA06",
+   "type": "witryna",
+   "kind": "WITRYNA 1W1D L/P",
+   "layout": "2D",
+   "rooms": [
+    "salon"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 68,
+    "h": 191.4,
+    "d": 40
+   },
+   "netKg": 47.279,
+   "grossKg": 49.2,
+   "delivery72": true,
+   "assembly": "DO SAMODZIELNEGO MONTAŻU - KLIENT",
+   "equipment": "INSTRUKCJA MONTAŻU",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Pandora/Instrukcja_PA06.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505070630",
+     "w": 45.6,
+     "h": 7.6,
+     "d": 214.4,
+     "kg": 30.97
+    },
+    {
+     "ean": "5902505070647",
+     "w": 65.8,
+     "h": 5.8,
+     "d": 103.9,
+     "kg": 16.31
+    }
+   ],
+   "materials": {
+    "body": "PŁYTA WIÓROWA 16 MM",
+    "bodyFinish": "LAMINAT",
+    "top": "PŁYTA WIÓROWA 16 MM",
+    "topFinish": "LAMINAT",
+    "topColor": "KASZMIR",
+    "backFinish": "LAKIEROWANA",
+    "backColor": "KASZMIR",
+    "shelf": "PŁYTA WIÓROWA 16 MM",
+    "shelfLoad": 5,
+    "shelfQty": 1,
+    "glassShelf": "FLOAT BEZBARWNY",
+    "glassShelfMm": "4mm",
+    "glassShelfLoad": 3,
+    "glassShelfQty": 2,
+    "front": "PŁYTA WIÓROWA 16 MM",
+    "frontFinish": "LAMINAT",
+    "glassFront": "FLOAT BEZBARWNY HARTOWANY",
+    "glassFrontMm": "4 mm",
+    "handle": "PLASTIKOWY",
+    "legs": "nóżka metalowa",
+    "legH": 12,
+    "light": "OPCJA",
+    "lightType": "COB (BARWA CIEPŁA)"
+   },
+   "variants": [
+    {
+     "symbol": "PA06 K/DM KPL",
+     "ean": "5902505070753",
+     "label": "Kaszmir / dąb mavelie",
+     "bodyColor": "KASZMIR",
+     "frontColor": "KASZMIR/DĄB MAVELIE",
+     "photos": [
+      "https://upload.liveomeble.pl/img/pandora/PA06_a.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA06_b.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA06_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_01_008.tif",
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_04_011.tif"
+     ],
+     "description": "Witryna wysoka Pandora to smukły, elegancki mebel, który doskonale sprawdzi się jako praktyczny i dekoracyjny element aranżacji. Połączenie jasnego korpusu, naturalnego dekoru drewna oraz przeszklonej części ekspozycyjnej nadaje jej nowoczesny, lekki i przytulny charakter. Model wyposażony jest w dwa zamykane fronty oraz przeszkloną strefę ekspozycyjną, idealną do wyeksponowania szkła, porcelany, książek, dekoracji lub ulubionych dodatków. Dolna zamykana część pozwala schować przedmioty codziennego użytku, zachowując estetyczny porządek we wnętrzu. Smukła forma sprawia, że witryna świetnie sprawdzi się również w mniejszych pomieszczeniach, nie przytłaczając aranżacji. Subtelne uchwyty i lekkie nóżki podkreślają nowoczesny styl kolekcji Pandora.",
+     "file": "Pandora_Pl.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "PANDORA",
+   "code": "PA07",
+   "model": "PA07",
+   "type": "szafa",
+   "kind": "SZAFA 2D2S",
+   "layout": "2S2D",
+   "rooms": [
+    "salon"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 128,
+    "h": 191.4,
+    "d": 52
+   },
+   "netKg": 94.936,
+   "grossKg": 98.3,
+   "delivery72": true,
+   "assembly": "DO SAMODZIELNEGO MONTAŻU - KLIENT",
+   "equipment": "INSTRUKCJA MONTAŻU",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Pandora/Instrukcja_PA07.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505070654",
+     "w": 60.3,
+     "h": 8.8,
+     "d": 156.2,
+     "kg": 36.86
+    },
+    {
+     "ean": "5902505070661",
+     "w": 57.5,
+     "h": 5.7,
+     "d": 188,
+     "kg": 29.96
+    },
+    {
+     "ean": "5902505070678",
+     "w": 66.3,
+     "h": 4.5,
+     "d": 189.6,
+     "kg": 29.3
+    }
+   ],
+   "materials": {
+    "body": "PŁYTA WIÓROWA 16 MM",
+    "bodyFinish": "LAMINAT",
+    "top": "PŁYTA WIÓROWA 16 MM",
+    "topFinish": "LAMINAT",
+    "topColor": "KASZMIR",
+    "backFinish": "LAKIEROWANA",
+    "backColor": "KASZMIR",
+    "shelf": "PŁYTA WIÓROWA 16 MM",
+    "shelfLoad": 5,
+    "shelfQty": 4,
+    "wardrobe": "DRĄŻEK NA WIESZAKI 3 PÓŁKI LUŹNE",
+    "front": "PŁYTA WIÓROWA 16 MM",
+    "frontFinish": "LAMINAT",
+    "handle": "PLASTIKOWY",
+    "runners": "TELESKOPOWA / PEŁNY WYSUW",
+    "drawerBottom": "HDF2,5 MM",
+    "drawers": 2,
+    "legs": "nóżka metalowa",
+    "legH": 12,
+    "extraFoot": "TAK"
+   },
+   "variants": [
+    {
+     "symbol": "PA07 K/DM KPL",
+     "ean": "5902505070760",
+     "label": "Kaszmir / dąb mavelie",
+     "bodyColor": "KASZMIR",
+     "frontColor": "KASZMIR/DĄB MAVELIE",
+     "photos": [
+      "https://upload.liveomeble.pl/img/pandora/PA07_a.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA07_a_o.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA07_b.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA07_b_o.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA07_c.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA07_c_o.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_01_008.tif",
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_04_011.tif",
+      "https://upload.liveomeble.pl/img/pandora/PANDORA%209.jpg"
+     ],
+     "description": "Szafa z kolekcji Pandora to elegancki i praktyczny mebel, który doskonale sprawdzi się w nowoczesnych wnętrzach wymagających funkcjonalnego przechowywania. Prosta bryła, jasne fronty oraz naturalny dekor drewna tworzą harmonijne połączenie, które nadaje aranżacji lekkości, ciepła i ponadczasowego charakteru. Model wyposażony jest w dwie pojemne zamykane części oraz dwie praktyczne szuflady, dzięki czemu pozwala wygodnie przechowywać ubrania, tekstylia, dodatki, dokumenty lub inne przedmioty codziennego użytku. Gładkie fronty nadają całości minimalistyczny wygląd, a drewniane szuflady stanowią subtelny akcent dekoracyjny. Smukłe nóżki i delikatne uchwyty podkreślają nowoczesny styl kolekcji PANDORA, sprawiając, że szafa prezentuje się lekko mimo swojej pojemnej formy. To idealna propozycja do sypialni, garderoby, przedpokoju, pokoju młodzieżowego lub domowego gabinetu.",
+     "file": "Pandora_Pl.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "PANDORA",
+   "code": "PA08",
+   "model": "PA08",
+   "type": "polka",
+   "kind": "PÓŁKA WISZĄCA",
+   "layout": "2S",
+   "rooms": [
+    "salon"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 130,
+    "h": 30,
+    "d": 20
+   },
+   "netKg": 9.003,
+   "grossKg": 9.6,
+   "delivery72": true,
+   "assembly": "DO SAMODZIELNEGO MONTAŻU - KLIENT",
+   "equipment": "INSTRUKCJA MONTAŻU",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Pandora/Instrukcja_PA08.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505070685",
+     "w": 35.8,
+     "h": 5.5,
+     "d": 148.4,
+     "kg": 9
+    }
+   ],
+   "materials": {
+    "body": "PŁYTA WIÓROWA 16 MM",
+    "bodyFinish": "LAMINAT",
+    "top": "PŁYTA WIÓROWA 16 MM",
+    "topFinish": "LAMINAT",
+    "topColor": "KASZMIR",
+    "backFinish": "LAKIEROWANA",
+    "backColor": "KASZMIR",
+    "shelf": "PŁYTA WIÓROWA 16 MM",
+    "shelfLoad": 5,
+    "shelfQty": 1
+   },
+   "variants": [
+    {
+     "symbol": "PA08 K/DM KPL",
+     "ean": "5902505070777",
+     "label": "Kaszmir / dąb mavelie",
+     "bodyColor": "KASZMIR",
+     "frontColor": "KASZMIR/DĄB MAVELIE",
+     "photos": [
+      "https://upload.liveomeble.pl/img/pandora/PA08_a.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA08_b.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PA0_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_01_008.tif",
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_04_011.tif"
+     ],
+     "description": "Półkaz kolekcji Pandorato stylowy i funkcjonalny dodatek do nowoczesnych wnętrz, który doskonale uzupełnia pozostałe elementy kolekcji. Połączenie naturalnego dekoru drewna z jasnymi przegrodami tworzy elegancką, lekką kompozycję, idealną do wyeksponowania dekoracji, książek, ramek ze zdjęciami lub drobnych dodatków. Praktyczny układ półki pozwala wygodnie uporządkować przestrzeń, a pionowe przegrody nadają całości ciekawy, nowoczesny charakter. Drewniane tło ociepla aranżację i sprawia, że mebel pięknie prezentuje się na ścianie, nie przytłaczając wnętrza. Półka ta świetnie sprawdzi się w salonie, pokoju dziennym, sypialni, gabinecie lub pokoju młodzieżowym. Może być wykorzystana samodzielnie albo jako element większego zestawu mebli z kolekcji Pandora.",
+     "file": "Pandora_Pl.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "PANDORA",
+   "code": "PA09",
+   "model": "PA09",
+   "type": "lawa",
+   "kind": "ŁAWA 1S",
+   "layout": null,
+   "rooms": [
+    "salon"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 60,
+    "h": 40,
+    "len": 114.5
+   },
+   "netKg": 31.472,
+   "grossKg": 32.8,
+   "delivery72": true,
+   "assembly": "DO SAMODZIELNEGO MONTAŻU - KLIENT",
+   "equipment": "INSTRUKCJA MONTAŻU",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Pandora/Instrukcja_PA09.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505070692",
+     "w": 67.3,
+     "h": 7.4,
+     "d": 150,
+     "kg": 31.47
+    }
+   ],
+   "materials": {
+    "body": "PŁYTA WIÓROWA 16 MM",
+    "bodyFinish": "LAMINAT",
+    "front": "PŁYTA WIÓROWA 16 MM",
+    "frontFinish": "LAMINAT",
+    "handle": "PLASTIKOWY",
+    "runners": "TELESKOPOWA / PEŁNY WYSUW",
+    "drawerBottom": "HDF2,5 MM",
+    "drawers": 1,
+    "legs": "nóżka metalowa",
+    "legH": 12,
+    "extraFoot": "TAK",
+    "tableTop": "PŁYTA WIOROWA 16MM",
+    "extendable": "NIE"
+   },
+   "variants": [
+    {
+     "symbol": "PA09 K/DM KPL",
+     "ean": "5902505070784",
+     "label": "Kaszmir / dąb mavelie",
+     "bodyColor": "KASZMIR",
+     "frontColor": "KASZMIR/DĄB MAVELIE",
+     "photos": [
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_9_LAWA_110%20%283%29.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_9_LAWA_110%20%282%29.jpg",
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_9_LAWA_110.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_01_008.tif",
+      "https://upload.liveomeble.pl/img/pandora/PANDORA_04_011.tif"
+     ],
+     "description": "Jest to nowoczesny i elegancki stolik kawowy, który doskonale uzupełni aranżację salonu lub pokoju dziennego. Prosta, lekka bryła w jasnej kolorystyce została połączona z naturalnym dekorem drewna, dzięki czemu mebel prezentuje się subtelnie, stylowo i przytulnie. Model wyposażony jest w praktyczną otwartą półkę oraz pojemną szufladę z każdej strony, które pozwalają wygodnie przechowywać piloty, czasopisma, ładowarki, podkładki lub inne drobiazgi potrzebne w strefie wypoczynkowej. Blat zapewnia miejsce na kawę, dekoracje, książkę lub ulubione dodatki. Smukłe nóżki dodają ławie wizualnej lekkości, a drewniany front szuflady stanowi elegancki akcent ocieplający całość. ŁAwa ta świetnie sprawdzi się zarówno jako samodzielny stolik kawowy, jak i element większego zestawu mebli z kolekcji Pandora.",
+     "file": "Pandora_Pl.xlsx"
     }
    ]
   },
@@ -40511,6 +42811,1454 @@
    ]
   },
   {
+   "collection": "VENA",
+   "code": "LA15",
+   "model": "LA15",
+   "type": "stol",
+   "kind": "ławostół",
+   "layout": null,
+   "rooms": [
+    "salon"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 160,
+    "h": 75.5,
+    "d": 67.4,
+    "len": 126.0
+   },
+   "netKg": 41.28,
+   "grossKg": 44.2,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Uniwersalne%20Lawy_stoly/Instrukcja_LA15.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074348",
+     "w": 78.5,
+     "h": 7.5,
+     "d": 65,
+     "kg": 15.45
+    },
+    {
+     "ean": "5902505074355",
+     "w": 101,
+     "h": 8,
+     "d": 42.5,
+     "kg": 15.3
+    },
+    {
+     "ean": "5902505074362",
+     "w": 111,
+     "h": 7,
+     "d": 27,
+     "kg": 8.55
+    },
+    {
+     "ean": "5902505074379",
+     "w": 76,
+     "h": 14,
+     "d": 38.5,
+     "kg": 4.9
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm/22 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 22 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "legs": "ślizgacz",
+    "tableTop": "płyta wiórowa 22 mm",
+    "extendable": "tak",
+    "tableRunner": "kulkowa"
+   },
+   "variants": [
+    {
+     "symbol": "LA15 DM_K810PW KPL",
+     "ean": "5902505074553",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/LA15_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/LA15_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/LA15_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/vena/VENA_R02_2160px.jpg"
+     ],
+     "description": "Ławostół LA15 – nowoczesny design, który dopasowuje się do Twoich potrzeb Odkryj wyjątkowe połączenie naturalnej elegancji, nowoczesnego wzornictwa i praktycznych rozwiązań. Ławostół LA15 w kolorze dąb Mavelie to wielofunkcyjny mebel stworzony z myślą o współczesnych wnętrzach, w których estetyka idzie w parze z komfortem codziennego życia. Dwa meble w jednym – nieograniczone możliwości Ławostół LA15 dzięki możliwości regulacji wysokości oraz rozkładania blatu z łatwością dopasowuje się do aktualnych potrzeb domowników. W niższej konfiguracji doskonale sprawdzi się jako elegancka ława kawowa, natomiast po podniesieniu blatu może pełnić funkcję pełnowymiarowego stołu. To idealne rozwiązanie zarówno do przestronnych salonów, jak i mniejszych mieszkań, w których liczy się funkcjonalne wykorzystanie każdego metra powierzchni. Regulacja wysokości za pomocą podnośnika gazowego Zastosowany podnośnik gazowy umożliwia wygodną regulację wysokości blatu w zakresie od 59,5 do 75,5 cm. Dzięki temu możesz dostosować wysokość ławostołu do rodzaju wykonywanych czynności – od popołudniowej kawy przy sofie, przez pracę z laptopem, aż po wspólne posiłki z rodziną. Rozkładany blat – więcej miejsca, gdy go potrzebujesz Funkcja rozkładania pozwala zwiększyć długość blatu ze 126 do 160 cm, zapewniając dodatkową przestrzeń podczas spotkań rodzinnych i wizyt gości. Zastosowanie prowadnic kulkowych ułatwia rozkładanie mebla i zwiększa komfort jego codziennego użytkowania. Naturalna elegancja i nowoczesna forma Ciepła kolorystyka dębu Mavelie, efektowne usłojenie oraz geometryczna, centralna podstawa tworzą harmonijną kompozycję. Kontrastowy czarny detal podkreśla nowoczesny charakter mebla, nadając mu wyjątkowej wyrazistości. Centralna konstrukcja podstawy stanowi ciekawą alternatywę dla tradycyjnych stołów na czterech nogach i zapewnia swobodę aranżacji przestrzeni wokół mebla. Starannie dobrane materiały Blat wykonany z laminowanej płyty wiórowej o grubości 22 mm oraz konstrukcja wykorzystująca płyty o grubości 16 i 22 mm tworzą estetyczną, spójną całość, przystosowaną do codziennego użytkowania. Stwórz harmonijną przestrzeń z kolekcją VENA Ławostół LA15 doskonale odnajdzie się we wnętrzach nowoczesnych, skandynawskich, japandi oraz organic modern. Naturalna kolorystyka świetnie komponuje się z jasnymi tkaninami, beżami, kamieniem i dodatkami inspirowanymi naturą. Zestawiony z pozostałymi elementami kolekcji VENA pozwoli stworzyć spójne, eleganckie i funkcjonalne wnętrze. LA15 – jeden mebel, wiele możliwości, komfort każdego dnia.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "ST14",
+   "model": "ST14",
+   "type": "stol",
+   "kind": "stół rozkładany",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 200,
+    "h": 76,
+    "d": 90,
+    "len": 160.0
+   },
+   "netKg": 45.89,
+   "grossKg": 48.75,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": null,
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Uniwersalne%20Lawy_stoly/Instrukcja_ST14.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074386",
+     "w": 101,
+     "h": 7.5,
+     "d": 82,
+     "kg": 25.6
+    },
+    {
+     "ean": "5902505074393",
+     "w": 162,
+     "h": 7.5,
+     "d": 27.5,
+     "kg": 12.05
+    },
+    {
+     "ean": "5902505074409",
+     "w": 84,
+     "h": 7.5,
+     "d": 38.5,
+     "kg": 11.1
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm/22 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 22 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "legs": "ślizgacz",
+    "tableTop": "płyta wiórowa 22 mm",
+    "extendable": "tak",
+    "tableRunner": "kulkowa"
+   },
+   "variants": [
+    {
+     "symbol": "ST14 DM_K810PW KPL",
+     "ean": "5902505074560",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/ST14_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/ST14_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/ST14_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/vena/VENA_R01_2160px.jpg"
+     ],
+     "description": "tół rozkładany VENA ST14 – naturalna elegancja, która łączy pokolenia Stwórz wyjątkowe miejsce do wspólnych posiłków, rodzinnych rozmów i niezapomnianych spotkań. Stół rozkładany ST14 z kolekcji VENA łączy naturalne piękno dekoru dębu Mavelie z ponadczasowym wzornictwem oraz praktycznymi rozwiązaniami, które odpowiadają na potrzeby współczesnych wnętrz. Ponadczasowy design inspirowany naturą Ciepła kolorystyka dębu Mavelie, efektowne usłojenie oraz geometryczna forma sprawiają, że stół ST14 doskonale komponuje się zarówno z nowoczesnymi, jak i bardziej klasycznymi aranżacjami. Prostokątny blat oraz cztery masywne nogi tworzą harmonijną kompozycję, która wprowadza do wnętrza elegancję, spokój i przytulność. Rozkładany blat – więcej przestrzeni, gdy jej potrzebujesz Dzięki funkcji rozkładania długość stołu można zwiększyć ze 160 do 200 cm, zyskując dodatkowe 40 cm powierzchni użytkowej. Szerokość blatu wynosząca 90 cm zapewnia komfortową przestrzeń na zastawę stołową, dekoracje i serwowane potrawy. Zastosowanie prowadnic kulkowych ułatwia rozkładanie i składanie stołu, pozwalając wygodnie dostosować jego wielkość do codziennych potrzeb oraz wyjątkowych okazji. Komfort i funkcjonalność każdego dnia Wysokość stołu wynosząca 76 cm oraz klasyczna konstrukcja oparta na czterech nogach zapewniają wygodną przestrzeń do siedzenia. ST14 doskonale sprawdzi się podczas codziennych posiłków, rodzinnych uroczystości, świątecznych spotkań, a także pracy czy wspólnego spędzania czasu. Starannie dobrane materiały Blat wykonany z laminowanej płyty wiórowej o grubości 22 mm oraz konstrukcja wykorzystująca płyty o grubości 16 i 22 mm tworzą estetyczną, spójną całość. Laminowane wykończenie ułatwia codzienną pielęgnację, a naturalny rysunek drewna podkreśla elegancki charakter mebla. Serce Twojego domu Stół VENA ST14 doskonale odnajdzie się we wnętrzach urządzonych w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Ciepły dekor dębowy świetnie współgra z tapicerowanymi krzesłami, jasnymi tkaninami, naturalnymi materiałami i subtelnymi dodatkami. Zestaw stół ST14 z komodami, witrynami oraz pozostałymi elementami kolekcji VENA, tworząc harmonijną przestrzeń, w której estetyka spotyka się z funkcjonalnością.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN01",
+   "model": "VN01",
+   "type": "rtv",
+   "kind": "rtv",
+   "layout": "2s",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 160,
+    "h": 55,
+    "d": 39.8
+   },
+   "netKg": 41.59,
+   "grossKg": 44.4,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN01.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN1.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505073860",
+     "w": 171,
+     "h": 7.2,
+     "d": 40,
+     "kg": 27.55
+    },
+    {
+     "ean": "5902505073877",
+     "w": 61,
+     "h": 7,
+     "d": 50,
+     "kg": 8.05
+    },
+    {
+     "ean": "5902505073884",
+     "w": 169,
+     "h": 4.5,
+     "d": 25,
+     "kg": 8.8
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 1,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "runners": "kulkowa",
+    "drawerBottom": "hdf 2,5 mm",
+    "drawers": 2,
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "VN01 DM_K810PW KPL",
+     "ean": "5902505074416",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN01_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN01_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN01_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/vena/VENA_R02_2160px.jpg"
+     ],
+     "description": "Szafka RTV VENA VN01 – naturalna elegancja i nowoczesna funkcjonalność Stwórz wyjątkową przestrzeń do odpoczynku z szafką RTV VENA VN01. Ciepła kolorystyka dębu Mavelie, efektowne usłojenie oraz starannie dopracowane detale sprawiają, że mebel doskonale wpisuje się we współczesne aranżacje, łącząc ponadczasową elegancję z naturalnym charakterem wnętrza. Design, który przyciąga uwagę Charakterystycznym elementem szafki RTV VENA jest poziome ryflowanie, które nadaje bryle wyjątkowej głębi i dekoracyjnego charakteru. Subtelnie zaokrąglone krawędzie frontów oraz bezuchwytowa stylistyka podkreślają nowoczesną, harmonijną formę mebla. Naturalna kolorystyka dębu Mavelie doskonale komponuje się z jasnymi tkaninami, kamieniem oraz dodatkami inspirowanymi naturą. Funkcjonalność dopracowana w każdym detalu Szerokość 160 cm zapewnia przestrzeń do stworzenia komfortowej strefy telewizyjnej. Dwie otwarte wnęki doskonale sprawdzą się jako miejsce na sprzęt multimedialny, dekoder czy konsolę do gier. Dwie pojemne szuflady wyposażone w prowadnice kulkowe umożliwiają wygodne przechowywanie pilotów, przewodów i innych akcesoriów, pomagając utrzymać porządek w salonie. Światło, które buduje atmosferę Opcjonalne oświetlenie LED COB o ciepłej, białej barwie efektownie eksponuje dekoracyjne ryflowanie, wydobywając jego strukturę i podkreślając naturalne piękno mebla. Delikatna linia światła nadaje wnętrzu przytulności i tworzy wyjątkową atmosferę podczas wieczornego relaksu. Starannie dobrane materiały Fronty wykonane z płyty MDF o grubości 16 mm, wykończone folią PVC, w połączeniu z laminowanym korpusem tworzą estetyczną i spójną całość. Regulowane stopki umożliwiają odpowiednie wypoziomowanie mebla. Stwórz wnętrze w swoim stylu Szafka RTV VENA VN01 doskonale odnajdzie się we wnętrzach nowoczesnych, skandynawskich, japandi oraz inspirowanych stylem organic modern. Zestawiona z pozostałymi elementami kolekcji VENA pozwoli stworzyć harmonijną, funkcjonalną i ponadczasową aranżację. VENA to więcej niż meble – to przestrzeń, w której naturalne piękno spotyka się z komfortem codziennego życia.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN02",
+   "model": "VN02",
+   "type": "komoda",
+   "kind": "komoda",
+   "layout": "2s2d",
+   "rooms": [
+    "salon",
+    "jadalnia",
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 97.6,
+    "h": 88.8,
+    "d": 39.8
+   },
+   "netKg": 38.83,
+   "grossKg": 41.3,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN02.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN02.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505073891",
+     "w": 119,
+     "h": 8.5,
+     "d": 45,
+     "kg": 20.75
+    },
+    {
+     "ean": "5902505073907",
+     "w": 94,
+     "h": 6,
+     "d": 40,
+     "kg": 9.05
+    },
+    {
+     "ean": "5902505073914",
+     "w": 108,
+     "h": 6,
+     "d": 43,
+     "kg": 11.5
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 2,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "runners": "kulkowa",
+    "drawerBottom": "hdf 2,5 mm",
+    "drawers": 2,
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "VN02 DM_K810PW KPL",
+     "ean": "5902505074423",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN02_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN02_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN02_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/vena/VENA_R01_2160px.jpg"
+     ],
+     "description": "Komoda VENA VN02 – naturalne piękno w funkcjonalnej formie Odkryj wyjątkowe połączenie naturalnej estetyki, nowoczesnego wzornictwa i komfortu użytkowania. Komoda VENA VN02 w kolorze dębu Mavelie zachwyca ciepłą kolorystyką, efektownym rysunkiem drewna oraz starannie dopracowanymi detalami, które nadają wnętrzu elegancki i przytulny charakter. Design, który przyciąga spojrzenia Znakiem rozpoznawczym komody jest pozioma, ryflowana listwa dekoracyjna, która subtelnie przełamuje minimalistyczną formę mebla. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie podkreśla jej strukturę, eksponuje naturalną kolorystykę i tworzy wyjątkową atmosferę we wnętrzu. Fronty wykonane z płyty MDF o grubości 16 mm, delikatnie zaokrąglone krawędzie oraz bezuchwytowa stylistyka nadają bryle nowoczesnego, eleganckiego wyglądu. Przemyślana przestrzeń do przechowywania Komoda VENA VN02 została wyposażona w dwie szuflady na prowadnicach kulkowych oraz dwoje drzwi, za którymi znajdują się dwie półki. Funkcjonalny układ wnętrza pozwala wygodnie przechowywać dokumenty, tekstylia, zastawę stołową oraz inne przedmioty codziennego użytku. Blat o szerokości 97,6 cm stanowi doskonałe miejsce do wyeksponowania ulubionych dekoracji, rodzinnych fotografii, roślin czy designerskiej lampy. Uniwersalna elegancja w Twoim domu Dzięki harmonijnym proporcjom i naturalnej kolorystyce komoda VENA VN02 doskonale odnajdzie się zarówno w przestronnym salonie, jak i w mniejszej jadalni czy sypialni. Idealnie wpisuje się w aranżacje w stylu nowoczesnym, skandynawskim, japandi oraz modern organic. Połącz ją z pozostałymi elementami kolekcji VENA i stwórz spójną przestrzeń, w której estetyka spotyka się z funkcjonalnością. Najważniejsze zalety: Naturalna i ciepła kolorystyka dębu Mavelie. Efektowna, pozioma listwa ryflowana. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie. Fronty wykonane z płyty MDF o grubości 16 mm. Subtelnie zaokrąglone krawędzie frontów. Minimalistyczna forma bez widocznych uchwytów. Dwie praktyczne szuflady na prowadnicach kulkowych. Dwoje drzwi oraz dwie półki wewnętrzne. Dopuszczalne obciążenie półki do 10 kg. Regulowane stopki ułatwiające wypoziomowanie mebla. Możliwość tworzenia spójnych aranżacji z kolekcją VENA.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN03",
+   "model": "VN03",
+   "type": "komoda",
+   "kind": "komoda",
+   "layout": "3s3d",
+   "rooms": [
+    "salon",
+    "jadalnia",
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 160,
+    "h": 88.8,
+    "d": 39.8
+   },
+   "netKg": 60.68,
+   "grossKg": 64.4,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN03.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN03.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505073921",
+     "w": 171,
+     "h": 6.5,
+     "d": 46,
+     "kg": 26.2
+    },
+    {
+     "ean": "5902505073938",
+     "w": 122,
+     "h": 9,
+     "d": 40,
+     "kg": 19.25
+    },
+    {
+     "ean": "5902505073945",
+     "w": 83,
+     "h": 7.5,
+     "d": 50,
+     "kg": 13.25
+    },
+    {
+     "ean": "5902505073952",
+     "w": 169,
+     "h": 6.5,
+     "d": 11,
+     "kg": 5.7
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 5,
+    "shelfQty": 3,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "runners": "kulkowa",
+    "drawerBottom": "hdf 2,5 mm",
+    "drawers": 2,
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "VN03 DM_K810PW KPL",
+     "ean": "5902505074430",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN03_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN03_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN03_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/vena/VENA_R02_2160px.jpg"
+     ],
+     "description": "Komoda VENA VN03 – przestrzeń pełna naturalnej elegancji Odkryj wyjątkowe połączenie ponadczasowego designu, naturalnej estetyki i przemyślanej funkcjonalności. Komoda VENA VN03 o szerokości 160 cm zachwyca ciepłą kolorystyką dębu Mavelie, wyrazistym rysunkiem usłojenia oraz starannie dopracowanymi detalami, które nadają wnętrzu elegancki i przytulny charakter. Wyjątkowy design inspirowany naturą Charakterystycznym elementem komody jest pozioma, ryflowana listwa dekoracyjna, subtelnie przełamująca minimalistyczną formę mebla. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie podkreśla jej strukturę, wydobywa piękno dekoru drewna i tworzy nastrojową atmosferę, szczególnie podczas wieczornego wypoczynku. Fronty wykonane z płyty MDF o grubości 16 mm, delikatnie zaokrąglone krawędzie oraz brak widocznych uchwytów nadają bryle nowoczesnego i eleganckiego wyglądu. Więcej miejsca na wszystko, co ważne Komoda VENA VN03 została wyposażona w dwie szerokie szuflady na prowadnicach kulkowych oraz troje drzwi, za którymi znajdują się trzy praktyczne półki. Przemyślany układ wnętrza pozwala wygodnie przechowywać zastawę stołową, dokumenty, tekstylia oraz inne przedmioty codziennego użytku. Szeroki blat o długości 160 cm zapewnia doskonałą przestrzeń do wyeksponowania ulubionych dekoracji, rodzinnych fotografii, roślin czy eleganckich lamp, pozwalając nadać wnętrzu indywidualnego charakteru. Ponadczasowa elegancja w Twoim wnętrzu Dzięki harmonijnym proporcjom, naturalnej kolorystyce i efektownym detalom komoda VENA VN03 doskonale odnajdzie się w aranżacjach nowoczesnych, skandynawskich, japandi oraz modern organic. Może stanowić samodzielny, reprezentacyjny element wyposażenia salonu lub jadalni, a w połączeniu z pozostałymi bryłami kolekcji VENA pozwala stworzyć spójną, elegancką i funkcjonalną przestrzeń. Najważniejsze zalety: Naturalna i ciepła kolorystyka dębu Mavelie. Szeroka, reprezentacyjna bryła o szerokości 160 cm. Efektowna, pozioma listwa ryflowana. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie. Fronty wykonane z płyty MDF o grubości 16 mm. Subtelnie zaokrąglone krawędzie frontów. Minimalistyczna stylistyka bez widocznych uchwytów. Dwie szerokie szuflady na prowadnicach kulkowych. Troje drzwi oraz trzy półki wewnętrzne. Regulowane stopki ułatwiające wypoziomowanie mebla. Możliwość tworzenia spójnych aranżacji z kolekcją VENA.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN04",
+   "model": "VN04",
+   "type": "kredens",
+   "kind": "kredens",
+   "layout": "4d",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 97.6,
+    "h": 134.9,
+    "d": 39.8
+   },
+   "netKg": 51.13,
+   "grossKg": 54.35,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN04.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN04.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505073969",
+     "w": 120,
+     "h": 8.5,
+     "d": 40,
+     "kg": 20.5
+    },
+    {
+     "ean": "5902505073976",
+     "w": 141,
+     "h": 6,
+     "d": 50,
+     "kg": 20.05
+    },
+    {
+     "ean": "5902505073983",
+     "w": 66,
+     "h": 6,
+     "d": 43,
+     "kg": 8.7
+    },
+    {
+     "ean": "5902505073990",
+     "w": 134,
+     "h": 5,
+     "d": 18.5,
+     "kg": 5.1
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 2,
+    "glassShelf": "bezbarwny",
+    "glassShelfMm": 5,
+    "glassShelfLoad": 2.5,
+    "glassShelfQty": 2,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "glassFront": "Hartowane Antisol grafit",
+    "glassFrontMm": 4,
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "VN04 DM_K810PW KPL",
+     "ean": "5902505074447",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN04_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN04_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN04_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/vena/VENA_R01_2160px.jpg"
+     ],
+     "description": "Kredens VENA VN04 – naturalna elegancja w wyjątkowym świetle Odkryj piękno mebla, który łączy reprezentacyjny charakter witryny z praktyczną funkcjonalnością kredensu. VENA VN04 zachwyca ciepłą kolorystyką dębu Mavelie, harmonijnymi proporcjami oraz starannie dopracowanymi detalami, wprowadzając do wnętrza ponadczasową elegancję i naturalną przytulność. Design, który pozwala wyeksponować piękno Górna część kredensu została wyposażona w przeszklone fronty ze szkłem hartowanym Antisol w kolorze grafitowym. Subtelne przyciemnienie szkła nadaje bryle eleganckiego charakteru, a dwie bezbarwne szklane półki tworzą wyjątkową przestrzeń do eksponowania porcelany, kieliszków, dekoracji oraz przedmiotów o szczególnym znaczeniu. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie pozwala stworzyć efektowną ekspozycję i wyjątkową atmosferę podczas wieczornego wypoczynku. Piękno ukryte w detalach Znakiem rozpoznawczym kolekcji VENA jest pozioma, ryflowana listwa dekoracyjna, która harmonijnie oddziela część ekspozycyjną od zamkniętej przestrzeni do przechowywania. W połączeniu z oświetleniem tworzy efektowny akcent dekoracyjny, podkreślający strukturę i naturalną kolorystykę mebla. Fronty wykonane z płyty MDF o grubości 16 mm, subtelnie zaokrąglone krawędzie oraz minimalistyczna stylistyka bez widocznych uchwytów nadają kredensowi nowoczesnego i ponadczasowego wyglądu. Funkcjonalność dopasowana do codziennych potrzeb Kredens VENA VN04 został wyposażony w czworo drzwi, dwie półki szklane oraz dwie półki pełne. Górna, przeszklona część pozwala efektownie prezentować ulubione przedmioty, natomiast dolne zamykane szafki zapewniają praktyczną przestrzeń na zastawę stołową, tekstylia i inne wyposażenie domu. Wymiary 97,6 × 39,8 × 134,9 cm sprawiają, że mebel oferuje funkcjonalną przestrzeń do przechowywania, zachowując harmonijne proporcje. Stwórz wnętrze pełne harmonii Naturalna kolorystyka dębu Mavelie doskonale komponuje się z jasnymi tkaninami, beżami, bielą, kamieniem oraz czarnymi dodatkami. Kredens idealnie wpisuje się w aranżacje nowoczesne, skandynawskie, japandi i modern organic. Połącz VENA VN04 z pozostałymi elementami kolekcji VENA i stwórz spójną przestrzeń, w której piękno spotyka się z funkcjonalnością. Najważniejsze zalety: Naturalna i ciepła kolorystyka dębu Mavelie. Eleganckie przeszklenia ze szkła hartowanego Antisol w kolorze grafitowym. Dwie bezbarwne półki szklane o grubości 5 mm. Dwie praktyczne półki pełne. Czworo drzwi zapewniających dostęp do przestrzeni ekspozycyjnej i użytkowej. Efektowna, pozioma listwa ryflowana. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie. Fronty wykonane z płyty MDF o grubości 16 mm. Minimalistyczna stylistyka bez widocznych uchwytów. Regulowane stopki ułatwiające wypoziomowanie mebla. Możliwość tworzenia spójnych aranżacji z kolekcją VENA.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN05",
+   "model": "VN05",
+   "type": "witryna",
+   "kind": "witryna",
+   "layout": "2d",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 60.6,
+    "h": 193.8,
+    "d": 39.8
+   },
+   "netKg": 45.8,
+   "grossKg": 49.65,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN05.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN05.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074003",
+     "w": 81,
+     "h": 8.5,
+     "d": 41.5,
+     "kg": 15.3
+    },
+    {
+     "ean": "5902505074010",
+     "w": 200,
+     "h": 5.5,
+     "d": 61,
+     "kg": 23.65
+    },
+    {
+     "ean": "5902505074027",
+     "w": 67,
+     "h": 4.5,
+     "d": 47,
+     "kg": 5.7
+    },
+    {
+     "ean": "5902505074034",
+     "w": 193,
+     "h": 6.5,
+     "d": 9,
+     "kg": 5
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 2,
+    "glassShelf": "bezbarwny",
+    "glassShelfMm": 5,
+    "glassShelfLoad": 2.5,
+    "glassShelfQty": 2,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "glassFront": "Hartowane Antisol grafit",
+    "glassFrontMm": 4,
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "VN05 DM_K810PW KPL",
+     "ean": "5902505074454",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN05_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN05_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN05_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/vena/VENA_R02_2160px.jpg"
+     ],
+     "description": "Witryna VENA VN05 – naturalne piękno w wyjątkowej oprawie Odkryj elegancję inspirowaną naturą i stwórz wyjątkową przestrzeń dla swoich ulubionych przedmiotów. Witryna VENA VN05 zachwyca smukłą formą, ciepłą kolorystyką dębu Mavelie oraz wyrazistym rysunkiem usłojenia. Starannie dopracowane detale nadają jej ponadczasowego charakteru, doskonale łącząc nowoczesne wzornictwo z domową przytulnością. Wyeksponuj to, co dla Ciebie wyjątkowe Górna część witryny została wyposażona w przeszklony front ze szkła hartowanego Antisol w kolorze grafitowym. Subtelnie przyciemnione szkło nadaje meblowi eleganckiego charakteru, natomiast dwie bezbarwne półki szklane tworzą trzy poziomy ekspozycyjne, idealne do prezentowania porcelany, kieliszków, dekoracji oraz rodzinnych pamiątek. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie wydobywa piękno eksponowanych przedmiotów, podkreśla naturalną kolorystykę wnętrza witryny i tworzy wyjątkowy nastrój podczas wieczornego wypoczynku. Piękno ukryte w detalach Charakterystycznym elementem kolekcji VENA jest pozioma, ryflowana listwa dekoracyjna, która subtelnie oddziela przeszkloną część ekspozycyjną od zamkniętej przestrzeni użytkowej. W połączeniu z opcjonalnym oświetleniem stanowi efektowny akcent dekoracyjny, nadający bryle indywidualnego charakteru. Fronty wykonane z płyty MDF o grubości 16 mm, delikatnie zaokrąglone krawędzie oraz minimalistyczna forma bez widocznych uchwytów podkreślają nowoczesną i elegancką stylistykę mebla. Funkcjonalność w smukłej formie Witryna VENA VN05 została wyposażona w dwoje drzwi, dwie półki szklane oraz dwie półki pełne. Przeszklona część pozwala efektownie prezentować ulubione przedmioty, natomiast dolna, zamknięta przestrzeń umożliwia przechowywanie wyposażenia, które nie musi pozostawać na widoku. Szerokość wynosząca zaledwie 60,6 cm oraz wysokość 193,8 cm pozwalają efektywnie wykorzystać przestrzeń w pionie. Dzięki temu witryna doskonale sprawdzi się zarówno w przestronnych salonach, jak i w mniejszych pomieszczeniach. Stwórz wnętrze pełne harmonii Ciepła kolorystyka dębu Mavelie doskonale komponuje się z naturalnymi tkaninami, beżami, bielą, kamieniem oraz czarnymi dodatkami. Witryna VENA VN05 idealnie wpisuje się w aranżacje nowoczesne, skandynawskie, japandi oraz modern organic. Zestaw ją z komodą, kredensem lub szafką RTV z kolekcji VENA, tworząc spójną i funkcjonalną przestrzeń, która zachwyca naturalnym pięknem każdego dnia. Najważniejsze zalety: - Naturalna i ciepła kolorystyka dębu Mavelie. - Smukła, wysoka bryła o szerokości 60,6 cm. - Eleganckie przeszklenie ze szkła hartowanego Antisol w kolorze grafitowym. - Dwie bezbarwne półki szklane o grubości 5 mm. - Trzy poziomy ekspozycyjne. - Dwie praktyczne półki pełne. - Dwoje drzwi – przeszklone i pełne. - Efektowna, pozioma listwa ryflowana. - Opcjonalne oświetlenie LED COB o ciepłej, białej barwie. - Fronty wykonane z płyty MDF o grubości 16 mm. - Minimalistyczna stylistyka bez widocznych uchwytów. - Regulowane stopki ułatwiające wypoziomowanie mebla. - Możliwość tworzenia spójnych aranżacji z kolekcją VENA.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN06",
+   "model": "VN06",
+   "type": "komoda",
+   "kind": "bieliźniarka",
+   "layout": "2d",
+   "rooms": [
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 60.6,
+    "h": 193.8,
+    "d": 39.8
+   },
+   "netKg": 46.38,
+   "grossKg": 49.7,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN06.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN06.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074041",
+     "w": 80,
+     "h": 10.5,
+     "d": 40.5,
+     "kg": 14.9
+    },
+    {
+     "ean": "5902505074058",
+     "w": 200,
+     "h": 5.5,
+     "d": 40,
+     "kg": 18.6
+    },
+    {
+     "ean": "5902505074065",
+     "w": 194,
+     "h": 4,
+     "d": 47,
+     "kg": 16.2
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 5,
+    "shelfQty": 4,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "VN06 DM_K810PW KPL",
+     "ean": "5902505074461",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN06_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN06_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN06_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/vena/VENA_R01_2160px.jpg"
+     ],
+     "description": "Bieliźniarka VENA VN06 – naturalna elegancja i doskonała organizacja przestrzeni Stwórz wnętrze, w którym piękno harmonijnie łączy się z funkcjonalnością. Bieliźniarka VENA VN06 zachwyca smukłą formą, ciepłą kolorystyką dębu Mavelie oraz wyrazistym rysunkiem usłojenia. Starannie dopracowane detale podkreślają naturalny charakter mebla, wprowadzając do wnętrza przytulność, elegancję i ponadczasowy styl. Design inspirowany naturą Charakterystycznym elementem bieliźniarki jest pozioma, ryflowana listwa dekoracyjna, która subtelnie przełamuje jednolitą powierzchnię frontów. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie eksponuje jej strukturę, podkreśla naturalną kolorystykę mebla i tworzy wyjątkową atmosferę podczas wieczornego wypoczynku. Fronty wykonane z płyty MDF o grubości 16 mm, delikatnie zaokrąglone krawędzie oraz minimalistyczna stylistyka bez widocznych uchwytów nadają bryle nowoczesnego i eleganckiego wyglądu. Przemyślana przestrzeń do przechowywania Bieliźniarka VENA VN06 została wyposażona w dwoje drzwi oraz cztery praktyczne półki wewnętrzne, które pozwalają wygodnie uporządkować odzież, bieliznę, ręczniki, pościel i inne tekstylia domowe. Zamknięte fronty pomagają zachować estetyczny wygląd wnętrza, zapewniając jednocześnie wygodny dostęp do przechowywanych przedmiotów. Maksimum funkcjonalności w smukłej formie Szerokość wynosząca zaledwie 60,6 cm, głębokość 39,8 cm oraz wysokość 193,8 cm pozwalają efektywnie wykorzystać przestrzeń w pionie, bez zajmowania dużej powierzchni podłogi. Dzięki temu bieliźniarka stanowi doskonałe rozwiązanie zarówno do przestronnych sypialni, jak i mniejszych pomieszczeń, w których liczy się każdy centymetr. Stwórz wnętrze pełne harmonii Naturalna kolorystyka dębu Mavelie doskonale komponuje się z jasnymi tkaninami, beżami, bielą, kamieniem oraz czarnymi dodatkami. Bieliźniarka VENA VN06 idealnie wpisuje się w aranżacje nowoczesne, skandynawskie, japandi oraz modern organic. Zestaw ją z szafą, komodą lub pozostałymi elementami kolekcji VENA, tworząc spójną, elegancką i funkcjonalną przestrzeń dopasowaną do Twoich potrzeb. Najważniejsze zalety: Naturalna i ciepła kolorystyka dębu Mavelie. Smukła, wysoka bryła o szerokości 60,6 cm. Dwoje pełnych drzwi. Cztery praktyczne półki wewnętrzne. Dopuszczalne obciążenie półki do 5 kg. Efektowna, pozioma listwa ryflowana. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie. Fronty wykonane z płyty MDF o grubości 16 mm. Subtelnie zaokrąglone krawędzie frontów. Minimalistyczna stylistyka bez widocznych uchwytów. Regulowane stopki ułatwiające wypoziomowanie mebla. Możliwość tworzenia spójnych aranżacji z kolekcją VENA.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN07",
+   "model": "VN07",
+   "type": "szafa",
+   "kind": "szafa",
+   "layout": "4d",
+   "rooms": [
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 97.6,
+    "h": 193.8,
+    "d": 55.8
+   },
+   "netKg": 79.87,
+   "grossKg": 83.9,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN07.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN07.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074072",
+     "w": 119,
+     "h": 7.5,
+     "d": 57,
+     "kg": 24.75
+    },
+    {
+     "ean": "5902505074089",
+     "w": 201,
+     "h": 6,
+     "d": 56,
+     "kg": 33.65
+    },
+    {
+     "ean": "5902505074096",
+     "w": 195,
+     "h": 6,
+     "d": 43,
+     "kg": 25.5
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 5,
+    "shelfQty": 2,
+    "wardrobe": "1 x drążek",
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "VN07 DM_K810PW KPL",
+     "ean": "5902505074478",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN07_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN07_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN07_c.jpg"
+     ],
+     "arrangements": [],
+     "description": "Szafa VENA VN07 – naturalne piękno i doskonała organizacja garderoby Stwórz przestrzeń, w której elegancja spotyka się z codziennym komfortem. Szafa VENA VN07 zachwyca ciepłą kolorystyką dębu Mavelie, wyrazistym rysunkiem usłojenia oraz harmonijnymi proporcjami. Nowoczesna forma inspirowana naturą wprowadza do wnętrza przytulność, spokój i ponadczasową elegancję. Design, który zachwyca detalami Charakterystycznym elementem szafy jest pozioma, ryflowana listwa dekoracyjna, która subtelnie przełamuje jednolitą powierzchnię frontów i nadaje bryle indywidualnego charakteru. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie podkreśla strukturę ryflowania, wydobywa piękno dekoru drewna i tworzy nastrojową atmosferę, idealną do wieczornego relaksu. Fronty wykonane z płyty MDF o grubości 16 mm, delikatnie zaokrąglone krawędzie oraz minimalistyczna stylistyka bez widocznych uchwytów podkreślają elegancki i nowoczesny charakter mebla. Przemyślana przestrzeń dla Twojej garderoby Szafa VENA VN07 została wyposażona w czworo drzwi, drążek na ubrania oraz dwie praktyczne półki wewnętrzne. Funkcjonalne wnętrze pozwala wygodnie przechowywać koszule, marynarki, sukienki, odzież składaną oraz tekstylia domowe. Podział frontów na górną i dolną część ułatwia dostęp do poszczególnych stref przechowywania, pomagając zachować porządek i estetykę wnętrza. Funkcjonalność w harmonijnej formie Szerokość 97,6 cm, głębokość 55,8 cm oraz wysokość 193,8 cm pozwalają efektywnie wykorzystać dostępną przestrzeń. Szafa stanowi doskonałe rozwiązanie zarówno do przestronnych sypialni, jak i mniejszych pomieszczeń, w których liczy się przemyślana organizacja garderoby. Stwórz sypialnię pełną naturalnej harmonii Ciepła kolorystyka dębu Mavelie doskonale komponuje się z jasnymi tkaninami, beżami, bielą, kamieniem oraz czarnymi dodatkami. Szafa VENA VN07 idealnie wpisuje się w aranżacje nowoczesne, skandynawskie, japandi oraz modern organic. Połącz ją z łóżkiem, komodą, bieliźniarką i pozostałymi elementami kolekcji VENA, tworząc spójną, elegancką i funkcjonalną przestrzeń sprzyjającą codziennemu wypoczynkowi. Najważniejsze zalety: Naturalna i ciepła kolorystyka dębu Mavelie. Harmonijna, czterodrzwiowa bryła. Praktyczny drążek na ubrania. Dwie funkcjonalne półki wewnętrzne. Dopuszczalne obciążenie półki do 5 kg. Głębokość 55,8 cm umożliwiająca organizację garderoby. Efektowna, pozioma listwa ryflowana. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie. Fronty wykonane z płyty MDF o grubości 16 mm. Subtelnie zaokrąglone krawędzie frontów. Minimalistyczna stylistyka bez widocznych uchwytów. Regulowane stopki ułatwiające wypoziomowanie mebla. Możliwość tworzenia spójnych aranżacji z kolekcją VENA.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN08",
+   "model": "VN08",
+   "type": "polka",
+   "kind": "półka",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia",
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 152,
+    "h": 21.8,
+    "d": 23.4
+   },
+   "netKg": 7.8,
+   "grossKg": 8.6,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN08.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN08.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074102",
+     "w": 167,
+     "h": 4.5,
+     "d": 23.5,
+     "kg": 8.6
+    }
+   ],
+   "materials": {
+    "body": "mdf 16 mm",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 3,
+    "shelfQty": 1,
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5"
+   },
+   "variants": [
+    {
+     "symbol": "VN08 DM_K810PW KPL",
+     "ean": "5902505074485",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN08_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN08_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN08_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/vena/VENA_R02_2160px.jpg"
+     ],
+     "description": "Półka wisząca VENA VN08 – naturalna elegancja w minimalistycznej formie Nadaj swojemu wnętrzu indywidualnego charakteru dzięki półce wiszącej VENA VN08. Ciepła kolorystyka dębu Mavelie, wyrazisty rysunek usłojenia oraz prosta, harmonijna forma doskonale łączą nowoczesne wzornictwo z naturalną estetyką. Minimalistyczny design inspirowany naturą Dekoracyjny panel tylny podkreśla piękno dębowego dekoru, tworząc efektowne tło dla eksponowanych przedmiotów. Prosta, pozioma linia półki nadaje aranżacji lekkości, a naturalna kolorystyka wprowadza do wnętrza ciepło, spokój i ponadczasową elegancję. Starannie dobrane materiały – element wykonany z płyty MDF o grubości 16 mm oraz laminowana półka z płyty wiórowej 16 mm – tworzą spójną wizualnie całość. Wyeksponuj to, co dla Ciebie wyjątkowe Szerokość 152 cm i głębokość 23,4 cm pozwalają stworzyć atrakcyjną przestrzeń ekspozycyjną dla rodzinnych fotografii, niewielkich roślin, lekkich dekoracji oraz ulubionych pamiątek. Montaż na ścianie umożliwia wykorzystanie przestrzeni bez zajmowania powierzchni podłogi, dzięki czemu półka doskonale sprawdzi się również w mniejszych pomieszczeniach. Idealne uzupełnienie kolekcji VENA Półka VENA VN08 doskonale prezentuje się nad komodą, szafką RTV lub innymi meblami z kolekcji VENA. Pozwala zagospodarować wolną przestrzeń na ścianie i stworzyć harmonijną kompozycję, dopasowaną do indywidualnego charakteru wnętrza. Naturalna kolorystyka dębu Mavelie świetnie współgra z jasnymi tkaninami, beżami, bielą, kamieniem oraz czarnymi dodatkami. Półka idealnie wpisuje się w aranżacje nowoczesne, skandynawskie, japandi oraz modern organic. Najważniejsze zalety: - Naturalna i ciepła kolorystyka dębu Mavelie. - Szerokość 152 cm zapewniająca przestrzeń ekspozycyjną. - Dekoracyjny panel tylny z efektownym rysunkiem usłojenia. - Minimalistyczna, ponadczasowa stylistyka. - Element konstrukcyjny wykonany z płyty MDF 16 mm. - Laminowana półka z płyty wiórowej 16 mm. - Dopuszczalne obciążenie do 3 kg. - Montaż na ścianie pozwalający zaoszczędzić miejsce. - Uniwersalne zastosowanie w salonie, jadalni i sypialni. - Możliwość tworzenia spójnych aranżacji z kolekcją VENA.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN09",
+   "model": "VN09",
+   "type": "szafa",
+   "kind": "szafa",
+   "layout": "7d",
+   "rooms": [
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 180.4,
+    "h": 198.8,
+    "d": 55.8
+   },
+   "netKg": 137.69,
+   "grossKg": 145.2,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN09.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN09.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074119",
+     "w": 191,
+     "h": 7,
+     "d": 60,
+     "kg": 37
+    },
+    {
+     "ean": "5902505074126",
+     "w": 204,
+     "h": 6,
+     "d": 56.5,
+     "kg": 33.75
+    },
+    {
+     "ean": "5902505074133",
+     "w": 156,
+     "h": 6,
+     "d": 65,
+     "kg": 23.9
+    },
+    {
+     "ean": "5902505074140",
+     "w": 138,
+     "h": 6.5,
+     "d": 57,
+     "kg": 30.7
+    },
+    {
+     "ean": "5902505074157",
+     "w": 66,
+     "h": 7.5,
+     "d": 43,
+     "kg": 11.45
+    },
+    {
+     "ean": "5902505074164",
+     "w": 197,
+     "h": 5,
+     "d": 18,
+     "kg": 8.4
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 4,
+    "wardrobe": "2 x drążek",
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "mirror": "1132 x 546",
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "VN09 DM_K810PW KPL",
+     "ean": "5902505074492",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN09_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN09_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN09_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/vena/VENA_R03_2160px.jpg"
+     ],
+     "description": "Szafa VENA VN09 – naturalna elegancja i przestrzeń bez kompromisów Odkryj wyjątkowe połączenie ponadczasowego designu, naturalnej estetyki i przemyślanej funkcjonalności. Szafa VENA VN09 zachwyca ciepłą kolorystyką dębu Mavelie, wyrazistym rysunkiem usłojenia oraz harmonijną, reprezentacyjną bryłą. Starannie dopracowane detale wprowadzają do sypialni przytulność, elegancję i spokój. Lustro, które nadaje wnętrzu lekkości Centralnie umieszczone lustro o wymiarach 113,2 × 54,6 cm stanowi efektowny i praktyczny element szafy. Ułatwia codzienne przygotowywanie stylizacji, odbija światło i optycznie powiększa pomieszczenie. Geometryczny podział powierzchni lustrzanej harmonijnie współgra z naturalnym dekorem drewna, podkreślając nowoczesny charakter mebla. Piękno ukryte w detalach Znakiem rozpoznawczym kolekcji VENA jest pozioma, ryflowana listwa dekoracyjna, która subtelnie oddziela górną i dolną część szafy. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie eksponuje jej strukturę, wydobywa piękno dębowego dekoru i tworzy wyjątkową atmosferę podczas wieczornego wypoczynku. Fronty wykonane z płyty MDF o grubości 16 mm, delikatnie zaokrąglone krawędzie oraz minimalistyczna stylistyka bez widocznych uchwytów nadają bryle eleganckiego i ponadczasowego wyglądu. Przestronne wnętrze dla całej garderoby Szafa VENA VN09 została wyposażona w siedmioro drzwi, dwa drążki na ubrania oraz cztery praktyczne półki wewnętrzne. Przemyślana przestrzeń umożliwia wygodną organizację odzieży wiszącej i składanej, pościeli, ręczników oraz innych tekstyliów domowych. Podział frontów na trzy wysokie drzwi w górnej części oraz cztery drzwi w dolnej części pozwala wygodnie korzystać z poszczególnych stref przechowywania. Dopuszczalne obciążenie półki wynoszące 10 kg zapewnia szerokie możliwości organizacji wyposażenia garderoby. Duża przestrzeń w harmonijnej formie Szerokość 180,4 cm, głębokość 55,8 cm oraz wysokość 198,8 cm sprawiają, że szafa oferuje przestronne wnętrze, zachowując eleganckie proporcje. To doskonała propozycja dla osób poszukujących pojemnego mebla do sypialni, który będzie jednocześnie jej efektownym elementem dekoracyjnym. Stwórz sypialnię pełną naturalnej harmonii Ciepła kolorystyka dębu Mavelie doskonale komponuje się z jasnymi tkaninami, beżami, bielą, kamieniem oraz czarnymi dodatkami. Szafa VENA VN09 idealnie wpisuje się w aranżacje nowoczesne, skandynawskie, japandi oraz modern organic. Zestaw ją z łóżkiem, szafkami nocnymi, komodą i pozostałymi elementami kolekcji VENA, tworząc spójną, elegancką i funkcjonalną przestrzeń sprzyjającą codziennemu wypoczynkowi. Najważniejsze zalety: - Naturalna i ciepła kolorystyka dębu Mavelie. - Szeroka, reprezentacyjna bryła o szerokości 180,4 cm. - Centralnie umieszczone lustro o wymiarach 113,2 × 54,6 cm. - Siedmioro drzwi zapewniających dostęp do poszczególnych stref przechowywania. - Dwa praktyczne drążki na ubrania. - Cztery funkcjonalne półki wewnętrzne. - Dopuszczalne obciążenie półki do 10 kg. - Efektowna, pozioma listwa ryflowana. - Opcjonalne oświetlenie LED COB o ciepłej, białej barwie. - Fronty wykonane z płyty MDF o grubości 16 mm. - Subtelnie zaokrąglone krawędzie frontów. - Minimalistyczna stylistyka bez widocznych uchwytów. - Regulowane stopki ułatwiające wypoziomowanie mebla. - Możliwość tworzenia spójnych aranżacji z kolekcją VENA.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN10/140 P",
+   "model": "VN10",
+   "bed": {
+    "size": 140,
+    "storage": true,
+    "slats": true
+   },
+   "type": "lozko",
+   "kind": "łoże",
+   "layout": "1p",
+   "rooms": [
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 217.7,
+    "h": 104.1,
+    "d": 145.8
+   },
+   "netKg": 66.8,
+   "grossKg": 71.4,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN10.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN10_140_160.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074171",
+     "w": 221,
+     "h": 8.5,
+     "d": 32,
+     "kg": 29.4
+    },
+    {
+     "ean": "5902505074188",
+     "w": 157,
+     "h": 6.5,
+     "d": 59,
+     "kg": 25.4
+    },
+    {
+     "ean": "5902505074201",
+     "w": 121,
+     "h": 1.5,
+     "d": 98,
+     "kg": 5.5
+    },
+    {
+     "ean": "5902505074195",
+     "w": 156,
+     "h": 4.5,
+     "d": 33,
+     "kg": 11.1
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "legs": "ślizgacz",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła",
+    "bedFrame": "płyta wiórowa 22 mm",
+    "bedStorage": "tak",
+    "slats": "tak",
+    "slatsMaterial": "metal / drewno",
+    "slatsType": "metalowy"
+   },
+   "variants": [
+    {
+     "symbol": "VN10/140_K810PW S.P.",
+     "ean": "5902505074508",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN10_160_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN10_160_a_o.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN10_160_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN10_160_b_o.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN10_160_c.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN10_160_c_o.jpg"
+     ],
+     "arrangements": [],
+     "description": "Łóżko VENA VN10/140 – naturalna harmonia i komfort wypoczynku Stwórz sypialnię, w której każdy dzień kończy się w atmosferze spokoju, przytulności i elegancji. Łóżko VENA VN10/140 zachwyca ciepłą kolorystyką dębu Mavelie, wyrazistym rysunkiem usłojenia oraz harmonijną formą inspirowaną naturą. Wezgłowie, które tworzy wyjątkowy nastrój Charakterystycznym elementem łóżka jest wysokie, delikatnie pochylone wezgłowie, wzbogacone dekoracyjną, poziomą listwą ryflowaną. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie podkreśla strukturę dekoru, wydobywa piękno dębowej kolorystyki i tworzy subtelny nastrój podczas wieczornego wypoczynku. Przemyślana konstrukcja i codzienna wygoda Rama łóżka wykonana z płyty wiórowej o grubości 22 mm oraz metalowy stelaż z drewnianymi listwami tworzą funkcjonalną konstrukcję przeznaczoną do codziennego użytkowania. Powierzchnia spania 140 × 200 cm stanowi idealne rozwiązanie dla osób ceniących komfort wypoczynku, a jednocześnie poszukujących mebla dopasowanego do bardziej kompaktowej przestrzeni sypialni. Pojemnik na pościel – dodatkowa przestrzeń zawsze pod ręką Podnoszony stelaż z mechanizmem wspomagającym otwieranie zapewnia wygodny dostęp do pojemnika znajdującego się pod powierzchnią spania. To praktyczne miejsce do przechowywania pościeli, koców, poduszek oraz sezonowych tekstyliów. Dzięki takiemu rozwiązaniu możesz lepiej wykorzystać dostępną przestrzeń i zachować estetyczny wygląd sypialni. Stwórz swoją przestrzeń relaksu Naturalna kolorystyka dębu Mavelie doskonale komponuje się z jasnymi tkaninami, beżami, bielą oraz naturalnymi dodatkami. Łóżko VENA VN10/140 idealnie wpisuje się w aranżacje nowoczesne, skandynawskie, japandi i modern organic. Zestaw je z szafkami nocnymi, komodą, bieliźniarką oraz szafą z kolekcji VENA, tworząc harmonijną i funkcjonalną sypialnię. Najważniejsze zalety: - Powierzchnia spania 140 × 200 cm. - Naturalna kolorystyka dębu Mavelie. - Wysokie, dekoracyjne wezgłowie. - Charakterystyczna listwa ryflowana. - Opcjonalne oświetlenie LED COB o ciepłej, białej barwie. - Rama wykonana z płyty wiórowej 22 mm. - Podnoszony stelaż metalowo-drewniany. - Praktyczny pojemnik na pościel. - Mechanizm wspomagający podnoszenie stelaża. - Możliwość tworzenia spójnych aranżacji z kolekcją VENA.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN10/160 P",
+   "model": "VN10",
+   "bed": {
+    "size": 160,
+    "storage": true,
+    "slats": true
+   },
+   "type": "lozko",
+   "kind": "łoże",
+   "layout": "1p",
+   "rooms": [
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 217.7,
+    "h": 104.1,
+    "d": 165.8
+   },
+   "netKg": 70.65,
+   "grossKg": 75.7,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN10.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN10_140_160.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074218",
+     "w": 221,
+     "h": 8.5,
+     "d": 32,
+     "kg": 29.4
+    },
+    {
+     "ean": "5902505074225",
+     "w": 177,
+     "h": 6.5,
+     "d": 59,
+     "kg": 27.4
+    },
+    {
+     "ean": "5902505074249",
+     "w": 141,
+     "h": 1.5,
+     "d": 98,
+     "kg": 6.4
+    },
+    {
+     "ean": "5902505074232",
+     "w": 176,
+     "h": 4.5,
+     "d": 33,
+     "kg": 12.5
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "legs": "ślizgacz",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła",
+    "bedFrame": "płyta wiórowa 22 mm",
+    "bedStorage": "tak",
+    "slats": "tak",
+    "slatsMaterial": "metal / drewno",
+    "slatsType": "metalowy"
+   },
+   "variants": [
+    {
+     "symbol": "VN10/160_K810PW S.P.",
+     "ean": "5902505074515",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN10_160_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN10_160_a_o.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN10_160_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN10_160_b_o.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN10_160_c.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN10_160_c_o.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/vena/VENA_R03_2160px.jpg"
+     ],
+     "description": "Łóżko VENA VN10/160 – wyjątkowa przestrzeń do wypoczynku Odkryj miejsce, w którym naturalna elegancja spotyka się z komfortem codziennego wypoczynku. Łóżko VENA VN10/160 zachwyca ciepłą kolorystyką dębu Mavelie, efektownym rysunkiem usłojenia oraz nowoczesną, harmonijną bryłą, która nadaje sypialni wyjątkowego charakteru. Design, który rozświetla sypialnię Wysokie, delikatnie pochylone wezgłowie stanowi efektowny element dekoracyjny łóżka. Charakterystyczna, ryflowana listwa w połączeniu z opcjonalnym oświetleniem LED COB o ciepłej, białej barwie tworzy nastrojową atmosferę, podkreślając naturalne piękno mebla. Subtelna linia światła nadaje sypialni przytulności i pozwala stworzyć idealną przestrzeń do wieczornego relaksu. Komfort wypoczynku dla dwojga Powierzchnia spania 160 × 200 cm zapewnia przestrzeń do wygodnego wypoczynku dla dwóch osób. Rama wykonana z płyty wiórowej o grubości 22 mm oraz metalowy stelaż wyposażony w drewniane listwy tworzą przemyślaną konstrukcję łóżka. Cofnięta względem ramy podstawa nadaje bryle wizualnej lekkości, harmonijnie łącząc nowoczesną estetykę z funkcjonalnością. Więcej miejsca na codzienną harmonię Pod powierzchnią spania znajduje się praktyczny pojemnik na pościel. Podnoszony stelaż z mechanizmem wspomagającym otwieranie umożliwia wygodny dostęp do przestrzeni przeznaczonej na kołdry, poduszki, koce i sezonowe tekstylia. To rozwiązanie pozwala efektywnie wykorzystać przestrzeń sypialni bez konieczności wprowadzania dodatkowych mebli do przechowywania. Sypialnia inspirowana naturą Naturalna kolorystyka dębu Mavelie doskonale współgra z miękkimi tkaninami, beżami, bielą oraz dodatkami wykonanymi z naturalnych materiałów. Łóżko VENA VN10/160 idealnie wpisuje się w aranżacje nowoczesne, skandynawskie, japandi oraz modern organic. Połącz je z szafkami nocnymi, pojemną szafą i komodą z kolekcji VENA, tworząc spójną, elegancką przestrzeń sprzyjającą regeneracji i codziennemu wypoczynkowi. Najważniejsze zalety: - Przestronna powierzchnia spania 160 × 200 cm. - Naturalna i ciepła kolorystyka dębu Mavelie. - Wysokie, efektowne wezgłowie. - Dekoracyjna, pozioma listwa ryflowana. - Opcjonalne oświetlenie LED COB o ciepłej, białej barwie. - Rama wykonana z płyty wiórowej 22 mm. - Podnoszony stelaż metalowo-drewniany. - Pojemny schowek na pościel. - Mechanizm wspomagający podnoszenie stelaża. - Nowoczesna forma z cofniętą podstawą. - Możliwość tworzenia spójnych aranżacji z kolekcją VENA.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN11",
+   "model": "VN11",
+   "type": "szafka_nocna",
+   "kind": "szafka nocna",
+   "layout": "1s",
+   "rooms": [
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 56.2,
+    "h": 55,
+    "d": 37.8
+   },
+   "netKg": 17.43,
+   "grossKg": 18.7,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN11.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN11.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074256",
+     "w": 76,
+     "h": 13,
+     "d": 38,
+     "kg": 15.2
+    },
+    {
+     "ean": "5902505074263",
+     "w": 67,
+     "h": 6,
+     "d": 23.5,
+     "kg": 3.5
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 1,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "VN11 DM_K810PW KPL",
+     "ean": "5902505074522",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN11_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN11_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN11_c.jpg"
+     ],
+     "arrangements": [
+      "https://upload.liveomeble.pl/img/vena/VENA_R03_2160px.jpg"
+     ],
+     "description": "Szafka nocna VENA VN11 – naturalna elegancja tuż obok Ciebie Stwórz sypialnię, w której każdy detal ma znaczenie. Szafka nocna VENA VN11 zachwyca ciepłą kolorystyką dębu Mavelie, wyrazistym rysunkiem usłojenia oraz harmonijną formą inspirowaną naturą. Połączenie nowoczesnego wzornictwa z praktycznymi rozwiązaniami sprawia, że mebel doskonale uzupełnia przestrzeń codziennego wypoczynku. Piękno ukryte w detalach Charakterystycznym elementem szafki jest pozioma, ryflowana listwa dekoracyjna, która subtelnie przełamuje minimalistyczną formę mebla. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie podkreśla strukturę ryflowania i tworzy przyjemną atmosferę podczas wieczornego relaksu. Front wykonany z płyty MDF o grubości 16 mm, delikatnie zaokrąglone krawędzie oraz brak widocznych uchwytów nadają bryle nowoczesnego i eleganckiego wyglądu. Wszystko, czego potrzebujesz, w zasięgu ręki Szafka nocna VENA VN11 została wyposażona w praktyczną szufladę oraz otwartą wnękę. To funkcjonalne rozwiązanie pozwala wygodnie przechowywać książki, okulary, telefon oraz inne przedmioty, które warto mieć pod ręką przed snem i tuż po przebudzeniu. Blat o szerokości 56,2 cm zapewnia miejsce na lampkę nocną, budzik oraz ulubione dekoracje, pomagając stworzyć przytulną przestrzeń wokół łóżka. Kompaktowa forma, duże możliwości Wymiary 56,2 × 37,8 × 55 cm sprawiają, że szafka doskonale sprawdzi się zarówno w przestronnych, jak i mniejszych sypialniach. Przemyślana konstrukcja łączy wygodę codziennego użytkowania z estetycznym wyglądem. Sypialnia pełna naturalnej harmonii Ciepła kolorystyka dębu Mavelie doskonale komponuje się z jasnymi tkaninami, beżami, bielą oraz naturalnymi dodatkami. Szafka VENA VN11 idealnie wpisuje się w aranżacje nowoczesne, skandynawskie, japandi oraz modern organic. Zestaw dwie szafki nocne z łóżkiem VENA VN10/140 lub VN10/160, tworząc symetryczną, elegancką i funkcjonalną aranżację sypialni. Najważniejsze zalety: Naturalna i ciepła kolorystyka dębu Mavelie. Efektowna, pozioma listwa ryflowana. Opcjonalne oświetlenie LED COB o ciepłej, białej barwie. Front wykonany z płyty MDF o grubości 16 mm. Subtelnie zaokrąglone krawędzie frontu. Minimalistyczna stylistyka bez widocznych uchwytów. Praktyczna szuflada na drobne przedmioty. Otwarta wnęka zapewniająca szybki dostęp do przechowywanych rzeczy. Dopuszczalne obciążenie półki do 10 kg. Funkcjonalny blat o szerokości 56,2 cm. Regulowane stopki ułatwiające wypoziomowanie mebla. Idealne dopasowanie do łóżek z kolekcji VENA.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN12",
+   "model": "VN12",
+   "type": "rtv",
+   "kind": "rtv",
+   "layout": "3s",
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 180.4,
+    "h": 55,
+    "d": 39.8
+   },
+   "netKg": 48.64,
+   "grossKg": 51.6,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN12.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN12.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074270",
+     "w": 192,
+     "h": 8.5,
+     "d": 42,
+     "kg": 32.1
+    },
+    {
+     "ean": "5902505074287",
+     "w": 61,
+     "h": 7.5,
+     "d": 50,
+     "kg": 9.6
+    },
+    {
+     "ean": "5902505074294",
+     "w": 190,
+     "h": 4.5,
+     "d": 25.5,
+     "kg": 9.9
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 1,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "runners": "kulkowa",
+    "drawerBottom": "hdf 2,5 mm",
+    "drawers": 2,
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "VN12 DM_K810PW KPL",
+     "ean": "5902505074539",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN12_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN12_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN12_c.jpg"
+     ],
+     "arrangements": [],
+     "description": "Szafka RTV VENA VN12 – przestrzeń, elegancja i naturalne piękno Odkryj wyjątkowe połączenie naturalnej estetyki i nowoczesnej funkcjonalności. Szafka RTV VENA VN12 zachwyca ciepłą kolorystyką dębu Mavelie, efektownym usłojeniem oraz starannie dopracowanymi detalami. Jej szeroka, proporcjonalna bryła stanowi doskonałą podstawę do stworzenia eleganckiej i komfortowej strefy wypoczynkowej. Design inspirowany naturą Charakterystyczne poziome ryflowanie nadaje meblowi wyjątkowej głębi i dekoracyjnego charakteru. Subtelnie zaokrąglone krawędzie frontów, bezuchwytowa stylistyka oraz naturalny rysunek drewna tworzą harmonijną kompozycję, która doskonale wpisuje się we współczesne trendy wnętrzarskie. Więcej przestrzeni na Twoje potrzeby Imponująca szerokość 180,4 cm sprawia, że szafka RTV VENA VN12 doskonale sprawdzi się w przestronnych salonach, tworząc efektowną oprawę dla dużego telewizora. Trzy otwarte wnęki zapewniają wygodne miejsce na sprzęt multimedialny, dekoder, konsolę do gier czy soundbar. Zamknięta przestrzeń do przechowywania pozwala ukryć piloty, przewody oraz pozostałe akcesoria, pomagając zachować estetykę i porządek we wnętrzu. Światło, które tworzy wyjątkowy nastrój Opcjonalne oświetlenie LED COB o ciepłej, białej barwie subtelnie eksponuje dekoracyjne ryflowanie, podkreślając strukturę mebla i naturalną kolorystykę dębu Mavelie. Delikatna linia światła nadaje aranżacji wyjątkowego charakteru, tworząc idealną atmosferę do wieczornego odpoczynku. Starannie dobrane materiały Fronty wykonane z płyty MDF o grubości 16 mm, wykończone folią PVC, w połączeniu z laminowanym korpusem tworzą estetyczną i spójną całość. Zastosowanie prowadnic kulkowych zapewnia wygodę codziennego użytkowania szuflad, natomiast regulowane stopki umożliwiają odpowiednie wypoziomowanie mebla. Harmonia w każdym wnętrzu Szafka RTV VENA VN12 doskonale komponuje się z aranżacjami w stylu nowoczesnym, skandynawskim, japandi oraz organic modern. Naturalna kolorystyka świetnie współgra z jasnymi tkaninami, beżami, kamieniem i dodatkami inspirowanymi naturą. Połącz szafkę RTV z pozostałymi elementami kolekcji VENA i stwórz spójne, eleganckie wnętrze, które zachwyca wyglądem i odpowiada na potrzeby codziennego życia.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
+   "collection": "VENA",
+   "code": "VN13",
+   "model": "VN13",
+   "type": "komoda",
+   "kind": "komoda",
+   "layout": "3s3d",
+   "rooms": [
+    "salon",
+    "jadalnia",
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {
+    "w": 180.4,
+    "h": 88.8,
+    "d": 39.8
+   },
+   "netKg": 69.24,
+   "grossKg": 73.15,
+   "delivery72": true,
+   "assembly": "do samodzielnego montażu - Klient",
+   "equipment": "instrukcje instalacji, akcesoria montażowe",
+   "drawing": "https://pub.liveomeble.pl/instrukcje/Wymiarowki/Vena/VN13.jpg",
+   "instruction": "https://pub.liveomeble.pl/instrukcje/Vena/Instrukcja_VN13.pdf",
+   "animation": null,
+   "packages": [
+    {
+     "ean": "5902505074300",
+     "w": 191,
+     "h": 8.5,
+     "d": 44.5,
+     "kg": 32.1
+    },
+    {
+     "ean": "5902505074317",
+     "w": 103,
+     "h": 9,
+     "d": 49,
+     "kg": 19.55
+    },
+    {
+     "ean": "5902505074324",
+     "w": 69,
+     "h": 7.5,
+     "d": 57,
+     "kg": 15
+    },
+    {
+     "ean": "5902505074331",
+     "w": 188,
+     "h": 6.5,
+     "d": 11,
+     "kg": 6.5
+    }
+   ],
+   "materials": {
+    "body": "płyta wiórowa 16 mm",
+    "bodyFinish": "laminat",
+    "top": "płyta wiórowa 16 mm",
+    "topFinish": "laminat",
+    "topColor": "dąb mavelie",
+    "backFinish": "lakierowana",
+    "backColor": "dąb",
+    "shelf": "płyta wiórowa 16 mm",
+    "shelfLoad": 10,
+    "shelfQty": 3,
+    "front": "mdf 16 mm",
+    "frontFinish": "folia pcv",
+    "runners": "kulkowa",
+    "drawerBottom": "hdf 2,5 mm",
+    "drawers": 3,
+    "legs": "plasrykowa rególowana",
+    "legH": "2 - 2,5",
+    "light": "opcja",
+    "lightType": "COB / biała ciepła"
+   },
+   "variants": [
+    {
+     "symbol": "VN13 DM_K810PW KPL",
+     "ean": "5902505074546",
+     "label": "Dąb mavelie",
+     "bodyColor": "dąb mavelie",
+     "frontColor": "dąb mavelie",
+     "photos": [
+      "https://upload.liveomeble.pl/img/vena/VN13_a.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN13_b.jpg",
+      "https://upload.liveomeble.pl/img/vena/VN13_c.jpg"
+     ],
+     "arrangements": [],
+     "description": "Komoda VENA VN13 – naturalna elegancja w wielkim formacie Odkryj wyjątkowe połączenie naturalnego piękna, nowoczesnego wzornictwa i komfortu codziennego użytkowania. Komoda VENA VN13 zachwyca ciepłą kolorystyką dębu Mavelie, efektownym usłojeniem oraz starannie dopracowanymi detalami. Jej szeroka, harmonijna bryła stanowi zarówno praktyczny element wyposażenia, jak i wyjątkową ozdobę wnętrza. Design, który wyróżnia wnętrze Charakterystycznym elementem komody VENA jest poziome ryflowanie, które nadaje meblowi wyjątkowej głębi i elegancji. Subtelnie zaokrąglone krawędzie frontów oraz bezuchwytowa stylistyka podkreślają nowoczesny charakter kolekcji. Ciepły dekor dębu Mavelie, inspirowany naturalnym pięknem drewna, wprowadza do pomieszczenia harmonię i przytulność. Przestrzeń, która odpowiada na Twoje potrzeby Imponująca szerokość 180,4 cm zapewnia dużą przestrzeń do przechowywania, pomagając utrzymać porządek w salonie, jadalni czy sypialni. Trzy praktyczne szuflady wyposażone w prowadnice kulkowe doskonale sprawdzą się do przechowywania drobnych przedmiotów, dokumentów oraz akcesoriów. Pojemne szafki z trzema wewnętrznymi półkami umożliwiają wygodną organizację zastawy stołowej, tekstyliów i innych przedmiotów codziennego użytku. Szeroki blat stanowi idealne miejsce do wyeksponowania rodzinnych fotografii, dekoracji, lamp, wazonów czy roślin, pozwalając nadać wnętrzu indywidualny charakter. Światło, które podkreśla piękno detali Opcjonalne oświetlenie LED COB o ciepłej, białej barwie subtelnie eksponuje dekoracyjne ryflowanie, wydobywając jego strukturę i podkreślając naturalny charakter mebla. Delikatna, pozioma linia światła nadaje komodzie wyjątkowej elegancji, tworząc nastrojową atmosferę sprzyjającą odpoczynkowi. Starannie dobrane materiały Fronty wykonane z płyty MDF o grubości 16 mm, wykończone folią PVC, w połączeniu z laminowanym korpusem tworzą estetyczną i spójną całość. Prowadnice kulkowe zapewniają wygodę codziennego użytkowania szuflad, natomiast regulowane stopki umożliwiają odpowiednie wypoziomowanie mebla. Ponadczasowy styl i swoboda aranżacji Komoda VENA VN13 doskonale odnajdzie się we wnętrzach nowoczesnych, skandynawskich, japandi oraz organic modern. Naturalna kolorystyka świetnie komponuje się z beżami, jasnymi tkaninami, kamieniem i dodatkami inspirowanymi naturą. Zestawiona z pozostałymi elementami kolekcji VENA pozwoli stworzyć spójne, eleganckie i funkcjonalne wnętrze, które zachwyca wyglądem każdego dnia.",
+     "file": "Vena Karta Produktu.xlsx"
+    }
+   ]
+  },
+  {
    "collection": "VERO",
    "code": "LA01",
    "model": "LA01",
@@ -44499,6 +48247,34 @@
    "file": "ATE KARTA PRODUKTU (1).xlsx"
   },
   {
+   "collection": "ALVARO",
+   "symbol": "LED-PL220430H",
+   "name": "PROFIL LED 430 mm białe ciepłe",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Alvaro.xlsx"
+  },
+  {
+   "collection": "ALVARO",
+   "symbol": "LED-PL120605H",
+   "name": "PROFIL LED 605 mm białe ciepłe",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Alvaro.xlsx"
+  },
+  {
+   "collection": "ALVARO",
+   "symbol": "LED-ZP300012H",
+   "name": "ZESTAW ZASILAJĄCY 12W",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Alvaro.xlsx"
+  },
+  {
+   "collection": "ALVARO",
+   "symbol": "LED-ZP300024H",
+   "name": "ZESTAW ZASILAJĄCY 24W",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Alvaro.xlsx"
+  },
+  {
    "collection": "BESTO",
    "symbol": "LED-ZL220000M",
    "name": "Zestaw LED 2xNSP-3D/WW",
@@ -47159,6 +50935,27 @@
    "file": "PRISCO KARTA PRODUKTU.xlsx"
   },
   {
+   "collection": "PANDORA",
+   "symbol": "LED-ZP300012H",
+   "name": "ZESTAW ZASILAJĄCY 12W",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Pandora_Pl.xlsx"
+  },
+  {
+   "collection": "PANDORA",
+   "symbol": "LED-ZP300024H",
+   "name": "ZESTAW ZASILAJĄCY 24W",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Pandora_Pl.xlsx"
+  },
+  {
+   "collection": "PANDORA",
+   "symbol": "LED-PL220430H",
+   "name": "PROFIL LED 430 mm białe ciepłe",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Pandora_Pl.xlsx"
+  },
+  {
    "collection": "REMI",
    "symbol": "LED-ZL210000M",
    "name": "Zestaw LED 2xNSP-3D/CW",
@@ -47766,6 +51563,69 @@
    "name": "PROFIL LED 430 mm białe zimne",
    "reason": "akcesorium / element (nie mebel)",
    "file": "VIGO PRODUCT CARD.xlsx"
+  },
+  {
+   "collection": "VENA",
+   "symbol": "LED-PL121325H",
+   "name": "PROFIL LED 1325x10x10 białe ciepłe",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Vena Karta Produktu.xlsx"
+  },
+  {
+   "collection": "VENA",
+   "symbol": "LED-PL121525H",
+   "name": "PROFIL LED 1525x10x10 białe ciepłe",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Vena Karta Produktu.xlsx"
+  },
+  {
+   "collection": "VENA",
+   "symbol": "LED-PL220430H",
+   "name": "PROFIL LED 430 mm białe ciepłe",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Vena Karta Produktu.xlsx"
+  },
+  {
+   "collection": "VENA",
+   "symbol": "LED-TL120475H",
+   "name": "TAŚMA LED 475 mm białe ciepłe",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Vena Karta Produktu.xlsx"
+  },
+  {
+   "collection": "VENA",
+   "symbol": "LED-TL120825H",
+   "name": "TAŚMA LED 825 mm białe ciepłe",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Vena Karta Produktu.xlsx"
+  },
+  {
+   "collection": "VENA",
+   "symbol": "LED-TL121500H",
+   "name": "TAŚMA LED 1500 mm białe ciepłe",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Vena Karta Produktu.xlsx"
+  },
+  {
+   "collection": "VENA",
+   "symbol": "LED-TL121700H",
+   "name": "TAŚMA LED 1700 mm białe ciepłe",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Vena Karta Produktu.xlsx"
+  },
+  {
+   "collection": "VENA",
+   "symbol": "LED-ZP300012H",
+   "name": "ZESTAW ZASILAJĄCY 12W",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Vena Karta Produktu.xlsx"
+  },
+  {
+   "collection": "VENA",
+   "symbol": "LED-ZP300024H",
+   "name": "ZESTAW ZASILAJĄCY 24W",
+   "reason": "akcesorium / element (nie mebel)",
+   "file": "Vena Karta Produktu.xlsx"
   },
   {
    "collection": "YORK",

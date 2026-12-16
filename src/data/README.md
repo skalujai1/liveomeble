@@ -8,9 +8,11 @@ prawdziwe salony partnerskie z liveomeble.pl. Pliki w tym katalogu generuje `nod
 
 | Krok | Skrypt | Wejście → wyjście |
 |---|---|---|
-| 1. Import kart | `python tools/data/import-karty.py "<folder z xlsx>"` (openpyxl) | karty produktu `*.xlsx` (Drive Liveo: „karty produktu dla białegostoku”, 46 plików) → `tools/data/karty-liveo.json` |
+| 1. Import kart | `python tools/data/import-karty.py "<folder z xlsx>"` (openpyxl) | karty produktu `*.xlsx` (Drive Liveo: „karty produktu dla białegostoku”, 50 plików; ALVARO, VENA, MARGO i PANDORA dodane 15.12.2026) → `tools/data/karty-liveo.json` |
 | 1b. Salony | `python tools/data/import-salony.py` (openpyxl) | **baza salonów `tools/data/salony-liveo.xlsx`** (źródło prawdy od 03.11.2026) → `tools/data/salony-liveo.json` |
 | 1c. Ceny | `python3 tools/data/import-ceny.py` (bez zależności, ok. 15 min) | **sklep liveomeble.pl**: cena, cena przed obniżką, Omnibus, daty promocji każdego mebla → `tools/data/ceny-liveomeble.json` (data odczytu w pliku). Uruchamiamy, gdy zmieniają się ceny lub promocje w sklepie. |
+| 1d. Serwer Liveo | `node tools/data/serwer-liveo.mjs` (bez zależności, ok. 1 min) | spis plików **upload.liveomeble.pl** i **pub.liveomeble.pl** + sklep → `tools/data/serwer-liveo.json`: naprawione linki z kart (wielkość liter, literówki), aranżacje i animacje 360° z serwera spoza kart, zdjęcia MARGO ze sklepu. Uruchamiamy po imporcie kart albo gdy Liveo dogra pliki. |
+| 1e. Linki | `node tools/data/check-links.mjs` | instrukcje, animacje i rysunki z kart → `tools/data/links-ok.json` (na stronie tylko działające) |
 | 1c. Granice | `python tools/data/build-geo.py <wojewodztwa-min.geojson>` | PRG (GUGiK) z github.com/ppatrzyk/polska-geojson → `src/lib/geo-pl.json` (mapa salonów) |
 | 2. Zdjęcia | `npm run images` (`tools/data/fetch-images.mjs`, sharp) | linki z kart (serwer `upload.liveomeble.pl`) → `public/katalog/*.webp` + `manifest.json` (poza repozytorium; w CI w cache) |
 | 3. Dane strony | `npm run data` (`tools/data/generate.mjs`) | `karty-liveo.json` + `salony-liveo.json` + manifest zdjęć → `src/data/*.json` |
@@ -31,12 +33,12 @@ prawdziwe salony partnerskie z liveomeble.pl. Pliki w tym katalogu generuje `nod
 
 | Plik | Zawartość |
 |---|---|
-| `collections.json` | 32 kolekcje: opis, kolory (`finishes`), pomieszczenia, aranżacje z kart (`arrangements` z pokojem) |
-| `products.json` | 469 mebli, 666 wariantów: wymiary, waga, paczki z EAN, materiały (`specs`), dostawa 72 h, zdjęcia, rysunek wymiarowy, instrukcja PDF, animacja 360° |
-| `finishes.json` | 35 dekorów z kart (hex próbki, jasność, drewno, połysk) |
+| `collections.json` | 36 kolekcji: opis, kolory (`finishes`), pomieszczenia, aranżacje z kart i z serwera Liveo (`arrangements` z pokojem) |
+| `products.json` | 509 mebli, 715 wariantów: wymiary, waga, paczki z EAN, materiały (`specs`), dostawa 72 h, zdjęcia, rysunek wymiarowy, instrukcja PDF, animacja 360° |
+| `finishes.json` | 42 dekory z kart (hex próbki, jasność, drewno, połysk) |
 | `types.json` | rodzaje mebli z kart (z pomieszczeniami liczonymi z danych) |
 | `rooms.json` | 7 pomieszczeń (z kuchnią) |
-| `promotions.json` | pusta lista — karty nie zawierają promocji |
+| `promotions.json` | promocje ze sklepu liveomeble.pl (`fixedPrice` na indeks wariantu i kolekcję, Omnibus ze sklepu) |
 | `postcodes.json` | prefiks kodu (2 cyfry) → przybliżony środek okręgu |
 | `resellers.json` | 448 salonów z bazy xlsx (443 w Polsce, 5 w Słowenii): adres, województwo, `offer` (meble skrzyniowe / tapicerka), `approx` + `note` (pinezka przybliżona) |
 | `meta.json` | data importu, źródło, liczności |

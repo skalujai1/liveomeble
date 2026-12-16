@@ -220,6 +220,9 @@ for f in files:
             coll = file_coll  # „UNIWERSALNA” ławy/stoły sprzedawane w ramach kolekcji z pliku
         coll = 'FRESCO' if coll == 'FRESCO' else coll
         code = (d.get('code') or d['symbol'].split()[0]).strip()
+        # MARGO (16.12.2026): kod bryły z kodem koloru („MG01 BI”, „MG01 DA”) — to ten sam mebel w innym kolorze
+        if re.fullmatch(r'[A-Z]+-?\d+(?:\s+[A-Z]{1,3})+', code.upper()):
+            code = code.split()[0]
         code = re.sub(r'^([A-Z]+)-?(\d+)$', lambda m: f'{m.group(1)}{int(m.group(2)):02d}', code.upper())
         t, why = classify(d)
         if not t:
@@ -261,7 +264,8 @@ for f in files:
             p = products[key] = {
                 'collection': coll, 'code': code, 'model': base, **extra, 'type': t, 'kind': d.get('kind'), 'layout': d.get('layout'),
                 'rooms': rooms_of(d.get('purpose')), 'style': (d.get('style') or '').lower() or None,
-                'dims': {k: num(d.get(k)) for k in ('w', 'h', 'd', 'len') if num(d.get(k))},
+                # długość tylko dla stołów i ław (w karcie ALVARO kolumna długości ma numery wierszy 1, 2, 3…)
+                'dims': {k: num(d.get(k)) for k in ('w', 'h', 'd', 'len') if num(d.get(k)) and (k != 'len' or t in ('stol', 'lawa'))},
                 'netKg': num(d.get('netKg')), 'grossKg': num(d.get('grossKg')),
                 'delivery72': str(d.get('delivery72') or '').upper() == 'TAK',
                 'assembly': d.get('assembly'), 'equipment': d.get('equipment'),
@@ -290,7 +294,7 @@ for coll in {p['collection'] for p in products.values()}:
         v['label'] = best[frozenset(v['label'].lower().split(' / '))]
 
 out = {
-    'source': 'Google Drive: „karty produktu dla białegostoku” (Liveo, udostępnione 28.10.2026), eksport Navireo',
+    'source': 'Google Drive: „karty produktu dla białegostoku” (Liveo, udostępnione 28.10.2026; ALVARO, VENA, MARGO i PANDORA dodane 15.12.2026), eksport Navireo',
     'imported': date.today().isoformat(),
     'files': [os.path.basename(f) for f in files],
     'arrangements': arrangements,

@@ -90,6 +90,24 @@
     "gloss": false
   },
   {
+    "id": "dab-artisan",
+    "label": "Dąb artisan",
+    "group": "board",
+    "hex": "#b08a5e",
+    "wood": true,
+    "light": 0.6,
+    "gloss": false
+  },
+  {
+    "id": "dab-barokowy",
+    "label": "Dąb barokowy",
+    "group": "board",
+    "hex": "#a0714e",
+    "wood": true,
+    "light": 0.52,
+    "gloss": false
+  },
+  {
     "id": "dab-castello",
     "label": "Dąb castello",
     "group": "board",
@@ -171,6 +189,15 @@
     "gloss": false
   },
   {
+    "id": "dab-mavelie",
+    "label": "Dąb mavelie",
+    "group": "board",
+    "hex": "#b7976d",
+    "wood": true,
+    "light": 0.64,
+    "gloss": false
+  },
+  {
     "id": "dab-milano",
     "label": "Dąb milano",
     "group": "board",
@@ -189,6 +216,15 @@
     "gloss": false
   },
   {
+    "id": "dab-santana",
+    "label": "Dąb santana",
+    "group": "board",
+    "hex": "#a6937c",
+    "wood": true,
+    "light": 0.62,
+    "gloss": false
+  },
+  {
     "id": "dab-sonoma",
     "label": "Dąb sonoma",
     "group": "board",
@@ -204,6 +240,15 @@
     "hex": "#7c6047",
     "wood": true,
     "light": 0.43,
+    "gloss": false
+  },
+  {
+    "id": "dab-tabacco",
+    "label": "Dąb tabacco",
+    "group": "board",
+    "hex": "#7b5b43",
+    "wood": true,
+    "light": 0.41,
     "gloss": false
   },
   {
@@ -279,6 +324,15 @@
     "gloss": false
   },
   {
+    "id": "ribeck-jasny",
+    "label": "Ribeck jasny",
+    "group": "board",
+    "hex": "#a9a6a0",
+    "wood": true,
+    "light": 0.68,
+    "gloss": false
+  },
+  {
     "id": "szary-mat",
     "label": "Szary mat",
     "group": "board",
@@ -303,6 +357,15 @@
     "hex": "#3d2b22",
     "wood": true,
     "light": 0.19,
+    "gloss": false
+  },
+  {
+    "id": "wiaz-jasny",
+    "label": "Wiąz jasny",
+    "group": "board",
+    "hex": "#bdb0a3",
+    "wood": true,
+    "light": 0.73,
     "gloss": false
   },
   {
