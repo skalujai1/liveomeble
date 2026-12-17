@@ -53,6 +53,19 @@ const ld: Node[] = [website(), organization(), ...jsonLd, ...(crumbs ? [breadcru
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
       document.documentElement.classList.replace('no-js', 'js');
+      // Zdjęcia niżej na stronie ruszają dopiero po pierwszym wyświetleniu tekstu (klasa fcp, base.css). Zapasowo: load,
+      // pierwsze przewinięcie albo 3 s (przeglądarka bez pomiaru „paint”).
+      (function () {
+        var h = document.documentElement, done = function () { h.classList.add('fcp'); };
+        try {
+          new PerformanceObserver(function (list, obs) {
+            if (list.getEntriesByName('first-contentful-paint').length) { done(); obs.disconnect(); }
+          }).observe({ type: 'paint', buffered: true });
+        } catch (e) { done(); }
+        addEventListener('load', done, { once: true });
+        addEventListener('scroll', done, { once: true, passive: true });
+        setTimeout(done, 3000);
+      })();
       // strona wczytana z wyprzedzeniem (reguły niżej) stoi z animacjami w miejscu, dopóki ktoś na nią nie wejdzie
       if (document.prerendering) {
         document.documentElement.classList.add('pre');
