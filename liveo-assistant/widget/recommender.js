@@ -10,7 +10,7 @@ export const ROOMS = {
   jadalnia:    { label: 'Jadalnia', name: 'jadalnia', acc: 'jadalnię', gen: 'jadalni',
                  types: ['stol', 'kredens', 'witryna', 'komoda', 'regal', 'polka'] },
   kuchnia:     { label: 'Kuchnia', name: 'kuchnia', acc: 'kuchnię', gen: 'kuchni',
-                 types: ['zestaw_kuchenny', 'szafka_kuchenna', 'stol', 'kredens'] },
+                 types: ['kuchnia', 'zestaw_kuchenny', 'szafka_kuchenna', 'stol', 'kredens'] },
   sypialnia:   { label: 'Sypialnia', name: 'sypialnia', acc: 'sypialnię', gen: 'sypialni',
                  types: ['lozko', 'szafka_nocna', 'szafa', 'komoda', 'toaletka', 'lustro'] },
   mlodziezowy: { label: 'Pokój młodzieżowy', name: 'pokój młodzieżowy', acc: 'pokój młodzieżowy', gen: 'pokoju młodzieżowego',
@@ -29,6 +29,7 @@ export const TYPES = {
   szafka_nocna: ['Szafka nocna', 'Szafki nocne'], szafa: ['Szafa', 'Szafy'], toaletka: ['Toaletka', 'Toaletki'],
   lustro: ['Lustro', 'Lustra'], biurko: ['Biurko', 'Biurka'], szafka_na_buty: ['Szafka na buty', 'Szafki na buty'],
   wieszak: ['Wieszak', 'Wieszaki'], szafka: ['Szafka', 'Szafki'], zestaw: ['Zestaw', 'Zestawy'],
+  kuchnia: ['Zestaw kuchenny', 'Zestawy kuchenne'], // tak katalog oznacza gotowe zestawy kuchenne (TIFFANY)
 };
 
 // Preferencje, gdy nie mamy zdjęcia (klient wybrał pomieszczenie z listy)
@@ -36,6 +37,11 @@ export const NEUTRAL = { light: 0.62, wood: 0.55, black: 0.3, gloss: 0.3 };
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const modelBase = p => p.model.replace(/\/\d+$/, '');
+/** Łóżko 140, 160 i 180 cm tego samego modelu to w komplecie jeden mebel. */
+const variantKey = p => (p.type === 'lozko' ? modelBase(p).replace(/\b\d{2,3}\b/g, '').replace(/\s+/g, ' ').trim() : modelBase(p));
+
+/** Najwięcej mebli w jednym komplecie (na stronie doradcy dwa rzędy po cztery). */
+export const SET_MAX = 8;
 
 /** Łóżko 90 cm pasuje do pokoju młodzieżowego, do sypialni – od 140 cm. */
 function fitsRoom(p, room) {
@@ -86,10 +92,13 @@ function productScore(p, prefs) {
  */
 export function recommendSets(products, room, prefs, { skip = new Set(), maxPrice, budget = false } = {}) {
   const types = ROOMS[room].types;
+  // Pomieszczenie z karty produktu Liveo jest wskazówką, nie warunkiem: w kartach „biuro” ma tylko 2 meble,
+  // a rodzaj mebla z listy pokoju (biurko, regał, komoda …) i tak mówi, że do niego pasuje.
+  // Meble, które karta przypisuje do tego pokoju, idą w komplecie pierwsze.
+  const tagged = p => (!p.rooms?.length || p.rooms.includes(room) ? 1 : 0);
   const units = new Map();
   for (const p of products) {
     if (!types.includes(p.type) || (maxPrice && p.price > maxPrice) || !fitsRoom(p, room)) continue;
-    if (p.rooms?.length && !p.rooms.includes(room)) continue; // katalog mówi, do jakich pomieszczeń jest mebel
     const key = `${p.collection}|${p.color?.label ?? '-'}`;
     if (!units.has(key)) units.set(key, { collection: p.collection, color: p.color, items: [] });
     units.get(key).items.push(p);
@@ -102,21 +111,19 @@ export function recommendSets(products, room, prefs, { skip = new Set(), maxPric
   let sets = [];
   for (const u of units.values()) {
     if (skip.has(u.collection)) continue;
+    // bez cen w katalogu (karty produktu Liveo) kolejność: pomieszczenie z karty, „polecany”, potem kolejność w danych
+    const byPriority = (a, b) => (tagged(b) - tagged(a)) || (b.bestseller - a.bestseller) || ((a.price ?? 0) - (b.price ?? 0));
+    // modele każdego rodzaju, od najlepszego; łóżko w kilku szerokościach to jeden mebel
+    const byType = types.map(t => {
+      const seen = new Set();
+      return u.items.filter(p => p.type === t).sort(byPriority)
+        .filter(p => !seen.has(variantKey(p)) && seen.add(variantKey(p)));
+    });
+    // najpierw po jednym meblu z każdego rodzaju, potem kolejne modele na zmianę z każdego rodzaju, do SET_MAX
     const picks = [];
-    // bez cen w katalogu (karty produktu Liveo) kolejność decyduje „polecany”, potem kolejność w danych
-    const byPriority = (a, b) => (b.bestseller - a.bestseller) || ((a.price ?? 0) - (b.price ?? 0));
-    for (const t of types) {
-      const c = u.items.filter(p => p.type === t).sort(byPriority)[0];
-      if (c) picks.push(c);
-    }
-    if (picks.length < 2 && types.length > 2) continue; // za mało na komplet
-    // mały komplet dopełnij do 3 innymi modelami z kolekcji (np. kilka szafek kuchennych)
-    const rest = u.items.filter(p => !picks.some(x => modelBase(x) === modelBase(p)))
-      .sort((a, b) => types.indexOf(a.type) - types.indexOf(b.type) || byPriority(a, b));
-    for (const p of rest) {
-      if (picks.length >= 3) break;
-      if (!picks.some(x => modelBase(x) === modelBase(p))) picks.push(p);
-    }
+    for (let round = 0; picks.length < SET_MAX && byType.some(l => l.length > round); round++)
+      for (const l of byType) if (l[round] && picks.length < SET_MAX) picks.push(l[round]);
+    if (picks.length < 2) continue; // za mało na komplet
     picks.sort((a, b) => types.indexOf(a.type) - types.indexOf(b.type));
 
     const covered = new Set(picks.map(p => p.type));
@@ -124,9 +131,11 @@ export function recommendSets(products, room, prefs, { skip = new Set(), maxPric
     const total = picks.reduce((a, p) => a + (p.price ?? 0), 0);
     // bez najważniejszego mebla (łóżko w sypialni, stół w jadalni …) komplet jest mniej przydatny
     const anchor = covered.has(types[0]) ? 1 : 0.8;
-    const score = colorScore(u.color, prefs) * (0.55 + 0.45 * clamp(coverage)) * anchor
+    // komplet z meblami, które karta produktu przypisuje do tego pokoju, trochę wyżej
+    const fit = picks.reduce((a, p) => a + tagged(p), 0) / picks.length;
+    const score = colorScore(u.color, prefs) * (0.55 + 0.45 * clamp(coverage)) * anchor * (0.85 + 0.15 * fit)
                 + (picks.some(p => p.bestseller) ? 0.03 : 0);
-    sets.push({ collection: u.collection, color: u.color, items: picks.slice(0, 6), total, score,
+    sets.push({ collection: u.collection, color: u.color, items: picks, total, score,
                 avg: total / picks.length });
   }
 
@@ -138,6 +147,9 @@ export function recommendSets(products, room, prefs, { skip = new Set(), maxPric
   // jedna propozycja na kolekcję (najlepszy kolor)
   const seen = new Set();
   sets = sets.filter(s => !seen.has(s.collection) && seen.add(s.collection));
+  // komplety z dwóch mebli tylko wtedy, gdy większych jest za mało
+  const big = sets.filter(s => s.items.length >= 3);
+  if (big.length >= 3) sets = big;
   return sets;
 }
 
