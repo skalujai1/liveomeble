@@ -9,7 +9,7 @@ export const LOCALE = 'pl';
 
 /** Języki, które mają gotowe tłumaczenie: przełącznik flag i okno wyboru kraju pokazują tylko je. */
 /** @type {Locale[]} */
-export const LOCALES = ['pl', 'en'];
+export const LOCALES = ['pl', 'en', 'de'];
 
 /** Nazwy języków we własnym języku (przełącznik, czytnik ekranu). */
 export const LANG_NAMES = { pl: 'Polski', en: 'English', de: 'Deutsch' };

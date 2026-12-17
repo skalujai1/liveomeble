@@ -9,6 +9,7 @@ export function asciiSlug(text) {
     .toLocaleLowerCase('pl')
     .replace(/\([^)]*\)/g, ' ')
     .replace(/[ąćęłńóśźż]/g, ch => PL[ch])
+    .replace(/ß/g, 'ss')
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
     .replace(/&/g, ' i ')

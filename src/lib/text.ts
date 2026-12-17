@@ -103,10 +103,19 @@ export function descriptionBlocks(text: string | undefined | null): { lead: stri
   let t = String(text ?? '').replace(/\s+/g, ' ').trim();
   let lead = '';
   // „Twojego”, „Ciebie”… to zwroty grzecznościowe w środku tytułu, nie początek zdania
-  const m = t.match(/^([^.!?]{3,60}? – [^.!?]{10,90}?[a-ząćęłńóśźż]) (?=[A-ZĄĆĘŁŃÓŚŹŻ])(?!Tw[oó]j|Ciebie |Wasz)/u);
+  let m = t.match(/^([^.!?]{3,60}? – [^.!?]{10,90}?[a-ząćęłńóśźż]) (?=[A-ZĄĆĘŁŃÓŚŹŻ])(?!Tw[oó]j|Ciebie |Wasz)/u);
+  if (LOCALE === 'de') {
+    // Po niemiecku rzeczowniki piszemy wielką literą, więc wielka litera nie oznacza tu nowego zdania. Tytuł kończy kropka:
+    // „Kommode Dante DT03 – raffinierter Stil und Praxistauglichkeit in einem. Entdecken Sie…”. Przed myślnikiem musi być
+    // kod produktu, a po nim bez zdania względnego, żeby zwykłe zdanie z myślnikiem nie zostało tytułem.
+    const d = t.match(/^([^.!?]{3,60}? – [^.!?]{10,90}?)\. (?=\p{Lu})/u);
+    m = d && /\p{Lu}{1,3}-?\d/u.test(d[1].split(' – ')[0]) && !/, (?:der|die|das|dem|den|wo) /.test(d[1]) ? d : null;
+  }
   if (m) { lead = m[1]; t = t.slice(m[0].length); }
   // Zasada serwisu: bez długich myślników. W tytule opisu myślnik staje się dwukropkiem, w zdaniach przecinkiem.
-  lead = lead.replace(/\s[–—]\s+(\p{Lu})(?=\p{Ll})/u, (_, ch: string) => `: ${ch.toLocaleLowerCase('pl')}`).replace(/\s[–—]\s/g, ': ');
+  // Po niemiecku bez zmiany wielkości litery po dwukropku (rzeczowniki zostają wielką literą).
+  lead = LOCALE === 'de' ? lead.replace(/\s[–—]\s/g, ': ')
+    : lead.replace(/\s[–—]\s+(\p{Lu})(?=\p{Ll})/u, (_, ch: string) => `: ${ch.toLocaleLowerCase('pl')}`).replace(/\s[–—]\s/g, ': ');
   const ss = sentences(t.replace(/\s[–—]\s/g, ', '));
   const paragraphs: string[] = [];
   for (let i = 0; i < ss.length; i += 3) paragraphs.push(ss.slice(i, i + 3).join(' '));

@@ -58,7 +58,11 @@ const vars: Record<string, string | number | null | undefined> = {
   assembly: p.assembly, equipment: p.equipment ?? 'instrukcja montażu i akcesoria montażowe', colorLabels,
   siblingTypesList: listJoin(siblingTypes), description: p.description, sku: dv.sku, ean: dv.ean, packagesText,
   weightSentence: p.weightKg ? ` Waży ok. ${num(p.weightKg)} kg netto.` : '',
-  packagesSentence: packages.length ? `${p.name} przychodzi w ${packages.length} ${packages.length === 1 ? 'paczce' : 'paczkach'}${packagesGross ? ` o łącznej wadze ok. ${num(Math.round(packagesGross * 10) / 10)} kg` : ''}. Wymiary paczek są w sekcji „Wymiary”.` : '',
+  // Szablon jako jeden literał, żeby wersje językowe (tools/i18n/<lang>/ui.json) mogły przetłumaczyć całe zdanie.
+  packagesSentence: packages.length ? fill('{name} przychodzi w {n} {word}{weight}. Wymiary paczek są w sekcji „Wymiary”.', {
+    name: p.name, n: packages.length, word: packages.length === 1 ? 'paczce' : 'paczkach',
+    weight: packagesGross ? ` o łącznej wadze ok. ${num(Math.round(packagesGross * 10) / 10)} kg` : '',
+  }) : '',
 };
 
 // <title>: „{name} — {kolor} | Liveo” → za długi: „{name} — wymiary i kolory | Liveo” → „{name} | Liveo”.
