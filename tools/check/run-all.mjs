@@ -59,19 +59,24 @@ function resolveTarget(pathname) {
 }
 
 // ── Strony ───────────────────────────────────────────────────────────────────
-const pages = new Map(); // path → { doc, ids, robots, … }
+// Drzew DOM nie trzymamy dla wszystkich stron naraz (przy ~1900 stronach to ponad 4 GB, limit pamięci Node w CI):
+// tu tylko id i robots każdej strony, a niżej każda strona jest parsowana jeszcze raz i od razu zwalniana.
+const PARSE_OPTS = { comment: false, blockTextElements: { script: true, style: true, noscript: true, pre: true } };
+const parsePage = file => parse(readFileSync(file, 'utf8'), PARSE_OPTS);
+// Kopia napisu: wartość atrybutu z parsera wskazuje na cały HTML strony i trzymałaby go w pamięci do końca kontroli.
+const own = s => (s == null ? s : Buffer.from(s, 'utf8').toString('utf8'));
+const pages = new Map(); // path → { file, ids, robots, noindex }
 for (const file of htmlFiles) {
-  const html = readFileSync(file, 'utf8');
-  const doc = parse(html, { comment: false, blockTextElements: { script: true, style: true, noscript: true, pre: true } });
+  const doc = parsePage(file);
   const path = pathOf(file);
   const ids = new Set();
   for (const el of doc.querySelectorAll('[id]')) {
     const id = el.getAttribute('id');
     if (ids.has(id)) err(path, `zduplikowane id="${id}"`);
-    ids.add(id);
+    ids.add(own(id));
   }
-  const robots = doc.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '';
-  pages.set(path, { file, html, doc, ids, robots, noindex: /noindex/.test(robots) || /^\/([a-z]{2}\/)?404$/.test(path) });
+  const robots = own(doc.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '');
+  pages.set(path, { file, ids, robots, noindex: /noindex/.test(robots) || /^\/([a-z]{2}\/)?404$/.test(path) });
 }
 
 const titles = new Map();
@@ -99,7 +104,7 @@ const REQUIRED_LD = [
 
 let redirects = 0;
 for (const [path, page] of pages) {
-  const { doc } = page;
+  const doc = parsePage(page.file);
   const is404 = /^\/([a-z]{2}\/)?404$/.test(path);
   const lp = langPrefix(path), isHome = path === '/' || path === `/${lp}/`;
 
@@ -131,7 +136,7 @@ for (const [path, page] of pages) {
     if (!canonical) err(path, 'brak canonical');
     else {
       if (canonical !== SITE + path) err(path, `canonical ${canonical} ≠ ${SITE + path}`);
-      canonicals.set(canonical, [...(canonicals.get(canonical) || []), path]);
+      canonicals.set(own(canonical), [...(canonicals.get(canonical) || []), path]);
     }
   }
   for (const prop of ['og:title', 'og:description', 'og:url', 'og:type', 'og:locale']) {
