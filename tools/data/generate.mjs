@@ -431,7 +431,8 @@ const shopColors = it => {
 };
 // Model: pierwsze słowo indeksu wariantu („BT12/160”, „DT01”); rozmiar łóżka i pojemnik na pościel (S.P.)
 const token = v => String(v.sku).split(' ')[0];
-const baseOf = s => modelKey(String(s ?? '').split('/')[0]);
+// numer bez zer wiodących po obu stronach: sklep bywa „NA-1”, karta „NA01”
+const baseOf = s => modelKey(String(s ?? '').split('/')[0]).replace(/([a-z])0+(\d)/g, '$1$2');
 // po rozmiarze bywa podkreślenie z kodem koloru (VENA: „VN10/140_K810PW S.P.”)
 const SIZE = /(?:\/|\b)(80|90|120|140|160|180|200)(?![0-9])/;
 const variantSize = v => SIZE.exec(token(v))?.[1] ?? null;
