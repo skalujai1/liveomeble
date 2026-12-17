@@ -137,6 +137,23 @@ for (const path of PAGES) {
   await ctx.close();
 }
 
+// Kafle promocji i polecanych: klik w dowolnym miejscu (rogi, środek, plakietka) trafia w link kafla.
+for (const width of WIDTHS) {
+  const { ctx, page } = await open('/', width);
+  const dead = await page.evaluate(() => [...document.querySelectorAll('.promo__tile, .featured-tile')].flatMap(t => {
+    t.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const r = t.getBoundingClientRect();
+    return [[0.08, 0.08], [0.92, 0.08], [0.5, 0.5], [0.08, 0.92], [0.92, 0.92]].filter(([x, y]) => {
+      const px = r.left + r.width * x, py = r.top + r.height * y;
+      if (py < 90 || py > innerHeight - 90) return false; // pod nagłówkiem albo pod przyciskiem czatu
+      const el = document.elementFromPoint(px, py);
+      return !el?.closest('a') && !el?.closest('#liveo-assistant, .assistant-launcher, .country-picker');
+    }).map(p => `${t.querySelector('h3')?.textContent} ${p}`);
+  }));
+  dead.forEach(d => fail(`kafle @${width}`, `klik nie trafia w link: ${d}`));
+  await ctx.close();
+}
+
 // 5. Panel strefy partnera po wejściu do wersji demo: axe na tabeli cennika i zakładkach.
 {
   const { ctx, page, errors } = await open('/strefa-partnera/', 1280);
