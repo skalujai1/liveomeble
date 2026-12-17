@@ -11,7 +11,7 @@ export async function llmsTxt(): Promise<string> {
   const articles = await getArticles();
   const L: string[] = [];
   L.push('# Liveo Meble', '');
-  L.push('> Liveo Meble sp. z o.o. to polski producent mebli skrzyniowych i systemowych z Raniżowa (Podkarpacie).');
+  L.push('> Liveo Meble sp. z o.o. (dawniej BOG-FRAN) to polski producent mebli skrzyniowych i systemowych z Raniżowa (Podkarpacie).');
   L.push('> Meble są projektowane w kolekcjach: szafka RTV, komoda, witryna czy szafa z jednej kolekcji mają te same kolory.');
   L.push('> Liveo nie ma własnych salonów i nie sprzedaje mebli na tej stronie: meble kupuje się w salonach partnerskich, które podają cenę i termin dostawy.', '');
   if (DEMO) L.push(`Uwaga: ${site.footer.demoNotice}`, '');

@@ -23,6 +23,8 @@ export function organization(extra: Node = {}): Node {
     '@id': ORG_ID,
     name: brand.name,
     legalName: brand.legalName,
+    // dawna nazwa tej samej firmy: wyszukiwanie „BOG-FRAN” ma prowadzić do Liveo (site.json → brand.formerName)
+    ...(brand.formerName ? { alternateName: [brand.formerName] } : {}),
     url: abs('/'),
     logo: abs(brand.logo),
     email: brand.email,

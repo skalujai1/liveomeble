@@ -8,6 +8,8 @@
   "brand": {
     "name": "Liveo Meble",
     "legalName": "Liveo Meble sp. z o.o.",
+    "formerName": "BOG-FRAN",
+    "_formerName": "Dawna nazwa firmy (ta sama firma). Dyskretnie: dane strukturalne (alternateName), O nas, stopka, llms.txt — żeby wyszukiwanie „BOG-FRAN” prowadziło do Liveo.",
     "shortName": "Liveo",
     "titleSuffix": " | Liveo",
     "locality": "Raniżów",
@@ -165,7 +167,7 @@
       }
     ],
     "company": "LIVEO Meble sp. z o.o. · ul. Borki 5, 36-130 Raniżów · tel. +48 17 58 18 000 · biuro@liveomeble.pl",
-    "copyright": "© {year} Liveo Meble sp. z o.o.",
+    "copyright": "© {year} Liveo Meble sp. z o.o. (dawniej BOG-FRAN)",
     "demoNotice": "Wersja robocza strony. Katalog pochodzi z kart produktu Liveo, salony partnerskie z liveomeble.pl. Ceny ze sklepu liveomeble.pl.",
     "contact": {
       "address": "ul. Borki 5, 36-130 Raniżów",

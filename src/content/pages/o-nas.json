@@ -8,8 +8,8 @@
     "Zdjęcia: prawdziwe zdjęcia zakładu i ludzi Liveo (za zgodą) albo żadne — bez zdjęć stockowych."
   ],
   "seo": {
-    "title": "O nas | Producent mebli z Raniżowa | Liveo",
-    "description": "Liveo Meble to polski producent mebli skrzyniowych i systemowych z Raniżowa. Projektujemy meble w kolekcjach i sprzedajemy je przez sklepy partnerskie.",
+    "title": "O nas | Producent mebli z Raniżowa, dawniej BOG-FRAN | Liveo",
+    "description": "Liveo Meble (dawniej BOG-FRAN) to polski producent mebli skrzyniowych i systemowych z Raniżowa. Meble w kolekcjach, sprzedawane przez sklepy partnerskie.",
     "jsonLd": [
       "AboutPage",
       "Organization",
@@ -23,7 +23,7 @@
     {
       "id": "wstep",
       "type": "intro",
-      "lead": "Liveo Meble to polski producent mebli skrzyniowych i systemowych. Firma ma siedzibę w Raniżowie, w powiecie kolbuszowskim na Podkarpaciu. Projektujemy meble do całego domu i sprzedajemy je przez sklepy partnerskie."
+      "lead": "Liveo Meble to polski producent mebli skrzyniowych i systemowych. Firma ma siedzibę w Raniżowie, w powiecie kolbuszowskim na Podkarpaciu. Projektujemy meble do całego domu i sprzedajemy je przez sklepy partnerskie. Wcześniej działaliśmy pod nazwą BOG-FRAN."
     },
     {
       "id": "kolekcje",
@@ -67,6 +67,10 @@
         {
           "label": "Adres",
           "value": "ul. Borki 5, 36-130 Raniżów (woj. podkarpackie)"
+        },
+        {
+          "label": "Dawna nazwa",
+          "value": "BOG-FRAN"
         }
       ],
       "cta": {
@@ -81,6 +85,10 @@
       {
         "q": "Gdzie produkowane są meble Liveo?",
         "a": "Liveo Meble ma siedzibę w Raniżowie na Podkarpaciu. To polski producent mebli skrzyniowych i systemowych."
+      },
+      {
+        "q": "Czy Liveo Meble to dawny BOG-FRAN?",
+        "a": "Tak. Liveo Meble to obecna nazwa firmy, która wcześniej działała jako BOG-FRAN."
       },
       {
         "q": "Czy Liveo ma własne salony meblowe?",
