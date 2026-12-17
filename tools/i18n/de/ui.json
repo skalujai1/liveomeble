@@ -147,7 +147,8 @@
   "Szukaj mebla albo salonu": "Möbel oder Möbelhaus suchen",
   "Szukaj": "Suchen",
   "Gdzie kupić": "Wo kaufen",
-  "np. DT04, biała komoda, 35-060": "z. B. DT04, weiße Kommode, 35-060"
+  "np. DT04, biała komoda, 35-060": "z. B. DT04, weiße Kommode, 35-060",
+  "Promocje": "Angebote"
  },
  "src/components/StoreDirectory.astro": {
   "Słowenia": "Słowenia",
