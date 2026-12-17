@@ -113,6 +113,11 @@ main { display: block; padding-bottom: var(--space-8); }
 .media { position: relative; aspect-ratio: var(--media-ratio, 4 / 3); background: var(--color-placeholder); overflow: hidden; }
 .media picture, .media__img { width: 100%; height: 100%; }
 .media__img { object-fit: cover; }
+/* Zdjęcia niżej na stronie (loading="lazy" w ramce .media) ruszają dopiero po pierwszym wyświetleniu tekstu (klasa fcp,
+   skrypt w <head> BaseLayout). Przeglądarka pobiera „leniwe” zdjęcia z wyprzedzeniem, do ok. 2500 px pod ekranem, więc
+   zaczynała je razem z pierwszym kadrem, a pomiar Google (Lighthouse) doliczał je do czasu napisu w nagłówku. Ramka .media
+   trzyma wymiar (aspect-ratio albo wysokość), więc nic nie przeskakuje; bez JavaScriptu reguła nie działa. */
+html.js:not(.fcp) .media img[loading="lazy"] { display: none; }
 /* Małe zdjęcie mebla nigdy większe niż plik: stoi pośrodku ramki (max-width/height w Media.astro).
    Ramka zostaje zwykłym blokiem: siatka na .media psuła height: 100% i wysokie zdjęcia (witryny, szafy) były ucinane. */
 .media--contain .media__img--native { position: absolute; inset: 0; margin: auto; }
