@@ -1,7 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  priceFor, formatPrice, activePromotions, isActive, lowestPriceBefore, warsawDay, warsawISO, discountedPrice,
+  priceFor, formatPrice, activePromotions, isActive, lowestPriceBefore, warsawDay, warsawISO, discountedPrice, discountPercent,
 } from '../../src/lib/pricing.js';
 
 const NOW = '2026-10-20T12:00:00+02:00';
@@ -256,4 +256,13 @@ describe('formatPrice', () => {
     assert.equal(formatPrice(NaN), '');
     assert.equal(formatPrice('abc'), '');
   });
+});
+
+test('discountPercent: rabat od najniższej ceny z 30 dni, nie od regularnej', () => {
+  assert.equal(discountPercent({ price: 97, regular: 169, lowest30: 99 }), 2);
+  assert.equal(discountPercent({ price: 599, regular: 1049, lowest30: 1049 }), 43);
+  assert.equal(discountPercent({ price: 800, regular: 1000, lowest30: null }), 20);
+  assert.equal(discountPercent({ price: 800, regular: 1000, lowest30: 750 }), 0); // drożej niż w ostatnich 30 dniach
+  assert.equal(discountPercent({ price: 800, regular: null, lowest30: null }), 0);
+  assert.equal(discountPercent(null), 0);
 });

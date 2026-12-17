@@ -26,9 +26,10 @@ import doradcaJson from '../content/pages/doradca-wnetrz.json';
 import oNasJson from '../content/pages/o-nas.json';
 import kontaktJson from '../content/pages/kontakt.json';
 import poradnikJson from '../content/pages/poradnik.json';
+import promocjeJson from '../content/pages/promocje.json';
 
 import { fill, listJoin, lowerFirst, plural } from './text';
-import { formatPrice, priceFor } from './pricing.js';
+import { discountPercent, formatPrice, priceFor } from './pricing.js';
 
 // ---------------------------------------------------------------------------
 // Typy (luźne — dane przychodzą z JSON-ów)
@@ -64,6 +65,7 @@ export const pages = {
   oNas: oNasJson,
   kontakt: kontaktJson,
   poradnik: poradnikJson,
+  promocje: promocjeJson,
 };
 
 /** Sekcja strony po `id` (sekcje są w kolejności wyświetlania). */
@@ -121,6 +123,7 @@ export const url = {
   collections: '/kolekcje/',
   collection: (slug: string) => `/kolekcje/${slug}/`,
   products: '/meble/',
+  promotions: '/promocje/',
   category: (typeSlug: string) => `/meble/${typeSlug}/`,
   rooms: '/pomieszczenia/',
   room: (slug: string) => `/pomieszczenia/${slug}/`,
@@ -154,9 +157,20 @@ export function priceAt(p: Product, code?: string, now: Date = BUILD_NOW): Price
   if ((v as { basePrice?: number }).basePrice == null) return null;
   return priceFor(p, v.code, promotions, now);
 }
-/** Rabat w procentach do plakietki („−19%”). */
-export const discountPercent = (x: PriceInfo) => (x.regular ? Math.round((1 - x.price / x.regular) * 100) : 0);
-export { formatPrice };
+export { discountPercent, formatPrice };
+
+/** Meble w promocji: od największego rabatu. Liczy się domyślny kolor, bo to jego cenę pokazuje karta. */
+export const promoProducts = productsSorted
+  .map(product => ({ product, off: discountPercent(priceAt(product)) }))
+  .filter(x => x.off > 0)
+  .sort((a, b) => b.off - a.off);
+/** Kolekcje z co najmniej 3 meblami w promocji, od największego typowego rabatu (mediana): jedna mocno przeceniona
+ *  półka nie wystawia na początek kolekcji, w której reszta staniała o 3%. */
+export const promoCollections = collections
+  .map(collection => ({ collection, items: promoProducts.filter(x => x.product.collection === collection.slug) }))
+  .filter(x => x.items.length >= 3)
+  .map(({ collection, items }) => ({ collection, count: items.length, off: items[0].off, typical: items[items.length >> 1].off }))
+  .sort((a, b) => b.typical - a.typical);
 
 export const dims = (p: Product) => fill(site.dims.format, { w: num(p.dims.w), h: num(p.dims.h), d: num(p.dims.d) });
 export const dimsLong = (p: Product) => fill(p.dims.d ? site.dims.formatLong : site.dims.formatLongNoDepth, { w: num(p.dims.w), h: num(p.dims.h), d: num(p.dims.d) });

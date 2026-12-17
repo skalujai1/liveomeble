@@ -1,13 +1,13 @@
 ---
 // Nagłówek: jeden pasek (decyzje Michała 20 i 23.11). Po lewej logo i jedno menu w jednym stylu: „Meble” i „Kolekcje”
-// z mega-menu, „Pomieszczenia”, „Doradca wnętrz”, a za cienką kreską „Dla sklepów”, „Blog”, „Kontakt” (od 80rem;
+// z mega-menu, „Promocje” (tylko gdy są; na telefonie także w samym pasku), „Pomieszczenia”, „Doradca wnętrz”, a za cienką kreską „Dla sklepów”, „Blog”, „Kontakt” (od 85rem;
 // węziej są w stopce i w menu mobilnym). Po prawej lupa z wyszukiwarką mebli i salonów (scripts/search.ts, natywny
 // popover) i przycisk „Gdzie kupić”. Strefa partnera jest na razie bez linków (strona zostaje pod swoim adresem).
 // Bez JS: „Meble” i „Kolekcje” są zwykłymi linkami, menu mobilne jest listą pod nagłówkiem.
 import Thumb from './Thumb.astro';
 import LangSwitch from './LangSwitch.astro';
 import { typeImage, collectionImage } from '../lib/images';
-import { collections, productCount, products, productsByCollection, rooms, site, types, url } from '../lib/site';
+import { collections, productCount, products, productsByCollection, promoProducts, rooms, site, types, url } from '../lib/site';
 
 interface Props { path: string }
 const { path } = Astro.props;
@@ -93,7 +93,12 @@ const more = [
               </div></div>
             </div>
           </li>
-          <li class:list={['site-nav__item', { 'is-active': inSection('/pomieszczenia/') }]}>
+          {promoProducts.length > 0 && (
+            <li class="site-nav__item">
+              <a class="site-nav__link" href={url.promotions} aria-current={current(url.promotions)}>Promocje<span class="site-nav__dot" aria-hidden="true"></span></a>
+            </li>
+          )}
+          <li class:list={['site-nav__item site-nav__item--rooms', { 'is-active': inSection('/pomieszczenia/') }]}>
             <a class="site-nav__link" href={url.rooms} aria-current={current(url.rooms)}>Pomieszczenia</a>
           </li>
           <li class:list={['site-nav__item', { 'is-active': inSection('/doradca-wnetrz/') }]}>
@@ -119,6 +124,7 @@ const more = [
         </div>
       </nav>
 
+      {promoProducts.length > 0 && <a class="site-header__promo" href={url.promotions} aria-current={current(url.promotions)}>Promocje</a>}
       <LangSwitch {path} />
 
       <button class="site-header__search" type="button" popovertarget="naglowek-szukaj">

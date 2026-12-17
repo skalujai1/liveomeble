@@ -1,0 +1,48 @@
+{
+  "id": "promocje",
+  "url": "/promocje/",
+  "status": "draft",
+  "seo": {
+    "title": "Promocje | Meble Liveo w niższych cenach",
+    "description": "Meble Liveo w promocji: komody, szafki RTV, witryny, szafy i łóżka. Przy każdym meblu cena, cena przed obniżką i najniższa cena z 30 dni.",
+    "jsonLd": [
+      "CollectionPage",
+      "ItemList",
+      "BreadcrumbList",
+      "FAQPage"
+    ]
+  },
+  "breadcrumb": "Promocje",
+  "h1": "Meble w promocji",
+  "sections": [
+    {
+      "id": "wstep",
+      "type": "intro",
+      "lead": "Zaczynamy od największych rabatów. Liczymy je od najniższej ceny z 30 dni przed obniżką."
+    },
+    {
+      "id": "lista",
+      "type": "product-listing",
+      "title": "Lista mebli w promocji",
+      "none": "Teraz nie mamy mebli w promocji. Zobacz pełny katalog.",
+      "noneCta": "Zobacz katalog mebli"
+    }
+  ],
+  "faq": {
+    "title": "Pytania o promocje",
+    "items": [
+      {
+        "q": "Jak liczycie rabat?",
+        "a": "Porównujemy cenę promocyjną z najniższą ceną z 30 dni przed obniżką. Dlatego rabat na plakietce może być mniejszy niż różnica względem przekreślonej ceny."
+      },
+      {
+        "q": "Do kiedy trwa promocja?",
+        "a": "Jeśli promocja ma ustaloną datę końca, podajemy ją na stronie mebla. Gdy daty nie ma, termin zakończenia nie został ogłoszony."
+      },
+      {
+        "q": "Gdzie kupię mebel w promocji?",
+        "a": "Meble Liveo sprzedają salony partnerskie. Przed zakupem zapytaj w salonie o cenę promocyjną, termin dostawy i koszt montażu. Najbliższy salon znajdziesz na stronie [Gdzie kupić](/gdzie-kupic/)."
+      }
+    ]
+  }
+}

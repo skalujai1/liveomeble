@@ -15,6 +15,16 @@
   "h1": "Meble, które pasują do siebie <br>w każdym pokoju",
   "sections": [
     {
+      "id": "promocje",
+      "type": "promotions",
+      "title": "Promocje",
+      "lead": "Wybrane kolekcje i meble w niższych cenach. Rabat liczymy od najniższej ceny z 30 dni przed obniżką.",
+      "source": "promotions.json przez lib/site.ts (promoProducts, promoCollections); brak promocji = brak sekcji",
+      "upTo": "do −{off}%",
+      "count": "{products} w promocji",
+      "more": "Wszystkie meble w promocji ({count})"
+    },
+    {
       "id": "hero",
       "type": "hero",
       "lead": "Liveo to polski producent mebli z Raniżowa na Podkarpaciu. Projektujemy je w kolekcjach: szafka RTV, komoda, witryna i stół z jednej kolekcji mają te same kolory i spójną formę.",
@@ -145,8 +155,8 @@
         "a": "Meble Liveo kupisz w salonach partnerskich, bo Liveo nie ma własnych sklepów. Wpisz kod pocztowy na stronie [Gdzie kupić](/gdzie-kupic/), a pokażemy najbliższe salony z wybraną kolekcją."
       },
       {
-        "q": "Dlaczego na stronie nie ma cen?",
-        "a": "Liveo nie sprzedaje mebli bezpośrednio. Sprzedają je salony partnerskie i to one ustalają ceny, promocje, dostawę i montaż. Najbliższy salon znajdziesz po kodzie pocztowym."
+        "q": "Skąd są ceny na stronie?",
+        "a": "Ceny i [promocje](/promocje/) są takie jak w sklepie liveomeble.pl. Meble sprzedają salony partnerskie, więc przed zakupem potwierdź w salonie cenę, termin dostawy i koszt montażu."
       },
       {
         "q": "Czy zobaczę meble na żywo przed zakupem?",

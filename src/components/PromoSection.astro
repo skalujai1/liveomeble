@@ -1,0 +1,42 @@
+---
+// „Promocje” na stronie głównej: 5 kolekcji z największym typowym rabatem (pierwsza na dużym zdjęciu) i 4 przecenione meble.
+// Wszystko liczone z danych (lib/site.ts promoProducts, promoCollections); bez promocji sekcja znika.
+import FeaturedTiles from './FeaturedTiles.astro';
+import Media from './Media.astro';
+import { collectionImage, isSharp } from '../lib/images';
+import { pages, productCount, promoCollections, promoProducts, section, url, type Product } from '../lib/site';
+import { fill } from '../lib/text';
+
+interface Props { products: Product[] }
+const { products } = Astro.props;
+const t = section(pages.home, 'promocje');
+// duży kadr tylko dla kolekcji ze zdjęciem w wysokiej rozdzielczości
+const lead = promoCollections.find(x => isSharp(collectionImage(x.collection)?.pub));
+const tiles = lead ? [lead, ...promoCollections.filter(x => x !== lead).slice(0, 4)] : [];
+---
+{promoProducts.length > 0 && (
+  <section class="section promo" id={t.id} aria-labelledby="promocje-tytul">
+    <div class="container">
+      <header class="promo__head" data-reveal>
+        <h2 class="promo__title" id="promocje-tytul">{t.title}</h2>
+        <p class="promo__lead">{t.lead}</p>
+        <a class="link promo__all" href={url.promotions}>{fill(t.more, { count: promoProducts.length })}</a>
+      </header>
+      {tiles.length === 5 && (
+        <ul class="promo__collections">
+          {tiles.map(({ collection: c, count, off }, i) => (
+            <li class="promo__tile">
+              <Media image={collectionImage(c)} alt="" widths={[1280]} sizes={i ? '(min-width: 60rem) 24vw, 46vw' : '(min-width: 60rem) 48vw, 94vw'} ratio="4 / 3" placeholderLabel={`Kolekcja ${c.name}`} />
+              <div class="promo__caption">
+                <h3 class="promo__name"><a href={`${url.promotions}?kolekcja=${c.slug}`}>{c.name}</a></h3>
+                <p class="promo__count">{fill(t.count, { products: productCount(count) })}</p>
+              </div>
+              <p class="badge badge--promo promo__off">{fill(t.upTo, { off })}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <FeaturedTiles {products} />
+    </div>
+  </section>
+)}
