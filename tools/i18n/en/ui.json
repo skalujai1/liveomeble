@@ -218,7 +218,10 @@
  "src/pages/[legal].astro": {
   "Strona prawna ${doc.id}: slug \"${doc.data.slug}\" musi być równy nazwie pliku": "Legal page ${doc.id}: slug \"${doc.data.slug}\" must match the file name",
   "Strona prawna ${doc.id} ma status \"${doc.data.status}\" — do publikacji potrzebny „zatwierdzony” (weryfikacja prawnika).": "Legal page ${doc.id} has status \"${doc.data.status}\" — publishing requires status “zatwierdzony” (approved after legal review).",
-  "Spis treści": "Contents"
+  "Spis treści": "Contents",
+  "Wersja {d.version}": "Version {d.version}",
+  "Aktualizacja: {dateLong(d.updated)}": "Updated: {dateLong(d.updated)}",
+  "Wersja {d.version} · aktualizacja {dateLong(d.updated)} · obowiązuje od: {d.effectiveFrom}": "Version {d.version} · updated {dateLong(d.updated)} · effective from: {d.effectiveFrom}"
  },
  "src/pages/dla-partnerow.astro": {
   "Meble z kolekcji ${heroCol.name} w aranżacji salonu": "${heroCol.name} collection furniture in a living room setting",
@@ -482,5 +485,12 @@
   "Pokaż salony przy ${q}": "View showrooms near ${q}",
   "Brak mebli dla „${q}”. Wpisz nazwę kolekcji, rodzaj albo symbol, np. DT04, albo kod pocztowy.": "No furniture found for “${q}”. Enter a collection name, furniture type or product code, e.g. DT04, or a postcode.",
   "i jeszcze ${hits.length - 6} ${forms(hits.length - 6)}. Doprecyzuj, np. dodaj kolor albo kolekcję.": "and ${hits.length - 6} more ${forms(hits.length - 6)}. Narrow it down, e.g. add a colour or collection."
+ },
+ "src/content/pages/poradnik.json": {
+  "Opublikowano: {date}": "Published: {date}",
+  "Aktualizacja: {updated}": "Updated: {updated}"
+ },
+ "src/content/pages/kolekcje.json": {
+  "Aranżacja z meblami kolekcji {name} {heroRoomLocative}": "Furniture from the {name} collection {heroRoomLocative}"
  }
 }

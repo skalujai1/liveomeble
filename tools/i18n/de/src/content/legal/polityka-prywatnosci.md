@@ -5,7 +5,7 @@ slug: "polityka-prywatnosci"
 description: "Wie Liveo Meble personenbezogene Daten auf der Website verarbeitet: Formulare, Händlersuche, Einrichtungsberater, Partnerbereich, Cookies und Ihre Rechte."
 status: "wzor"
 legalReview: "wymagana"
-version: "0.1 (wzór)"
+version: "0.1 (Entwurf)"
 updated: "2026-11-22"
 effectiveFrom: "[do uzupełnienia]"
 ---

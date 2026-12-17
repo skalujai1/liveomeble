@@ -5,7 +5,7 @@ slug: "regulamin"
 description: "Terms of use of the Liveo Meble website: furniture catalogue, store finder, forms, AI interior adviser and partner zone. Rules and complaints."
 status: "wzor"
 legalReview: "wymagana"
-version: "0.1 (wzór)"
+version: "0.1 (draft)"
 updated: "2026-10-20"
 effectiveFrom: "[do uzupełnienia]"
 ---

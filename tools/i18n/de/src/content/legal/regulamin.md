@@ -5,7 +5,7 @@ slug: "regulamin"
 description: "AGB zur Nutzung der Website von Liveo Meble: Möbelkatalog, Händlersuche, Formulare, KI-Einrichtungsberater und Partnerbereich. Regeln und Reklamationen."
 status: "wzor"
 legalReview: "wymagana"
-version: "0.1 (wzór)"
+version: "0.1 (Entwurf)"
 updated: "2026-10-20"
 effectiveFrom: "[do uzupełnienia]"
 ---
