@@ -27,6 +27,6 @@
   .lang-switch a { min-width: 2rem; }
   .lang-switch a[aria-current]::after { left: 0.3125rem; right: 0.3125rem; }
 }
-@media (max-width: 26.5rem) {
+@media (max-width: 34rem) {
   .site-header__where span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

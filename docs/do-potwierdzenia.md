@@ -101,3 +101,9 @@ Lista otwartych pytań i założeń przyjętych na czas prac na danych demonstra
 47. Meble tapicerowane oraz materace i stelaże — czy wchodzą do nowej strony (dziś modelujemy tylko meble skrzyniowe)?
 48. Czy deklaracje „lata 90.” i „blisko 400 pracowników” możemy podać na stronie (aktualność liczby)?
 49. Meble do obiektów użyteczności publicznej (kontrakty) — osobna sekcja B2B?
+
+## Promocje (17.12.2026)
+
+50. W sklepie 21 mebli ma cenę „promocyjną” nie niższą niż najniższa cena z 30 dni (prawie całe BESTO, część INTENSO i KUBO, MG01, LA11). Na stronie nie
+    pokazujemy przy nich rabatu ani nie dajemy ich na listę promocji. Czy te ceny w sklepie są poprawne?
+51. Czy promocje mają daty końca? Sklep ich nie podaje, więc strona też ich nie pokazuje.

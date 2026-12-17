@@ -38,7 +38,7 @@ const OLD_URLS = {
   '/3-pomieszczenia': '/pomieszczenia/',
   '/314-s-line': '/kolekcje/s-line/',
   '/352-ate': '/kolekcje/ate/',
-  '/357-promocje': '/meble/',
+  '/357-promocje': '/promocje/',
   '/440-montana-': '/kolekcje/montana/',
   '/443-kris': '/kolekcje/kris/',
   '/447-vero': '/kolekcje/vero/',
@@ -70,7 +70,6 @@ const OLD_URLS = {
   '/74-sandy': '/kolekcje/sandy/',
   '/75-snobi-': '/kolekcje/snobi/',
   '/78-york': '/kolekcje/york/',
-  '/promocje/': '/meble/',
 };
 
 // Poradnik przemianowany na blog (11.2026): stare adresy /poradnik/... przekierowują na /blog/...

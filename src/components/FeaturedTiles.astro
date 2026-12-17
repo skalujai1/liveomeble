@@ -6,7 +6,7 @@
 import Media from './Media.astro';
 import PriceBlock from './PriceBlock.astro';
 import { collectionImage, packshotFor, srcOf } from '../lib/images';
-import { collectionOf, colorCount, defaultVariant, dimsLong, finishById, site, url, type Product } from '../lib/site';
+import { collectionOf, colorCount, defaultVariant, dimsLong, discountPercent, finishById, priceAt, site, url, type Product } from '../lib/site';
 
 interface Props { products: Product[] }
 const { products } = Astro.props;
@@ -15,7 +15,7 @@ const tiles = products.map((p, i) => {
   const v = defaultVariant(p);
   const col = collectionOf(p);
   return {
-    p, col, img: packshotFor(p, v),
+    p, col, img: packshotFor(p, v), off: discountPercent(priceAt(p)),
     // zdjęcie kolekcji we wnętrzu: pokazuje się po najechaniu (ładowane dopiero wtedy, scripts/motion.ts initCardFlip)
     room: (() => { const r = collectionImage(col, 'wide'); return r?.pub ? srcOf(r.pub, 640) : null; })(),
     dots: p.variants.slice(0, 6).map(x => ({ c1: hex(x.finish.front), c2: hex(x.finish.body ?? x.finish.front) })),
@@ -23,8 +23,8 @@ const tiles = products.map((p, i) => {
 });
 ---
 <ul class="featured-tiles">
-  {tiles.map(({ p, col, img, room, dots }) => (
-    <li class:list={['featured-tile', { 'featured-tile--flip': room }]}>
+  {tiles.map(({ p, col, img, off, room, dots }) => (
+    <li class:list={['featured-tile', { 'featured-tile--flip': room }]} data-listing-item>
       <div class="featured-tile__text">
         <p class="featured-tile__kicker">{site.labels.collection} {col.name}</p>
         <h3 class="featured-tile__title"><a href={url.product(p.slug)}>{p.name}</a></h3>
@@ -39,6 +39,7 @@ const tiles = products.map((p, i) => {
       </div>
       <div class="featured-tile__media">
         <Media image={img} alt="" widths={[480, 1000]} sizes="(min-width: 75rem) 24vw, 46vw" ratio="1 / 1" fit="contain" placeholderLabel={p.name} />
+        {off > 0 && <span class="badge badge--promo featured-tile__promo" data-promo-badge>{`−${off}%`}</span>}
         {room && <span class="featured-tile__room" data-src={room} aria-hidden="true"><span>Kolekcja {col.name} we wnętrzu</span></span>}
       </div>
     </li>

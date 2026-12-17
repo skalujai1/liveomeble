@@ -10,6 +10,7 @@ import {
 
 type Room = { slug: string; name: string; accusative: string; genitive: string };
 import { track } from './analytics';
+import { discountPercent } from '../lib/pricing.js';
 
 type Boot = {
   engineUrl: string; catalogUrl: string; embeddingsUrl: string; chatUrl: string;
@@ -442,7 +443,7 @@ export function initAdvisor() {
   }
 
   function card(p: Product) {
-    const off = p.regular && p.price != null ? Math.round((1 - p.price / p.regular) * 100) : 0;
+    const off = discountPercent(p);
     const name = p.model !== p.collection ? p.model : p.name;
     return h('li', { class: 'product-card advisor-card' },
       h('a', { class: 'product-card__link', href: p.url },

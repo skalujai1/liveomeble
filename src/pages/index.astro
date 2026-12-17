@@ -1,11 +1,12 @@
 ---
 // Strona główna — styl C na poziomie „premium” (surface brief: .impeccable/surfaces/src-pages-index-astro.md):
-// kurtyna kolekcji na cały ekran → manifest (H1) → rozkładówki trzech kolekcji → pas wszystkich kolekcji →
+// kurtyna kolekcji na cały ekran → promocje (gdy są) → rozkładówki trzech kolekcji → pas wszystkich kolekcji →
 // pomieszczenia → polecane meble → doradca → gdzie kupić → FAQ (B2B, rodzaje mebli i poradnik są w nagłówku i stopce).
 // Treść: src/content/pages/home.json, dane: src/data. Docs: docs/ia.md 3.1.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import HomeHero from '../components/HomeHero.astro';
+import PromoSection from '../components/PromoSection.astro';
 import CollectionSpread from '../components/CollectionSpread.astro';
 import CollectionRail from '../components/CollectionRail.astro';
 import RoomShowcase from '../components/RoomShowcase.astro';
@@ -16,7 +17,7 @@ import Media from '../components/Media.astro';
 import Rich from '../components/Rich.astro';
 import { collectionImage } from '../lib/images';
 import { faqPage } from '../lib/jsonld';
-import { collections, pages, productsSorted, section, url } from '../lib/site';
+import { collections, pages, productsSorted, promoProducts, section, url, type Product } from '../lib/site';
 import { fill } from '../lib/text';
 
 const page = pages.home;
@@ -35,17 +36,21 @@ const spreads = heroCollections.filter(c => c.arrangements.length >= 4)
   .slice(0, 3);
 const first = heroCollections[0];
 
-// Polecane: 8 mebli (dwa rzędy po 4), po jednym z innej kolekcji i innego rodzaju, z własnym zdjęciem.
-const seenCol = new Set<string>();
-const seenType = new Set<string>();
-const featured = productsSorted
-  .filter(p => p.variants[0].images?.packshot && !p.variants[0].images.packshotIsScene)
-  .filter(p => p.type !== 'polka') // płaska półka wygląda na kaflu jak pusty kafel
-  .filter(p => {
-    if (seenCol.has(p.collection) || seenType.has(p.type)) return false;
-    seenCol.add(p.collection); seenType.add(p.type); return true;
-  })
-  .slice(0, 8);
+// Kafle mebli: po jednym z innej kolekcji i innego rodzaju, z własnym zdjęciem.
+const pick = (list: Product[], n: number) => {
+  const seenCol = new Set<string>();
+  const seenType = new Set<string>();
+  return list
+    .filter(p => p.variants[0].images?.packshot && !p.variants[0].images.packshotIsScene)
+    .filter(p => p.type !== 'polka') // płaska półka wygląda na kaflu jak pusty kafel
+    .filter(p => {
+      if (seenCol.has(p.collection) || seenType.has(p.type)) return false;
+      seenCol.add(p.collection); seenType.add(p.type); return true;
+    })
+    .slice(0, n);
+};
+const promo = pick(promoProducts.map(x => x.product), 4); // największe rabaty
+const featured = pick(productsSorted.filter(p => !promo.includes(p)), 8); // polecane: dwa rzędy po 4
 
 const advisorCol = heroCollections.find(c => c.heroRoom !== first.heroRoom) ?? heroCollections[1];
 const advisorImg = collectionImage(advisorCol, 'detail');
@@ -65,6 +70,7 @@ const advisorImg = collectionImage(advisorCol, 'detail');
   <!-- H1 strony głównej (dla wyszukiwarek i czytników ekranu); wizualnie strona przechodzi z hero od razu do kolekcji -->
   <h1 class="visually-hidden" id="h1"><Rich text={page.h1} /></h1>
 
+  <PromoSection products={promo} />
 
   <section class="spreads" id={kol.id} aria-labelledby="kolekcje-tytul">
     <header class="container spreads__head" data-reveal>

@@ -197,6 +197,14 @@ export function priceFor(product, variantCode, promotions = [], now = new Date()
   };
 }
 
+/** Rabat w procentach (plakietka „−19%”) liczony od najniższej ceny z 30 dni przed obniżką (Omnibus), nie od przekreślonej
+ *  ceny regularnej. Cena nie niższa od tamtej = 0, czyli bez plakietki i poza listą promocji. */
+export function discountPercent(p) {
+  if (!p?.regular || p.price == null) return 0;
+  const base = Math.min(p.regular, p.lowest30 ?? p.regular);
+  return Math.max(0, Math.round((1 - p.price / base) * 100));
+}
+
 // ---------------------------------------------------------------------------
 // Formatowanie
 // ---------------------------------------------------------------------------

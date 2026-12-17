@@ -19,7 +19,7 @@ const AXE = await readFile(join(ROOT, 'node_modules/axe-core/axe.min.js'), 'utf8
 const CHROME = process.env.CHROME_PATH || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
 
 const PAGES = [
-  '/', '/kolekcje/', '/kolekcje/dante/', '/meble/', '/meble/komody/', '/pomieszczenia/', '/pomieszczenia/salon/',
+  '/', '/kolekcje/', '/kolekcje/dante/', '/meble/', '/promocje/', '/meble/komody/', '/pomieszczenia/', '/pomieszczenia/salon/',
   '/produkt/komoda-dante-dt03/', '/produkt/lozko-160-z-pojemnikiem-ate-at15/', '/produkt/witryna-dante-dt13/', '/pomieszczenia/kuchnia/', '/gdzie-kupic/', '/dla-partnerow/', '/strefa-partnera/',
   '/doradca-wnetrz/', '/o-nas/', '/kontakt/', '/blog/', '/blog/jak-dobrac-szafke-rtv/',
   '/polityka-prywatnosci/', '/404.html',
@@ -134,6 +134,23 @@ for (const path of PAGES) {
   await page.waitForTimeout(1500);
   const n = await page.locator('[data-sf-list] > li').count();
   if (!n) fail('znajdź salon', 'brak wyników po wpisaniu kodu w nagłówku');
+  await ctx.close();
+}
+
+// Kafle promocji i polecanych: klik w dowolnym miejscu (rogi, środek, plakietka) trafia w link kafla.
+for (const width of WIDTHS) {
+  const { ctx, page } = await open('/', width);
+  const dead = await page.evaluate(() => [...document.querySelectorAll('.promo__tile, .featured-tile')].flatMap(t => {
+    t.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const r = t.getBoundingClientRect();
+    return [[0.08, 0.08], [0.92, 0.08], [0.5, 0.5], [0.08, 0.92], [0.92, 0.92]].filter(([x, y]) => {
+      const px = r.left + r.width * x, py = r.top + r.height * y;
+      if (py < 90 || py > innerHeight - 90) return false; // pod nagłówkiem albo pod przyciskiem czatu
+      const el = document.elementFromPoint(px, py);
+      return !el?.closest('a') && !el?.closest('#liveo-assistant, .assistant-launcher, .country-picker');
+    }).map(p => `${t.querySelector('h3')?.textContent} ${p}`);
+  }));
+  dead.forEach(d => fail(`kafle @${width}`, `klik nie trafia w link: ${d}`));
   await ctx.close();
 }
 

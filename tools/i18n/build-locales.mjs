@@ -65,7 +65,7 @@ for (const lang of langs) {
   cpSync(join(ROOT, 'liveo-assistant'), join(W, 'liveo-assistant'), { recursive: true, filter: s => !/node_modules|\.wrangler/.test(s) });
   mkdirSync(join(W, 'tools'), { recursive: true }); cpSync(join(ROOT, 'tools/sitemap-lastmod.mjs'), join(W, 'tools/sitemap-lastmod.mjs'));
   cpSync(join(ROOT, 'public'), join(W, 'public'), { recursive: true, filter: s => !/[\\/]public[\\/]katalog([\\/]|$)/.test(s) });
-  symlinkSync(join(ROOT, 'node_modules'), join(W, 'node_modules'), 'dir');
+  symlinkSync(join(ROOT, 'node_modules'), join(W, 'node_modules'), 'junction');
   // obrazy OG, robots i llms.txt zostają z wersji polskiej
   for (const p of ['src/pages/og', 'src/pages/robots.txt.ts', 'src/pages/llms.txt.ts', 'src/pages/llms-full.txt.ts']) rmSync(join(W, p), { recursive: true, force: true });
 

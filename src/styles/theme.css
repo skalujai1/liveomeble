@@ -103,7 +103,7 @@ strong, b { font-weight: var(--weight-bold); }
 @media (max-width: 23.4rem) { .site-header__where span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 
 @media (min-width: 60rem) {
-  .site-header__row { min-height: 5rem; gap: 0.75rem; }
+  .site-header__row { min-height: 5rem; gap: 0.75rem; max-width: 100rem; }
   .site-header__logo { margin-right: 1rem; }
   .site-header__logo img { height: 2.5rem; }
   .site-header__toggle { display: none !important; }
@@ -144,7 +144,7 @@ strong, b { font-weight: var(--weight-bold); }
   }
   .site-header__search .ico { width: 1.375rem; height: 1.375rem; stroke-width: 1.8; }
   .site-header__finder:popover-open {
-    display: grid; gap: 0.625rem; position: fixed; inset: auto; top: var(--header-h); right: var(--rail-pad);
+    display: grid; gap: 0.625rem; position: fixed; inset: auto; top: var(--header-h); right: calc(max(0px, (100vw - 100rem) / 2) + var(--gutter));
     width: 22rem; margin: 0; padding: 1.25rem; border: 0; background: var(--color-bg); color: var(--color-text);
     box-shadow: var(--shadow-overlay);
   }
@@ -223,8 +223,16 @@ strong, b { font-weight: var(--weight-bold); }
   .mega__all { grid-column: 1 / -1; }
 }
 /* Węższy komputer: druga grupa menu nie mieści się w jednym rzędzie (jest w stopce) */
-@media (min-width: 60rem) and (max-width: 79.99rem) {
+@media (min-width: 60rem) and (max-width: 84.99rem) {
   .site-nav__item--more { display: none; }
+}
+/* „Pomieszczenia” są też w mega-menu „Meble”, więc na laptopach ustępują miejsca „Promocjom” (17.12.2026) */
+@media (min-width: 60rem) and (max-width: 91.99rem) {
+  .site-nav__item--rooms { display: none; }
+}
+@media (min-width: 60rem) and (max-width: 65.99rem) {
+  .site-header__where { padding: 0 0.875rem; }
+  .site-header__where span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (min-width: 60rem) and (max-width: 67.99rem) {
   .site-nav__link { padding: 0 0.5rem; }
