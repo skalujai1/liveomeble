@@ -4,7 +4,7 @@
 //           →  { reply, action, model }   albo   { error } (widżet przechodzi wtedy w tryb lokalny)
 // POST /wizualizacja { room, items: [{ image, name, dims }] (1–3 meble, data URL JPEG/PNG/WEBP), aspect, consent: true }
 //           →  { image (data URL), model, spots: [{ n, x, y }] }   albo   { error, detail }
-// GET  /health →  { ok, configured, image } (image: model obrazów tej wersji; test po wdrożeniu czeka na nią)
+// GET  /health →  { ok, configured, image, locate } (modele tej wersji; test po wdrożeniu czeka, aż je poda)
 //
 // Sekret OPENROUTER_API_KEY ustawiamy w Cloudflare (wrangler secret / GitHub Actions) – nigdy w repo
 // ani w przeglądarce. Czat dostaje tylko tekst: kolory zdjęcia analizuje przeglądarka klienta.
@@ -19,7 +19,7 @@ const IMAGES_URL = 'https://openrouter.ai/api/v1/images';
 // Wizualizacja: model obrazów OpenAI przez OpenRouter; zmiana modelu: zmienna IMAGE_MODEL.
 // Limit na IP jest „best effort” (pamięć jednej instancji); twardy limit kosztów to limit wydatków na kluczu OpenRouter.
 // Główny model GPT Image 2.6 Sunburst (OpenAI), zapasowo GPT Image 2; zmiana: IMAGE_MODEL, IMAGE_FALLBACK, IMAGE_QUALITY.
-const VIS = { model: 'openai/gpt-image-2.6-sunburst', fallback: 'openai/gpt-image-2', locator: 'google/gemini-2.5-flash', fast: 'black-forest-labs/flux-3-1-image,google/gemini-3.1-flash-image', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000, fastMs: 15_000 };
+const VIS = { model: 'openai/gpt-image-2.6-sunburst', fallback: 'openai/gpt-image-2', locator: 'google/gemini-3.8-flash,google/gemini-2.5-flash-lite', fast: 'black-forest-labs/flux-3-1-image,google/gemini-3.1-flash-image', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000, fastMs: 15_000 };
 const ASPECTS = ['1:1', '4:3', '3:4', '3:2', '2:3', '16:9', '9:16'];
 const DATA_URL = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/;
 // Tylko płatne modele (bez :free – darmowe znikają bez ostrzeżenia). Kolejność = kolejność prób.
@@ -79,7 +79,7 @@ export default {
 
     if (req.method === 'OPTIONS') return new Response(null, { status: cors.allowed ? 204 : 403, headers: cors.headers });
     if (url.pathname === '/health' && req.method === 'GET') {
-      return json({ ok: true, configured: Boolean(env.OPENROUTER_API_KEY), image: env.IMAGE_MODEL || VIS.model }, 200, cors.headers);
+      return json({ ok: true, configured: Boolean(env.OPENROUTER_API_KEY), image: env.IMAGE_MODEL || VIS.model, locate: env.LOCATE_MODEL || VIS.locator }, 200, cors.headers);
     }
     if (url.pathname === '/wizualizacja') return visualize(req, env, cors);
     if (url.pathname === '/wizualizacja/kropki') return spotsEndpoint(req, env, cors);
@@ -273,28 +273,43 @@ export function parseSpots(text, count) {
     .map(it => ({ n: it.n, x: Math.min(97, Math.max(3, it.x)), y: Math.min(97, Math.max(3, it.y)) }));
 }
 
+// Kropki: model z widzeniem mówi, gdzie na gotowym obrazie stoją meble. Kolejno LOCATE_MODEL (lista po przecinku),
+// następny, gdy poprzedni zawiedzie albo nic nie znajdzie. 18.12: gemini-2.5-flash nie miał już dostawców w OpenRouter
+// i każde zapytanie po cichu kończyło się brakiem kropek; teraz powód braku idzie w odpowiedzi (detail) i do logu.
+// Modele „myślące” liczą rozumowanie do max_tokens: mały limit (200) potrafił uciąć odpowiedź, stąd zapas i effort low.
 async function locate(env, image, items) {
-  try {
-    const res = await fetch(OPENROUTER_URL, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json', 'HTTP-Referer': env.SITE_URL || 'https://liveomeble.pl', 'X-Title': 'Liveo Doradca wnetrz - kropki' },
-      body: JSON.stringify({
-        model: env.LOCATE_MODEL || VIS.locator,
-        temperature: 0,
-        max_tokens: 200,
-        messages: [{ role: 'user', content: [
-          { type: 'text', text: `This photo of a room contains these furniture pieces:\n${items.map((it, i) => `${i + 1}. ${it.name}`).join('\n')}\nFor each piece you can see, give the centre of the piece in percent of the image width (x, from the left) and height (y, from the top). Reply only with JSON: {"items":[{"n":1,"x":50,"y":60}]}. Skip pieces you cannot see.` },
-          { type: 'image_url', image_url: { url: image } },
-        ] }],
-      }),
-      signal: AbortSignal.timeout(20_000),
-    });
-    if (!res.ok) return [];
-    const data = await res.json();
-    return parseSpots(data?.choices?.[0]?.message?.content, items.length);
-  } catch {
-    return [];
+  let detail = '';
+  for (const model of list(env.LOCATE_MODEL || VIS.locator)) {
+    try {
+      const res = await fetch(OPENROUTER_URL, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json', 'HTTP-Referer': env.SITE_URL || 'https://liveomeble.pl', 'X-Title': 'Liveo Doradca wnetrz - kropki' },
+        body: JSON.stringify({
+          model,
+          temperature: 0,
+          max_tokens: 1500,
+          reasoning: { effort: 'low' },
+          messages: [{ role: 'user', content: [
+            { type: 'text', text: `This photo of a room contains these furniture pieces:\n${items.map((it, i) => `${i + 1}. ${it.name}`).join('\n')}\nFor each piece you can see, give the centre of the piece in percent of the image width (x, from the left) and height (y, from the top). Reply only with JSON: {"items":[{"n":1,"x":50,"y":60}]}. Skip pieces you cannot see.` },
+            { type: 'image_url', image_url: { url: image } },
+          ] }],
+        }),
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (!res.ok) {
+        detail = `${model}: HTTP ${res.status} ${String((await res.json().catch(() => null))?.error?.message || '').slice(0, 160)}`;
+        console.error(JSON.stringify({ event: 'locate_failed', model, status: res.status, detail }));
+        continue;
+      }
+      const data = await res.json();
+      const spots = parseSpots(data?.choices?.[0]?.message?.content, items.length);
+      if (spots.length) return { spots };
+      detail = `${model}: brak mebli w odpowiedzi (${data?.choices?.[0]?.finish_reason || '-'})`;
+    } catch (err) {
+      detail = `${model}: ${err?.name === 'TimeoutError' ? 'przekroczony czas' : 'błąd połączenia'}`;
+    }
   }
+  return { spots: [], detail };
 }
 
 /** POST /wizualizacja/kropki { image (gotowa wizualizacja), names: [..1–3], consent: true } → { spots } */
@@ -316,7 +331,8 @@ async function spotsEndpoint(req, env, cors) {
   if (body?.consent !== true || typeof body.image !== 'string' || !DATA_URL.test(body.image) || !names.length || names.length > VIS.maxItems) {
     return json({ error: 'bad_request' }, 400, cors.headers);
   }
-  return json({ spots: await locate(env, body.image, names.map(name => ({ name }))) }, 200, cors.headers);
+  const found = await locate(env, body.image, names.map(name => ({ name })));
+  return json(found.spots.length ? { spots: found.spots } : { spots: [], detail: found.detail }, 200, cors.headers);
 }
 
 async function visualize(req, env, cors) {

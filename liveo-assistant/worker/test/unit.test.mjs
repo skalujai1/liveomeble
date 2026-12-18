@@ -122,7 +122,7 @@ test('worker: limit zapytań na IP → 429', async () => {
 test('worker: brak klucza → 503 not_configured; /health nie ujawnia klucza', async () => {
   assert.equal((await worker.fetch(req(MSG), { ...ENV, OPENROUTER_API_KEY: '' }, {})).status, 503);
   const h = await (await worker.fetch(new Request('https://w.test/health'), ENV, {})).json();
-  assert.deepEqual(h, { ok: true, configured: true, image: 'openai/gpt-image-2.6-sunburst' });
+  assert.deepEqual(h, { ok: true, configured: true, image: 'openai/gpt-image-2.6-sunburst', locate: 'google/gemini-3.8-flash,google/gemini-2.5-flash-lite' });
 });
 
 // --- wizualizacja (mebel wstawiony w zdjęcie pokoju) ---------------------------
@@ -215,6 +215,18 @@ test('wizualizacja: do 3 mebli naraz; obraz bez czekania na kropki, kropki osobn
   assert.equal(res.status, 200);
   assert.equal(calls[0].url, 'https://openrouter.ai/api/v1/chat/completions');
   assert.deepEqual(data.spots, [{ n: 1, x: 20, y: 60 }, { n: 3, x: 97, y: 55 }]);
+  assert.equal(calls[0].body.model, 'google/gemini-3.8-flash');
+  assert.equal(calls[0].body.max_tokens, 1500);
+  assert.deepEqual(calls[0].body.reasoning, { effort: 'low' });
+  // pierwszy model bez dostawców → drugi; nic nie znalazł żaden → pusta lista z powodem (wcześniej cisza)
+  calls = mockOpenRouter((body, n) => n === 1 ? new Response(JSON.stringify({ error: { message: 'No endpoints found for google/gemini-3.8-flash.' } }), { status: 404 }) : ok('{"items":[{"n":1,"x":30,"y":70}]}'));
+  data = await (await worker.fetch(kreq({ image: IMG, names: ['Mebel 1'], consent: true }), ENV, {})).json();
+  assert.deepEqual(calls.map(c => c.body.model), ['google/gemini-3.8-flash', 'google/gemini-2.5-flash-lite']);
+  assert.deepEqual(data, { spots: [{ n: 1, x: 30, y: 70 }] });
+  calls = mockOpenRouter(() => ok('nie widzę mebli'));
+  data = await (await worker.fetch(kreq({ image: IMG, names: ['Mebel 1'], consent: true }), ENV, {})).json();
+  assert.deepEqual(data.spots, []);
+  assert.match(data.detail, /gemini-2.5-flash-lite: brak mebli w odpowiedzi/);
   assert.equal((await worker.fetch(kreq({ image: IMG, names: ['A'], consent: false }), ENV, {})).status, 400);
   assert.equal((await worker.fetch(kreq({ image: 'https://x.pl/a.jpg', names: ['A'], consent: true }), ENV, {})).status, 400);
 });

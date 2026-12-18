@@ -19,12 +19,13 @@ const items = [
 // Cloudflare rozsyła nową wersję Workera kilka do kilkudziesięciu sekund: czekamy, aż /health poda model z wrangler.toml
 // (pierwszy test 18.12 trafił w starą wersję i dostał FLUX).
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const want = /^IMAGE_MODEL\s*=\s*"([^"]+)"/m.exec(readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8'))?.[1];
+const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
+const want = { image: /^IMAGE_MODEL\s*=\s*"([^"]+)"/m.exec(toml)?.[1], locate: /^LOCATE_MODEL\s*=\s*"([^"]+)"/m.exec(toml)?.[1] };
 const health = url.replace(/\/wizualizacja\/?$/, '/health');
 for (let i = 0; ; i++) {
   const h = await fetch(health).then(r => r.json()).catch(() => ({}));
-  if (h.image === want) { console.log(`Worker podaje model ${want}`); break; }
-  if (i >= 18) { console.log(`::error::po 3 min Worker dalej podaje model ${h.image || '-'}, a nie ${want}`); process.exit(1); }
+  if (h.image === want.image && h.locate === want.locate) { console.log(`Worker podaje modele ${want.image} i ${want.locate}`); break; }
+  if (i >= 18) { console.log(`::error::po 3 min Worker podaje ${h.image || '-'} / ${h.locate || '-'}, a nie ${want.image} / ${want.locate}`); process.exit(1); }
   await sleep(10_000);
 }
 await sleep(15_000); // zapas na pozostałe lokalizacje Cloudflare
@@ -47,7 +48,9 @@ writeFileSync(`${out}/wynik.${data.image.startsWith('data:image/png') ? 'png' : 
 
 // kropki jak na stronie: gdzie lokalizator widzi każdy mebel i jak daleko to od kółka
 const k = await fetch(`${url}/kropki`, { method: 'POST', headers, body: JSON.stringify({ image: data.image, names: items.map(i => i.name), consent: true }) });
-const spots = (await k.json().catch(() => ({}))).spots || [];
+const kd = await k.json().catch(() => ({}));
+const spots = kd.spots || [];
+if (!spots.length) console.log(`::warning::kropki: HTTP ${k.status}, ${kd.detail || kd.error || 'brak powodu'}`);
 const report = items.map((it, i) => {
   const sp = spots.find(s => s.n === i + 1);
   return { mebel: it.name, kolko: it.place, kropka: sp ? { x: sp.x, y: sp.y } : null, odleglosc: sp ? Math.round(Math.hypot(sp.x - it.place.x, sp.y - it.place.y)) : null };
