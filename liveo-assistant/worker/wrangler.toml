@@ -10,11 +10,13 @@ workers_dev = true
 # Strony, z których widżet może pytać Workera (oddzielone przecinkami, bez ukośnika na końcu).
 ALLOWED_ORIGINS = "https://liveomeble.pl,https://www.liveomeble.pl,https://liveo-podglad.pages.dev,https://skaluj.ai,http://localhost:4321,http://localhost:5180"
 SITE_URL = "https://liveomeble.pl"
-# Modele obrazów do wizualizacji (OpenRouter /api/v1/images): GPT Image 2, zapasowo Nano Banana 2 (Google).
-IMAGE_MODEL = "openai/gpt-image-2"
-IMAGE_FALLBACK = "google/gemini-3.1-flash-image"
+# Modele obrazów do wizualizacji (OpenRouter /api/v1/images): GPT Image 2.6 Sunburst (OpenAI, edycja zdjęć z zachowaniem
+# szczegółów, ok. 20 s), zapasowo GPT Image 2. Od 18.12 (po prezentacji Liveo, gdzie FLUX zbijał meble w jedno miejsce).
+IMAGE_MODEL = "openai/gpt-image-2.6-sunburst"
+IMAGE_FALLBACK = "openai/gpt-image-2"
 IMAGE_QUALITY = "medium"
-# Demo na skaluj.ai/wizualizacja: szybki model (pierwszy główny, kolejne zapasowe). Liveo zostaje na IMAGE_MODEL.
+# Demo na skaluj.ai/wizualizacja: szybki model (pierwszy główny, kolejne zapasowe). Doradca Liveo zostaje na IMAGE_MODEL,
+# także w kopii na skaluj.ai/liveomeble: wysyła profile "quality" i omija szybki profil tej domeny.
 # FLUX 3.1 wygrał testy 08.12 (5–9 s, wierne meble, realna skala); Gemini tylko gdy FLUX zawiedzie.
 FAST_ORIGINS = "https://skaluj.ai"
 IMAGE_MODELS_FAST = "black-forest-labs/flux-3-1-image,google/gemini-3.1-flash-image"

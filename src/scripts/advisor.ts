@@ -798,7 +798,6 @@ export function initAdvisor() {
     studio.scrollIntoView({ block: 'start', behavior: 'smooth' });
     // miejsca wskazane kółkami: pozycja przy meblu i kopia zdjęcia z ponumerowanymi kółkami (bez kółek zapytanie jak dawniej)
     const placed = picked.map(p => ST.place[p.url] ?? null);
-    const marks = placed.flatMap((at, i) => (at ? [{ n: i + 1, x: at.x, y: at.y }] : []));
     try {
       const items = await Promise.all(picked.map(async (p, i) => ({
         image: await toDataUrl(p.imgBig || p.img), // packshot 1000 px: przy miniaturze 480 px model gubił detale (uchwyty, frezy), wizualizacje były gorsze
@@ -806,11 +805,12 @@ export function initAdvisor() {
         dims: p.dims || '',
         ...(placed[i] ? { place: placed[i] } : {}),
       })));
-      const guide = marks.length ? await guideImage(S.photo, placed) : null;
+      const guide = placed.some(Boolean) ? await guideImage(S.photo, placed) : null;
       const res = await fetch(visUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ room: S.photo, ...(guide ? { guide } : {}), items, aspect: await aspectOf(S.photo), consent: true }),
+        // profil jakości: ten sam model obrazów co na stronie Liveo także w kopii na skaluj.ai (bez szybkiego demo tej domeny)
+        body: JSON.stringify({ room: S.photo, ...(guide ? { guide } : {}), items, aspect: await aspectOf(S.photo), consent: true, profile: 'quality' }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || typeof data.image !== 'string') {
@@ -818,11 +818,11 @@ export function initAdvisor() {
         const msg = V.errors?.[data.error] || V.errors?.default || 'Wizualizacja jest chwilowo niedostępna.';
         throw new Error(data.detail ? `${msg} (${data.detail})` : msg);
       }
-      // kropki od razu tam, gdzie klient postawił kółka; po chwili poprawia je model, który widzi gotowy obraz
-      Object.assign(ST, { result: data.image, spots: marks, made: picked, showOriginal: false });
+      // kropki tylko tam, gdzie lokalizator widzi mebel na gotowym obrazie (nie w miejscu kółka, gdy model postawił mebel gdzie indziej)
+      Object.assign(ST, { result: data.image, spots: [], made: picked, showOriginal: false });
       status('');
       track('wizualizacja_ai', { mebli: picked.length });
-      void loadSpots(data.image, picked, marks); // kropki po chwili, obraz już widać
+      void loadSpots(data.image, picked); // kropki po chwili, obraz już widać
     } catch (err) {
       ST.showOriginal = !ST.result;
       status((err as Error).message || 'Wizualizacja jest chwilowo niedostępna.', 'error');
@@ -831,7 +831,7 @@ export function initAdvisor() {
       updateStudio();
     }
   }
-  async function loadSpots(image: string, picked: Product[], marks: { n: number; x: number; y: number }[] = []) {
+  async function loadSpots(image: string, picked: Product[]) {
     try {
       const res = await fetch(`${visUrl}/kropki`, {
         method: 'POST',
@@ -840,8 +840,7 @@ export function initAdvisor() {
       });
       const data = await res.json().catch(() => ({}));
       if (ST.result !== image || !Array.isArray(data.spots)) return; // w międzyczasie nowa wizualizacja
-      // mebel, którego model nie odnalazł na obrazie, zostaje z kropką w miejscu kółka
-      ST.spots = [...data.spots, ...marks.filter(m => !data.spots.some((s: { n: number }) => s.n === m.n))];
+      ST.spots = data.spots;
       updateStudio();
     } catch { /* bez kropek obraz dalej jest użyteczny */ }
   }

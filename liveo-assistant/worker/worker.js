@@ -16,10 +16,10 @@ import BUNDLED_KNOWLEDGE from '../data/wiedza.txt';
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const IMAGES_URL = 'https://openrouter.ai/api/v1/images';
-// Wizualizacja: model obrazów OpenAI (ten sam co w ChatGPT) przez OpenRouter; zmiana modelu: zmienna IMAGE_MODEL.
+// Wizualizacja: model obrazów OpenAI przez OpenRouter; zmiana modelu: zmienna IMAGE_MODEL.
 // Limit na IP jest „best effort” (pamięć jednej instancji); twardy limit kosztów to limit wydatków na kluczu OpenRouter.
-// Główny model GPT Image 2 (OpenAI), zapasowo Nano Banana 2 (Google); zmiana: IMAGE_MODEL, IMAGE_FALLBACK, IMAGE_QUALITY.
-const VIS = { model: 'openai/gpt-image-2', fallback: 'google/gemini-3.1-flash-image', locator: 'google/gemini-2.5-flash', fast: 'black-forest-labs/flux-3-1-image,google/gemini-3.1-flash-image', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000, fastMs: 15_000 };
+// Główny model GPT Image 2.6 Sunburst (OpenAI), zapasowo GPT Image 2; zmiana: IMAGE_MODEL, IMAGE_FALLBACK, IMAGE_QUALITY.
+const VIS = { model: 'openai/gpt-image-2.6-sunburst', fallback: 'openai/gpt-image-2', locator: 'google/gemini-2.5-flash', fast: 'black-forest-labs/flux-3-1-image,google/gemini-3.1-flash-image', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000, fastMs: 15_000 };
 const ASPECTS = ['1:1', '4:3', '3:4', '3:2', '2:3', '16:9', '9:16'];
 const DATA_URL = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/;
 // Tylko płatne modele (bez :free – darmowe znikają bez ostrzeżenia). Kolejność = kolejność prób.
@@ -228,6 +228,8 @@ export function readVisual(body) {
     return at ? { image: image(it.image), name, dims: text(it.dims, 80), place: at } : { image: image(it.image), name, dims: text(it.dims, 80) };
   });
   const out = { room: image(body.room), items, aspect: ASPECTS.includes(body.aspect) ? body.aspect : '4:3', model: text(body.model, 80) };
+  // doradca Liveo prosi o profil jakości także z domeny szybkiego demo (kopia na skaluj.ai/liveomeble)
+  if (body.profile === 'quality') out.quality = true;
   // kopia zdjęcia z ponumerowanymi kółkami w wybranych miejscach: tylko wskazówka dla modelu, w wyniku kółek nie ma
   if (items.some(it => it.place) && body.guide) out.guide = image(body.guide);
   return out;
@@ -339,10 +341,12 @@ async function visualize(req, env, cors) {
   }
 
   // Kolejność prób: model główny (IMAGE_MODEL), potem zapasowy (IMAGE_FALLBACK), gdy pierwszy odrzuci albo zawiedzie.
-  // Strony z FAST_ORIGINS (demo skaluj.ai/wizualizacja) dostają szybkie, tańsze modele (IMAGE_MODELS_FAST);
-  // Liveo zostaje na najlepszej jakości. Demo może wskazać model z listy szybkich (pomiar czasu), spoza listy jest ignorowany.
-  const models = visModels(req.headers.get('Origin') || '', input.model, env);
-  input.fast = list(env.FAST_ORIGINS).includes(req.headers.get('Origin') || '');
+  // Strony z FAST_ORIGINS (demo skaluj.ai/wizualizacja) dostają szybkie, tańsze modele (IMAGE_MODELS_FAST), chyba że
+  // zapytanie prosi o profil jakości (doradca Liveo w kopii na skaluj.ai/liveomeble). Demo może wskazać model z listy
+  // szybkich (pomiar czasu), spoza listy jest ignorowany.
+  const origin = req.headers.get('Origin') || '';
+  input.fast = list(env.FAST_ORIGINS).includes(origin) && !input.quality;
+  const models = visModels(input.fast ? origin : '', input.model, env);
   // Jedna próba modelu: { image, model, ms } albo { fail: { error, status, detail } }.
   const attempt = async (model, signal) => {
     const started = Date.now();

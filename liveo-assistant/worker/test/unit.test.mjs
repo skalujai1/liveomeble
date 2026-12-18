@@ -154,7 +154,7 @@ test('wizualizacja: oba zdjęcia trafiają do /images, klucz tylko w nagłówku,
   assert.equal(data.image, 'data:image/jpeg;base64,QUJD');
   assert.equal(calls[0].url, 'https://openrouter.ai/api/v1/images');
   assert.equal(calls[0].headers.Authorization, 'Bearer test-key');
-  assert.equal(calls[0].body.model, 'openai/gpt-image-2');
+  assert.equal(calls[0].body.model, 'openai/gpt-image-2.6-sunburst');
   assert.equal(calls[0].body.quality, 'medium');
   assert.equal(calls[0].body.input_references.length, 2);
   assert.equal(calls[0].body.aspect_ratio, '4:3');
@@ -177,16 +177,18 @@ test('wizualizacja: limit na IP → 429', async () => {
   for (let i = 0; i < 7; i++) last = await worker.fetch(vreq(VIS_OK, ip), ENV, {});
   assert.equal(last.status, 429);
 });
-test('wizualizacja: odrzucenie przez GPT Image → zapasowy Nano Banana; powód odrzucenia w odpowiedzi', async () => {
+test('wizualizacja: odrzucenie przez GPT Image 2.6 Sunburst → zapasowy GPT Image 2; powód odrzucenia w odpowiedzi', async () => {
   let calls = mockOpenRouter((body, n) => n === 1
     ? new Response(JSON.stringify({ error: { message: 'Invalid parameter: quality' } }), { status: 400 })
     : new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
   let res = await worker.fetch(vreq(VIS_OK), ENV, {});
   assert.equal(res.status, 200);
-  assert.equal((await res.json()).model, 'google/gemini-3.1-flash-image');
+  assert.equal((await res.json()).model, 'openai/gpt-image-2');
+  assert.deepEqual(calls.map(c => c.body.model), ['openai/gpt-image-2.6-sunburst', 'openai/gpt-image-2']);
   assert.equal(calls[0].body.quality, 'medium');
-  assert.equal(calls[1].body.quality, undefined);
-  assert.equal(calls[1].body.resolution, '1K');
+  assert.equal(calls[1].body.quality, 'medium');
+  assert.equal(calls[1].body.output_format, 'jpeg');
+  assert.equal(calls[1].body.resolution, undefined);
   calls = mockOpenRouter(() => new Response(JSON.stringify({ error: { message: 'blocked by safety system' } }), { status: 400 }));
   res = await worker.fetch(vreq(VIS_OK), ENV, {});
   const data = await res.json();
@@ -314,4 +316,31 @@ test('wizualizacja: meble, które już są na zdjęciu, zostają na miejscu we w
   }
   for (const name of ['kolka', 'szybkiKolka']) assert.match(prompts[name], /If a chosen position falls on existing furniture, stand the new piece right next to that furniture/, name);
   assert.ok(!/chosen position/.test(prompts.zwykly) && !/chosen position/.test(prompts.szybki));
+});
+
+test('doradca Liveo w kopii na skaluj.ai: profil jakości (Sunburst, prompt z kółkami), demo /wizualizacja dalej szybkie', async () => {
+  const env = { ...ENV, ALLOWED_ORIGINS: 'https://skaluj.ai', FAST_ORIGINS: 'https://skaluj.ai', IMAGE_MODELS_FAST: 'black-forest-labs/flux-3-1-image,google/gemini-3.1-flash-image' };
+  const items = [{ image: IMG, name: 'Ława REMI LA07', dims: '', place: { x: 16, y: 84 } }, { image: IMG, name: 'Komoda DANTE DT03', dims: '', place: { x: 88, y: 86 } }];
+  let calls = mockOpenRouter(() => new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
+  let res = await worker.fetch(vreq({ room: IMG, guide: IMG, items, aspect: '16:9', consent: true, profile: 'quality' }, String(Math.random()), 'https://skaluj.ai'), env, {});
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).model, 'openai/gpt-image-2.6-sunburst');
+  let b = calls[0].body;
+  assert.equal(b.model, 'openai/gpt-image-2.6-sunburst');
+  assert.equal(b.quality, 'medium');
+  assert.equal(b.input_references.length, 4);
+  assert.match(b.prompt, /^Edit the FIRST image/);
+  assert.match(b.prompt, /image 3: "Ława REMI LA07"; place it at circle 1, about 16% from the left and 84% from the top/);
+  assert.match(b.prompt, /image 4: "Komoda DANTE DT03"; place it at circle 2, about 88% from the left and 86% from the top/);
+
+  // zapas: gdy Sunburst zawiedzie, GPT Image 2 (bez FLUX)
+  calls = mockOpenRouter(body => new Response(JSON.stringify(body.model.includes('sunburst') ? { error: { message: 'przeciążenie' } } : { data: [{ b64_json: 'QQ==' }] }), { status: body.model.includes('sunburst') ? 503 : 200 }));
+  res = await worker.fetch(vreq({ room: IMG, items, consent: true, profile: 'quality' }, String(Math.random()), 'https://skaluj.ai'), env, {});
+  assert.equal((await res.json()).model, 'openai/gpt-image-2');
+  assert.deepEqual(calls.map(c => c.body.model), ['openai/gpt-image-2.6-sunburst', 'openai/gpt-image-2']);
+
+  // bez profilu (demo /wizualizacja): szybki FLUX jak dotąd
+  calls = mockOpenRouter(() => new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
+  res = await worker.fetch(vreq({ room: IMG, items: items.map(({ place, ...it }) => it), consent: true }, String(Math.random()), 'https://skaluj.ai'), env, {});
+  assert.equal(calls[0].body.model, 'black-forest-labs/flux-3-1-image');
 });
