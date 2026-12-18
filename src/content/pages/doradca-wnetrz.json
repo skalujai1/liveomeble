@@ -123,7 +123,12 @@
         "go": "Wstaw do zdjęcia",
         "showOriginal": "Pokaż moje zdjęcie",
         "showResult": "Pokaż wizualizację",
-        "consentNeeded": "Zaznacz zgodę, żeby wysłać zdjęcie do wizualizacji."
+        "consentNeeded": "Zaznacz zgodę, żeby wysłać zdjęcie do wizualizacji.",
+        "dragHint": "Przeciągnij miniaturę mebla na zdjęcie albo ją kliknij, a potem przesuń kółko tam, gdzie mebel ma stanąć. Bez kółka doradca sam znajdzie wolne miejsce.",
+        "placeLabel": "Wskaż miejsce na zdjęciu",
+        "pinMove": "miejsce na zdjęciu. Przeciągnij albo przesuń strzałkami, Delete usuwa",
+        "pinRemove": "Usuń miejsce",
+        "placed": "Miejsce wybrane"
       }
     },
     {

@@ -8,5 +8,10 @@
  "Wys. 147 x szer. 52,5 cm": "H 147 x W 52.5 cm",
  "2 szt., wys. 147 x szer. 49 cm": "2 pcs, H 147 x W 49 cm",
  "Srebrne kryształowe": "Silver crystal",
- "980 x 418 mm i 680 x 418 mm": "980 x 418 mm and 680 x 418 mm"
+ "980 x 418 mm i 680 x 418 mm": "980 x 418 mm and 680 x 418 mm",
+ "Przeciągnij miniaturę mebla na zdjęcie albo ją kliknij, a potem przesuń kółko tam, gdzie mebel ma stanąć. Bez kółka doradca sam znajdzie wolne miejsce.": "Drag a furniture thumbnail onto the photo or click it, then move the circle to where the piece should stand. Without a circle, the adviser finds a free spot on its own.",
+ "Wskaż miejsce na zdjęciu": "Choose a spot in the photo",
+ "miejsce na zdjęciu. Przeciągnij albo przesuń strzałkami, Delete usuwa": "spot in the photo. Drag it or move it with the arrow keys; Delete removes it",
+ "Usuń miejsce": "Remove spot",
+ "Miejsce wybrane": "Spot chosen"
 }

@@ -248,6 +248,8 @@ const tip = (t: string) => t.charAt(0).toLocaleUpperCase('pl') + t.slice(1);
             <div class="advisor-studio__frame" data-studio-frame>
               <img class="advisor-studio__img" data-studio-img alt="Twoje zdjęcie pokoju" width="1024" height="768" />
               <ul class="advisor-studio__spots" data-studio-spots aria-label="Meble na wizualizacji"></ul>
+              {/* kółka z meblami w miejscach wskazanych przez klienta (przeciąganie miniatur z listy obok) */}
+              <div class="advisor-studio__pins" data-studio-pins hidden></div>
               <p class="advisor-studio__status" data-studio-status role="status" hidden></p>
             </div>
           </div>
@@ -255,6 +257,10 @@ const tip = (t: string) => t.charAt(0).toLocaleUpperCase('pl') + t.slice(1);
             <h3 class="advisor-studio__title" id="studio-tytul">{tool.visual.studioTitle}</h3>
             <p class="advisor-studio__hint" data-studio-hint>{tool.visual.studioHint}</p>
             <ol class="advisor-studio__picked" data-studio-picked></ol>
+            <p class="advisor-studio__tip" data-studio-tip hidden>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z" /><circle cx="12" cy="10.5" r="2.25" /></svg>
+              <span>{tool.visual.dragHint}</span>
+            </p>
             <label class="advisor-consent" data-studio-consent hidden>
               <input type="checkbox" data-studio-consent-check />
               <span>{tool.consent.label} <a href={tool.consent.href} target="_blank" rel="noopener">{tool.consent.link}</a></span>

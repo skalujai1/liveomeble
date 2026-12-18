@@ -482,8 +482,20 @@ export function initAdvisor() {
   let offer: { title: string; items: Product[] } = { title: '', items: [] }; // meble z bieżącego kompletu (renderResults)
   const stHint = $('[data-studio-hint]');
   const stHintText = stHint.textContent || '';
-  const ST = { picked: [] as Product[], result: null as string | null, spots: [] as { n: number; x: number; y: number }[], forPhoto: '', busy: false, showOriginal: false, made: [] as Product[] };
+  const stFrame = $('[data-studio-frame]');
+  const stPins = $('[data-studio-pins]');
+  const stTip = $('[data-studio-tip]');
+  type At = { x: number; y: number }; // środek mebla w % szerokości i wysokości zdjęcia
+  const ST = {
+    picked: [] as Product[], result: null as string | null, spots: [] as { n: number; x: number; y: number }[], forPhoto: '', busy: false, showOriginal: false, made: [] as Product[],
+    place: {} as Record<string, At>, // miejsca wskazane przez klienta (adres mebla → pozycja), wysyłane z wizualizacją
+  };
   const nameOf = (p: Product) => p.model || p.name;
+  const pct = (v: number) => Math.round(Math.min(98, Math.max(2, v)) * 10) / 10;
+  const cleanAt = (v: any): At | null => (v && Number.isFinite(v.x) && Number.isFinite(v.y) ? { x: pct(v.x), y: pct(v.y) } : null);
+  const icon = (d: string) => { const s = h('span', { class: 'advisor-studio__ico', 'aria-hidden': 'true' }); s.innerHTML = `<svg class="ico" viewBox="0 0 24 24">${d}</svg>`; return s; };
+  const PIN_ICON = '<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.25"/>';
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function addButton(p: Product) {
     if (!S.photo || !visUrl) return null;
@@ -526,30 +538,28 @@ export function initAdvisor() {
   function togglePick(p: Product) {
     const i = ST.picked.findIndex(x => x.url === p.url);
     if (i >= 0 && want?.url === p.url) { want = null; paintWant(); } // usunięty ręcznie: nie wraca przy następnym zdjęciu
-    if (i >= 0) ST.picked.splice(i, 1);
+    if (i >= 0) { ST.picked.splice(i, 1); delete ST.place[p.url]; }
     else if (ST.picked.length < MAX_PICK) ST.picked.push(p);
     updateStudio();
   }
   function updateStudio() {
     if (!S.photo || !visUrl) { studio.hidden = true; return; }
-    if (ST.forPhoto !== S.photo) Object.assign(ST, { picked: want ? [want] : [], result: null, spots: [], made: [], forPhoto: S.photo, showOriginal: false });
+    if (ST.forPhoto !== S.photo) Object.assign(ST, { picked: want ? [want] : [], place: {}, result: null, spots: [], made: [], forPhoto: S.photo, showOriginal: false });
     studio.hidden = false;
     stHint.textContent = (want && ST.picked.some(x => x.url === want!.url) && !ST.result && W.studioHint) || stHintText;
-    const showing = ST.result && !ST.showOriginal ? ST.result : S.photo;
-    if (stImg.src !== showing) stImg.src = showing;
-    stImg.alt = ST.result && !ST.showOriginal ? `Wizualizacja: ${ST.made.map(nameOf).join(', ')} we wnętrzu z Twojego zdjęcia` : 'Twoje zdjęcie pokoju';
-    // kropki tylko na wizualizacji: numer jak na liście, nazwa po najechaniu, klik prowadzi do mebla
-    stSpots.replaceChildren(...(ST.result && !ST.showOriginal ? ST.spots : []).map(sp => {
-      const p = ST.made[sp.n - 1];
-      return p ? h('li', { class: `advisor-studio__spot${sp.x > 55 ? ' is-left' : ''}`, style: `--x:${sp.x}%;--y:${sp.y}%` },
-        h('a', { href: p.url, 'aria-label': `${sp.n}. ${nameOf(p)}` },
-          h('span', { class: 'advisor-studio__dot', 'aria-hidden': 'true' }, String(sp.n)),
-          h('span', { class: 'advisor-studio__label', 'aria-hidden': 'true' }, nameOf(p), h('small', null, 'Zobacz mebel →')))) : null;
-    }).filter(Boolean) as HTMLElement[]);
-    // zawsze trzy miejsca o stałej wysokości: dodanie mebla wypełnia miejsce, panel nie rośnie
+    paintStage();
+    // zawsze trzy miejsca o stałej wysokości: dodanie mebla wypełnia miejsce, panel nie rośnie;
+    // miniaturę mebla można przeciągnąć na zdjęcie (albo kliknąć: kółko staje na środku i można je przesunąć)
     stPicked.replaceChildren(...ST.picked.map((p, i) => h('li', null,
-      h('img', { src: p.img, alt: '', width: 56, height: 56, loading: 'lazy' }),
-      h('span', null, h('b', null, `${i + 1}. ${nameOf(p)}`), p.color ? h('small', null, p.color.label) : null),
+      h('button', {
+        class: `advisor-studio__token${ST.place[p.url] ? ' is-placed' : ''}`, type: 'button', 'data-token': p.url, disabled: ST.busy,
+        'aria-label': `${V.placeLabel}: ${i + 1}. ${nameOf(p)}`, title: V.placeLabel,
+        onpointerdown: (e: PointerEvent) => startDrag(e, p, 'token'), onclick: () => placeByClick(p),
+      },
+        h('img', { src: p.img, alt: '', width: 56, height: 56, loading: 'lazy', draggable: 'false' }),
+        icon(PIN_ICON)),
+      h('span', null, h('b', null, `${i + 1}. ${nameOf(p)}`),
+        ST.place[p.url] ? h('small', { class: 'is-placed' }, V.placed) : p.color ? h('small', null, p.color.label) : null),
       h('button', { class: 'link-button', type: 'button', onclick: () => togglePick(p), disabled: ST.busy }, V.remove || 'Usuń'))),
     ...Array.from({ length: MAX_PICK - ST.picked.length }, () => h('li', { class: 'is-empty' },
       h('button', { class: 'advisor-studio__slot-btn', type: 'button', disabled: ST.busy || !offer.items.length, onclick: focusOffer },
@@ -562,9 +572,198 @@ export function initAdvisor() {
     stToggle.textContent = ST.showOriginal ? V.showResult || 'Pokaż wizualizację' : V.showOriginal || 'Pokaż moje zdjęcie';
     stDownload.hidden = !ST.result || ST.busy;
     if (ST.result) stDownload.href = ST.result;
+    stTip.hidden = !ST.picked.length || ST.busy || !!(ST.result && !ST.showOriginal);
     paintAddButtons();
     saveState();
   }
+  /** Kadr studia: zdjęcie albo wizualizacja, kropki na wizualizacji, kółka wybranych miejsc na zdjęciu klienta. */
+  function paintStage() {
+    const showing = ST.result && !ST.showOriginal ? ST.result : S.photo!;
+    if (stImg.src !== showing) stImg.src = showing;
+    stImg.alt = ST.result && !ST.showOriginal ? `Wizualizacja: ${ST.made.map(nameOf).join(', ')} we wnętrzu z Twojego zdjęcia` : 'Twoje zdjęcie pokoju';
+    // kropki tylko na wizualizacji: numer jak na liście, nazwa po najechaniu, klik prowadzi do mebla
+    stSpots.replaceChildren(...(ST.result && !ST.showOriginal ? ST.spots : []).map(sp => {
+      const p = ST.made[sp.n - 1];
+      return p ? h('li', { class: `advisor-studio__spot${sp.x > 55 ? ' is-left' : ''}`, style: `--x:${sp.x}%;--y:${sp.y}%` },
+        h('a', { href: p.url, 'aria-label': `${sp.n}. ${nameOf(p)}` },
+          h('span', { class: 'advisor-studio__dot', 'aria-hidden': 'true' }, String(sp.n)),
+          h('span', { class: 'advisor-studio__label', 'aria-hidden': 'true' }, nameOf(p), h('small', null, 'Zobacz mebel →')))) : null;
+    }).filter(Boolean) as HTMLElement[]);
+    if (!(drag?.on && drag.kind === 'pin')) renderPins(); // przesuwane kółko zostaje w ręku do puszczenia
+  }
+  function renderPins() {
+    const on = !ST.result || ST.showOriginal; // kółka leżą na zdjęciu klienta, nie na gotowej wizualizacji
+    stPins.hidden = !on;
+    stPins.replaceChildren(...(on ? ST.picked : []).map((p, i) => {
+      const at = ST.place[p.url];
+      if (!at) return null;
+      const label = `${i + 1}. ${nameOf(p)}`;
+      return h('div', { class: `advisor-studio__pin${at.y < 16 ? ' is-top' : ''}${at.x > 86 ? ' is-right' : ''}`, style: `--x:${at.x}%;--y:${at.y}%`, 'data-pin': p.url },
+        h('button', {
+          class: 'advisor-studio__pin-handle', type: 'button', 'aria-label': `${label}: ${V.pinMove}`, title: label, disabled: ST.busy,
+          onpointerdown: (e: PointerEvent) => startDrag(e, p, 'pin'), onkeydown: (e: KeyboardEvent) => pinKey(e, p),
+        },
+          h('img', { src: p.img, alt: '', width: 120, height: 120, draggable: 'false' }),
+          h('span', { class: 'advisor-studio__pin-n', 'aria-hidden': 'true' }, String(i + 1))),
+        h('button', { class: 'advisor-studio__pin-x', type: 'button', 'aria-label': `${V.pinRemove}: ${label}`, title: V.pinRemove, disabled: ST.busy, onclick: () => unplace(p) },
+          icon('<path d="M6 6l12 12M18 6 6 18"/>')));
+    }).filter(Boolean) as HTMLElement[]);
+  }
+  const pinOf = (p: Product) => [...stPins.querySelectorAll<HTMLElement>('[data-pin]')].find(el => el.dataset.pin === p.url) ?? null;
+  const tokenOf = (p: Product) => [...stPicked.querySelectorAll<HTMLElement>('[data-token]')].find(el => el.dataset.token === p.url) ?? null;
+
+  /** Obszar samego obrazu (object-fit: contain zostawia pasy po bokach albo u góry i dołu) we współrzędnych okna. */
+  function contentRect() {
+    const r = stImg.getBoundingClientRect();
+    const nw = stImg.naturalWidth || r.width || 1, nh = stImg.naturalHeight || r.height || 1;
+    const k = Math.min(r.width / nw, r.height / nh), w = nw * k, hh = nh * k;
+    return { left: r.left + (r.width - w) / 2, top: r.top + (r.height - hh) / 2, width: w, height: hh };
+  }
+  /** Warstwy kropek i kółek leżą dokładnie na obrazie: pozycje w % liczą się od jego krawędzi, nie od ramki. */
+  function fitLayers() {
+    const c = contentRect(), f = stFrame.getBoundingClientRect();
+    if (!c.width || !c.height) return;
+    const s = stFrame.style;
+    s.setProperty('--cx', `${c.left - f.left}px`);
+    s.setProperty('--cy', `${c.top - f.top}px`);
+    s.setProperty('--cw', `${c.width}px`);
+    s.setProperty('--ch', `${c.height}px`);
+  }
+  stImg.addEventListener('load', fitLayers);
+  if ('ResizeObserver' in window) new ResizeObserver(fitLayers).observe(stImg);
+
+  // ----- przeciąganie: miniatura z listy na zdjęcie albo kółko po zdjęciu (mysz, dotyk, rysik) --------------------
+  type Drag = { p: Product; kind: 'token' | 'pin'; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; pin: HTMLElement | null; at: At | null };
+  let drag: Drag | null = null;
+  let dragEnd = { url: '', t: 0 }, scrollV = 0, scrollRaf = 0;
+  function startDrag(e: PointerEvent, p: Product, kind: Drag['kind']) {
+    if (drag || ST.busy || e.button !== 0 || !e.isPrimary) return;
+    e.preventDefault(); // bez zaznaczania tekstu i bez przeciągania samego obrazka przez przeglądarkę
+    const pin = kind === 'pin' ? (e.currentTarget as HTMLElement).closest<HTMLElement>('.advisor-studio__pin') : null;
+    drag = { p, kind, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false, ghost: null, pin, at: null };
+    addEventListener('pointermove', onDragMove, { passive: false });
+    addEventListener('pointerup', onDragEnd);
+    addEventListener('pointercancel', onDragEnd);
+  }
+  function onDragMove(e: PointerEvent) {
+    const d = drag;
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.on) {
+      if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 6) return; // drobny ruch przy kliknięciu to jeszcze nie przeciąganie
+      d.on = true;
+      if (ST.result && !ST.showOriginal) { ST.showOriginal = true; paintStage(); } // kółka stawiamy na zdjęciu klienta
+      studio.classList.add('is-placing');
+      document.documentElement.classList.add('is-dragging-furniture');
+      if (d.kind === 'token') {
+        d.ghost = document.body.appendChild(h('div', { class: 'advisor-studio__ghost', 'aria-hidden': 'true' },
+          h('span', { class: 'advisor-studio__pin-handle' }, h('img', { src: d.p.img, alt: '', draggable: 'false' }))));
+      } else d.pin?.classList.add('is-dragging');
+    }
+    e.preventDefault();
+    d.x = e.clientX; d.y = e.clientY;
+    moveDrag();
+  }
+  function moveDrag() {
+    const d = drag;
+    if (!d) return;
+    const c = contentRect();
+    const inside = d.x >= c.left && d.x <= c.left + c.width && d.y >= c.top && d.y <= c.top + c.height;
+    // kółko na zdjęciu nie wychodzi poza kadr; miniatura liczy się dopiero nad zdjęciem
+    d.at = c.width && (d.kind === 'pin' || inside) ? { x: pct(((d.x - c.left) / c.width) * 100), y: pct(((d.y - c.top) / c.height) * 100) } : null;
+    studio.classList.toggle('is-over', !!d.at);
+    if (d.ghost) d.ghost.style.transform = `translate(${d.x}px, ${d.y}px)`;
+    if (d.pin && d.at) { d.pin.style.setProperty('--x', `${d.at.x}%`); d.pin.style.setProperty('--y', `${d.at.y}%`); }
+    // przy krawędzi okna strona przewija się sama: na telefonie zdjęcie i lista mebli nie mieszczą się naraz
+    const edge = 72;
+    scrollV = d.y < edge ? -Math.ceil((edge - d.y) / 5) : d.y > innerHeight - edge ? Math.ceil((d.y - innerHeight + edge) / 5) : 0;
+    if (scrollV && !scrollRaf) scrollRaf = requestAnimationFrame(function step() {
+      if (!drag?.on || !scrollV) { scrollRaf = 0; return; }
+      scrollBy(0, scrollV);
+      moveDrag();
+      scrollRaf = requestAnimationFrame(step);
+    });
+  }
+  function onDragEnd(e: PointerEvent) {
+    const d = drag;
+    if (!d || e.pointerId !== d.id) return;
+    drag = null;
+    removeEventListener('pointermove', onDragMove);
+    removeEventListener('pointerup', onDragEnd);
+    removeEventListener('pointercancel', onDragEnd);
+    cancelAnimationFrame(scrollRaf);
+    scrollRaf = 0; scrollV = 0;
+    studio.classList.remove('is-placing', 'is-over');
+    document.documentElement.classList.remove('is-dragging-furniture');
+    d.ghost?.remove();
+    if (!d.on) return; // zwykłe kliknięcie obsługuje onclick
+    dragEnd = { url: d.p.url, t: performance.now() }; // klik, który kończy to przeciąganie, nie stawia kółka drugi raz
+    if (e.type === 'pointerup' && d.at && ST.picked.some(x => x.url === d.p.url)) ST.place[d.p.url] = d.at;
+    updateStudio();
+  }
+  /** Klik (albo Enter) na miniaturze: kółko w wolnym miejscu na środku zdjęcia, fokus na nim, dalej strzałki albo palec. */
+  function placeByClick(p: Product) {
+    if ((dragEnd.url === p.url && performance.now() - dragEnd.t < 400) || ST.busy) return; // klik zaraz po upuszczeniu tej miniatury to koniec przeciągania
+    if (!ST.place[p.url]) {
+      const taken = Object.values(ST.place);
+      const spots: At[] = [{ x: 50, y: 72 }, { x: 28, y: 72 }, { x: 72, y: 72 }, { x: 50, y: 55 }, { x: 30, y: 56 }, { x: 70, y: 56 }];
+      ST.place[p.url] = spots.find(s => taken.every(t => Math.hypot(t.x - s.x, t.y - s.y) > 12)) ?? spots[0];
+    }
+    if (ST.result) ST.showOriginal = true;
+    updateStudio();
+    stFrame.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
+    pinOf(p)?.querySelector<HTMLElement>('.advisor-studio__pin-handle')?.focus({ preventScroll: true });
+  }
+  function pinKey(e: KeyboardEvent, p: Product) {
+    const at = ST.place[p.url];
+    if (!at) return;
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); unplace(p); return; }
+    const step = e.shiftKey ? 10 : 2;
+    const mv = ({ ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] } as Record<string, number[]>)[e.key];
+    if (!mv) return;
+    e.preventDefault();
+    const next = { x: pct(at.x + mv[0]), y: pct(at.y + mv[1]) };
+    ST.place[p.url] = next;
+    const el = (e.currentTarget as HTMLElement).closest<HTMLElement>('.advisor-studio__pin');
+    el?.style.setProperty('--x', `${next.x}%`);
+    el?.style.setProperty('--y', `${next.y}%`);
+    saveState();
+  }
+  function unplace(p: Product) {
+    delete ST.place[p.url];
+    updateStudio();
+    tokenOf(p)?.focus({ preventScroll: true }); // fokus wraca do miniatury mebla na liście
+  }
+  /** Kopia zdjęcia z ponumerowanymi kółkami w wybranych miejscach (numer = kolejność mebla): obraz 2 dla modelu. */
+  const guideImage = (src: string, placed: (At | null)[]) => new Promise<string | null>(ok => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const g = c.getContext('2d');
+      if (!g || !c.width) { ok(null); return; }
+      g.drawImage(img, 0, 0);
+      const r = Math.max(14, Math.round(Math.min(c.width, c.height) * 0.045));
+      placed.forEach((at, i) => {
+        if (!at) return;
+        const x = (at.x / 100) * c.width, y = (at.y / 100) * c.height;
+        g.beginPath();
+        g.arc(x, y, r, 0, Math.PI * 2);
+        g.fillStyle = '#e0263a';
+        g.fill();
+        g.lineWidth = Math.max(3, r * 0.18);
+        g.strokeStyle = '#fff';
+        g.stroke();
+        g.fillStyle = '#fff';
+        g.font = `bold ${Math.round(r * 1.15)}px sans-serif`;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(String(i + 1), x, y + r * 0.05);
+      });
+      ok(c.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = () => ok(null);
+    img.src = src;
+  });
   const toDataUrl = async (src: string) => {
     const res = await fetch(src);
     if (!res.ok) throw new Error('img');
@@ -597,16 +796,21 @@ export function initAdvisor() {
     updateStudio();
     status(V.loading || 'Wstawiam meble do Twojego zdjęcia.', 'loading');
     studio.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    // miejsca wskazane kółkami: pozycja przy meblu i kopia zdjęcia z ponumerowanymi kółkami (bez kółek zapytanie jak dawniej)
+    const placed = picked.map(p => ST.place[p.url] ?? null);
+    const marks = placed.flatMap((at, i) => (at ? [{ n: i + 1, x: at.x, y: at.y }] : []));
     try {
-      const items = await Promise.all(picked.map(async p => ({
+      const items = await Promise.all(picked.map(async (p, i) => ({
         image: await toDataUrl(p.imgBig || p.img), // packshot 1000 px: przy miniaturze 480 px model gubił detale (uchwyty, frezy), wizualizacje były gorsze
         name: nameOf(p),
         dims: p.dims || '',
+        ...(placed[i] ? { place: placed[i] } : {}),
       })));
+      const guide = marks.length ? await guideImage(S.photo, placed) : null;
       const res = await fetch(visUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ room: S.photo, items, aspect: await aspectOf(S.photo), consent: true }),
+        body: JSON.stringify({ room: S.photo, ...(guide ? { guide } : {}), items, aspect: await aspectOf(S.photo), consent: true }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || typeof data.image !== 'string') {
@@ -614,10 +818,11 @@ export function initAdvisor() {
         const msg = V.errors?.[data.error] || V.errors?.default || 'Wizualizacja jest chwilowo niedostępna.';
         throw new Error(data.detail ? `${msg} (${data.detail})` : msg);
       }
-      Object.assign(ST, { result: data.image, spots: [], made: picked, showOriginal: false });
+      // kropki od razu tam, gdzie klient postawił kółka; po chwili poprawia je model, który widzi gotowy obraz
+      Object.assign(ST, { result: data.image, spots: marks, made: picked, showOriginal: false });
       status('');
       track('wizualizacja_ai', { mebli: picked.length });
-      void loadSpots(data.image, picked); // kropki po chwili, obraz już widać
+      void loadSpots(data.image, picked, marks); // kropki po chwili, obraz już widać
     } catch (err) {
       ST.showOriginal = !ST.result;
       status((err as Error).message || 'Wizualizacja jest chwilowo niedostępna.', 'error');
@@ -626,7 +831,7 @@ export function initAdvisor() {
       updateStudio();
     }
   }
-  async function loadSpots(image: string, picked: Product[]) {
+  async function loadSpots(image: string, picked: Product[], marks: { n: number; x: number; y: number }[] = []) {
     try {
       const res = await fetch(`${visUrl}/kropki`, {
         method: 'POST',
@@ -635,7 +840,8 @@ export function initAdvisor() {
       });
       const data = await res.json().catch(() => ({}));
       if (ST.result !== image || !Array.isArray(data.spots)) return; // w międzyczasie nowa wizualizacja
-      ST.spots = data.spots;
+      // mebel, którego model nie odnalazł na obrazie, zostaje z kropką w miejscu kółka
+      ST.spots = [...data.spots, ...marks.filter(m => !data.spots.some((s: { n: number }) => s.n === m.n))];
       updateStudio();
     } catch { /* bez kropek obraz dalej jest użyteczny */ }
   }
@@ -914,7 +1120,7 @@ export function initAdvisor() {
       const state = {
         v: 1, step: S.step, reached: S.reached, photo: S.photo, analysis: S.analysis, room: S.room, tone: S.tone, type: S.type, main: S.main,
         consent: consentBox.checked,
-        studio: { picked: ST.picked, made: ST.made, spots: ST.spots, result: resultSmall?.from === ST.result ? resultSmall.to : null },
+        studio: { picked: ST.picked, place: ST.place, made: ST.made, spots: ST.spots, result: resultSmall?.from === ST.result ? resultSmall.to : null },
       };
       const json = JSON.stringify(state);
       if (json !== saved) { sessionStorage.setItem(STATE_KEY, json); saved = json; }
@@ -938,8 +1144,11 @@ export function initAdvisor() {
     if (S.room) await renderResults();
     const t = st.studio || {};
     if (S.photo && Array.isArray(t.picked)) {
+      const picked: Product[] = t.picked.slice(0, MAX_PICK);
+      const place: Record<string, At> = {};
+      for (const p of picked) { const at = cleanAt(t.place?.[p?.url]); if (at) place[p.url] = at; }
       Object.assign(ST, {
-        forPhoto: S.photo, picked: t.picked.slice(0, MAX_PICK), made: Array.isArray(t.made) ? t.made : [],
+        forPhoto: S.photo, picked, place, made: Array.isArray(t.made) ? t.made : [],
         spots: Array.isArray(t.spots) ? t.spots : [], result: typeof t.result === 'string' && t.result.startsWith('data:image/') ? t.result : null, showOriginal: false,
       });
       if (ST.result) resultSmall = { from: ST.result, to: ST.result };
@@ -1002,7 +1211,7 @@ export function initAdvisor() {
     // studio zna już to zdjęcie (np. po powrocie do doradcy z kolejnym meblem): mebel dochodzi na koniec listy,
     // żeby numery wcześniejszych mebli zgadzały się z kropkami na gotowej wizualizacji; przy komplecie trzech ustępuje ostatni
     if (ST.forPhoto === S.photo && !ST.picked.some(x => x.url === want!.url)) {
-      if (ST.picked.length >= MAX_PICK) ST.picked.pop();
+      if (ST.picked.length >= MAX_PICK) { const out = ST.picked.pop(); if (out) delete ST.place[out.url]; }
       ST.picked.push(want);
     }
     updateStudio();
@@ -1035,7 +1244,7 @@ export function initAdvisor() {
     history.replaceState(null, '', location.pathname + location.hash);
     want = null;
     paintWant();
-    Object.assign(ST, { picked: [], made: [], spots: [], result: null, forPhoto: '' });
+    Object.assign(ST, { picked: [], place: {}, made: [], spots: [], result: null, forPhoto: '' });
     updateStudio();
     try { sessionStorage.removeItem(STATE_KEY); } catch { /* */ }
     go(0);

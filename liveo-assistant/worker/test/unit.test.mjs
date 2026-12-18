@@ -257,3 +257,61 @@ test('readBench + visBody: tryb testow podmienia model, prompt i parametry, odrz
   assert.equal(body.resolution, '2K');
   assert.equal(body.obj, undefined);
 });
+
+test('wizualizacja: meble przeciągnięte na zdjęcie: kopia z kółkami jako obraz 2, pozycje w prompcie; bez miejsc jak dotąd', async () => {
+  const placed = [{ image: IMG, name: 'Szafka RTV DANTE DT02', dims: '', place: { x: 31.6, y: 72.2 } }, { image: IMG, name: 'Komoda DANTE DT03', dims: '' }];
+  let calls = mockOpenRouter(() => new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
+  let res = await worker.fetch(vreq({ room: IMG, guide: IMG, items: placed, aspect: '4:3', consent: true }), ENV, {});
+  assert.equal(res.status, 200);
+  let b = calls[0].body;
+  assert.equal(b.input_references.length, 4, 'pokój, kopia z kółkami, 2 meble');
+  assert.match(b.prompt, /Image 2 is the same photo with numbered red circles/);
+  assert.match(b.prompt, /image 3: "Szafka RTV DANTE DT02"; place it at circle 1, about 32% from the left and 72% from the top of the photo/);
+  assert.match(b.prompt, /image 4: "Komoda DANTE DT03"; place it in a natural, free spot/);
+  assert.match(b.prompt, /never copy the circles or numbers/);
+
+  // bez miejsc: kopia z kółkami jest pomijana, prompt i obrazy jak przed tą zmianą
+  calls = mockOpenRouter(() => new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
+  res = await worker.fetch(vreq({ room: IMG, guide: IMG, items: placed.map(({ place, ...it }) => it), consent: true }), ENV, {});
+  b = calls[0].body;
+  assert.equal(b.input_references.length, 3);
+  assert.match(b.prompt, /Place each piece in its own natural, free spot/);
+  assert.match(b.prompt, /image 3: "Komoda DANTE DT03"/);
+  assert.ok(!/circle/.test(b.prompt));
+
+  // miejsce bez kopii z kółkami: pozycja słownie; zła pozycja jest ignorowana, wartości poza zakresem przycięte
+  calls = mockOpenRouter(() => new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
+  res = await worker.fetch(vreq({ room: IMG, items: [{ ...placed[0], place: { x: 140, y: -5 } }, { ...placed[1], place: { x: 'a', y: 3 } }], consent: true }), ENV, {});
+  b = calls[0].body;
+  assert.equal(b.input_references.length, 3);
+  assert.match(b.prompt, /image 2: "Szafka RTV DANTE DT02"; place it about 100% from the left and 0% from the top/);
+  assert.match(b.prompt, /image 3: "Komoda DANTE DT03"; place it in a natural, free spot/);
+  assert.equal((await worker.fetch(vreq({ room: IMG, guide: 'https://x.pl/a.jpg', items: placed, consent: true }), ENV, {})).status, 400);
+});
+
+test('demo skaluj.ai: przeciągnięte meble w szybkim prompcie (FLUX)', async () => {
+  const env = { ...ENV, ALLOWED_ORIGINS: 'https://skaluj.ai', FAST_ORIGINS: 'https://skaluj.ai', IMAGE_MODELS_FAST: 'black-forest-labs/flux-3-1-image,google/gemini-3.1-flash-image' };
+  const items = [{ image: IMG, name: 'Ława REMI LA07', dims: 'szer. 101,5 × wys. 46,5 × gł. 67,5 cm', place: { x: 50, y: 80 } }, { image: IMG, name: 'Szafka RTV VERO VR01', dims: '' }];
+  const calls = mockOpenRouter(() => new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
+  const res = await worker.fetch(vreq({ room: IMG, guide: IMG, items, aspect: '3:2', consent: true }, String(Math.random()), 'https://skaluj.ai'), env, {});
+  assert.equal(res.status, 200);
+  const b = calls[0].body;
+  assert.equal(b.input_references.length, 4);
+  assert.match(b.prompt, /Images 3–4 are catalogue product photos/);
+  assert.match(b.prompt, /image 3: coffee table "Ława REMI LA07", real size W 101\.5 × H 46\.5 × D 67\.5 cm; place it centred at circle 1, about 50% from the left and 80% from the top/);
+  assert.match(b.prompt, /image 4: low TV cabinet "Szafka RTV VERO VR01"; place it against a free wall, centred on it/);
+});
+
+test('wizualizacja: meble, które już są na zdjęciu, zostają na miejscu we wszystkich promptach', async () => {
+  const { VIS_PROMPT_PLACED, FAST_PROMPT, FAST_PROMPT_PLACED } = await import('../worker.js');
+  const it = { name: 'Komoda DANTE DT03', dims: '' }, at = { ...it, place: { x: 40, y: 70 } };
+  const calls = mockOpenRouter(() => new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
+  await worker.fetch(vreq({ room: IMG, items: [{ image: IMG, ...it }], consent: true }), ENV, {});
+  const prompts = { zwykly: calls[0].body.prompt, kolka: VIS_PROMPT_PLACED([at], true), szybki: FAST_PROMPT([it]), szybkiKolka: FAST_PROMPT_PLACED([at], true) };
+  for (const [name, p] of Object.entries(prompts)) {
+    assert.match(p, /Existing furniture and objects are fixed in place: do not move, rotate, resize, remove, replace or restyle/, name);
+    assert.match(p, /never move existing furniture to make room/, name);
+  }
+  for (const name of ['kolka', 'szybkiKolka']) assert.match(prompts[name], /If a chosen position falls on existing furniture, stand the new piece right next to that furniture/, name);
+  assert.ok(!/chosen position/.test(prompts.zwykly) && !/chosen position/.test(prompts.szybki));
+});

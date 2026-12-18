@@ -118,10 +118,16 @@ export default {
 // ---------------------------------------------------------------------------
 // Wizualizacja: mebel z katalogu wstawiony w zdjęcie pokoju klienta
 
+// Meble i przedmioty, które już są na zdjęciu, zostają tam, gdzie stoją (18.12: model potrafił przestawić kanapę na drugi
+// koniec pokoju, żeby zrobić miejsce na nowy mebel). Ta sama zasada we wszystkich promptach, także w tych z kółkami.
+const KEEP = 'Existing furniture and objects are fixed in place: do not move, rotate, resize, remove, replace or restyle anything that is already in the room (sofa, armchairs, chairs, tables, bed, cabinets, shelves, rug, lamps, plants, pictures, curtains). Each of them stays at the same position and size in the frame, so the result lines up with the first image.';
+const NO_ROOM = 'If no free spot is ideal, use the best free floor or wall space that is left, even if the piece ends up close to existing furniture; never move existing furniture to make room.';
+const ON_TOP = 'If a chosen position falls on existing furniture, stand the new piece right next to that furniture in the nearest free space and leave the existing furniture where it is.';
+
 const VIS_PROMPT = items => `Edit the FIRST image: it is a photo of the customer's room. Insert the furniture shown in the next ${items.length === 1 ? 'image' : `${items.length} images`} into this room so the result looks like a real photograph:
 ${items.map((it, i) => `- image ${i + 2}: "${it.name}"${it.dims ? `, real size ${it.dims}` : ''}`).join('\n')}
-Keep everything else exactly as it is: walls, floor, windows, lighting, camera angle and all existing objects.
-Place each piece in its own natural, free spot (for example against a free wall, standing on the floor), at a realistic scale for its real size, with correct perspective, contact shadows and lighting that matches the room. Pieces must not overlap.
+Keep everything else exactly as it is: walls, floor, windows, lighting, camera angle and all existing objects. ${KEEP}
+Place each piece in its own natural, free spot (for example against a free wall, standing on the floor), at a realistic scale for its real size, with correct perspective, contact shadows and lighting that matches the room. Pieces must not overlap. ${NO_ROOM}
 Keep each piece's design, colours, materials, handles, legs and proportions exactly as in its product photo.
 Do not add any other furniture, decorations, people, text, watermarks or logos.`;
 
@@ -145,12 +151,49 @@ ${items.map((it, i) => {
   }).join('\n')}
 
 Rules:
-1. The room itself does not change: same camera position, lens, framing, walls, floor, windows, doors, light and every existing object. Only the products are added.
+1. The room itself does not change: same camera position, lens, framing, walls, floor, windows, doors, light and every existing object. Only the products are added. ${KEEP}
 2. Each product is an exact copy of its product photo: the same shape, proportions, colours, wood grain, fronts, handles and legs. Do not redesign, recolour, simplify or mirror it.
 3. Correct real-world scale from the given sizes (a door is about 200 cm high, a ceiling about 260 cm), following the perspective of the floor and walls.
 4. Every product stands firmly on the floor with soft contact shadows; wall-standing pieces touch the wall and run parallel to it. Nothing floats, nothing overlaps, nothing blocks a door or window.
 5. Do not add anything else: no TV, decorations, plants, rugs, people, text or logos.
-6. Composition: if the wall facing the camera has free space, put the products against that wall, facing the camera so their fronts are fully visible, staged like a designer would stage a TV wall (TV cabinet centred, tall pieces beside it, coffee table on the floor in front of the seating). Otherwise use the nearest free side wall in the near half of the room. Their size must still match the real dimensions relative to the room.`;
+6. Composition: if the wall facing the camera has free space, put the products against that wall, facing the camera so their fronts are fully visible, staged like a designer would stage a TV wall (TV cabinet centred, tall pieces beside it, coffee table on the floor in front of the seating). Otherwise use the nearest free side wall in the near half of the room. Their size must still match the real dimensions relative to the room.
+7. ${NO_ROOM}`;
+
+// Klient przeciągnął meble na zdjęcie: obraz 2 to kopia zdjęcia z ponumerowanymi kółkami (numer = kolejność mebla),
+// a w treści przybliżona pozycja słownie. Meble bez kółka model ustawia sam, jak w promptach wyżej.
+const AT = it => `about ${it.place.x}% from the left and ${it.place.y}% from the top of the photo`;
+const GUIDE = 'Image 2 is the same photo with numbered red circles that only show where the customer wants the furniture: it is a placement guide, never copy the circles or numbers into the result.';
+const PLACED_SPOT = 'A chosen position is the centre of the piece: on the floor the piece stands right there; on a wall the piece stands on the floor against that wall directly below it, and a wall shelf hangs on the wall at that point.';
+export const VIS_PROMPT_PLACED = (items, guide) => {
+  const first = guide ? 3 : 2;
+  return `Edit the FIRST image: it is a photo of the customer's room.${guide ? ` ${GUIDE}` : ''} Insert the furniture shown in the next ${items.length === 1 ? 'image' : `${items.length} images`} into the room from the first image so the result looks like a real photograph:
+${items.map((it, i) => `- image ${i + first}: "${it.name}"${it.dims ? `, real size ${it.dims}` : ''}; ${it.place ? `place it ${guide ? `at circle ${i + 1}, ` : ''}${AT(it)}` : 'place it in a natural, free spot'}`).join('\n')}
+Keep everything else exactly as it is: walls, floor, windows, lighting, camera angle and all existing objects. ${KEEP}
+${PLACED_SPOT} ${ON_TOP} Use a realistic scale for each piece's real size, correct perspective, contact shadows and lighting that matches the room. Pieces must not overlap. ${NO_ROOM}
+Keep each piece's design, colours, materials, handles, legs and proportions exactly as in its product photo.
+Do not add any other furniture, decorations, people, text, watermarks, logos, circles or numbers.`;
+};
+export const FAST_PROMPT_PLACED = (items, guide) => {
+  const first = guide ? 3 : 2;
+  return `Image 1 is a photo of a customer's room.${guide ? ` ${GUIDE}` : ''} Images ${first}${items.length > 1 ? `–${items.length + first - 1}` : ''} are catalogue product photos of furniture.
+Create a photorealistic photo of THE SAME room with these products delivered and set up in it, as if shot by an interior photographer from the exact same spot.
+
+Products:
+${items.map((it, i) => {
+    const [, kind, spot] = KINDS.find(k => k[0].test(it.name)) || [, 'furniture', 'against a free wall'];
+    const dims = it.dims ? `, real size ${it.dims.replace('szer.', 'W').replace('wys.', 'H').replace('gł.', 'D').replace(/,/g, '.')}` : '';
+    return `- image ${i + first}: ${kind} "${it.name}"${dims}; place it ${it.place ? `centred ${guide ? `at circle ${i + 1}, ` : ''}${AT(it)}` : spot}.`;
+  }).join('\n')}
+
+Rules:
+1. The room itself does not change: same camera position, lens, framing, walls, floor, windows, doors, light and every existing object. Only the products are added. ${KEEP}
+2. Each product is an exact copy of its product photo: the same shape, proportions, colours, wood grain, fronts, handles and legs. Do not redesign, recolour, simplify or mirror it.
+3. Correct real-world scale from the given sizes (a door is about 200 cm high, a ceiling about 260 cm), following the perspective of the floor and walls.
+4. Every product stands firmly on the floor with soft contact shadows; wall-standing pieces touch the wall and run parallel to it. Nothing floats, nothing overlaps, nothing blocks a door or window.
+5. Do not add anything else: no TV, decorations, plants, rugs, people, text, logos, circles or numbers.
+6. ${PLACED_SPOT} ${ON_TOP}
+7. ${NO_ROOM}`;
+};
 
 const visHits = new Map();
 function visLimit(ip) {
@@ -175,12 +218,19 @@ export function readVisual(body) {
   const text = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f"`<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '');
   const list = Array.isArray(body.items) ? body.items : [{ image: body.furniture, name: body.name, dims: body.dims }];
   if (!list.length || list.length > VIS.maxItems) throw new Error(`od 1 do ${VIS.maxItems} mebli`);
+  // Miejsce wskazane przez klienta (mebel przeciągnięty na zdjęcie): środek mebla w % szerokości i wysokości zdjęcia pokoju.
+  const place = p => (p && typeof p === 'object' && Number.isFinite(p.x) && Number.isFinite(p.y)
+    ? { x: Math.round(Math.min(100, Math.max(0, p.x))), y: Math.round(Math.min(100, Math.max(0, p.y))) } : null);
   const items = list.map(it => {
     const name = text(it?.name, 120);
     if (!name) throw new Error('brak nazwy mebla');
-    return { image: image(it.image), name, dims: text(it.dims, 80) };
+    const at = place(it?.place);
+    return at ? { image: image(it.image), name, dims: text(it.dims, 80), place: at } : { image: image(it.image), name, dims: text(it.dims, 80) };
   });
-  return { room: image(body.room), items, aspect: ASPECTS.includes(body.aspect) ? body.aspect : '4:3', model: text(body.model, 80) };
+  const out = { room: image(body.room), items, aspect: ASPECTS.includes(body.aspect) ? body.aspect : '4:3', model: text(body.model, 80) };
+  // kopia zdjęcia z ponumerowanymi kółkami w wybranych miejscach: tylko wskazówka dla modelu, w wyniku kółek nie ma
+  if (items.some(it => it.place) && body.guide) out.guide = image(body.guide);
+  return out;
 }
 
 // Tryb testów: nagłówek X-Bench, którego SHA-256 = BENCH_SHA256 (sam klucz jest tylko u nas, nie w repo).
@@ -353,8 +403,10 @@ async function visualize(req, env, cors) {
 export function visBody(model, input, env = {}) {
   const body = {
     model,
-    prompt: input.bench?.prompt || (input.fast ? FAST_PROMPT : VIS_PROMPT)(input.items),
-    input_references: [input.room, ...input.items.map(it => it.image)].map(url => ({ type: 'image_url', image_url: { url } })),
+    prompt: input.bench?.prompt || (input.items.some(it => it.place)
+      ? (input.fast ? FAST_PROMPT_PLACED : VIS_PROMPT_PLACED)(input.items, !!input.guide)
+      : (input.fast ? FAST_PROMPT : VIS_PROMPT)(input.items)),
+    input_references: [input.room, ...(input.guide ? [input.guide] : []), ...input.items.map(it => it.image)].map(url => ({ type: 'image_url', image_url: { url } })),
     aspect_ratio: input.aspect,
   };
   if (input.bench) return Object.assign(body, input.bench.params);
