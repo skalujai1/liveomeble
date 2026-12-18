@@ -4,7 +4,7 @@
 //           →  { reply, action, model }   albo   { error } (widżet przechodzi wtedy w tryb lokalny)
 // POST /wizualizacja { room, items: [{ image, name, dims }] (1–3 meble, data URL JPEG/PNG/WEBP), aspect, consent: true }
 //           →  { image (data URL), model, spots: [{ n, x, y }] }   albo   { error, detail }
-// GET  /health →  { ok, configured }
+// GET  /health →  { ok, configured, image } (image: model obrazów tej wersji; test po wdrożeniu czeka na nią)
 //
 // Sekret OPENROUTER_API_KEY ustawiamy w Cloudflare (wrangler secret / GitHub Actions) – nigdy w repo
 // ani w przeglądarce. Czat dostaje tylko tekst: kolory zdjęcia analizuje przeglądarka klienta.
@@ -79,7 +79,7 @@ export default {
 
     if (req.method === 'OPTIONS') return new Response(null, { status: cors.allowed ? 204 : 403, headers: cors.headers });
     if (url.pathname === '/health' && req.method === 'GET') {
-      return json({ ok: true, configured: Boolean(env.OPENROUTER_API_KEY) }, 200, cors.headers);
+      return json({ ok: true, configured: Boolean(env.OPENROUTER_API_KEY), image: env.IMAGE_MODEL || VIS.model }, 200, cors.headers);
     }
     if (url.pathname === '/wizualizacja') return visualize(req, env, cors);
     if (url.pathname === '/wizualizacja/kropki') return spotsEndpoint(req, env, cors);

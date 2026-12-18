@@ -16,14 +16,32 @@ const items = [
   { image: file('komoda.webp', 'image/webp'), name: 'Komoda DANTE DT03', dims: 'szer. 108,5 × wys. 88 × gł. 40 cm', place: { x: 88, y: 86 } },
 ];
 
-const started = Date.now();
-const res = await fetch(url, {
-  method: 'POST', headers,
-  body: JSON.stringify({ room: file('pokoj.jpg', 'image/jpeg'), guide: file('kolka.jpg', 'image/jpeg'), items, aspect: '16:9', consent: true, profile: 'quality' }),
-});
-const data = await res.json().catch(() => ({}));
-const seconds = Math.round((Date.now() - started) / 100) / 10;
-console.log(`HTTP ${res.status} · ${seconds} s · model ${data.model || '-'}${data.error ? ` · błąd ${data.error} ${data.detail || ''}` : ''}`);
+// Cloudflare rozsyła nową wersję Workera kilka do kilkudziesięciu sekund: czekamy, aż /health poda model z wrangler.toml
+// (pierwszy test 18.12 trafił w starą wersję i dostał FLUX).
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const want = /^IMAGE_MODEL\s*=\s*"([^"]+)"/m.exec(readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8'))?.[1];
+const health = url.replace(/\/wizualizacja\/?$/, '/health');
+for (let i = 0; ; i++) {
+  const h = await fetch(health).then(r => r.json()).catch(() => ({}));
+  if (h.image === want) { console.log(`Worker podaje model ${want}`); break; }
+  if (i >= 18) { console.log(`::error::po 3 min Worker dalej podaje model ${h.image || '-'}, a nie ${want}`); process.exit(1); }
+  await sleep(10_000);
+}
+await sleep(15_000); // zapas na pozostałe lokalizacje Cloudflare
+
+let res, data, seconds;
+for (let attempt = 1; attempt <= 3; attempt++) {
+  const started = Date.now();
+  res = await fetch(url, {
+    method: 'POST', headers,
+    body: JSON.stringify({ room: file('pokoj.jpg', 'image/jpeg'), guide: file('kolka.jpg', 'image/jpeg'), items, aspect: '16:9', consent: true, profile: 'quality' }),
+  });
+  data = await res.json().catch(() => ({}));
+  seconds = Math.round((Date.now() - started) / 100) / 10;
+  console.log(`próba ${attempt}: HTTP ${res.status} · ${seconds} s · model ${data.model || '-'}${data.error ? ` · błąd ${data.error} ${data.detail || ''}` : ''}`);
+  if (!/flux/.test(data.model || '')) break; // FLUX = jeszcze stara wersja w tej lokalizacji
+  await sleep(30_000);
+}
 if (!res.ok || typeof data.image !== 'string') process.exit(1);
 writeFileSync(`${out}/wynik.${data.image.startsWith('data:image/png') ? 'png' : 'jpg'}`, Buffer.from(data.image.split(',')[1], 'base64'));
 

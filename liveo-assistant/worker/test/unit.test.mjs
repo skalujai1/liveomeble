@@ -122,7 +122,7 @@ test('worker: limit zapytań na IP → 429', async () => {
 test('worker: brak klucza → 503 not_configured; /health nie ujawnia klucza', async () => {
   assert.equal((await worker.fetch(req(MSG), { ...ENV, OPENROUTER_API_KEY: '' }, {})).status, 503);
   const h = await (await worker.fetch(new Request('https://w.test/health'), ENV, {})).json();
-  assert.deepEqual(h, { ok: true, configured: true });
+  assert.deepEqual(h, { ok: true, configured: true, image: 'openai/gpt-image-2.6-sunburst' });
 });
 
 // --- wizualizacja (mebel wstawiony w zdjęcie pokoju) ---------------------------
