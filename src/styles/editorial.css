@@ -931,11 +931,14 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 @keyframes intro-dot { from { opacity: 0; } }
 /* bez przygaszania: karta przy krawędzi tylko się odchyla, tekst zostaje w pełnym kontraście */
 /* oś obrotu zmienia stronę tylko w płaskim środku (bez obrotu) — inaczej karta wystaje w głąb i pas łapie przewijanie w pionie */
+/* Karta obraca się wokół lewej krawędzi przy wejściu i prawej przy wyjściu. Oś obrotu przesuwa samo `transform`
+   (translateX ±50% przed i po obrocie = transform-origin na krawędzi), bo animowany transform-origin nie idzie na
+   kompozytor: przeglądarka liczyła wtedy styl każdej z 36 kart przy każdym ruchu przewijania (PageSpeed, 18.12.2026). */
 @keyframes rail-arc {
-  from { transform: perspective(70rem) rotateY(32deg); transform-origin: 0 50%; }
-  18% { transform: perspective(70rem) rotateY(0deg); transform-origin: 0 50%; }
-  82% { transform: perspective(70rem) rotateY(0deg); transform-origin: 100% 50%; }
-  to { transform: perspective(70rem) rotateY(-32deg); transform-origin: 100% 50%; }
+  from { transform: translateX(-50%) perspective(70rem) rotateY(32deg) translateX(50%); }
+  18% { transform: translateX(-50%) perspective(70rem) rotateY(0deg) translateX(50%); }
+  82% { transform: translateX(50%) perspective(70rem) rotateY(0deg) translateX(-50%); }
+  to { transform: translateX(50%) perspective(70rem) rotateY(-32deg) translateX(-50%); }
 }
 @keyframes depth-exit { to { translate: 0 18%; scale: 1.05; } }
 

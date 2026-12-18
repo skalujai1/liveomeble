@@ -60,7 +60,8 @@ for (const lang of langs) {
   const dict = readDict(lang), miss = new Set();
   const W = join(ROOT, '.i18n', lang);
   rmSync(W, { recursive: true, force: true }); mkdirSync(W, { recursive: true });
-  // kopia projektu: źródła, konfiguracja, public bez zdjęć katalogu; node_modules dowiązane
+  // kopia projektu: źródła, konfiguracja, public bez zdjęć katalogu; node_modules dowiązane. Pliki zdjęć czyta budowa
+  // z public/ projektu (zmienna LIVEO_PUBLIC: miniatura i AVIF w HeroPicture.astro)
   for (const p of ['src', 'astro.config.mjs', 'tsconfig.json', 'package.json']) cpSync(join(ROOT, p), join(W, p), { recursive: true });
   cpSync(join(ROOT, 'liveo-assistant'), join(W, 'liveo-assistant'), { recursive: true, filter: s => !/node_modules|\.wrangler/.test(s) });
   mkdirSync(join(W, 'tools'), { recursive: true }); cpSync(join(ROOT, 'tools/sitemap-lastmod.mjs'), join(W, 'tools/sitemap-lastmod.mjs'));
@@ -97,7 +98,7 @@ for (const lang of langs) {
   }
 
   // budowa (bez prebuild: dane i zdjęcia są już gotowe w kopii)
-  execFileSync(process.execPath, [join(W, 'node_modules/astro/bin/astro.mjs'), 'build', '--silent'], { cwd: W, stdio: 'inherit', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' } });
+  execFileSync(process.execPath, [join(W, 'node_modules/astro/bin/astro.mjs'), 'build', '--silent'], { cwd: W, stdio: 'inherit', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', LIVEO_PUBLIC: join(ROOT, 'public') } });
 
   // dist kopii → dist/<lang>/: tylko strony (bez przekierowań ze starych adresów) i skrypty
   const from = join(W, 'dist'), to = join(DIST, lang);
