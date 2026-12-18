@@ -9,8 +9,11 @@
 //    - klasy w nawiasach :not() :is() :has() :where() i w [atrybutach] nie są wymagane (reguła zostaje);
 //    - fragment z JS zakończony myślnikiem, np. `is-${kind}`, zachowuje wszystkie klasy z tym przedrostkiem;
 //    - @font-face, @property itp. zostają; @keyframes zostają, jeśli nazwa występuje w pozostałym CSS albo w HTML/JS.
-// 2. <link rel="modulepreload"> w <head> dla skryptów modułowych strony (Astro wstawia je w <body>): żądanie z preload
-//    nie jest liczone jako drugie ogniwo łańcucha krytycznych żądań (Lighthouse: drzewo zależności sieciowych).
+// 2. Skrypty modułowe strony bez drugiego ogniwa łańcucha krytycznych żądań (Lighthouse: drzewo zależności sieciowych):
+//    małe (do 16 KB, bez import/export) wklejone w HTML; pozostałe z <link rel="modulepreload"> w <head>. Sam preload
+//    nie wystarczał: Chrome nie zawsze oznacza żądanie skryptu modułowego jako preload. Wklejony skrypt modułowy działa
+//    tak samo (odroczony, w kolejności dokumentu). Wersje językowe: tools/i18n/build-locales.mjs poprawia jego napisy
+//    jak w plikach .js.
 //
 // LIVEO_NO_PRUNE=1 wyłącza krok 1 (porównanie stylów przed/po: tools/check/css-prune-diff.mjs).
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -86,7 +89,25 @@ export function pruneCss(css, present, extraText = '') {
   return root.toString();
 }
 
-function tuneHtml(html, vocab, prune) {
+const INLINE_MAX = 16 * 1024;
+const inlineCache = new Map();
+/** Treść skryptu do wklejenia albo null (za duży, importuje, brak pliku). */
+function inlineScript(outDir, src) {
+  if (!inlineCache.has(src)) {
+    let code = null;
+    try {
+      const f = join(outDir, src.split('?')[0]);
+      if (src.startsWith('/') && !src.startsWith('//') && statSync(f).size <= INLINE_MAX) {
+        const t = readFileSync(f, 'utf8');
+        if (!/\bimport\b|\bexport\b|<!--|<script/i.test(t)) code = t.replace(/\/\/# sourceMappingURL=\S+\s*$/, '').replace(/<\/script/gi, '<\\/script').trim();
+      }
+    } catch { code = null; }
+    inlineCache.set(src, code);
+  }
+  return inlineCache.get(src);
+}
+
+function tuneHtml(html, vocab, prune, outDir) {
   const styles = [];
   // tekst strony bez samych arkuszy: klasy z HTML, skryptów inline i danych JSON w stronie
   const text = html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
@@ -101,8 +122,17 @@ function tuneHtml(html, vocab, prune) {
       return open + pruned + close;
     });
   }
-  // modulepreload na końcu <head>: Astro wstawia skrypty przy komponentach (w <body>), a żądanie z preload
-  // nie jest drugim ogniwem łańcucha krytycznych żądań
+  // małe skrypty modułowe wklejone w miejscu znacznika
+  const seen = new Set(); // moduł o tym samym adresie wykonuje się raz: drugi znacznik znika
+  out = out.replace(/<script\b([^>]*)\bsrc="([^"]+)"([^>]*)><\/script>/g, (tag, a, src, b) => {
+    if (!/\btype="module"/.test(a + b)) return tag;
+    const code = inlineScript(outDir, src);
+    if (code === null) return tag;
+    if (seen.has(src)) return '';
+    seen.add(src);
+    return `<script type="module">${code}</script>`;
+  });
+  // pozostałe: modulepreload na końcu <head> (Astro wstawia skrypty przy komponentach, w <body>)
   const srcs = [...out.matchAll(/<script\b[^>]*\btype="module"[^>]*\bsrc="([^"]+)"[^>]*>/g)].map(m => m[1]);
   const fresh = [...new Set(srcs)].filter(s => !out.includes(`rel="modulepreload" href="${s}"`));
   const head = out.indexOf('</head>');
@@ -116,7 +146,7 @@ export function tuneDist(outDir, { prune = process.env.LIVEO_NO_PRUNE !== '1', l
   let pages = 0, before = 0, after = 0;
   for (const f of walk(outDir).filter(f => f.endsWith('.html'))) {
     const html = readFileSync(f, 'utf8');
-    const res = tuneHtml(html, vocab, prune);
+    const res = tuneHtml(html, vocab, prune, outDir);
     if (res.html !== html) writeFileSync(f, res.html);
     for (const [a, b] of res.styles) { before += a; after += b; }
     pages++;

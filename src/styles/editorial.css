@@ -1431,4 +1431,6 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
   .site-header__toggle { padding: 0 0.25rem; }
   .site-header__burger { display: none; }
 }
-@media (min-width: 60rem), (max-width: 22.4rem) { .site-header__promo { display: none; } }
+/* do 374 px „Promocje” tylko w menu: przy 360 px (częsty Android) logo, Promocje, flagi języków, salony i Menu
+   potrzebują ok. 390 px i przycisk Menu wystawał za ekran (poziomy scroll, kontrola 18.12.2026) */
+@media (min-width: 60rem), (max-width: 23.4rem) { .site-header__promo { display: none; } }

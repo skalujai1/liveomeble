@@ -126,7 +126,10 @@ for (const lang of langs) {
     if (!out.size) return s;
     if (ext !== '.html') { for (const [k, v] of out) if (!/\{[@#]\d/.test(k)) s = s.split(`"${k}"`).join(`"${v.replace(/"/g, '\\"')}"`).split(`\`${k}\``).join(`\`${v}\``); return s; }
     return s.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/).map((part, i) => i % 2
-      ? (/^<script[^>]*type="application\/(ld\+)?json"/.test(part) ? part.replace(/"((?:[^"\\]|\\.)*)"/g, (m, v) => { const t = trOut(v); return t ? JSON.stringify(t).replace(/</g, '\\u003c') : m; }) : part)
+      ? (/^<script[^>]*type="application\/(ld\+)?json"/.test(part) ? part.replace(/"((?:[^"\\]|\\.)*)"/g, (m, v) => { const t = trOut(v); return t ? JSON.stringify(t).replace(/</g, '\\u003c') : m; })
+        // skrypty modułowe wklejone w HTML (src/lib/build-perf.mjs): napisy poprawiane jak w plikach .js
+        : /^<script\b[^>]*\btype="module"/.test(part) && !/^<script\b[^>]*\bsrc=/.test(part) ? applyUi(part, '.js')
+        : part)
       : part
       .replace(/>([^<>]*[A-Za-zĄ-ż][^<>]*)</g, (m, txt) => { const k = txt.trim(), t = trOut(k); return t ? m.replace(k, t) : m; })
       .replace(/(\s(?:alt|title|aria-label|placeholder|data-label|content)=")([^"]*[A-Za-zĄ-ż][^"]*)"/g, (m, a, v) => { const t = trOut(v.trim()); return t ? `${a}${t.replace(/"/g, '&quot;')}"` : m; })
