@@ -55,4 +55,5 @@ let files = 0, changed = 0;
   }
 })(from);
 console.log(`Gotowe: ${files} plików → ${to} (przepisane adresy w ${changed}); przedrostek ${prefix}, domena ${origin}.`);
-if (!readFileSync(join(to, 'index.html'), 'utf8').includes(`${prefix}/_astro/`)) { console.error('Uwaga: index.html bez przepisanych adresów /_astro/'); process.exit(1); }
+// fonty: preload w <head> każdej strony (CSS i małe skrypty są wklejone w HTML, więc /_astro/ bywa nieobecne)
+if (!readFileSync(join(to, 'index.html'), 'utf8').includes(`${prefix}/fonts/`)) { console.error('Uwaga: index.html bez przepisanych adresów /fonts/'); process.exit(1); }
