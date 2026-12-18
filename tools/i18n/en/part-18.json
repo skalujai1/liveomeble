@@ -9,9 +9,18 @@
  "2 szt., wys. 147 x szer. 49 cm": "2 pcs, H 147 x W 49 cm",
  "Srebrne kryształowe": "Silver crystal",
  "980 x 418 mm i 680 x 418 mm": "980 x 418 mm and 680 x 418 mm",
- "Przeciągnij miniaturę mebla na zdjęcie albo ją kliknij, a potem przesuń kółko tam, gdzie mebel ma stanąć. Bez kółka doradca sam znajdzie wolne miejsce.": "Drag a furniture thumbnail onto the photo or click it, then move the circle to where the piece should stand. Without a circle, the adviser finds a free spot on its own.",
- "Wskaż miejsce na zdjęciu": "Choose a spot in the photo",
  "miejsce na zdjęciu. Przeciągnij albo przesuń strzałkami, Delete usuwa": "spot in the photo. Drag it or move it with the arrow keys; Delete removes it",
- "Usuń miejsce": "Remove spot",
- "Miejsce wybrane": "Spot chosen"
+ "Przeciągnij na zdjęcie lub kliknij": "Drag onto the photo or click",
+ "Przeciągnij na zdjęcie": "Drag onto the photo",
+ "Na zdjęciu · przesuń": "In the photo · move it",
+ "Przeciągnij mebel z listy na zdjęcie": "Drag a piece from the list onto the photo",
+ "Przesuń mebel tam, gdzie ma stanąć": "Move the piece to where it should stand",
+ "To opcjonalne. Mebel bez wskazanego miejsca ustawimy sami.": "It's optional. We place any piece without a chosen spot ourselves.",
+ "Zamknij podpowiedź": "Close hint",
+ "Przesuń mebel": "Move the piece",
+ "Upuść mebel na zdjęciu": "Drop the piece on the photo",
+ "Zdejmij ze zdjęcia": "Remove from the photo",
+ "miejsce na zdjęciu wybrane. Możesz je przesunąć.": "spot in the photo chosen. You can move it.",
+ "miejsce na zdjęciu zmienione.": "spot in the photo changed.",
+ "miejsce na zdjęciu usunięte. Dobierzemy je sami.": "spot in the photo removed. We will choose it ourselves."
 }
