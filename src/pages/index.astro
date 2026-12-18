@@ -1,7 +1,7 @@
 ---
 // Strona główna — styl C na poziomie „premium” (surface brief: .impeccable/surfaces/src-pages-index-astro.md):
 // kurtyna kolekcji na cały ekran → promocje (gdy są) → rozkładówki trzech kolekcji → pas wszystkich kolekcji →
-// pomieszczenia → polecane meble → doradca → gdzie kupić → FAQ (B2B, rodzaje mebli i poradnik są w nagłówku i stopce).
+// pomieszczenia → polecane meble → doradca → gdzie kupić → dla sklepów (B2B) → FAQ (rodzaje mebli i poradnik są w nagłówku i stopce).
 // Treść: src/content/pages/home.json, dane: src/data. Docs: docs/ia.md 3.1.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
@@ -25,6 +25,7 @@ const hero = section(page, 'hero');
 const kol = section(page, 'kolekcje');
 const pom = section(page, 'pomieszczenia');
 const steps = section(page, 'jak-kupic');
+const b2b = section(page, 'partnerzy');
 const path = '/';
 
 // Kurtyna: 8 kolekcji z kolejności w danych (najszersze kolekcje z aranżacjami).
@@ -122,6 +123,29 @@ const advisorImg = collectionImage(advisorCol, 'detail');
   <Section id="gdzie-kupic" title="Znajdź salon partnerski" lead={steps.lead} class="section--alt">
     <StoreFinder id="salony-home" limit={3} headingLevel={3} more={{ label: 'Wszystkie salony na mapie', href: url.stores() }} />
   </Section>
+
+  <!-- Dla sklepów (B2B): zapowiedź oferty ze strony /dla-partnerow/, sam tekst na espresso (bez zdjęcia i bez skryptu) -->
+  <section class="b2b-band on-dark" id={b2b.id} aria-labelledby="partnerzy-tytul">
+    <div class="container b2b-band__inner">
+      <div class="b2b-band__head" data-reveal>
+        <p class="b2b-band__kicker">{b2b.kicker}</p>
+        <h2 class="b2b-band__title" id="partnerzy-tytul"><Rich text={b2b.title} /></h2>
+        <p class="b2b-band__lead"><Rich text={b2b.text} /></p>
+        <p class="cta-row">
+          <a class="btn btn--white" href={url.partners}>{b2b.cta.label}</a>
+          <a class="link" href={`${url.partners}#jak-zaczac`}>{b2b.more.label}</a>
+        </p>
+      </div>
+      <ul class="b2b-band__list" data-reveal style="--d: 120ms">
+        {b2b.items.map((it: { title: string; text: string }) => (
+          <li class="b2b-band__item">
+            <h3 class="b2b-band__item-title"><Rich text={it.title} /></h3>
+            <p class="b2b-band__item-text"><Rich text={it.text} /></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
   <Faq title={page.faq.title} items={page.faq.items} />
 </BaseLayout>
