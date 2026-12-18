@@ -124,11 +124,20 @@
         "showOriginal": "Pokaż moje zdjęcie",
         "showResult": "Pokaż wizualizację",
         "consentNeeded": "Zaznacz zgodę, żeby wysłać zdjęcie do wizualizacji.",
-        "dragHint": "Przeciągnij miniaturę mebla na zdjęcie albo ją kliknij, a potem przesuń kółko tam, gdzie mebel ma stanąć. Bez kółka doradca sam znajdzie wolne miejsce.",
-        "placeLabel": "Wskaż miejsce na zdjęciu",
+        "placeLabel": "Przeciągnij na zdjęcie lub kliknij",
+        "unplaced": "Przeciągnij na zdjęcie",
+        "placed": "Na zdjęciu · przesuń",
+        "hintDrag": "Przeciągnij mebel z listy na zdjęcie",
+        "hintMove": "Przesuń mebel tam, gdzie ma stanąć",
+        "hintOptional": "To opcjonalne. Mebel bez wskazanego miejsca ustawimy sami.",
+        "hintClose": "Zamknij podpowiedź",
+        "coach": "Przesuń mebel",
+        "dropHere": "Upuść mebel na zdjęciu",
         "pinMove": "miejsce na zdjęciu. Przeciągnij albo przesuń strzałkami, Delete usuwa",
-        "pinRemove": "Usuń miejsce",
-        "placed": "Miejsce wybrane"
+        "pinRemove": "Zdejmij ze zdjęcia",
+        "saidPlaced": "miejsce na zdjęciu wybrane. Możesz je przesunąć.",
+        "saidMoved": "miejsce na zdjęciu zmienione.",
+        "saidRemoved": "miejsce na zdjęciu usunięte. Dobierzemy je sami."
       }
     },
     {

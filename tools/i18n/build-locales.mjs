@@ -60,7 +60,8 @@ for (const lang of langs) {
   const dict = readDict(lang), miss = new Set();
   const W = join(ROOT, '.i18n', lang);
   rmSync(W, { recursive: true, force: true }); mkdirSync(W, { recursive: true });
-  // kopia projektu: źródła, konfiguracja, public bez zdjęć katalogu; node_modules dowiązane
+  // kopia projektu: źródła, konfiguracja, public bez zdjęć katalogu; node_modules dowiązane. Pliki zdjęć czyta budowa
+  // z public/ projektu (zmienna LIVEO_PUBLIC: miniatura i AVIF w HeroPicture.astro)
   for (const p of ['src', 'astro.config.mjs', 'tsconfig.json', 'package.json']) cpSync(join(ROOT, p), join(W, p), { recursive: true });
   cpSync(join(ROOT, 'liveo-assistant'), join(W, 'liveo-assistant'), { recursive: true, filter: s => !/node_modules|\.wrangler/.test(s) });
   mkdirSync(join(W, 'tools'), { recursive: true }); cpSync(join(ROOT, 'tools/sitemap-lastmod.mjs'), join(W, 'tools/sitemap-lastmod.mjs'));
@@ -97,7 +98,7 @@ for (const lang of langs) {
   }
 
   // budowa (bez prebuild: dane i zdjęcia są już gotowe w kopii)
-  execFileSync(process.execPath, [join(W, 'node_modules/astro/bin/astro.mjs'), 'build', '--silent'], { cwd: W, stdio: 'inherit', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' } });
+  execFileSync(process.execPath, [join(W, 'node_modules/astro/bin/astro.mjs'), 'build', '--silent'], { cwd: W, stdio: 'inherit', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', LIVEO_PUBLIC: join(ROOT, 'public') } });
 
   // dist kopii → dist/<lang>/: tylko strony (bez przekierowań ze starych adresów) i skrypty
   const from = join(W, 'dist'), to = join(DIST, lang);
@@ -125,7 +126,10 @@ for (const lang of langs) {
     if (!out.size) return s;
     if (ext !== '.html') { for (const [k, v] of out) if (!/\{[@#]\d/.test(k)) s = s.split(`"${k}"`).join(`"${v.replace(/"/g, '\\"')}"`).split(`\`${k}\``).join(`\`${v}\``); return s; }
     return s.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/).map((part, i) => i % 2
-      ? (/^<script[^>]*type="application\/(ld\+)?json"/.test(part) ? part.replace(/"((?:[^"\\]|\\.)*)"/g, (m, v) => { const t = trOut(v); return t ? JSON.stringify(t).replace(/</g, '\\u003c') : m; }) : part)
+      ? (/^<script[^>]*type="application\/(ld\+)?json"/.test(part) ? part.replace(/"((?:[^"\\]|\\.)*)"/g, (m, v) => { const t = trOut(v); return t ? JSON.stringify(t).replace(/</g, '\\u003c') : m; })
+        // skrypty modułowe wklejone w HTML (src/lib/build-perf.mjs): napisy poprawiane jak w plikach .js
+        : /^<script\b[^>]*\btype="module"/.test(part) && !/^<script\b[^>]*\bsrc=/.test(part) ? applyUi(part, '.js')
+        : part)
       : part
       .replace(/>([^<>]*[A-Za-zĄ-ż][^<>]*)</g, (m, txt) => { const k = txt.trim(), t = trOut(k); return t ? m.replace(k, t) : m; })
       .replace(/(\s(?:alt|title|aria-label|placeholder|data-label|content)=")([^"]*[A-Za-zĄ-ż][^"]*)"/g, (m, a, v) => { const t = trOut(v.trim()); return t ? `${a}${t.replace(/"/g, '&quot;')}"` : m; })

@@ -484,7 +484,9 @@ export function initAdvisor() {
   const stHintText = stHint.textContent || '';
   const stFrame = $('[data-studio-frame]');
   const stPins = $('[data-studio-pins]');
-  const stTip = $('[data-studio-tip]');
+  const stCoach = $('[data-studio-coach]');
+  const stCoachTitle = $('[data-studio-coach-title]');
+  const stLive = $('[data-studio-live]');
   type At = { x: number; y: number }; // środek mebla w % szerokości i wysokości zdjęcia
   const ST = {
     picked: [] as Product[], result: null as string | null, spots: [] as { n: number; x: number; y: number }[], forPhoto: '', busy: false, showOriginal: false, made: [] as Product[],
@@ -494,7 +496,23 @@ export function initAdvisor() {
   const pct = (v: number) => Math.round(Math.min(98, Math.max(2, v)) * 10) / 10;
   const cleanAt = (v: any): At | null => (v && Number.isFinite(v.x) && Number.isFinite(v.y) ? { x: pct(v.x), y: pct(v.y) } : null);
   const icon = (d: string) => { const s = h('span', { class: 'advisor-studio__ico', 'aria-hidden': 'true' }); s.innerHTML = `<svg class="ico" viewBox="0 0 24 24">${d}</svg>`; return s; };
-  const PIN_ICON = '<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.25"/>';
+  const CHECK_ICON = '<path d="M20 6 9 17l-5-5"/>';
+  const MOVE_ICON = '<path d="M12 3v18M3 12h18M12 3 9 6M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>';
+  const svg = (html: string) => { const t = document.createElement('template'); t.innerHTML = html; return t.content.firstElementChild as Element; };
+  const grip = () => svg('<svg class="advisor-studio__grip" viewBox="0 0 14 24" aria-hidden="true"><circle cx="4" cy="6" r="1.5"/><circle cx="10" cy="6" r="1.5"/><circle cx="4" cy="12" r="1.5"/><circle cx="10" cy="12" r="1.5"/><circle cx="4" cy="18" r="1.5"/><circle cx="10" cy="18" r="1.5"/></svg>');
+  const moveIcon = () => svg(`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${MOVE_ICON}</svg>`);
+  // podpowiedź „przesuń mebel”: pasek pod zdjęciem i dymek przy ostatnio postawionym meblu, do pierwszego przesunięcia albo zamknięcia
+  let coachOff = false, coachUrl = '', coachT = 0, liveT = 0;
+  let fresh: { url: string; kind: 'new' | 'drop' } | null = null; // mebel właśnie postawiony albo upuszczony: jednorazowa animacja
+  const labelOf = (p: Product) => `${ST.picked.findIndex(x => x.url === p.url) + 1}. ${nameOf(p)}`;
+  /** Komunikat dla czytników ekranu (uprzejmy): postawienie, przesunięcie i zdjęcie mebla ze zdjęcia. */
+  const say = (p: Product, text?: string) => {
+    if (!text) return;
+    const msg = `${labelOf(p)}: ${text}`;
+    clearTimeout(liveT);
+    stLive.textContent = '';
+    liveT = window.setTimeout(() => { stLive.textContent = msg; }, 250); // seria strzałek daje jeden komunikat
+  };
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function addButton(p: Product) {
@@ -544,7 +562,7 @@ export function initAdvisor() {
   }
   function updateStudio() {
     if (!S.photo || !visUrl) { studio.hidden = true; return; }
-    if (ST.forPhoto !== S.photo) Object.assign(ST, { picked: want ? [want] : [], place: {}, result: null, spots: [], made: [], forPhoto: S.photo, showOriginal: false });
+    if (ST.forPhoto !== S.photo) Object.assign(ST, { picked: want ? [want] : [], place: {}, result: null, spots: [], made: [], forPhoto: S.photo, showOriginal: false }), coachOff = false, coachUrl = '';
     studio.hidden = false;
     stHint.textContent = (want && ST.picked.some(x => x.url === want!.url) && !ST.result && W.studioHint) || stHintText;
     paintStage();
@@ -553,13 +571,14 @@ export function initAdvisor() {
     stPicked.replaceChildren(...ST.picked.map((p, i) => h('li', null,
       h('button', {
         class: `advisor-studio__token${ST.place[p.url] ? ' is-placed' : ''}`, type: 'button', 'data-token': p.url, disabled: ST.busy,
-        'aria-label': `${V.placeLabel}: ${i + 1}. ${nameOf(p)}`, title: V.placeLabel,
+        'aria-label': `${i + 1}. ${nameOf(p)}: ${V.placeLabel}`, title: V.placeLabel,
         onpointerdown: (e: PointerEvent) => startDrag(e, p, 'token'), onclick: () => placeByClick(p),
       },
+        grip(),
         h('img', { src: p.img, alt: '', width: 56, height: 56, loading: 'lazy', draggable: 'false' }),
-        icon(PIN_ICON)),
-      h('span', null, h('b', null, `${i + 1}. ${nameOf(p)}`),
-        ST.place[p.url] ? h('small', { class: 'is-placed' }, V.placed) : p.color ? h('small', null, p.color.label) : null),
+        ST.place[p.url] ? icon(CHECK_ICON) : null),
+      h('span', null, h('b', { title: p.color ? `${nameOf(p)}, ${p.color.label}` : null }, `${i + 1}. ${nameOf(p)}`),
+        ST.place[p.url] ? h('small', { class: 'is-placed' }, V.placed) : h('small', null, V.unplaced || p.color?.label || '')),
       h('button', { class: 'link-button', type: 'button', onclick: () => togglePick(p), disabled: ST.busy }, V.remove || 'Usuń'))),
     ...Array.from({ length: MAX_PICK - ST.picked.length }, () => h('li', { class: 'is-empty' },
       h('button', { class: 'advisor-studio__slot-btn', type: 'button', disabled: ST.busy || !offer.items.length, onclick: focusOffer },
@@ -572,7 +591,7 @@ export function initAdvisor() {
     stToggle.textContent = ST.showOriginal ? V.showResult || 'Pokaż wizualizację' : V.showOriginal || 'Pokaż moje zdjęcie';
     stDownload.hidden = !ST.result || ST.busy;
     if (ST.result) stDownload.href = ST.result;
-    stTip.hidden = !ST.picked.length || ST.busy || !!(ST.result && !ST.showOriginal);
+    paintCoach();
     paintAddButtons();
     saveState();
   }
@@ -592,23 +611,61 @@ export function initAdvisor() {
     if (!(drag?.on && drag.kind === 'pin')) renderPins(); // przesuwane kółko zostaje w ręku do puszczenia
   }
   function renderPins() {
-    const on = !ST.result || ST.showOriginal; // kółka leżą na zdjęciu klienta, nie na gotowej wizualizacji
+    const on = !ST.result || ST.showOriginal; // meble leżą na zdjęciu klienta, nie na gotowej wizualizacji
+    const placed = on ? ST.picked.filter(p => ST.place[p.url]) : [];
+    const coachAt = coachOff || ST.busy ? '' : placed.some(p => p.url === coachUrl) ? coachUrl : placed[0]?.url || '';
     stPins.hidden = !on;
-    stPins.replaceChildren(...(on ? ST.picked : []).map((p, i) => {
-      const at = ST.place[p.url];
-      if (!at) return null;
-      const label = `${i + 1}. ${nameOf(p)}`;
-      return h('div', { class: `advisor-studio__pin${at.y < 16 ? ' is-top' : ''}${at.x > 86 ? ' is-right' : ''}`, style: `--x:${at.x}%;--y:${at.y}%`, 'data-pin': p.url },
-        h('button', {
-          class: 'advisor-studio__pin-handle', type: 'button', 'aria-label': `${label}: ${V.pinMove}`, title: label, disabled: ST.busy,
-          onpointerdown: (e: PointerEvent) => startDrag(e, p, 'pin'), onkeydown: (e: KeyboardEvent) => pinKey(e, p),
-        },
-          h('img', { src: p.img, alt: '', width: 120, height: 120, draggable: 'false' }),
-          h('span', { class: 'advisor-studio__pin-n', 'aria-hidden': 'true' }, String(i + 1))),
-        h('button', { class: 'advisor-studio__pin-x', type: 'button', 'aria-label': `${V.pinRemove}: ${label}`, title: V.pinRemove, disabled: ST.busy, onclick: () => unplace(p) },
-          icon('<path d="M6 6l12 12M18 6 6 18"/>')));
-    }).filter(Boolean) as HTMLElement[]);
+    stPins.replaceChildren(...placed.map(p => {
+      const at = ST.place[p.url], n = ST.picked.indexOf(p) + 1, label = `${n}. ${nameOf(p)}`;
+      const grab = (e: PointerEvent) => startDrag(e, p, 'pin');
+      const el = h('div', { class: 'advisor-studio__pin', style: `--x:${at.x}%;--y:${at.y}%`, 'data-pin': p.url },
+        h('div', { class: 'advisor-studio__pin-body' },
+          h('button', {
+            class: 'advisor-studio__pin-handle', type: 'button', 'aria-label': `${label}: ${V.pinMove}`, title: `${label}: ${V.coach}`, disabled: ST.busy,
+            onpointerdown: grab, onkeydown: (e: KeyboardEvent) => pinKey(e, p),
+          },
+            h('img', { src: p.img, alt: '', width: 120, height: 120, draggable: 'false' }),
+            h('span', { class: 'advisor-studio__pin-n', 'aria-hidden': 'true' }, String(n))),
+          h('span', { class: 'advisor-studio__pin-tag' },
+            h('span', { class: 'advisor-studio__pin-grab', 'aria-hidden': 'true', onpointerdown: grab }, moveIcon(), h('span', null, nameOf(p))),
+            h('button', { class: 'advisor-studio__pin-x', type: 'button', 'aria-label': `${V.pinRemove}: ${label}`, title: V.pinRemove, disabled: ST.busy, onclick: () => unplace(p) },
+              icon('<path d="M6 6l12 12M18 6 6 18"/>'))),
+          coachAt === p.url ? h('span', { class: 'advisor-studio__pin-coach', 'aria-hidden': 'true' }, V.coach) : null));
+      edge(el, at);
+      if (fresh?.url === p.url) el.classList.add(fresh.kind === 'new' ? 'is-new' : 'is-settling');
+      return el;
+    }));
+    fresh = null;
   }
+  /** Przy krawędziach zdjęcia etykieta i dymek zmieniają stronę, żeby nie wyszły poza kadr (progi w pikselach kadru). */
+  function edge(el: HTMLElement, at: At) {
+    const c = contentRect(), x = (at.x / 100) * c.width, y = (at.y / 100) * c.height;
+    el.classList.toggle('is-top', c.height ? y < 78 : at.y < 22);
+    el.classList.toggle('is-low', c.height ? c.height - y < 72 : at.y > 78);
+    el.classList.toggle('is-left', c.width ? x < 108 && at.x <= 50 : at.x < 20);
+    el.classList.toggle('is-right', c.width ? c.width - x < 108 && at.x > 50 : at.x > 80);
+    // odległość środka mebla od bocznych krawędzi kadru: etykieta przy samej krawędzi dosuwa się do niej, zamiast się ucinać
+    if (c.width) { el.style.setProperty('--dl', `${Math.round(x)}px`); el.style.setProperty('--dr', `${Math.round(c.width - x)}px`); }
+  }
+  /** Pasek pod zdjęciem: co można zrobić (przeciągnąć z listy albo przesunąć) i że to opcjonalne. */
+  function paintCoach() {
+    const show = !coachOff && !!ST.picked.length && !ST.busy && !(ST.result && !ST.showOriginal);
+    if (show) stCoachTitle.textContent = (ST.picked.some(p => ST.place[p.url]) ? V.hintMove : V.hintDrag) || '';
+    if (!coachT) stCoach.hidden = !show;
+  }
+  /** Pierwsze udane przesunięcie (albo „×”): podpowiedź zrobiła swoje, pasek gaśnie, dymek znika. */
+  function coachDone(fade = true) {
+    if (coachOff) return;
+    coachOff = true;
+    stPins.querySelectorAll('.advisor-studio__pin-coach').forEach(el => el.remove());
+    if (!fade || reducedMotion() || stCoach.hidden) { stCoach.hidden = true; return; }
+    stCoach.classList.add('is-leaving');
+    coachT = window.setTimeout(() => { coachT = 0; stCoach.hidden = true; stCoach.classList.remove('is-leaving'); }, 340);
+  }
+  $('[data-studio-coach-close]').addEventListener('click', () => {
+    coachDone(false);
+    (stPins.querySelector<HTMLElement>('.advisor-studio__pin-handle') ?? stPicked.querySelector<HTMLElement>('[data-token]') ?? stGo).focus({ preventScroll: true });
+  });
   const pinOf = (p: Product) => [...stPins.querySelectorAll<HTMLElement>('[data-pin]')].find(el => el.dataset.pin === p.url) ?? null;
   const tokenOf = (p: Product) => [...stPicked.querySelectorAll<HTMLElement>('[data-token]')].find(el => el.dataset.token === p.url) ?? null;
 
@@ -628,19 +685,23 @@ export function initAdvisor() {
     s.setProperty('--cy', `${c.top - f.top}px`);
     s.setProperty('--cw', `${c.width}px`);
     s.setProperty('--ch', `${c.height}px`);
+    stPins.querySelectorAll<HTMLElement>('[data-pin]').forEach(el => { const at = ST.place[el.dataset.pin!]; if (at) edge(el, at); });
   }
   stImg.addEventListener('load', fitLayers);
   if ('ResizeObserver' in window) new ResizeObserver(fitLayers).observe(stImg);
 
   // ----- przeciąganie: miniatura z listy na zdjęcie albo kółko po zdjęciu (mysz, dotyk, rysik) --------------------
-  type Drag = { p: Product; kind: 'token' | 'pin'; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; pin: HTMLElement | null; at: At | null };
+  type Drag = { p: Product; kind: 'token' | 'pin'; id: number; x0: number; y0: number; x: number; y: number; ox: number; oy: number; on: boolean; ghost: HTMLElement | null; pin: HTMLElement | null; at: At | null };
   let drag: Drag | null = null;
   let dragEnd = { url: '', t: 0 }, scrollV = 0, scrollRaf = 0;
   function startDrag(e: PointerEvent, p: Product, kind: Drag['kind']) {
     if (drag || ST.busy || e.button !== 0 || !e.isPrimary) return;
     e.preventDefault(); // bez zaznaczania tekstu i bez przeciągania samego obrazka przez przeglądarkę
     const pin = kind === 'pin' ? (e.currentTarget as HTMLElement).closest<HTMLElement>('.advisor-studio__pin') : null;
-    drag = { p, kind, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false, ghost: null, pin, at: null };
+    // mebel na zdjęciu łapany za brzeg krążka albo za etykietę nie przeskakuje środkiem pod palec
+    const at0 = kind === 'pin' ? ST.place[p.url] : null, c = contentRect();
+    const ox = at0 ? e.clientX - (c.left + (at0.x / 100) * c.width) : 0, oy = at0 ? e.clientY - (c.top + (at0.y / 100) * c.height) : 0;
+    drag = { p, kind, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, ox, oy, on: false, ghost: null, pin, at: null };
     addEventListener('pointermove', onDragMove, { passive: false });
     addEventListener('pointerup', onDragEnd);
     addEventListener('pointercancel', onDragEnd);
@@ -655,6 +716,8 @@ export function initAdvisor() {
       studio.classList.add('is-placing');
       document.documentElement.classList.add('is-dragging-furniture');
       if (d.kind === 'token') {
+        studio.classList.add('is-from-list');
+        tokenOf(d.p)?.closest('li')?.classList.add('is-lifted');
         d.ghost = document.body.appendChild(h('div', { class: 'advisor-studio__ghost', 'aria-hidden': 'true' },
           h('span', { class: 'advisor-studio__pin-handle' }, h('img', { src: d.p.img, alt: '', draggable: 'false' }))));
       } else d.pin?.classList.add('is-dragging');
@@ -667,9 +730,10 @@ export function initAdvisor() {
     const d = drag;
     if (!d) return;
     const c = contentRect();
-    const inside = d.x >= c.left && d.x <= c.left + c.width && d.y >= c.top && d.y <= c.top + c.height;
-    // kółko na zdjęciu nie wychodzi poza kadr; miniatura liczy się dopiero nad zdjęciem
-    d.at = c.width && (d.kind === 'pin' || inside) ? { x: pct(((d.x - c.left) / c.width) * 100), y: pct(((d.y - c.top) / c.height) * 100) } : null;
+    const px = d.x - d.ox, py = d.y - d.oy;
+    const inside = px >= c.left && px <= c.left + c.width && py >= c.top && py <= c.top + c.height;
+    // mebel na zdjęciu nie wychodzi poza kadr; miniatura liczy się dopiero nad zdjęciem
+    d.at = c.width && (d.kind === 'pin' || inside) ? { x: pct(((px - c.left) / c.width) * 100), y: pct(((py - c.top) / c.height) * 100) } : null;
     studio.classList.toggle('is-over', !!d.at);
     if (d.ghost) d.ghost.style.transform = `translate(${d.x}px, ${d.y}px)`;
     if (d.pin && d.at) { d.pin.style.setProperty('--x', `${d.at.x}%`); d.pin.style.setProperty('--y', `${d.at.y}%`); }
@@ -692,12 +756,19 @@ export function initAdvisor() {
     removeEventListener('pointercancel', onDragEnd);
     cancelAnimationFrame(scrollRaf);
     scrollRaf = 0; scrollV = 0;
-    studio.classList.remove('is-placing', 'is-over');
+    studio.classList.remove('is-placing', 'is-over', 'is-from-list');
     document.documentElement.classList.remove('is-dragging-furniture');
     d.ghost?.remove();
     if (!d.on) return; // zwykłe kliknięcie obsługuje onclick
     dragEnd = { url: d.p.url, t: performance.now() }; // klik, który kończy to przeciąganie, nie stawia kółka drugi raz
-    if (e.type === 'pointerup' && d.at && ST.picked.some(x => x.url === d.p.url)) ST.place[d.p.url] = d.at;
+    if (e.type === 'pointerup' && d.at && ST.picked.some(x => x.url === d.p.url)) {
+      const isNew = !ST.place[d.p.url];
+      ST.place[d.p.url] = d.at;
+      fresh = { url: d.p.url, kind: isNew ? 'new' : 'drop' };
+      if (isNew) coachUrl = d.p.url;
+      else if (d.kind === 'pin') coachDone();
+      say(d.p, isNew ? V.saidPlaced : V.saidMoved);
+    }
     updateStudio();
   }
   /** Klik (albo Enter) na miniaturze: kółko w wolnym miejscu na środku zdjęcia, fokus na nim, dalej strzałki albo palec. */
@@ -707,6 +778,9 @@ export function initAdvisor() {
       const taken = Object.values(ST.place);
       const spots: At[] = [{ x: 50, y: 72 }, { x: 28, y: 72 }, { x: 72, y: 72 }, { x: 50, y: 55 }, { x: 30, y: 56 }, { x: 70, y: 56 }];
       ST.place[p.url] = spots.find(s => taken.every(t => Math.hypot(t.x - s.x, t.y - s.y) > 12)) ?? spots[0];
+      fresh = { url: p.url, kind: 'new' };
+      coachUrl = p.url;
+      say(p, V.saidPlaced);
     }
     if (ST.result) ST.showOriginal = true;
     updateStudio();
@@ -726,9 +800,13 @@ export function initAdvisor() {
     const el = (e.currentTarget as HTMLElement).closest<HTMLElement>('.advisor-studio__pin');
     el?.style.setProperty('--x', `${next.x}%`);
     el?.style.setProperty('--y', `${next.y}%`);
+    if (el) { el.classList.remove('is-new', 'is-settling'); edge(el, next); }
+    coachDone();
+    say(p, V.saidMoved);
     saveState();
   }
   function unplace(p: Product) {
+    say(p, V.saidRemoved);
     delete ST.place[p.url];
     updateStudio();
     tokenOf(p)?.focus({ preventScroll: true }); // fokus wraca do miniatury mebla na liście

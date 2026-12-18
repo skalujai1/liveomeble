@@ -378,6 +378,22 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
   .feature-band__text { padding: var(--space-8) clamp(2rem, 6vw, 6rem); }
 }
 
+/* ---------- Pas „Dla sklepów” (B2B) na stronie głównej: sam tekst na espresso, bez zdjęcia ---------- */
+.b2b-band { background: var(--color-dark); color: #fff; padding-block: var(--space-8); }
+.b2b-band__inner { display: grid; gap: var(--space-7); }
+.b2b-band__kicker { margin: 0 0 0.75rem; font-size: 0.75rem; font-weight: var(--weight-medium); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-brass); }
+.b2b-band__title { color: #fff; font-size: var(--text-4xl); line-height: 1.02; letter-spacing: -0.02em; max-width: 14ch; text-wrap: balance; }
+.b2b-band__lead { margin-top: var(--space-4); max-width: 32rem; color: rgb(255 255 255 / 0.86); font-size: var(--text-lg); line-height: 1.6; }
+.b2b-band .cta-row { align-items: center; gap: 0.75rem 1.75rem; margin-top: var(--space-6); }
+.b2b-band .link { color: #fff; text-underline-offset: 5px; }
+.b2b-band__list { display: grid; align-content: start; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgb(255 255 255 / 0.28); }
+.b2b-band__item { display: grid; gap: 0.375rem; padding-block: 1.25rem; border-bottom: 1px solid rgb(255 255 255 / 0.16); }
+.b2b-band__item-title { margin: 0; color: #fff; font: var(--weight-display) clamp(1.1875rem, 1rem + 0.5vw, 1.4375rem)/1.3 var(--font-display); }
+.b2b-band__item-text { margin: 0; max-width: 34rem; color: rgb(255 255 255 / 0.78); line-height: 1.6; }
+@media (min-width: 60rem) {
+  .b2b-band__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 8vw, 8rem); align-items: start; }
+}
+
 /* ---------- Drobne poprawki sekcji na stronie głównej ---------- */
 /* Polecane meble: 8 lnianych kafli w dwóch rzędach, w szerszym kontenerze niż reszta strony (większe kafle, pełniejsza sekcja) */
 .page-home .section--products { padding-block: var(--space-8); }
@@ -915,11 +931,14 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 @keyframes intro-dot { from { opacity: 0; } }
 /* bez przygaszania: karta przy krawędzi tylko się odchyla, tekst zostaje w pełnym kontraście */
 /* oś obrotu zmienia stronę tylko w płaskim środku (bez obrotu) — inaczej karta wystaje w głąb i pas łapie przewijanie w pionie */
+/* Karta obraca się wokół lewej krawędzi przy wejściu i prawej przy wyjściu. Oś obrotu przesuwa samo `transform`
+   (translateX ±50% przed i po obrocie = transform-origin na krawędzi), bo animowany transform-origin nie idzie na
+   kompozytor: przeglądarka liczyła wtedy styl każdej z 36 kart przy każdym ruchu przewijania (PageSpeed, 18.12.2026). */
 @keyframes rail-arc {
-  from { transform: perspective(70rem) rotateY(32deg); transform-origin: 0 50%; }
-  18% { transform: perspective(70rem) rotateY(0deg); transform-origin: 0 50%; }
-  82% { transform: perspective(70rem) rotateY(0deg); transform-origin: 100% 50%; }
-  to { transform: perspective(70rem) rotateY(-32deg); transform-origin: 100% 50%; }
+  from { transform: translateX(-50%) perspective(70rem) rotateY(32deg) translateX(50%); }
+  18% { transform: translateX(-50%) perspective(70rem) rotateY(0deg) translateX(50%); }
+  82% { transform: translateX(50%) perspective(70rem) rotateY(0deg) translateX(-50%); }
+  to { transform: translateX(50%) perspective(70rem) rotateY(-32deg) translateX(-50%); }
 }
 @keyframes depth-exit { to { translate: 0 18%; scale: 1.05; } }
 
@@ -1109,48 +1128,138 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 }
 .advisor-studio__status.is-error { color: var(--color-error); }
 .advisor-studio__status[hidden] { display: none; }
-/* Kółka: mebel w miejscu wskazanym przez klienta (środek mebla), przeciągane palcem albo myszą, strzałki i Delete z klawiatury */
+.advisor-studio__status { z-index: 3; }
+/* Meble w miejscach wskazanych przez klienta (środek mebla): krążek z miniaturą i numerem, pod nim etykieta z nazwą,
+   ikoną przesuwania i „×”. Przeciągane palcem albo myszą za krążek lub etykietę, strzałki i Delete z klawiatury.
+   Ruch tylko na transform i opacity (kompozytor); pozycja --x/--y zmienia się wyłącznie pod palcem. */
 .advisor-studio__pins[hidden] { display: none; }
 .advisor-studio__pin { position: absolute; left: var(--x); top: var(--y); pointer-events: auto; }
-.advisor-studio__pin:is(:hover, :focus-within), .advisor-studio__pin.is-dragging { z-index: 2; }
+.advisor-studio__pin:is(:hover, :focus-within) { z-index: 2; }
+.advisor-studio__pin.is-dragging { z-index: 3; }
+.advisor-studio__pin-body { position: absolute; left: 0; top: 0; }
 .advisor-studio__pin-handle {
-  position: absolute; left: 0; top: 0; translate: -50% -50%; display: block; width: 3.5rem; height: 3.5rem; padding: 0.25rem; border: 0; border-radius: 50%;
-  background: #fff; box-shadow: 0 0 0 3px var(--color-accent), 0 0 0 7px rgb(255 255 255 / 0.55), 0 6px 18px rgb(0 0 0 / 0.35);
-  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: scale 200ms var(--ease-expo);
+  position: absolute; left: -1.875rem; top: -1.875rem; display: block; width: 3.75rem; height: 3.75rem; padding: 0.1875rem; border: 0; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 1.5px var(--color-dark), 0 0 0 6px rgb(255 255 255 / 0.62), 0 4px 14px rgb(31 25 21 / 0.32);
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform 220ms var(--ease-expo);
 }
 .advisor-studio__pin-handle img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 50%; pointer-events: none; -webkit-user-drag: none; }
-.advisor-studio__pin-handle:focus-visible { outline: 2px solid var(--color-text); outline-offset: 9px; }
-.advisor-studio__pin.is-dragging .advisor-studio__pin-handle, .advisor-studio__ghost .advisor-studio__pin-handle { cursor: grabbing; scale: 1.12; box-shadow: 0 0 0 3px var(--color-accent), 0 0 0 7px rgb(255 255 255 / 0.65), 0 14px 30px rgb(0 0 0 / 0.4); }
+/* stan „w ręku” (najechanie, fokus, przeciąganie): mosiężna obwódka i głębszy cień jako osobna warstwa, zmienia się tylko jej opacity */
+.advisor-studio__pin-handle::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 220ms ease;
+  box-shadow: 0 0 0 2.5px var(--color-brass), 0 0 0 7px rgb(255 255 255 / 0.8), 0 16px 32px rgb(31 25 21 / 0.45);
+}
+/* pierścień, który rozchodzi się spod nowo postawionego mebla */
+.advisor-studio__pin-handle::before { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; box-shadow: 0 0 0 2px #fff; }
+.advisor-studio__pin-handle:not(:disabled):hover, .advisor-studio__pin-handle:focus-visible { transform: scale(1.06); }
+.advisor-studio__pin-handle:not(:disabled):hover::after, .advisor-studio__pin-handle:focus-visible::after { opacity: 1; }
+.advisor-studio__pin-handle:focus-visible { outline: 3px solid #fff; outline-offset: 8px; }
+.advisor-studio__pin.is-dragging .advisor-studio__pin-handle, .advisor-studio__ghost .advisor-studio__pin-handle { cursor: grabbing; transform: scale(1.14); }
+.advisor-studio__pin.is-dragging .advisor-studio__pin-handle::after, .advisor-studio__ghost .advisor-studio__pin-handle::after { opacity: 1; }
 .advisor-studio__pin-n {
-  position: absolute; left: -0.25rem; top: -0.25rem; display: grid; place-items: center; min-width: 1.375rem; height: 1.375rem; padding: 0 0.25rem; border-radius: 999px;
-  background: var(--color-accent); color: #fff; font: var(--weight-medium) 0.75rem/1 var(--font-sans); box-shadow: 0 0 0 2px #fff;
+  position: absolute; left: 0; top: 0; display: grid; place-items: center; min-width: 1.375rem; height: 1.375rem; padding: 0 0.25rem; border-radius: 999px;
+  background: var(--color-dark); color: #fff; font: var(--weight-medium) 0.75rem/1 var(--font-sans); box-shadow: 0 0 0 2px #fff;
 }
+/* etykieta pod krążkiem: ikona przesuwania, nazwa mebla, „×”; przy dolnej krawędzi zdjęcia staje nad krążkiem, przy bocznych równa do krążka */
+.advisor-studio__pin-tag {
+  position: absolute; left: 0; top: 2.375rem; transform: translateX(-50%); display: flex; align-items: stretch; max-width: min(12.5rem, var(--cw, 100vw) - 0.5rem); height: 1.75rem;
+  background: var(--color-dark); color: #fff; font: var(--weight-medium) 0.75rem/1 var(--font-sans); white-space: nowrap;
+  box-shadow: 0 4px 12px rgb(31 25 21 / 0.3); transition: opacity 160ms ease;
+}
+.advisor-studio__pin.is-low .advisor-studio__pin-tag { top: auto; bottom: 2.375rem; }
+.advisor-studio__pin.is-left .advisor-studio__pin-tag { left: max(-1.875rem, 0.25rem - var(--dl, 99rem)); transform: none; }
+.advisor-studio__pin.is-right .advisor-studio__pin-tag { left: auto; right: max(-1.875rem, 0.25rem - var(--dr, 99rem)); transform: none; }
+.advisor-studio__pin-grab {
+  position: relative; display: flex; align-items: center; gap: 0.375rem; min-width: 0; padding: 0 0.5rem 0 0.4375rem;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.advisor-studio__pin-grab > span { overflow: hidden; text-overflow: ellipsis; }
+.advisor-studio__pin-grab .ico { flex: none; width: 0.875rem; height: 0.875rem; color: var(--color-brass); stroke-width: 2; }
 .advisor-studio__pin-x {
-  position: absolute; left: 0.625rem; top: -2.125rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; border-radius: 50%;
-  background: var(--color-text); color: #fff; cursor: pointer; box-shadow: 0 0 0 2px #fff;
+  position: relative; flex: none; display: grid; place-items: center; width: 1.75rem; padding: 0; border: 0; border-left: 1px solid rgb(255 255 255 / 0.18);
+  background: none; color: rgb(255 255 255 / 0.78); cursor: pointer;
 }
-.advisor-studio__pin-x::before { content: ""; position: absolute; inset: -0.5rem; } /* większe pole dotyku */
-.advisor-studio__pin-x .ico { width: 0.875rem; height: 0.875rem; stroke-width: 2.4; }
-.advisor-studio__pin.is-top .advisor-studio__pin-x { top: 0.625rem; }
-.advisor-studio__pin.is-right .advisor-studio__pin-x { left: -2.125rem; }
-.advisor-studio__pin.is-dragging .advisor-studio__pin-x { visibility: hidden; }
+.advisor-studio__pin-x:is(:hover, :focus-visible) { background: var(--color-dark-hover); color: #fff; }
+.advisor-studio__pin-x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.advisor-studio__pin-x::before { content: ""; position: absolute; inset: -0.25rem -0.75rem -0.75rem -0.25rem; } /* pole dotyku 44 px, w stronę od krążka */
+.advisor-studio__pin.is-low .advisor-studio__pin-x::before { inset: -0.75rem -0.75rem -0.25rem -0.25rem; }
+.advisor-studio__pin-x .ico { width: 0.75rem; height: 0.75rem; stroke-width: 2.4; }
+/* dymek „Przesuń mebel” przy ostatnio postawionym meblu, do pierwszego przesunięcia */
+.advisor-studio__pin-coach {
+  position: absolute; left: 0; bottom: 2.75rem; transform: translateX(-50%); padding: 0.4375rem 0.625rem; background: var(--color-brass); color: var(--color-dark);
+  font: var(--weight-bold) 0.8125rem/1 var(--font-sans); white-space: nowrap; box-shadow: 0 6px 16px rgb(31 25 21 / 0.3); pointer-events: none; transition: opacity 160ms ease;
+}
+.advisor-studio__pin-coach::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -0.3125rem; border: 0.3125rem solid transparent; border-top-color: var(--color-brass); }
+.advisor-studio__pin.is-low .advisor-studio__pin-coach { bottom: 4.5rem; }
+.advisor-studio__pin.is-top .advisor-studio__pin-coach { bottom: auto; top: 4.5rem; }
+.advisor-studio__pin.is-top .advisor-studio__pin-coach::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--color-brass); }
+.advisor-studio__pin.is-left .advisor-studio__pin-coach { left: max(-1.875rem, 0.25rem - var(--dl, 99rem)); transform: none; }
+.advisor-studio__pin.is-left .advisor-studio__pin-coach::after { left: clamp(0.625rem, var(--dl, 99rem) - 0.25rem, 1.875rem); }
+.advisor-studio__pin.is-right .advisor-studio__pin-coach { left: auto; right: max(-1.875rem, 0.25rem - var(--dr, 99rem)); transform: none; }
+.advisor-studio__pin.is-right .advisor-studio__pin-coach::after { left: auto; right: clamp(0.625rem, var(--dr, 99rem) - 0.25rem, 1.875rem); margin: 0 -0.3125rem 0 0; }
+.advisor-studio__pin.is-dragging :is(.advisor-studio__pin-tag, .advisor-studio__pin-coach) { opacity: 0; pointer-events: none; }
+/* wejście nowego mebla: krążek „wyskakuje”, pierścień rozchodzi się dwa razy, całość raz kiwa się na boki (podpowiedź: da się przesunąć) */
+.advisor-studio__pin.is-new .advisor-studio__pin-handle { animation: studio-pin-pop 460ms var(--ease-expo) both; }
+.advisor-studio__pin.is-new .advisor-studio__pin-handle::before { animation: studio-pin-ring 1300ms ease-out 380ms 2 both; }
+.advisor-studio__pin.is-new .advisor-studio__pin-body { animation: studio-pin-nudge 1500ms var(--ease-in-out) 700ms both; }
+.advisor-studio__pin.is-new :is(.advisor-studio__pin-tag, .advisor-studio__pin-coach) { animation: studio-pin-fade 320ms ease 260ms both; }
+/* upuszczenie po przesunięciu: krótkie osiadanie */
+.advisor-studio__pin.is-settling .advisor-studio__pin-handle { animation: studio-pin-settle 420ms var(--ease-expo) both; }
+.advisor-studio__pin.is-settling .advisor-studio__pin-tag { animation: studio-pin-fade 240ms ease 80ms both; }
+@keyframes studio-pin-pop { from { opacity: 0; transform: scale(0.55); } 60% { opacity: 1; transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes studio-pin-ring { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.9); } }
+@keyframes studio-pin-nudge { 0%, 100% { transform: translateX(0); } 18% { transform: translateX(0.5rem); } 46% { transform: translateX(-0.5rem); } 72% { transform: translateX(0.1875rem); } }
+@keyframes studio-pin-settle { from { transform: scale(1.14); } 55% { transform: scale(0.96); } to { transform: scale(1); } }
+@keyframes studio-pin-fade { from { opacity: 0; } }
 .advisor-studio.is-busy .advisor-studio__pins { opacity: 0.6; }
 .advisor-studio.is-busy .advisor-studio__pin { pointer-events: none; }
-.advisor-studio.is-busy .advisor-studio__pin-x { display: none; }
-/* w trakcie przeciągania zdjęcie pokazuje, gdzie można upuścić mebel */
-.advisor-studio.is-placing .advisor-studio__pins { outline: 2px dashed rgb(255 255 255 / 0.95); outline-offset: -8px; background: rgb(0 0 0 / 0.08); }
-.advisor-studio.is-placing.is-over .advisor-studio__pins { outline-style: solid; background: rgb(255 255 255 / 0.08); }
+.advisor-studio.is-busy :is(.advisor-studio__pin-x, .advisor-studio__pin-coach) { display: none; }
+/* miniatura w drodze z listy: zdjęcie przygasa, dostaje mosiężną ramkę i napis, gdzie upuścić; nad zdjęciem napis znika */
+.advisor-studio__frame::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(31 25 21 / 0.36); box-shadow: inset 0 0 0 2px var(--color-brass);
+  opacity: 0; pointer-events: none; transition: opacity 200ms ease;
+}
+.advisor-studio__pins { z-index: 2; }
+.advisor-studio.is-from-list .advisor-studio__frame::before { opacity: 1; }
+.advisor-studio.is-from-list.is-over .advisor-studio__frame::before { opacity: 0.4; }
+.advisor-studio__drop {
+  position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 0.5rem; width: max-content; max-width: 90%; margin: 0;
+  padding: 0.625rem 0.875rem; background: var(--color-bg); color: var(--color-text); font: var(--weight-medium) 0.875rem/1.3 var(--font-sans);
+  box-shadow: var(--shadow-overlay); opacity: 0; pointer-events: none; transition: opacity 200ms ease;
+}
+.advisor-studio__drop .ico { flex: none; width: 1rem; height: 1rem; stroke-width: 2; }
+.advisor-studio.is-from-list .advisor-studio__drop { opacity: 1; }
+.advisor-studio.is-from-list.is-over .advisor-studio__drop { opacity: 0; }
 .advisor-studio__ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; }
 .is-dragging-furniture, .is-dragging-furniture * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
-@media (prefers-reduced-motion: reduce) { .advisor-studio__pin-handle { transition: none; } }
+/* Podpowiedź pod zdjęciem: ciemny pasek przyklejony do kadru, nie zasłania mebli; opcjonalność powiedziana wprost */
+.advisor-studio__coach {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.375rem 0.125rem 0.375rem 0.875rem; background: var(--color-dark); color: #fff;
+  animation: studio-coach-in 420ms var(--ease-expo) both; transition: opacity 300ms ease;
+}
+.advisor-studio__coach[hidden] { display: none; }
+.advisor-studio__coach.is-leaving { opacity: 0; }
+.advisor-studio__coach > .ico { flex: none; width: 1.25rem; height: 1.25rem; color: var(--color-brass); stroke-width: 1.75; }
+.advisor-studio__coach-text { flex: 1; min-width: 0; margin: 0; font-size: 0.8125rem; line-height: 1.4; color: rgb(255 255 255 / 0.74); }
+.advisor-studio__coach-text b { display: block; font-size: 0.9375rem; font-weight: var(--weight-medium); color: #fff; }
+.advisor-studio__coach-x { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: rgb(255 255 255 / 0.74); cursor: pointer; }
+.advisor-studio__coach-x:is(:hover, :focus-visible) { color: #fff; }
+.advisor-studio__coach-x:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.advisor-studio__coach-x .ico { width: 1rem; height: 1rem; stroke-width: 2; }
+@keyframes studio-coach-in { from { opacity: 0; transform: translateY(-0.375rem); } }
+@media (prefers-reduced-motion: reduce) {
+  .advisor-studio__pin-handle, .advisor-studio__pin-handle::after, .advisor-studio__pin-tag, .advisor-studio__pin-coach, .advisor-studio__coach, .advisor-studio__drop, .advisor-studio__frame::before { transition: none; }
+  .advisor-studio__pin.is-new :is(.advisor-studio__pin-handle, .advisor-studio__pin-body, .advisor-studio__pin-tag, .advisor-studio__pin-coach), .advisor-studio__pin.is-new .advisor-studio__pin-handle::before,
+  .advisor-studio__pin.is-settling :is(.advisor-studio__pin-handle, .advisor-studio__pin-tag), .advisor-studio__coach { animation: none; }
+  .advisor-studio__pin-handle:not(:disabled):hover, .advisor-studio__pin-handle:focus-visible { transform: none; }
+}
 .advisor-studio__side { display: grid; gap: var(--space-3); align-content: start; }
 .advisor-studio__title { font: var(--weight-display) clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem)/1.15 var(--font-display); }
 .advisor-studio__hint { color: var(--color-text-muted); line-height: 1.5; }
 .advisor-studio__picked { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.advisor-studio__picked li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; height: 4.25rem; padding: 0.375rem; background: var(--color-bg); }
+.advisor-studio__picked li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; height: 4.25rem; padding: 0.375rem; background: var(--color-bg); }
 .advisor-studio__picked li > span { min-width: 0; }
 .advisor-studio__picked li.is-empty { background: transparent; box-shadow: inset 0 0 0 1px var(--color-line-strong); color: var(--color-text-muted); font-size: 0.875rem; opacity: 0.75; }
-.advisor-studio__slot { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; font: var(--weight-display) 1.5rem/1 var(--font-display); }
+.advisor-studio__slot { display: grid; place-items: center; width: 4.625rem; height: 3.5rem; font: var(--weight-display) 1.5rem/1 var(--font-display); }
 .advisor-studio__picked li.is-empty { padding: 0; }
 .advisor-studio__slot-btn {
   grid-column: 1 / -1; display: flex; align-items: center; gap: 0.75rem; width: 100%; height: 100%; padding: 0.375rem;
@@ -1188,24 +1297,23 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .advisor-offer--more { grid-template-rows: 1fr; place-items: center; min-height: 8.5rem; background: transparent; box-shadow: inset 0 0 0 1px var(--color-line-strong); text-align: center; }
 .advisor-offer--more .advisor-offer__name { font-weight: var(--weight-medium); text-decoration: underline; text-underline-offset: 3px; }
 .advisor-studio__picked img { width: 3.5rem; height: 3.5rem; object-fit: contain; background: var(--color-surface); mix-blend-mode: multiply; }
-/* miniatura na liście: chwytak do przeciągnięcia na zdjęcie (klik stawia kółko na środku zdjęcia) */
+/* miniatura na liście: uchwyt (kropki) i zdjęcie mebla do przeciągnięcia na zdjęcie pokoju; klik stawia mebel na środku zdjęcia */
 .advisor-studio__token {
-  position: relative; display: block; width: 3.5rem; height: 3.5rem; padding: 0; border: 0; background: var(--color-surface); cursor: grab;
-  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  position: relative; display: grid; grid-template-columns: 0.875rem 3.5rem; align-items: center; gap: 0.25rem; height: 3.5rem; padding: 0; border: 0; background: none; color: var(--color-line-strong);
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .advisor-studio__token img { display: block; pointer-events: none; -webkit-user-drag: none; }
-.advisor-studio__token:not(:disabled):hover { box-shadow: 0 0 0 1px var(--color-text); }
+.advisor-studio__grip { display: block; width: 0.875rem; height: 1.5rem; fill: currentColor; }
+.advisor-studio__picked li:has(.advisor-studio__token:not(:disabled):hover) { box-shadow: 0 0 0 1px var(--color-text); }
+.advisor-studio__token:not(:disabled):is(:hover, :focus-visible) { color: var(--color-text); }
 .advisor-studio__token:disabled { cursor: default; }
+.advisor-studio__picked li.is-lifted { opacity: 0.45; }
 .advisor-studio__token .advisor-studio__ico {
-  position: absolute; right: -0.3125rem; bottom: -0.3125rem; display: grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: 50%;
-  background: var(--color-bg); color: var(--color-text); box-shadow: 0 0 0 1px var(--color-line-strong);
+  position: absolute; right: -0.3125rem; bottom: -0.3125rem; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%;
+  background: var(--color-accent); color: #fff; box-shadow: 0 0 0 2px var(--color-bg);
 }
-.advisor-studio__token .ico { width: 0.875rem; height: 0.875rem; stroke-width: 2; }
-.advisor-studio__token.is-placed .advisor-studio__ico { background: var(--color-accent); color: #fff; box-shadow: none; }
+.advisor-studio__token .ico { width: 0.75rem; height: 0.75rem; stroke-width: 2.6; }
 .advisor-studio__picked small.is-placed { color: var(--color-accent); font-weight: var(--weight-medium); }
-.advisor-studio__tip { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-text-muted); }
-.advisor-studio__tip[hidden] { display: none; }
-.advisor-studio__tip .ico { width: 1rem; height: 1rem; margin-top: 0.125rem; color: var(--color-accent); stroke-width: 2; }
 .advisor-studio__picked :is(b, small) { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .advisor-studio__picked b { font-weight: var(--weight-medium); line-height: 1.3; }
 .advisor-studio__picked small { font-size: 0.8125rem; color: var(--color-text-muted); }
@@ -1412,4 +1520,6 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
   .site-header__toggle { padding: 0 0.25rem; }
   .site-header__burger { display: none; }
 }
-@media (min-width: 60rem), (max-width: 22.4rem) { .site-header__promo { display: none; } }
+/* do 374 px „Promocje” tylko w menu: przy 360 px (częsty Android) logo, Promocje, flagi języków, salony i Menu
+   potrzebują ok. 390 px i przycisk Menu wystawał za ekran (poziomy scroll, kontrola 18.12.2026) */
+@media (min-width: 60rem), (max-width: 23.4rem) { .site-header__promo { display: none; } }

@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import { headingIdsAscii, keyTakeawayClass, scrollableTables } from './src/lib/markdown-plugins.mjs';
 import { sitemapLastmod } from './tools/sitemap-lastmod.mjs';
+import { buildPerf } from './src/lib/build-perf.mjs';
 
 const lastmod = sitemapLastmod();
 // Poza mapą strony: strefa partnera (noindex, nofollow) i 404.
@@ -101,6 +102,8 @@ export default defineConfig({
     domains: [],
   },
   integrations: [
+    // po budowie: CSS przycięty do strony i modulepreload skryptów (src/lib/build-perf.mjs)
+    buildPerf(),
     sitemap({
       filter: page => !NOT_IN_SITEMAP.test(new URL(page).pathname),
       serialize(item) {

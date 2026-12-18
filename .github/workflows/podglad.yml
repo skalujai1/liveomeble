@@ -64,7 +64,8 @@ jobs:
 
       - name: Blokada indeksowania podglądu
         run: |
-          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > dist/_headers
+          # dopisane do public/_headers (cache plików), nie w miejsce
+          printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> dist/_headers
           printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
 
       - name: Sprawdzenie sekretów

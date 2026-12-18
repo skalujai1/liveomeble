@@ -393,8 +393,11 @@ function initHeroHd() {
   if (!sources.length || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
   const swap = () => sources.forEach(s => { s.srcset = s.dataset.hdSrcset ?? s.srcset; delete s.dataset.hdSrcset; });
   const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 200));
-  if (document.readyState === 'complete') idle(swap);
-  else addEventListener('load', () => idle(swap), { once: true });
+  // Po fontach i 1,5 s po load: ostry plik ma przyjść po LCP (napis w hero rysowany fontem z sieci). Wcześniej, przy
+  // szybkim łączu, pobieranie HD zaczynało się przed LCP i Lighthouse liczył je do czasu LCP (PageSpeed, 18.12.2026).
+  const start = () => document.fonts.ready.then(() => setTimeout(() => idle(swap), 1500));
+  if (document.readyState === 'complete') start();
+  else addEventListener('load', start, { once: true });
 }
 
 export function initMotion() {

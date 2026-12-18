@@ -5,8 +5,9 @@
 //
 // Nie trzymamy zdjęć w repozytorium: karty (tools/data/karty-liveo.json) wskazują oryginały na serwerze Liveo,
 // a ten skrypt przed buildem pobiera tylko to, czego jeszcze nie ma w public/katalog/ (lokalnie i w CI — cache).
-// Packshot wariantu: 480, 1000 i 1600 px szerokości. Aranżacje kolekcji: 1280, 1920 i 2400 px (oryginały mają ~2,4 MB).
-// Dodatkowe zdjęcia wariantu (do 3): 1000 i 1600 px. Rysunek wymiarowy: 1200 px. Plik nigdy nie jest większy niż oryginał
+// Packshot wariantu: 160, 320, 480, 1000 i 1600 px szerokości. Aranżacje kolekcji: 1280, 1920 i 2400 px (oryginały mają ~2,4 MB).
+// Dodatkowe zdjęcia wariantu (do 3): 1000 i 1600 px. Rysunek wymiarowy: 1200 px.
+// Pierwsza aranżacja kolekcji (hero na cały ekran) ma też AVIF w tych samych szerokościach (HeroPicture.astro). Plik nigdy nie jest większy niż oryginał
 // (bez sztucznego powiększania). Instrukcje PDF i animacje strona linkuje do serwera Liveo.
 // Aranżacje, które karta podaje w wersji „_720px”: najpierw próbujemy „_2160px” z tego samego katalogu (SNOBI ją ma,
 // 9.12.2026), a gdy jej nie ma, zostaje 720 px. Po dograniu większych plików przez Liveo: `--force`.
@@ -34,7 +35,8 @@ const photosOf = v => SERWER.photos?.[v.symbol] ?? v.photos;
 // — gdy pierwsze zdjęcie wariantu nie istnieje (404), próbujemy kolejnych
 const jobs = new Map();
 for (const p of karty.products) {
-  for (const v of p.variants) { const ph = photosOf(v); if (ph[0]) jobs.set(fixed(ph[0]), [[480, 1000, 1600], ph.slice(1).map(fixed)]); }
+  // 160 i 320 px: wysoki mebel (szafa, regał) w ramce kafla zajmuje ułamek jej szerokości (Media.astro, fit=contain)
+  for (const v of p.variants) { const ph = photosOf(v); if (ph[0]) jobs.set(fixed(ph[0]), [[160, 320, 480, 1000, 1600], ph.slice(1).map(fixed)]); }
 }
 export const GALLERY_PER_VARIANT = 3;
 for (const p of karty.products) {
@@ -47,7 +49,7 @@ for (const coll of new Set([...Object.keys(karty.arrangements), ...Object.keys(S
   // pierwsza aranżacja kolekcji to jej hero na cały ekran: dostaje też 3200 px (ekrany o podwójnej gęstości)
   [...new Set(list)].slice(0, ARRANGEMENTS_PER_COLLECTION).forEach((u, i) => {
     const big = /_720px\.jpe?g$/i.test(u) ? u.replace(/_720px(\.jpe?g)$/i, '_2160px$1') : null;
-    jobs.set(u, [[1280, 1920, 2400, ...(i === 0 ? [3200] : [])], [], big]);
+    jobs.set(u, [[1280, 1920, 2400, ...(i === 0 ? [3200] : [])], [], big, i === 0]);
   });
 }
 
@@ -61,6 +63,23 @@ const ok = (u, want = []) => {
   const need = new Set([...e.widths, ...want.map(w => Math.min(w, e.w))]);
   return [...need].every(w => e.widths.includes(w) && existsSync(join(OUT, `${e.key}-${w}.webp`)));
 };
+// Brakujące mniejsze szerokości zdjęcia, które już jest na dysku (np. nowe 160/320 px packshotu), robimy z jego
+// największego pliku: bez ponownego pobierania oryginału z serwera Liveo (lokalnie i w CI z cache).
+let derived = 0;
+for (const [u, [widths]] of jobs) {
+  const e = manifest[u]?.alias ? manifest[manifest[u].alias] : manifest[u];
+  if (!e?.widths?.length) continue;
+  const top = Math.max(...e.widths), from = join(OUT, `${e.key}-${top}.webp`);
+  if (!existsSync(from)) continue;
+  for (const w of new Set(widths.map(x => Math.min(x, e.w)))) {
+    if (w >= top || (e.widths.includes(w) && existsSync(join(OUT, `${e.key}-${w}.webp`)))) continue;
+    await sharp(from).resize({ width: w }).webp({ quality: 78, effort: 5 }).toFile(join(OUT, `${e.key}-${w}.webp`));
+    if (!e.widths.includes(w)) e.widths.push(w);
+    derived++;
+  }
+  e.widths.sort((a, b) => a - b);
+}
+if (derived) { writeFileSync(MANIFEST, JSON.stringify(manifest)); console.log(`Zdjęcia katalogu: ${derived} mniejszych plików z plików na dysku`); }
 // aranżacja 720 px: większej wersji szukamy raz (znacznik `tried` w manifeście), nie przy każdej budowie
 const retry = (u, first) => first && !manifest[u]?.alias && manifest[u]?.tried !== first;
 const todo = [...jobs].filter(([u, [widths, , first]]) => !ok(u, widths) || retry(u, first)).map(([u, [widths, fallbacks, first]]) => [u, widths, fallbacks, first]);
@@ -100,4 +119,21 @@ async function one([url, widths, fallbacks = [], first], original = url, tried =
 const queue = [...todo];
 await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) await one(queue.shift()); }));
 writeFileSync(MANIFEST, JSON.stringify(manifest));
+
+// AVIF zdjęć hero (pierwsza aranżacja kolekcji): ok. połowa wagi WebP przy tej samej ostrości (PageSpeed: dostarczanie
+// obrazów, 18.12.2026). Z największego pliku WebP na dysku; brak AVIF = HeroPicture zostaje przy samym WebP.
+const avifJobs = [];
+for (const [u, [, , , hero]] of jobs) {
+  const e = manifest[u]?.alias ? manifest[manifest[u].alias] : manifest[u];
+  if (!hero || !e?.widths?.length) continue;
+  const from = join(OUT, `${e.key}-${Math.max(...e.widths)}.webp`);
+  for (const w of e.widths) if (existsSync(from) && !existsSync(join(OUT, `${e.key}-${w}.avif`))) avifJobs.push([from, w, join(OUT, `${e.key}-${w}.avif`)]);
+}
+if (avifJobs.length) console.log(`Zdjęcia hero: ${avifJobs.length} plików AVIF do zrobienia`);
+await Promise.all(Array.from({ length: 3 }, async () => {
+  while (avifJobs.length) {
+    const [from, w, to] = avifJobs.shift();
+    await sharp(from).resize({ width: w }).avif({ quality: w <= 1280 ? 45 : 50, effort: 4 }).toFile(to);
+  }
+}));
 console.log(`Gotowe: ${Object.keys(manifest).length} zdjęć w manifeście, błędy: ${failed}`);

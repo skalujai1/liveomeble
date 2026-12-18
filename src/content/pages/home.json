@@ -139,11 +139,34 @@
     {
       "id": "partnerzy",
       "type": "band",
+      "kicker": "Dla sklepów",
       "title": "Prowadzisz sklep meblowy?",
-      "text": "Zostań partnerem Liveo. Dostaniesz strefę partnera z cenami, stanami i zamówieniami online, a klienci z naszej strony trafią do Twojego sklepu.",
+      "text": "Szukamy sklepów meblowych, które chcą sprzedawać kolekcje Liveo. Zgłoś sklep, a handlowiec oddzwoni i omówi warunki współpracy.",
+      "items": [
+        {
+          "title": "Klienci z naszej strony",
+          "text": "Wyszukiwarka sklepów kieruje klientów do najbliższego partnera z wybraną kolekcją."
+        },
+        {
+          "title": "Strefa partnera online",
+          "text": "Ceny partnerskie, stany magazynowe i zamówienia bez przepisywania z maila."
+        },
+        {
+          "title": "Meble projektowane w kompletach",
+          "text": "Do szafki RTV klient dobierze komodę i witrynę z tej samej kolekcji."
+        },
+        {
+          "title": "Materiały do sprzedaży",
+          "text": "Zdjęcia aranżacji i mebli, opisy, wymiary i dane techniczne z kart produktu Liveo."
+        }
+      ],
       "cta": {
         "label": "Współpraca dla sklepów",
         "href": "/dla-partnerow/"
+      },
+      "more": {
+        "label": "Jak zostać partnerem",
+        "href": "/dla-partnerow/#jak-zaczac"
       }
     }
   ],

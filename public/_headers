@@ -1,0 +1,13 @@
+# Nagłówki HTTP dla hostingu Cloudflare Pages (podgląd liveo-podglad.pages.dev, docelowo domena Liveo).
+# GitHub Pages (kopia na skaluj.ai/liveomeble) tego pliku nie czyta: tam każdy plik ma stałe max-age=600.
+# PageSpeed (18.12.2026) liczy plik jako dobrze przechowywany dopiero od ok. 97 dni, stąd rok.
+# _astro: nazwy z hashem treści (nowa wersja = nowy adres). Fonty, zdjęcia katalogu i logo: stałe adresy, zmieniają
+# się rzadko; po podmianie pliku pod tym samym adresem trzeba zmienić nazwę.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000
+/katalog/*
+  Cache-Control: public, max-age=31536000
+/brand/*
+  Cache-Control: public, max-age=31536000

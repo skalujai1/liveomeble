@@ -6,7 +6,7 @@ import { getImage } from 'astro:assets';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { srcOf, srcsetOf, type ImageRef } from '../lib/images';
+import { srcOf, type ImageRef } from '../lib/images';
 
 /**
  * priority=false: kolejne slajdy hero. Adresy zdjęć czekają w data-src / data-srcset, a pobiera je dopiero karuzela
@@ -26,10 +26,12 @@ const MOBILE = '(max-width: 59.99rem)';
 // którą przeglądarka rozmywa przy powiększeniu. Każdy slajd, tylko zdjęcia z public/katalog. W obrazie LCP (priority)
 // ta sama miniatura leży też warstwą NAD zdjęciem (.media--lqip::after) i znika po jego wczytaniu: kadr „łapie ostrość”.
 // Samo zdjęcie jest cały czas w pełni widoczne pod spodem, więc pomiar LCP się nie zmienia.
+// public/ projektu; wersje językowe budują się z kopii bez zdjęć katalogu (tools/i18n/build-locales.mjs podaje LIVEO_PUBLIC)
+const PUBLIC = process.env.LIVEO_PUBLIC ?? join(process.cwd(), 'public');
 const lqipCache = ((globalThis as any).__lqip ??= new Map<string, Promise<string | null>>()) as Map<string, Promise<string | null>>;
 function lqip(src: string) {
   if (!lqipCache.has(src)) {
-    const file = join(process.cwd(), 'public', src);
+    const file = join(PUBLIC, src);
     lqipCache.set(src, existsSync(file)
       ? sharp(file).resize(32).webp({ quality: 45 }).toBuffer().then(b => `data:image/webp;base64,${b.toString('base64')}`, () => null)
       : Promise.resolve(null));
@@ -39,6 +41,7 @@ function lqip(src: string) {
 
 let sources: { media?: string; type: string; srcset: string; sizes: string; hd?: string }[] = [];
 let fallback = '';
+let lqipFrom = '';
 let width = 0, height = 0;
 if (wide.pub) {
   // Telefon: kadr pionowy (tall), jeśli jest, inaczej to samo zdjęcie co na komputerze.
@@ -49,10 +52,25 @@ if (wide.pub) {
   // trzyma lżejszy obraz na ekranie, dopóki ostry się nie wczyta, więc nic nie miga. Przez pierwsze sekundy kadr bywa
   // lekko miękki: świadomy wyjątek od zasady „żadne zdjęcie nie jest rozciągane ponad swój plik” (9.12), tylko na start.
   const lightest = Math.min(...onPhone.widths);
-  const light = priority && onPhone.widths.length > 1 ? `${onPhone.base}-${lightest}.webp ${lightest}w` : null;
-  if (phone || light) sources.push({ media: MOBILE, type: 'image/webp', srcset: light ?? srcsetOf(onPhone), hd: light ? srcsetOf(onPhone) : undefined, sizes: phone ? fill(phone) : sizes === '100vw' ? fill(wide.pub) : sizes });
-  sources.push({ type: 'image/webp', srcset: srcsetOf(wide.pub), sizes: sizes === '100vw' ? fill(wide.pub) : sizes });
+  // Ostry zestaw dla telefonu kończy się na 1920 px: kadr na telefonie ma ok. 1370 px szerokości CSS przy gęstości 1,75,
+  // więc przeglądarka brała 3200 px (ok. 480 KB) dla zdjęcia, z którego widać tylko środek. 1920 px to nadal więcej
+  // pikseli niż widoczny wycinek ekranu (PageSpeed: dostarczanie obrazów, 18.12.2026).
+  const phoneHd = onPhone.widths.filter(w => w <= 1920).length ? onPhone.widths.filter(w => w <= 1920) : [lightest];
+  // AVIF (ok. połowa wagi WebP), jeśli fetch-images.mjs go zrobił dla wszystkich szerokości (pierwsza aranżacja
+  // kolekcji); źródła AVIF stoją przed WebP, WebP zostaje dla przeglądarek bez AVIF.
+  const set = (img: { base: string }, widths: number[], ext: string) => widths.map(w => `${img.base}-${w}.${ext} ${w}w`).join(', ');
+  const hasAvif = (img: { base: string; widths: number[] }) => img.widths.every(w => existsSync(join(PUBLIC, `${img.base}-${w}.avif`)));
+  const formats: [string, string][] = [...(hasAvif(onPhone) && hasAvif(wide.pub) ? [['avif', 'image/avif'] as [string, string]] : []), ['webp', 'image/webp']];
+  const light = priority && onPhone.widths.length > 1;
+  for (const [ext, type] of formats) {
+    if (phone || light) sources.push({ media: MOBILE, type, srcset: light ? set(onPhone, [lightest], ext) : set(onPhone, onPhone.widths, ext), hd: light ? set(onPhone, phoneHd, ext) : undefined, sizes: phone ? fill(phone) : sizes === '100vw' ? fill(wide.pub) : sizes });
+    sources.push({ type, srcset: set(wide.pub, wide.pub.widths, ext), sizes: sizes === '100vw' ? fill(wide.pub) : sizes });
+  }
   fallback = srcOf(wide.pub, 1280);
+  // <img src> w tym samym formacie co wygrywające źródło: Chrome pobierał zapasowe src obok wybranego pliku
+  // (np. WebP 1280 i AVIF 1920 naraz). Bez AVIF przeglądarka i tak bierze WebP z <source type="image/webp">.
+  lqipFrom = fallback;
+  if (formats[0][0] === 'avif') fallback = fallback.replace(/\.webp$/, '.avif');
   ({ w: width, h: height } = wide.pub);
 } else if (wide.src) {
   const build = async (src: NonNullable<ImageRef['src']>, widths: number[], format: 'avif' | 'webp' | 'jpg') => {
@@ -73,7 +91,7 @@ if (wide.pub) {
   fallback = (await getImage({ src: wide.src, width: 1440, format: 'jpg' })).src;
   ({ width, height } = wide.src);
 }
-const placeholder = wide.pub ? await lqip(fallback) : null;
+const placeholder = wide.pub ? await lqip(lqipFrom) : null;
 ---
 <div class:list={['media', cls, { 'media--lqip': placeholder && priority }]} style={placeholder ? `--lqip: url(${placeholder}); background: var(--lqip) 50% 58% / cover no-repeat` : undefined}>
   <picture>
