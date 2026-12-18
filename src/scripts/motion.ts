@@ -187,7 +187,7 @@ function initHero() {
     // zdjęcia kolejnych slajdów czekają w data-src (HeroPicture priority=false): pobieramy bieżący i następny slajd
     const wake = (s?: HTMLElement) => s?.querySelectorAll<HTMLImageElement | HTMLSourceElement>('[data-src], [data-srcset]').forEach(el => {
       if (el.dataset.srcset) { el.srcset = el.dataset.srcset; delete el.dataset.srcset; }
-      if (el instanceof HTMLImageElement && el.dataset.src) { el.src = el.dataset.src; delete el.dataset.src; }
+      if (el instanceof HTMLImageElement && el.dataset.src) { el.loading = 'eager'; el.src = el.dataset.src; delete el.dataset.src; }
     });
 
     const show = (n: number, focusSlide = false) => {
@@ -235,7 +235,12 @@ function initHero() {
     const hold = (v: boolean) => { held = v; hero.classList.toggle('is-held', v); schedule(); };
 
     // indeks to linki do kolekcji (bez JS); z JS przełączają slajd, a do kolekcji prowadzi przycisk w slajdzie
-    dots.forEach((d, k) => d.addEventListener('click', e => { e.preventDefault(); show(k); }));
+    dots.forEach((d, k) => {
+      d.addEventListener('click', e => { e.preventDefault(); show(k); });
+      // zdjęcie slajdu rusza już przy najechaniu na nazwę kolekcji albo fokusie: klik pokazuje gotowy kadr
+      d.addEventListener('pointerenter', () => wake(slides[k]));
+      d.addEventListener('focus', () => wake(slides[k]));
+    });
     pause?.addEventListener('click', () => setStopped(!stopped));
     hero.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true); });
     hero.addEventListener('pointerleave', () => hold(false));
