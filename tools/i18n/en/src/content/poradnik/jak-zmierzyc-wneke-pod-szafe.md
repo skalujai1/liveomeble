@@ -8,8 +8,8 @@ updated: "2026-10-20"
 author: "Liveo editorial team"
 readingTime: 7
 cover:
-  image: "4c0ca336ae-dorian_r05_2160px"
-  alt: "Bedroom with furniture from the DORIAN collection: wide wardrobe with a mirror and a bed"
+  image: "c310a3da39-montana_mt03_evoke_2160px"
+  alt: "MONTANA MT03 wardrobe in Evoke oak, with a mirror on the door, standing against a wall"
 keyTakeaway: "Measure the width, height and depth of the alcove in several places, write down the smallest values, leave clearance for assembly and check that the wardrobe will clear the ceiling when you raise it from lying flat."
 related:
   - "jak-urzadzic-mala-sypialnie"

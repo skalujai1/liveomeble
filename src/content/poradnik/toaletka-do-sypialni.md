@@ -4,7 +4,7 @@ seoTitle: "Toaletka do sypialni: wymiary, lustro i światło | Liveo"
 slug: "toaletka-do-sypialni"
 description: "Jaka toaletka do sypialni? Wysokość blatu ok. 75 cm, głębokość 40–50 cm, taboret i miejsce na nogi, lustro, światło do makijażu i miejsce przy oknie."
 date: "2026-12-17"
-updated: "2026-12-17"
+updated: "2026-12-18"
 author: "Redakcja Liveo"
 readingTime: 7
 cover:
@@ -37,7 +37,7 @@ factCheck:
   - "Lustro: środek lustra montuje się na wysokości wzroku, dla osoby stojącej ok. 165 cm od podłogi (Castorama, „Lustra łazienkowe”), przy toaletce odpowiednikiem jest wysokość oczu osoby siedzącej; lustro nad meblem ok. 2/3–3/4 jego szerokości (Castlery, „How to decide mirror size”)."
   - "Oświetlenie: kinkiety po obu stronach lustra, na poziomie oczu lub trochę wyżej (Muratordom, „Oświetlenie łazienki - zarówno małej, jak i pokoju kąpielowego. Oświetlenie lustra”); oprawy na wysokości oczu oświetlają twarz bez cieni, a oprawy sufitowe i sama lampa nad lustrem rzucają cienie (Houzz, „How to Get Your Bathroom Vanity Lighting Right” i „How to Choose Your Bathroom Vanity Lighting”)."
   - "PN-EN 12464-1 (oświetlenie miejsc pracy): fryzjerstwo 500 lx, Ra 90; wygląd barwy ciepły poniżej 3300 K, pośredni 3300–5300 K, zimny powyżej 5300 K (zestawienia tabel normy; prawo.pl, „Jaką barwę powinno mieć oświetlenie na stanowisku biurowym?”)."
-  - "Toaletki Liveo (karty produktu, src/data/products.json, stan danych z 16.12.2026, oraz rysunki wymiarowe z kart): DANTE DT19 120 × 44 × 78 cm, 2 szuflady na prowadnicach z hamulcem i samodociągiem, nogi 63 cm, na rysunku wolna wysokość pod szufladami 630 mm; lustro DANTE DT20 88 × 66 × 2 cm, 15,48 kg netto; REMI RM16 100 × 44 × 140 cm, lustro 549 × 638 mm, 8 lampek LED w barwie białej neutralnej, 2 szuflady na prowadnicach kulkowych, na rysunku rama lustra 650 mm (blat ok. 75 cm) i wolna wysokość pod szufladami 616 mm; LUXOR LX09: fronty w białym połysku, 2 szuflady z pełnym wysuwem. Wymiary LX09 w danych (153 × 21,8 × 23,6 cm) nie zgadzają się z rysunkiem (1090 × 416 × 771 mm), a karta podaje lustro, którego nie ma na zdjęciu produktu, dlatego w tekście nie podajemy wymiarów ani lustra LX09."
+  - "Toaletki Liveo (karty produktu, src/data/products.json, stan danych z 16.12.2026, oraz rysunki wymiarowe z kart): DANTE DT19 120 × 44 × 78 cm, 2 szuflady na prowadnicach z hamulcem i samodociągiem, nogi 63 cm, na rysunku wolna wysokość pod szufladami 630 mm; lustro DANTE DT20 88 × 66 × 2 cm, 15,48 kg netto; REMI RM16 100 × 44 × 140 cm, lustro 549 × 638 mm, 8 lampek LED w barwie białej neutralnej, 2 szuflady na prowadnicach kulkowych, na rysunku rama lustra 650 mm (blat ok. 75 cm) i wolna wysokość pod szufladami 616 mm; LUXOR LX09 109 × 41,6 × 77,1 cm (wymiary z rysunku; w karcie były zamienione z półką LX08), fronty w białym połysku, 2 szuflady z pełnym wysuwem; „lustro” z karty to srebrna wstawka między szufladami, nad blatem lustra nie ma."
   - "Wyliczenia: 61,6 − 45 = 16,6 cm i 63 − 45 = 18 cm; 44 + 75 = 119 cm; 88 : 120 ≈ 0,73 szerokości blatu."
 ---
 
@@ -100,7 +100,7 @@ Lustro może stać na blacie albo wisieć na ścianie:
 | [Toaletka REMI RM16](/produkt/toaletka-remi-rm16/) | 100 × 44 × 140 cm z lustrem | na blacie, 54,9 × 63,8 cm, 8 lampek LED | 2, prowadnice kulkowe |
 | [Toaletka DANTE DT19](/produkt/toaletka-dante-dt19/) | 120 × 44 × 78 cm | osobne [lustro DANTE DT20](/produkt/lustro-dante-dt20/) na ścianę, 88 × 66 cm | 2, prowadnice z hamulcem i samodociągiem |
 
-Lustro nad blatem wygląda najspokojniej, gdy jest węższe od toaletki, zwykle ok. 2/3–3/4 jej szerokości. Tak dobrane jest lustro DANTE DT20: ma 88 cm przy blacie 120 cm. Waży 15,5 kg, więc powieś je na kołkach dobranych do rodzaju ściany. Trzecia toaletka w katalogu, [toaletka LUXOR LX09](/produkt/toaletka-luxor-lx09/), ma fronty w białym połysku i dwie szuflady z pełnym wysuwem. Jeśli wybrana toaletka nie ma lustra, dobierz je z kategorii [lustra](/meble/lustra/).
+Lustro nad blatem wygląda najspokojniej, gdy jest węższe od toaletki, zwykle ok. 2/3–3/4 jej szerokości. Tak dobrane jest lustro DANTE DT20: ma 88 cm przy blacie 120 cm. Waży 15,5 kg, więc powieś je na kołkach dobranych do rodzaju ściany. Trzecia toaletka w katalogu, [toaletka LUXOR LX09](/produkt/toaletka-luxor-lx09/), ma 109 cm szerokości, 77,1 cm wysokości, fronty w białym połysku i dwie szuflady z pełnym wysuwem. Nie ma lustra nad blatem, więc dobierz je z kategorii [lustra](/meble/lustra/): według tej zasady pasuje lustro o szerokości ok. 73–82 cm.
 
 ## Jak oświetlić toaletkę do makijażu?
 

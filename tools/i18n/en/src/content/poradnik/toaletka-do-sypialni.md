@@ -4,7 +4,7 @@ seoTitle: "Bedroom dressing table: size, mirror and lighting | Liveo"
 slug: "toaletka-do-sypialni"
 description: "Which dressing table for the bedroom? Top height approx. 75 cm, depth 40–50 cm, stool and legroom, mirror, make-up lighting and a spot by the window."
 date: "2026-12-17"
-updated: "2026-12-17"
+updated: "2026-12-18"
 author: "Liveo editorial team"
 readingTime: 7
 cover:
@@ -37,7 +37,7 @@ factCheck:
   - "Mirror: the centre of a mirror is mounted at eye level, approx. 165 cm from the floor for a standing person (Castorama, ‘Lustra łazienkowe’); at a dressing table the equivalent is the eye level of a seated person; a mirror above a piece of furniture approx. 2/3–3/4 of its width (Castlery, ‘How to decide mirror size’)."
   - "Lighting: wall lights on both sides of the mirror, at eye level or slightly higher (Muratordom, ‘Oświetlenie łazienki - zarówno małej, jak i pokoju kąpielowego. Oświetlenie lustra’); fittings at eye level light the face without shadows, while ceiling fittings and a single light above the mirror cast shadows (Houzz, ‘How to Get Your Bathroom Vanity Lighting Right’ and ‘How to Choose Your Bathroom Vanity Lighting’)."
   - "PN-EN 12464-1 (lighting of workplaces): hairdressing 500 lx, Ra 90; colour appearance warm below 3300 K, intermediate 3300–5300 K, cool above 5300 K (summaries of the standard's tables; prawo.pl, ‘Jaką barwę powinno mieć oświetlenie na stanowisku biurowym?’)."
-  - "Liveo dressing tables (product data sheets, src/data/products.json, data as of 16.12.2026, and dimension drawings from the data sheets): DANTE DT19 120 × 44 × 78 cm, 2 drawers on soft-close, self-closing runners, 63 cm legs, clear height under the drawers 630 mm on the drawing; DANTE DT20 mirror 88 × 66 × 2 cm, 15.48 kg net; REMI RM16 100 × 44 × 140 cm, mirror 549 × 638 mm, 8 neutral white LED lights, 2 drawers on ball-bearing runners, on the drawing a 650 mm mirror frame (top approx. 75 cm) and 616 mm clear height under the drawers; LUXOR LX09: white gloss fronts, 2 full-extension drawers. The LX09 dimensions in the data (153 × 21.8 × 23.6 cm) do not match the drawing (1090 × 416 × 771 mm), and the data sheet lists a mirror that does not appear in the product photo, so the text gives neither the LX09 dimensions nor its mirror."
+  - "Liveo dressing tables (product data sheets, src/data/products.json, data as of 16.12.2026, and dimension drawings from the data sheets): DANTE DT19 120 × 44 × 78 cm, 2 drawers on soft-close, self-closing runners, 63 cm legs, clear height under the drawers 630 mm on the drawing; DANTE DT20 mirror 88 × 66 × 2 cm, 15.48 kg net; REMI RM16 100 × 44 × 140 cm, mirror 549 × 638 mm, 8 neutral white LED lights, 2 drawers on ball-bearing runners, on the drawing a 650 mm mirror frame (top approx. 75 cm) and 616 mm clear height under the drawers; LUXOR LX09 109 × 41.6 × 77.1 cm (dimensions from the drawing; the data sheet had them swapped with the LX08 wall shelf), white gloss fronts, 2 full-extension drawers; the “mirror” in the data sheet is the silver insert between the drawers, there is no mirror above the top."
   - "Calculations: 61.6 − 45 = 16.6 cm and 63 − 45 = 18 cm; 44 + 75 = 119 cm; 88 : 120 ≈ 0.73 of the top width."
 ---
 
@@ -100,7 +100,7 @@ The mirror can stand on the top or hang on the wall:
 | [REMI RM16 dressing table](/produkt/toaletka-remi-rm16/) | 100 × 44 × 140 cm with the mirror | on the top, 54.9 × 63.8 cm, 8 LED lights | 2, ball-bearing runners |
 | [DANTE DT19 dressing table](/produkt/toaletka-dante-dt19/) | 120 × 44 × 78 cm | a separate wall-mounted [DANTE DT20 mirror](/produkt/lustro-dante-dt20/), 88 × 66 cm | 2, soft-close, self-closing runners |
 
-A mirror above the top looks calmest when it is narrower than the dressing table, usually approx. 2/3–3/4 of its width. The DANTE DT20 mirror is sized like this: it is 88 cm wide over a 120 cm top. It weighs 15.5 kg, so hang it on wall plugs suited to the type of wall. The third dressing table in the range, the [LUXOR LX09 dressing table](/produkt/toaletka-luxor-lx09/), has white gloss fronts and two full-extension drawers. If the dressing table you choose has no mirror, pick one from the [mirrors](/meble/lustra/) category.
+A mirror above the top looks calmest when it is narrower than the dressing table, usually approx. 2/3–3/4 of its width. The DANTE DT20 mirror is sized like this: it is 88 cm wide over a 120 cm top. It weighs 15.5 kg, so hang it on wall plugs suited to the type of wall. The third dressing table in the range, the [LUXOR LX09 dressing table](/produkt/toaletka-luxor-lx09/), is 109 cm wide and 77.1 cm high, with white gloss fronts and two full-extension drawers. It has no mirror above the top, so pick one from the [mirrors](/meble/lustra/) category: by this rule, a mirror approx. 73–82 cm wide suits it.
 
 ## How do you light a dressing table for make-up?
 

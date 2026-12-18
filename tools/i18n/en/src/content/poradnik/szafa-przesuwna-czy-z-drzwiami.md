@@ -8,8 +8,8 @@ updated: "2026-12-17"
 author: "Liveo editorial team"
 readingTime: 8
 cover:
-  image: "948526fc79-york_04_720px"
-  alt: "Bedroom with furniture from the YORK collection: sliding-door wardrobe with a mirror, bed, chest of drawers and bedside table"
+  image: "4c0ca336ae-dorian_r05_2160px"
+  alt: "Bedroom with furniture from the DORIAN collection: sliding-door wardrobe with a mirror, bed and bedside table"
 keyTakeaway: "Choose a hinged-door wardrobe if about 80 cm of free space remains in front of it and you want to see the whole interior at once, and a sliding-door one if space is tighter or an open door would hit the bed, bearing in mind that a sliding-door wardrobe is deeper and only reveals part of the interior at a time."
 related:
   - "jak-urzadzic-mala-sypialnie"

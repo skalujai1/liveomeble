@@ -1,0 +1,31 @@
+{
+  "opis": "Poprawki błędów w kartach produktu Liveo (eksport Navireo), stosowane przez tools/data/generate.mjs przed budową danych. Każda poprawka sprawdzona na rysunku technicznym, zdjęciu albo w sklepie liveomeble.pl. Do zgłoszenia Liveo: po poprawce w karcie wpis można usunąć (generator ostrzeże, gdy poprawka przestanie zmieniać dane).",
+  "poprawki": {
+    "VN10/140 P": {
+      "dims": { "w": 145.8, "h": 104.1, "d": 217.6 },
+      "powod": "Szerokość i długość łóżka zamienione (w karcie szer. 217,7, gł. 145,8). Rysunek VN10: szer. 1458/1658 mm, dł. 2176 mm, wys. 1041 mm."
+    },
+    "VN10/160 P": {
+      "dims": { "w": 165.8, "h": 104.1, "d": 217.6 },
+      "powod": "Szerokość i długość łóżka zamienione (w karcie szer. 217,7, gł. 165,8). Rysunek VN10: szer. 1458/1658 mm, dł. 2176 mm, wys. 1041 mm."
+    },
+    "LX08": {
+      "dims": { "w": 153, "h": 21.8, "d": 23.6 },
+      "powod": "Półka ma w karcie wymiary toaletki LX09 (109,6 × 77,1 × 41,6). Rysunek LX08: 1530 × 218 × 236 mm; paczka 169 cm."
+    },
+    "LX09": {
+      "dims": { "w": 109, "h": 77.1, "d": 41.6 },
+      "powod": "Toaletka ma w karcie wymiary półki LX08 (153 × 21,8 × 23,6). Rysunek LX09: 1090 × 771 × 416 mm, zdjęcie: toaletka z dwiema szufladami."
+    },
+    "AT09": {
+      "materials": { "legs": "4 KÓŁKA", "legH": null },
+      "descriptions": [["trzy szuflady", "dwie szuflady"]],
+      "powod": "W karcie stopki 12 cm, a w opisie trzy szuflady. Rysunek AT09 i zdjęcie: 2 szuflady i 4 kółka; sklep liveomeble.pl: „mobilny kontenerek”."
+    },
+    "KB03": {
+      "packages": { "5902505050700": { "kg": 14.1 } },
+      "grossKg": 44.5,
+      "powod": "Paczka 90,5 × 7,3 × 50 cm z wagą 41,1 kg to 1,24 kg na litr, pozostałe paczki KUBO 0,34–0,50. Przy 14,1 kg (przestawione cyfry) wychodzi 0,43 kg/l i brutto 44,5 kg przy 43,15 kg netto, jak w reszcie kolekcji. Do potwierdzenia przez Liveo."
+    }
+  }
+}

@@ -4,7 +4,7 @@ seoTitle: "Kommode fürs Schlafzimmer: Maße und Schubladen | Liveo"
 slug: "jaka-komoda-do-sypialni"
 description: "Niedrig und breit oder hoch und schmal? Passende Maße für die Schlafzimmerkommode, Platz für die Schubladen und warum sie an die Wand gehört."
 date: "2026-11-10"
-updated: "2026-11-10"
+updated: "2026-12-18"
 author: "Liveo-Redaktion"
 readingTime: 6
 cover:
@@ -21,7 +21,7 @@ faq:
   - q: "Wie tief sollte eine Kommode fürs Schlafzimmer sein?"
     a: "Die Kommoden im Liveo-Katalog sind 35–40,5 cm tief. Eine flachere Kommode nimmt weniger vom Durchgang weg, was in einem kleinen Schlafzimmer wichtig ist."
   - q: "Wie hoch sollte eine Kommode fürs Schlafzimmer sein?"
-    a: "Meist ca. 85–90 cm, also etwas über Taillenhöhe. Hohe Kommoden sind ca. 100–116 cm hoch, schmale, säulenartige Modelle sogar 192 cm."
+    a: "Meist ca. 85–90 cm, also etwas über Taillenhöhe. Die niedrigsten sind ca. 75 cm hoch, hohe Kommoden ca. 100–116 cm, schmale, säulenartige Modelle sogar 193,8 cm."
   - q: "Muss man eine Kommode an der Wand befestigen?"
     a: "Eine höhere Kommode sollten Sie an der Wand befestigen, besonders wenn Kinder im Haus sind. Schubladensicherungen schützen nicht vor dem Umkippen."
   - q: "Kommode oder zweiter Kleiderschrank im kleinen Schlafzimmer?"
@@ -29,7 +29,7 @@ faq:
   - q: "Wie finde ich eine Kommode, die zum Bett passt?"
     a: "Am einfachsten wählen Sie eine Kommode aus derselben Kollektion wie Bett und Nachttische. Sie haben dieselben Farben und Griffe."
 factCheck:
-  - "Maße der Liveo-Kommoden: 77 Kommoden, Breite 54,5–185,5 cm, Höhe 83,5–192 cm (Median 87,5 cm), Tiefe 35–40,5 cm (Produktdatenblätter, Navireo-Export, 28.10.2026)."
+  - "Maße der Liveo-Kommoden: 87 Kommoden, Breite 54,5–188 cm, Höhe 75,4–193,8 cm (Median 87,5 cm), Tiefe 35–40,5 cm (Liveo-Produktdatenblätter, Katalogstand 16.12.2026)."
   - "Kipprisiko: Kinder, die auf Schubladen klettern, verlagern den Schwerpunkt über die Standfläche des Möbels hinaus; Schubladensicherungen beseitigen das Risiko nicht; Wandbefestigung in den Anleitungen der Hersteller. Norm: EN 14749:2016+A1:2022 (Behältnismöbel, Sicherheitsanforderungen)."
 ---
 
@@ -39,10 +39,10 @@ Eine Kommode im Schlafzimmer hat meist zwei Aufgaben. Sie nimmt gefaltete Kleidu
 
 ## Welche Maße hat eine Kommode fürs Schlafzimmer?
 
-Im Liveo-Katalog gibt es 77 Kommoden. Ihre Maße zeigen gut, welche Auswahl Sie haben:
+Im Liveo-Katalog gibt es 87 Kommoden. Ihre Maße zeigen gut, welche Auswahl Sie haben:
 
-- **Breite:** von 54,5 bis 185,5 cm,
-- **Höhe:** von 83,5 bis 192 cm, wobei die Hälfte der Kommoden höchstens 87,5 cm hoch ist,
+- **Breite:** von 54,5 bis 188 cm,
+- **Höhe:** von 75,4 bis 193,8 cm, wobei die Hälfte der Kommoden höchstens 87,5 cm hoch ist,
 - **Tiefe:** von 35 bis 40,5 cm.
 
 Die Tiefe ist wichtiger, als man denkt. Jeder Zentimeter Tiefe der Kommode ist ein Zentimeter weniger Durchgang zwischen ihr und dem Bett. Liveo-Kommoden sind vergleichsweise flach und passen daher gut in schmale Schlafzimmer.
@@ -51,9 +51,9 @@ Die Tiefe ist wichtiger, als man denkt. Jeder Zentimeter Tiefe der Kommode ist e
 
 | Art der Kommode | Maße (Beispiele aus dem Liveo-Katalog) | Wo sie passt |
 |---|---|---|
-| Niedrig und breit | ca. 85–90 cm hoch, 120–185 cm breit | unter dem Fernseher, unter einem Spiegel, gegenüber dem Bett |
+| Niedrig und breit | ca. 75–90 cm hoch, 126–188 cm breit | unter dem Fernseher, unter einem Spiegel, gegenüber dem Bett |
 | Hoch | 100–116 cm hoch, z. B. [KUBO KB03](/produkt/komoda-kubo-kb03/) 78,5 × 116 cm | in einem kleinen Schlafzimmer, in dem die Bodenfläche zählt |
-| Schmal und sehr hoch | ca. 63,5 × 192 cm, z. B. [DORIAN DN08](/produkt/komoda-dorian-dn08/) | in einer Nische oder neben dem Kleiderschrank |
+| Schmal und sehr hoch | ca. 60–64 × 192–194 cm, z. B. [DORIAN DN08](/produkt/komoda-dorian-dn08/) und [VENA VN06](/produkt/komoda-vena-vn06/) | in einer Nische oder neben dem Kleiderschrank |
 | Klein | ca. 54,5 cm breit, z. B. [REMI RM04](/produkt/komoda-remi-rm04/) | neben dem Bett, statt eines Nachttischs |
 
 Eine niedrige Kommode bietet viel Abstellfläche, nimmt aber mehr Wand ein. Eine hohe fasst ähnlich viel auf kleinerer Bodenfläche. Für die oberen Schubladen müssen Sie dann allerdings höher greifen, bewahren Sie darin also Dinge auf, die Sie seltener brauchen.
@@ -106,7 +106,7 @@ Die Kommoden im Liveo-Katalog sind 35–40,5 cm tief. Eine flachere Kommode nimm
 
 ### Wie hoch sollte eine Kommode fürs Schlafzimmer sein?
 
-Meist ca. 85–90 cm, also etwas über Taillenhöhe. Hohe Kommoden sind ca. 100–116 cm hoch, schmale, säulenartige Modelle sogar 192 cm.
+Meist ca. 85–90 cm, also etwas über Taillenhöhe. Die niedrigsten sind ca. 75 cm hoch, hohe Kommoden ca. 100–116 cm, schmale, säulenartige Modelle sogar 193,8 cm.
 
 ### Muss man eine Kommode an der Wand befestigen?
 

@@ -4,7 +4,7 @@ seoTitle: "Schminktisch im Schlafzimmer: Maße, Spiegel, Licht | Liveo"
 slug: "toaletka-do-sypialni"
 description: "Welcher Schminktisch fürs Schlafzimmer? Tischhöhe ca. 75 cm, Tiefe 40–50 cm, Hocker und Beinfreiheit, Spiegel, Licht zum Schminken und Platz am Fenster."
 date: "2026-12-17"
-updated: "2026-12-17"
+updated: "2026-12-18"
 author: "Liveo-Redaktion"
 readingTime: 7
 cover:
@@ -37,7 +37,7 @@ factCheck:
   - "Spiegel: Die Spiegelmitte wird auf Augenhöhe montiert, bei einer stehenden Person ca. 165 cm über dem Boden (Castorama, „Lustra łazienkowe“); am Schminktisch entspricht dem die Augenhöhe im Sitzen; ein Spiegel über einem Möbelstück ca. 2/3–3/4 von dessen Breite (Castlery, „How to decide mirror size“)."
   - "Beleuchtung: Wandleuchten auf beiden Seiten des Spiegels, auf Augenhöhe oder etwas darüber (Muratordom, „Oświetlenie łazienki - zarówno małej, jak i pokoju kąpielowego. Oświetlenie lustra“); Leuchten auf Augenhöhe beleuchten das Gesicht ohne Schatten, Deckenleuchten und eine einzelne Leuchte über dem Spiegel werfen Schatten (Houzz, „How to Get Your Bathroom Vanity Lighting Right“ und „How to Choose Your Bathroom Vanity Lighting“)."
   - "PN-EN 12464-1 (Beleuchtung von Arbeitsstätten): Friseurarbeiten 500 lx, Ra 90; Farberscheinung warm unter 3300 K, neutral 3300–5300 K, kalt über 5300 K (Zusammenfassungen der Normtabellen; prawo.pl, „Jaką barwę powinno mieć oświetlenie na stanowisku biurowym?“)."
-  - "Liveo-Schminktische (Produktdatenblätter, src/data/products.json, Datenstand 16.12.2026, und Maßzeichnungen aus den Datenblättern): DANTE DT19 120 × 44 × 78 cm, 2 Schubladen auf Führungen mit Dämpfung und Selbsteinzug, Beine 63 cm, laut Zeichnung freie Höhe unter den Schubladen 630 mm; Spiegel DANTE DT20 88 × 66 × 2 cm, 15,48 kg netto; REMI RM16 100 × 44 × 140 cm, Spiegel 549 × 638 mm, 8 LED-Leuchten in Neutralweiß, 2 Schubladen auf Kugelführungen, laut Zeichnung Spiegelrahmen 650 mm (Tischplatte ca. 75 cm) und freie Höhe unter den Schubladen 616 mm; LUXOR LX09: Fronten in Weiß Hochglanz, 2 Schubladen mit Vollauszug. Die Maße des LX09 in den Daten (153 × 21,8 × 23,6 cm) stimmen nicht mit der Zeichnung (1090 × 416 × 771 mm) überein, und das Datenblatt nennt einen Spiegel, der auf dem Produktfoto fehlt, daher nennt der Text weder die Maße noch den Spiegel des LX09."
+  - "Liveo-Schminktische (Produktdatenblätter, src/data/products.json, Datenstand 16.12.2026, und Maßzeichnungen aus den Datenblättern): DANTE DT19 120 × 44 × 78 cm, 2 Schubladen auf Führungen mit Dämpfung und Selbsteinzug, Beine 63 cm, laut Zeichnung freie Höhe unter den Schubladen 630 mm; Spiegel DANTE DT20 88 × 66 × 2 cm, 15,48 kg netto; REMI RM16 100 × 44 × 140 cm, Spiegel 549 × 638 mm, 8 LED-Leuchten in Neutralweiß, 2 Schubladen auf Kugelführungen, laut Zeichnung Spiegelrahmen 650 mm (Tischplatte ca. 75 cm) und freie Höhe unter den Schubladen 616 mm; LUXOR LX09 109 × 41,6 × 77,1 cm (Maße laut Zeichnung; im Datenblatt mit dem Wandregal LX08 vertauscht), Fronten in Weiß Hochglanz, 2 Schubladen mit Vollauszug; der „Spiegel“ im Datenblatt ist der silberne Einsatz zwischen den Schubladen, über der Tischplatte gibt es keinen Spiegel."
   - "Berechnungen: 61,6 − 45 = 16,6 cm und 63 − 45 = 18 cm; 44 + 75 = 119 cm; 88 : 120 ≈ 0,73 der Tischbreite."
 ---
 
@@ -100,7 +100,7 @@ Der Spiegel kann auf der Tischplatte stehen oder an der Wand hängen:
 | [Schminktisch REMI RM16](/produkt/toaletka-remi-rm16/) | 100 × 44 × 140 cm mit Spiegel | auf der Tischplatte, 54,9 × 63,8 cm, 8 LED-Leuchten | 2, Kugelführungen |
 | [Schminktisch DANTE DT19](/produkt/toaletka-dante-dt19/) | 120 × 44 × 78 cm | separater [Spiegel DANTE DT20](/produkt/lustro-dante-dt20/) für die Wand, 88 × 66 cm | 2, Führungen mit Dämpfung und Selbsteinzug |
 
-Ein Spiegel über der Tischplatte wirkt am ruhigsten, wenn er schmaler ist als der Schminktisch, meist ca. 2/3–3/4 seiner Breite. So ist der Spiegel DANTE DT20 bemessen: 88 cm über einer 120 cm breiten Tischplatte. Er wiegt 15,5 kg, hängen Sie ihn also mit Dübeln auf, die zur Wandart passen. Der dritte Schminktisch im Katalog, der [Schminktisch LUXOR LX09](/produkt/toaletka-luxor-lx09/), hat Fronten in Weiß Hochglanz und zwei Schubladen mit Vollauszug. Hat der gewählte Schminktisch keinen Spiegel, wählen Sie einen aus der Kategorie [Spiegel](/meble/lustra/).
+Ein Spiegel über der Tischplatte wirkt am ruhigsten, wenn er schmaler ist als der Schminktisch, meist ca. 2/3–3/4 seiner Breite. So ist der Spiegel DANTE DT20 bemessen: 88 cm über einer 120 cm breiten Tischplatte. Er wiegt 15,5 kg, hängen Sie ihn also mit Dübeln auf, die zur Wandart passen. Der dritte Schminktisch im Katalog, der [Schminktisch LUXOR LX09](/produkt/toaletka-luxor-lx09/), ist 109 cm breit und 77,1 cm hoch, hat Fronten in Weiß Hochglanz und zwei Schubladen mit Vollauszug. Er hat keinen Spiegel über der Tischplatte, wählen Sie also einen aus der Kategorie [Spiegel](/meble/lustra/): Nach dieser Regel passt ein Spiegel von ca. 73–82 cm Breite.
 
 ## Wie beleuchtet man einen Schminktisch zum Schminken?
 

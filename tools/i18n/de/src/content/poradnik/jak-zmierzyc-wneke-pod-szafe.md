@@ -8,8 +8,8 @@ updated: "2026-10-20"
 author: "Liveo-Redaktion"
 readingTime: 7
 cover:
-  image: "4c0ca336ae-dorian_r05_2160px"
-  alt: "Schlafzimmer mit Möbeln der Kollektion DORIAN: breiter Kleiderschrank mit Spiegel und Bett"
+  image: "c310a3da39-montana_mt03_evoke_2160px"
+  alt: "Kleiderschrank MONTANA MT03 in Eiche Evoke, mit Spiegel an der Tür, an der Wand aufgestellt"
 keyTakeaway: "Messen Sie Breite, Höhe und Tiefe der Nische an mehreren Stellen, notieren Sie die kleinsten Werte, lassen Sie Spielraum für die Montage und prüfen Sie, ob der Kleiderschrank unter die Decke passt, wenn Sie ihn aus der liegenden Position aufrichten."
 related:
   - "jak-urzadzic-mala-sypialnie"

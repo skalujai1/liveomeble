@@ -8,8 +8,8 @@ updated: "2026-12-17"
 author: "Redakcja Liveo"
 readingTime: 8
 cover:
-  image: "948526fc79-york_04_720px"
-  alt: "Sypialnia z meblami z kolekcji YORK: szafa z drzwiami przesuwnymi i lustrem, łóżko, komoda i szafka nocna"
+  image: "4c0ca336ae-dorian_r05_2160px"
+  alt: "Sypialnia z meblami z kolekcji DORIAN: szafa z drzwiami przesuwnymi i lustrem, łóżko i szafka nocna"
 keyTakeaway: "Szafę z drzwiami uchylnymi wybierz, gdy przed nią zostaje ok. 80 cm wolnego miejsca i chcesz widzieć całe wnętrze naraz, a przesuwną, gdy jest ciaśniej albo otwarte skrzydło uderzałoby w łóżko, pamiętając, że przesuwna jest głębsza i odsłania naraz tylko część wnętrza."
 related:
   - "jak-urzadzic-mala-sypialnie"

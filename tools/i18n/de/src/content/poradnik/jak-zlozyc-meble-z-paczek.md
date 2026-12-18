@@ -4,7 +4,7 @@ seoTitle: "Möbel aus Paketen aufbauen: Schritt für Schritt | Liveo"
 slug: "jak-zlozyc-meble-z-paczek"
 description: "Wie bauen Sie Kleiderschrank, Kommode und Bett aus Paketen auf? Werkzeug, Reihenfolge, Diagonalen, Türen einstellen, Wandbefestigung und Liveo-Pakete."
 date: "2026-12-17"
-updated: "2026-12-17"
+updated: "2026-12-18"
 author: "Liveo-Redaktion"
 readingTime: 8
 cover:
@@ -30,7 +30,7 @@ faq:
     a: "Einige Partner-Möbelhäuser bieten die Montage an. Kosten und Termin der Montage vereinbaren Sie direkt mit dem Möbelhaus, in dem Sie die Möbel kaufen."
 factCheck:
   - "Liveo-Daten aus den Produktdatenblättern (src/data/products.json, Stand 17.12.2026): 509 Möbel, alle „zur Selbstmontage“; Montageanleitung als PDF bei 497 Möbeln, darunter bei allen 56 Kleiderschränken, 87 Kommoden und 48 Betten; im Feld „Im Lieferumfang“ Anleitung und Montagezubehör bei 490 Möbeln, nur die Anleitung bei 19 (Kollektionen PANDORA und PRISCO); aus den Daten geht nicht hervor, ob Dübel für die Wand beiliegen."
-  - "Pakete (products.json): Kleiderschränke 2–7 Pakete (meist 3, 26 von 56), schwerstes Paket 18,25–51,9 kg, längstes 185–244 cm, Nettogewicht des Schranks 42,63–191,9 kg; Kommoden 1–4 Pakete (meist 3, 44 von 87), schwerstes Paket 15,1–41,1 kg, längstes 93–200 cm; Betten 2–7 Pakete (meist 6, 20 von 48), schwerstes Paket 23,6–39,1 kg, längstes 205–221 cm; Betten mit Bettkasten 65,05–132,55 kg netto; verstellbare Füße bei 34 der 391 Möbel mit beschriebenen Füßen."
+  - "Pakete (products.json): Kleiderschränke 2–7 Pakete (meist 3, 26 von 56), schwerstes Paket 18,25–51,9 kg, längstes 185–244 cm, Nettogewicht des Schranks 42,63–191,9 kg; Kommoden 1–4 Pakete (meist 3, 44 von 87), schwerstes Paket 15,1–34,6 kg, längstes 93–200 cm; Betten 2–7 Pakete (meist 6, 20 von 48), schwerstes Paket 23,6–39,1 kg, längstes 205–221 cm; Betten mit Bettkasten 65,05–132,55 kg netto; verstellbare Füße bei 34 der 391 Möbel mit beschriebenen Füßen."
   - "Akkuschrauber: niedriges Drehmoment an der Kupplung, langsamere Gangstufe, Schrauber in der Achse der Schraube, zu hohes Drehmoment kann die Platte sprengen (Media Expert, „Jak prawidłowo używać wkrętarki?“); empfindliche Teile wie Scharniere zum Schluss mit dem Handschraubendreher anziehen (Castorama, „Jak skręcać meble?“, castorama.pl/jak-skrecac-meble-ins-66152.html)."
   - "Reihenfolge beim Korpus: Bolzen der Exzenterverbinder, Korpus auf ebener Fläche, gleiche Diagonalen, danach HDF-Rückwand rundum genagelt (Montageanleitungen für Kastenmöbel, z. B. b2b-partner.pl/file/39757/1261152_pl.pdf); schiefe Türen und Wackeln durch schlechte Geometrie des Korpus und lockere Exzenter und Konfirmatschrauben (cenauslug.pl, „Dlaczego szafa chwieje się po złożeniu?“, „Dlaczego drzwi w nowo złożonej szafie są krzywe?“); fertige Möbel nicht an den Füßen ziehend verschieben (Herstelleranleitungen)."
   - "Topfscharniere: Einstellung in drei Dimensionen (Blum, CLIP top, Montage und Einstellung, blum.com); schrittweise einstellen und bei geschlossenen Türen prüfen (Castorama, „Jak wyregulować zawiasy“). Verstellbare Gleiter, wenn die Füße nicht verstellbar sind (Castorama, „Szafki stojące i wiszące: jak je odpowiednio wypoziomować“)."
@@ -62,7 +62,7 @@ Kleiderschränke und Kommoden haben meist drei Pakete, Betten sechs. Das zeigen 
 | Liveo-Möbel | Anzahl der Pakete | Schwerstes Paket | Längstes Paket |
 |---|---|---|---|
 | Kleiderschränke (56) | 2–7, meist 3 | 18–52 kg | 185–244 cm |
-| Kommoden (87) | 1–4, meist 3 | 15–41 kg | 93–200 cm |
+| Kommoden (87) | 1–4, meist 3 | 15–35 kg | 93–200 cm |
 | Betten (48) | 2–7, meist 6 | 24–39 kg | 205–221 cm |
 
 Anzahl, Maße und Gewicht der Pakete eines bestimmten Möbelstücks nennen wir auf seiner Produktseite im Bereich „Pakete“. Das hilft beim Tragen über die Treppe und in den Aufzug. Tragen Sie lange und schwere Pakete zu zweit. Ein aufgebauter Liveo-Kleiderschrank wiegt ca. 43 bis 192 kg, ein Bett mit Bettkasten ca. 65 bis 133 kg.

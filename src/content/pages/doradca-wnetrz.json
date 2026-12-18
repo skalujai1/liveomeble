@@ -151,7 +151,7 @@
       },
       {
         "q": "Jak doradca dobiera meble do zdjęcia?",
-        "a": "Rozpoznaje rodzaj pokoju i kolory podłogi, ścian i dodatków, a potem wybiera kolekcję i kolor mebli, które do nich pasują. Proponuje meble z jednej kolekcji, żeby komplet był spójny."
+        "a": "Rozpoznaje rodzaj pokoju i dominujące kolory zdjęcia: czy wnętrze jest jasne, stonowane czy ciemne, ciepłe, chłodne czy neutralne. Na zdjęciu pokoju najwięcej miejsca zajmują zwykle podłoga i ściany, więc to one najmocniej wpływają na wynik. Potem doradca wybiera kolekcję i kolor mebli, które do tego pasują, i proponuje meble z jednej kolekcji, żeby komplet był spójny."
       },
       {
         "q": "Czy kolor mebla na ekranie będzie taki sam jak w salonie?",

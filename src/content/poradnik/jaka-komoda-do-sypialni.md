@@ -4,7 +4,7 @@ seoTitle: "Jaka komoda do sypialni? Wymiary i szuflady | Liveo"
 slug: "jaka-komoda-do-sypialni"
 description: "Niska i szeroka czy wysoka i wąska? Jak dobrać wymiary komody do sypialni, ile miejsca zostawić na szuflady i dlaczego warto przymocować ją do ściany."
 date: "2026-11-10"
-updated: "2026-11-10"
+updated: "2026-12-18"
 author: "Redakcja Liveo"
 readingTime: 6
 cover:
@@ -21,7 +21,7 @@ faq:
   - q: "Jaka głębokość komody do sypialni?"
     a: "Komody w katalogu Liveo mają 35–40,5 cm głębokości. Płytsza komoda zabiera mniej przejścia, co ma znaczenie w małej sypialni."
   - q: "Jaka wysokość komody do sypialni?"
-    a: "Najczęściej ok. 85–90 cm, czyli trochę powyżej pasa. Wysokie komody mają ok. 100–116 cm, a wąskie, słupkowe nawet 192 cm."
+    a: "Najczęściej ok. 85–90 cm, czyli trochę powyżej pasa. Najniższe mają ok. 75 cm, wysokie ok. 100–116 cm, a wąskie, słupkowe nawet 193,8 cm."
   - q: "Czy komodę trzeba przymocować do ściany?"
     a: "Wyższą komodę warto przymocować do ściany, szczególnie gdy w domu są dzieci. Zatrzaski na szufladach nie chronią przed przewróceniem."
   - q: "Komoda czy druga szafa do małej sypialni?"
@@ -29,7 +29,7 @@ faq:
   - q: "Jak dopasować komodę do łóżka?"
     a: "Najprościej wybrać komodę z tej samej kolekcji co łóżko i szafki nocne. Mają te same kolory i uchwyty."
 factCheck:
-  - "Wymiary komód Liveo: 77 komód, szer. 54,5–185,5 cm, wys. 83,5–192 cm (mediana 87,5 cm), gł. 35–40,5 cm (karty produktu, eksport Navireo, 28.10.2026)."
+  - "Wymiary komód Liveo: 87 komód, szer. 54,5–188 cm, wys. 75,4–193,8 cm (mediana 87,5 cm), gł. 35–40,5 cm (karty produktu Liveo, stan katalogu z 16.12.2026)."
   - "Ryzyko przewrócenia: dzieci wspinające się na szuflady przesuwają środek ciężkości poza podstawę mebla; zatrzaski szuflad nie eliminują ryzyka; mocowanie ścienne w instrukcjach producentów. Norma: EN 14749:2016+A1:2022 (meble do przechowywania, wymagania bezpieczeństwa)."
 ---
 
@@ -39,10 +39,10 @@ Komoda w sypialni ma zwykle dwa zadania. Mieści złożone ubrania, pościel i d
 
 ## Jakie wymiary ma komoda do sypialni?
 
-W katalogu Liveo jest 77 komód. Ich wymiary dobrze pokazują, z czego można wybierać:
+W katalogu Liveo jest 87 komód. Ich wymiary dobrze pokazują, z czego można wybierać:
 
-- **szerokość:** od 54,5 do 185,5 cm,
-- **wysokość:** od 83,5 do 192 cm, a połowa komód ma do 87,5 cm,
+- **szerokość:** od 54,5 do 188 cm,
+- **wysokość:** od 75,4 do 193,8 cm, a połowa komód ma do 87,5 cm,
 - **głębokość:** od 35 do 40,5 cm.
 
 Głębokość jest ważniejsza, niż się wydaje. Każdy centymetr głębokości komody to centymetr mniej przejścia między nią a łóżkiem. Komody Liveo są stosunkowo płytkie, więc dobrze mieszczą się w wąskich sypialniach.
@@ -51,9 +51,9 @@ Głębokość jest ważniejsza, niż się wydaje. Każdy centymetr głębokości
 
 | Rodzaj komody | Wymiary (przykłady z katalogu Liveo) | Gdzie pasuje |
 |---|---|---|
-| Niska i szeroka | ok. 85–90 cm wysokości, 120–185 cm szerokości | pod telewizor, pod lustro, naprzeciw łóżka |
+| Niska i szeroka | ok. 75–90 cm wysokości, 126–188 cm szerokości | pod telewizor, pod lustro, naprzeciw łóżka |
 | Wysoka | 100–116 cm wysokości, np. [KUBO KB03](/produkt/komoda-kubo-kb03/) 78,5 × 116 cm | w małej sypialni, gdzie liczy się podłoga |
-| Wąska i bardzo wysoka | ok. 63,5 × 192 cm, np. [DORIAN DN08](/produkt/komoda-dorian-dn08/) | we wnęce albo obok szafy |
+| Wąska i bardzo wysoka | ok. 60–64 × 192–194 cm, np. [DORIAN DN08](/produkt/komoda-dorian-dn08/) i [VENA VN06](/produkt/komoda-vena-vn06/) | we wnęce albo obok szafy |
 | Mała | ok. 54,5 cm szerokości, np. [REMI RM04](/produkt/komoda-remi-rm04/) | obok łóżka, zamiast szafki nocnej |
 
 Niska komoda daje dużo blatu, ale zajmuje więcej ściany. Wysoka mieści podobnie dużo na mniejszej powierzchni podłogi. Do górnych szuflad trzeba wtedy sięgać wyżej, więc trzymaj w nich rzeczy, po które sięgasz rzadziej.
@@ -106,7 +106,7 @@ Komody w katalogu Liveo mają 35–40,5 cm głębokości. Płytsza komoda zabier
 
 ### Jaka wysokość komody do sypialni?
 
-Najczęściej ok. 85–90 cm, czyli trochę powyżej pasa. Wysokie komody mają ok. 100–116 cm, a wąskie, słupkowe nawet 192 cm.
+Najczęściej ok. 85–90 cm, czyli trochę powyżej pasa. Najniższe mają ok. 75 cm, wysokie ok. 100–116 cm, a wąskie, słupkowe nawet 193,8 cm.
 
 ### Czy komodę trzeba przymocować do ściany?
 

@@ -8,8 +8,8 @@ updated: "2026-12-17"
 author: "Liveo-Redaktion"
 readingTime: 8
 cover:
-  image: "948526fc79-york_04_720px"
-  alt: "Schlafzimmer mit Möbeln der Kollektion YORK: Schwebetürenschrank mit Spiegel, Bett, Kommode und Nachttisch"
+  image: "4c0ca336ae-dorian_r05_2160px"
+  alt: "Schlafzimmer mit Möbeln der Kollektion DORIAN: Schwebetürenschrank mit Spiegel, Bett und Nachttisch"
 keyTakeaway: "Wählen Sie einen Drehtürenschrank, wenn davor etwa 80 cm Platz bleiben und Sie den ganzen Innenraum auf einmal sehen möchten, und einen Schwebetürenschrank, wenn es enger ist oder ein geöffneter Türflügel gegen das Bett stoßen würde, und denken Sie daran, dass ein Schwebetürenschrank tiefer ist und immer nur einen Teil des Innenraums freigibt."
 related:
   - "jak-urzadzic-mala-sypialnie"

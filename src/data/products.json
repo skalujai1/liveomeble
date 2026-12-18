@@ -3755,7 +3755,7 @@
       },
       {
         "label": "Lustro",
-        "value": "1296 x 395 2x mm"
+        "value": "2 szt., 1296 x 395 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -8920,11 +8920,11 @@
             "h": 744
           }
         ],
-        "description": "Kontenerek ATE AT09 to praktyczny sposób na zwiększenie funkcjonalności biurka osadzony został na kółkach dzięki czemu wygodnie przesuniesz go z miejsca na miejsce. W jego wnętrzu znajdują się trzy szuflady. Kolekcja ATE utrzymana jest w modnym kolorze dąb kamienny, który w połączeniu z czarnymi wstawkami zapewnia kontrastowe połączenie, które przyciąga uwagę i nadaje pomieszczeniu elegancji. Mebel otwiera się za pomocą specjalnie wyprofilowanych żłobień na obrzeżu frontu. Kontenerek idealnie sprawdzi się w konfiguracji z biurkiem ATE AT08 lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Kontenerek ATE AT09 to praktyczny sposób na zwiększenie funkcjonalności biurka osadzony został na kółkach dzięki czemu wygodnie przesuniesz go z miejsca na miejsce. W jego wnętrzu znajdują się dwie szuflady. Kolekcja ATE utrzymana jest w modnym kolorze dąb kamienny, który w połączeniu z czarnymi wstawkami zapewnia kontrastowe połączenie, które przyciąga uwagę i nadaje pomieszczeniu elegancji. Mebel otwiera się za pomocą specjalnie wyprofilowanych żłobień na obrzeżu frontu. Kontenerek idealnie sprawdzi się w konfiguracji z biurkiem ATE AT08 lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 349
       }
     ],
-    "description": "Kontenerek ATE AT09 to praktyczny sposób na zwiększenie funkcjonalności biurka osadzony został na kółkach dzięki czemu wygodnie przesuniesz go z miejsca na miejsce. W jego wnętrzu znajdują się trzy szuflady. Kolekcja ATE utrzymana jest w modnym kolorze dąb kamienny, który w połączeniu z czarnymi wstawkami zapewnia kontrastowe połączenie, które przyciąga uwagę i nadaje pomieszczeniu elegancji. Mebel otwiera się za pomocą specjalnie wyprofilowanych żłobień na obrzeżu frontu. Kontenerek idealnie sprawdzi się w konfiguracji z biurkiem ATE AT08 lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Kontenerek ATE AT09 to praktyczny sposób na zwiększenie funkcjonalności biurka osadzony został na kółkach dzięki czemu wygodnie przesuniesz go z miejsca na miejsce. W jego wnętrzu znajdują się dwie szuflady. Kolekcja ATE utrzymana jest w modnym kolorze dąb kamienny, który w połączeniu z czarnymi wstawkami zapewnia kontrastowe połączenie, które przyciąga uwagę i nadaje pomieszczeniu elegancji. Mebel otwiera się za pomocą specjalnie wyprofilowanych żłobień na obrzeżu frontu. Kontenerek idealnie sprawdzi się w konfiguracji z biurkiem ATE AT08 lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -8952,7 +8952,7 @@
       },
       {
         "label": "Nóżki",
-        "value": "Stopki plastikowe bez regulacji, wysokość 12 cm"
+        "value": "4 kółka"
       }
     ],
     "delivery72": true,
@@ -12731,7 +12731,7 @@
       },
       {
         "label": "Lustro",
-        "value": "110 x 43 mm"
+        "value": "110 x 43 cm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -21764,7 +21764,7 @@
       },
       {
         "label": "Lustro",
-        "value": "1260x540 mm"
+        "value": "1260 x 540 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -25874,7 +25874,7 @@
       },
       {
         "label": "Lustro",
-        "value": "2000x625 mm"
+        "value": "2000 x 625 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -28102,7 +28102,7 @@
       },
       {
         "label": "Lustro",
-        "value": "1158x532 mm"
+        "value": "1158 x 532 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -28281,7 +28281,7 @@
       },
       {
         "label": "Lustro",
-        "value": "2 szt. 1158x440 mm"
+        "value": "2 szt., 1158 x 440 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -37443,7 +37443,7 @@
       },
       {
         "label": "Lustro",
-        "value": "1165x490 mm"
+        "value": "1165 x 490 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -37619,7 +37619,7 @@
       },
       {
         "label": "Lustro",
-        "value": "698x500 4x mm"
+        "value": "4 szt., 698 x 500 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -43234,7 +43234,7 @@
       "d": 39.5
     },
     "weightKg": 43.15,
-    "grossKg": 71.5,
+    "grossKg": 44.5,
     "variants": [
       {
         "code": "dab-nagano-bialy-polysk",
@@ -43313,7 +43313,7 @@
         "w": 90.5,
         "h": 7.3,
         "d": 50,
-        "kg": 41.1
+        "kg": 14.1
       }
     ],
     "drawing": {
@@ -45690,7 +45690,7 @@
       },
       {
         "label": "Lustro",
-        "value": "Wys 147 x szer 52,5 mm"
+        "value": "Wys. 147 x szer. 52,5 cm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -45849,7 +45849,7 @@
       },
       {
         "label": "Lustro",
-        "value": "Wys 147 x szer 49 2 x mm"
+        "value": "2 szt., wys. 147 x szer. 49 cm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -47452,7 +47452,7 @@
       },
       {
         "label": "Lustro",
-        "value": "Srebrne kryształowe mm"
+        "value": "Srebrne kryształowe"
       },
       {
         "label": "Szuflady",
@@ -47621,7 +47621,7 @@
       },
       {
         "label": "Lustro",
-        "value": "Srebrne kryształowe mm"
+        "value": "Srebrne kryształowe"
       },
       {
         "label": "Szuflady",
@@ -47797,7 +47797,7 @@
       },
       {
         "label": "Lustro",
-        "value": "Srebrne kryształowe mm"
+        "value": "Srebrne kryształowe"
       },
       {
         "label": "Szuflady",
@@ -47975,7 +47975,7 @@
       },
       {
         "label": "Lustro",
-        "value": "Srebrne kryształowe mm"
+        "value": "Srebrne kryształowe"
       },
       {
         "label": "Szuflady",
@@ -48151,7 +48151,7 @@
       },
       {
         "label": "Lustro",
-        "value": "Srebrne kryształowe mm"
+        "value": "Srebrne kryształowe"
       },
       {
         "label": "Szuflady",
@@ -48328,7 +48328,7 @@
       },
       {
         "label": "Lustro",
-        "value": "Srebrne kryształowe mm"
+        "value": "Srebrne kryształowe"
       },
       {
         "label": "Szuflady",
@@ -48497,7 +48497,7 @@
       },
       {
         "label": "Lustro",
-        "value": "Srebrne kryształowe mm"
+        "value": "Srebrne kryształowe"
       },
       {
         "label": "Wyposażenie szafy",
@@ -48596,9 +48596,9 @@
       "sypialnia"
     ],
     "dims": {
-      "w": 109.6,
-      "h": 77.1,
-      "d": 41.6
+      "w": 153,
+      "h": 21.8,
+      "d": 23.6
     },
     "weightKg": 8.22,
     "grossKg": 8.85,
@@ -48717,9 +48717,9 @@
       "sypialnia"
     ],
     "dims": {
-      "w": 153,
-      "h": 21.8,
-      "d": 23.6
+      "w": 109,
+      "h": 77.1,
+      "d": 41.6
     },
     "weightKg": 24.69,
     "grossKg": 26.4,
@@ -48790,7 +48790,7 @@
       },
       {
         "label": "Lustro",
-        "value": "Srebrne kryształowe mm"
+        "value": "Srebrne kryształowe"
       },
       {
         "label": "Szuflady",
@@ -54041,7 +54041,7 @@
       },
       {
         "label": "Lustro",
-        "value": "1112x459 mm"
+        "value": "1112 x 459 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -54339,7 +54339,7 @@
       },
       {
         "label": "Lustro",
-        "value": "3 lustra 543x432 mm"
+        "value": "3 szt., 543 x 432 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -59084,7 +59084,7 @@
       },
       {
         "label": "Lustro",
-        "value": "1418x291 mm"
+        "value": "1418 x 291 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -59307,7 +59307,7 @@
       },
       {
         "label": "Lustro",
-        "value": "1418x291 mm"
+        "value": "1418 x 291 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -59530,7 +59530,7 @@
       },
       {
         "label": "Lustro",
-        "value": "1418x291 mm"
+        "value": "1418 x 291 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -60592,7 +60592,7 @@
       },
       {
         "label": "Lustro",
-        "value": "980x4181x 680x4181 mm"
+        "value": "980 x 418 mm i 680 x 418 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -70587,7 +70587,7 @@
       },
       {
         "label": "Lustro",
-        "value": "549x638 mm"
+        "value": "549 x 638 mm"
       },
       {
         "label": "Szuflady",
@@ -78410,9 +78410,9 @@
       "sypialnia"
     ],
     "dims": {
-      "w": 217.7,
+      "w": 145.8,
       "h": 104.1,
-      "d": 145.8
+      "d": 217.6
     },
     "weightKg": 66.8,
     "grossKg": 71.4,
@@ -78598,9 +78598,9 @@
       "sypialnia"
     ],
     "dims": {
-      "w": 217.7,
+      "w": 165.8,
       "h": 104.1,
-      "d": 165.8
+      "d": 217.6
     },
     "weightKg": 70.65,
     "grossKg": 75.7,
@@ -83808,7 +83808,7 @@
       },
       {
         "label": "Lustro",
-        "value": "994x442 mm"
+        "value": "994 x 442 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -83968,7 +83968,7 @@
       },
       {
         "label": "Lustro",
-        "value": "4 lustra 698x500 mm"
+        "value": "4 szt., 698 x 500 mm"
       },
       {
         "label": "Wyposażenie szafy",
@@ -84246,7 +84246,7 @@
       },
       {
         "label": "Lustro",
-        "value": "994x424 mm"
+        "value": "994 x 424 mm"
       },
       {
         "label": "Wyposażenie szafy",

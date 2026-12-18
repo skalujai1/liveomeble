@@ -32,6 +32,20 @@ function parseArgs(argv) {
 const args = parseArgs(process.argv.slice(2));
 const OUT = resolve(ROOT, args.out || 'src/data');
 const KARTY = JSON.parse(readFileSync(join(ROOT, 'tools/data/karty-liveo.json'), 'utf8'));
+// Poprawki błędów w kartach Liveo (tools/data/korekty-kart.json: kod karty → poprawione pola z uzasadnieniem).
+// Poprawka, która nic już nie zmienia (karta poprawiona u źródła), daje ostrzeżenie: wtedy wpis można usunąć.
+const KOREKTY_PATH = join(ROOT, 'tools/data/korekty-kart.json');
+for (const [code, fix] of Object.entries(existsSync(KOREKTY_PATH) ? JSON.parse(readFileSync(KOREKTY_PATH, 'utf8')).poprawki : {})) {
+  const k = KARTY.products.find(x => x.code === code);
+  if (!k) { console.warn(`korekty-kart.json: brak karty ${code}`); continue; }
+  const before = JSON.stringify(k);
+  if (fix.dims) k.dims = { ...k.dims, ...fix.dims };
+  for (const [key, v] of Object.entries(fix.materials ?? {})) { if (v === null) delete k.materials[key]; else k.materials[key] = v; }
+  for (const p of k.packages) Object.assign(p, fix.packages?.[p.ean] ?? {});
+  if ('grossKg' in fix) k.grossKg = fix.grossKg;
+  for (const [from, to] of fix.descriptions ?? []) for (const v of k.variants) if (v.description) v.description = v.description.split(from).join(to);
+  if (JSON.stringify(k) === before) console.warn(`korekty-kart.json: poprawka ${code} nic nie zmienia — karta już poprawiona?`);
+}
 const TODAY = args.today || KARTY.imported;
 const CENY_PATH = join(ROOT, 'tools/data/ceny-liveomeble.json');
 const CENY = existsSync(CENY_PATH) ? JSON.parse(readFileSync(CENY_PATH, 'utf8')) : null;
@@ -176,6 +190,24 @@ const ADJ = [ // rodzaj w karcie → przymiotnik w nazwie (m, f, n)
   [/WISZ[ĄA]C/, ['wiszący', 'wisząca', 'wiszące']], [/RO[ZŹ]?[KŁ]?[ŁL]?ADAN/, ['rozkładany', 'rozkładana', 'rozkładane']],
 ];
 const G = { m: 0, f: 1, n: 2 };
+// Lustro: w kartach wymiary w mm („1132 x 546”), czasem w cm („110 x 43”, „wys 147 x szer 52,5”), z liczbą sztuk
+// („2X”, „2 SZT.”, „3 LUSTRA”) albo bez wymiarów („SREBRNE KRYSZTAŁOWE”: wstawka w meblach LUXOR). Jednostka tylko przy
+// wymiarach: liczby od 300 w górę to mm (lustra mają co najmniej 30 cm), mniejsze to cm.
+function mirrorText(raw) {
+  const s = String(raw).trim().replace(/\s+/g, ' ');
+  if (!/\d/.test(s)) return s;
+  // zlepione w karcie: „980X4181X 680X4181” = 980 x 418 i 680 x 418, po 1 szt.
+  const glued = [...s.matchAll(/(\d{3,4})X(\d{3})1X?(?=\s|$)/gi)];
+  if (glued.length > 1) return glued.map(([, a, b]) => `${a} x ${b} mm`).join(' i ');
+  const COUNT_HEAD = /^(\d+)\s*(?:SZT\.?|LUSTR[AO]?)\s*/i, COUNT_TAIL = /\s(\d+)\s*X$/i;
+  const count = (COUNT_HEAD.exec(s) || COUNT_TAIL.exec(s) || [])[1];
+  const core = s.replace(COUNT_HEAD, '').replace(COUNT_TAIL, '').trim();
+  const m = /^wys\.?\s*([\d,]+)\s*x\s*szer\.?\s*([\d,]+)$/i.exec(core) || /^([\d,]+)\s*x\s*([\d,]+)$/i.exec(core);
+  if (!m) return s;
+  const [a, b] = m.slice(1), unit = Math.max(...[a, b].map(x => parseFloat(x.replace(',', '.')))) >= 300 ? 'mm' : 'cm';
+  const dims = /^wys/i.test(core) ? `wys. ${a} x szer. ${b} ${unit}` : `${a} x ${b} ${unit}`;
+  return count && count !== '1' ? `${count} szt., ${dims}` : dims;
+}
 const MATERIAL_ROWS = [ // klucze z karty → wiersze specyfikacji
   ['Korpus', m => [m.body, m.bodyFinish]],
   ['Fronty', m => [m.front, m.frontFinish]],
@@ -185,7 +217,7 @@ const MATERIAL_ROWS = [ // klucze z karty → wiersze specyfikacji
   ['Półki', m => [m.shelfQty && `${m.shelfQty} szt.`, m.shelf, m.shelfLoad && `obciążenie do ${num(m.shelfLoad)} kg`]],
   ['Półki szklane', m => [m.glassShelfQty && `${m.glassShelfQty} szt.`, m.glassShelf, m.glassShelfMm, m.glassShelfLoad && `obciążenie do ${num(m.glassShelfLoad)} kg`]],
   ['Przeszklenie frontu', m => [m.glassFront, m.glassFrontMm]],
-  ['Lustro', m => [m.mirror && `${m.mirror} mm`]],
+  ['Lustro', m => [m.mirror && mirrorText(m.mirror)]],
   ['Wyposażenie szafy', m => [m.wardrobe]],
   ['Szuflady', m => [m.drawers && `${m.drawers} szt.`, m.runners && `prowadnice ${tidy(m.runners)}`, m.drawerBottom && `dno: ${tidy(m.drawerBottom)}`]],
   ['Uchwyty', m => [m.handle]],

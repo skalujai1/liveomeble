@@ -4,7 +4,7 @@ seoTitle: "Bedroom chest of drawers: dimensions and drawers | Liveo"
 slug: "jaka-komoda-do-sypialni"
 description: "Low and wide or tall and narrow? How to size a bedroom chest of drawers, how much space to leave for the drawers and why to fix it to the wall."
 date: "2026-11-10"
-updated: "2026-11-10"
+updated: "2026-12-18"
 author: "Liveo editorial team"
 readingTime: 6
 cover:
@@ -21,7 +21,7 @@ faq:
   - q: "How deep should a bedroom chest of drawers be?"
     a: "Chests of drawers in the Liveo range are 35–40.5 cm deep. A shallower chest of drawers takes up less of the walkway, which matters in a small bedroom."
   - q: "How tall should a bedroom chest of drawers be?"
-    a: "Usually approx. 85–90 cm, which is a little above waist height. Tall chests of drawers are approx. 100–116 cm, and narrow, column-style ones are as tall as 192 cm."
+    a: "Usually approx. 85–90 cm, which is a little above waist height. The lowest are approx. 75 cm, tall ones approx. 100–116 cm, and narrow, column-style ones are as tall as 193.8 cm."
   - q: "Does a chest of drawers need to be fixed to the wall?"
     a: "It is worth fixing a taller chest of drawers to the wall, especially if there are children in the home. Drawer catches do not stop it from tipping over."
   - q: "A chest of drawers or a second wardrobe for a small bedroom?"
@@ -29,7 +29,7 @@ faq:
   - q: "How do I match a chest of drawers to the bed?"
     a: "The simplest way is to choose a chest of drawers from the same collection as the bed and bedside tables. They come in the same colours and with the same handles."
 factCheck:
-  - "Liveo chest of drawers dimensions: 77 chests of drawers, width 54.5–185.5 cm, height 83.5–192 cm (median 87.5 cm), depth 35–40.5 cm (product pages, Navireo export, 28.10.2026)."
+  - "Liveo chest of drawers dimensions: 87 chests of drawers, width 54.5–188 cm, height 75.4–193.8 cm (median 87.5 cm), depth 35–40.5 cm (Liveo product data sheets, catalogue as of 16.12.2026)."
   - "Tip-over risk: children climbing on drawers shift the centre of gravity beyond the base of the furniture; drawer catches do not eliminate the risk; wall fixing in manufacturers' instructions. Standard: EN 14749:2016+A1:2022 (storage furniture, safety requirements)."
 ---
 
@@ -39,10 +39,10 @@ A chest of drawers in the bedroom usually has two jobs. It holds folded clothes,
 
 ## What size is a bedroom chest of drawers?
 
-There are 77 chests of drawers in the Liveo range. Their dimensions give a good idea of what you can choose from:
+There are 87 chests of drawers in the Liveo range. Their dimensions give a good idea of what you can choose from:
 
-- **width:** from 54.5 to 185.5 cm,
-- **height:** from 83.5 to 192 cm, with half of them no taller than 87.5 cm,
+- **width:** from 54.5 to 188 cm,
+- **height:** from 75.4 to 193.8 cm, with half of them no taller than 87.5 cm,
 - **depth:** from 35 to 40.5 cm.
 
 Depth matters more than you might think. Every centimetre of depth is a centimetre less walkway between the chest of drawers and the bed. Liveo chests of drawers are relatively shallow, so they fit well in narrow bedrooms.
@@ -51,9 +51,9 @@ Depth matters more than you might think. Every centimetre of depth is a centimet
 
 | Type of chest of drawers | Dimensions (examples from the Liveo range) | Where it fits |
 |---|---|---|
-| Low and wide | approx. 85–90 cm high, 120–185 cm wide | under a TV, under a mirror, opposite the bed |
+| Low and wide | approx. 75–90 cm high, 126–188 cm wide | under a TV, under a mirror, opposite the bed |
 | Tall | 100–116 cm high, e.g. [KUBO KB03](/produkt/komoda-kubo-kb03/) 78.5 × 116 cm | in a small bedroom where floor space counts |
-| Narrow and very tall | approx. 63.5 × 192 cm, e.g. [DORIAN DN08](/produkt/komoda-dorian-dn08/) | in an alcove or next to a wardrobe |
+| Narrow and very tall | approx. 60–64 × 192–194 cm, e.g. [DORIAN DN08](/produkt/komoda-dorian-dn08/) and [VENA VN06](/produkt/komoda-vena-vn06/) | in an alcove or next to a wardrobe |
 | Small | approx. 54.5 cm wide, e.g. [REMI RM04](/produkt/komoda-remi-rm04/) | next to the bed, instead of a bedside table |
 
 A low chest of drawers gives you plenty of top surface but takes up more wall. A tall one holds a similar amount on a smaller floor area. You have to reach higher for the top drawers, though, so keep the things you need less often in them.
@@ -106,7 +106,7 @@ Chests of drawers in the Liveo range are 35–40.5 cm deep. A shallower chest of
 
 ### How tall should a bedroom chest of drawers be?
 
-Usually approx. 85–90 cm, which is a little above waist height. Tall chests of drawers are approx. 100–116 cm, and narrow, column-style ones are as tall as 192 cm.
+Usually approx. 85–90 cm, which is a little above waist height. The lowest are approx. 75 cm, tall ones approx. 100–116 cm, and narrow, column-style ones are as tall as 193.8 cm.
 
 ### Does a chest of drawers need to be fixed to the wall?
 
