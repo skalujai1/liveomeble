@@ -27,6 +27,16 @@ export const CAMERA_LIMITS = Object.freeze({ horizon: [15, 85], height: [60, 220
 /** Obroty bryły (stopnie, w układzie pokoju): przodem do ściany na wprost, przy lewej ścianie, przy prawej ścianie.
  *  Pośrednie kąty też działają (np. obrót o 15°), ale przyciąganie do sąsiadów tylko przy tych trzech. */
 export const TURNS = Object.freeze([0, 90, -90]);
+/** Kąty proste (front do zdjęcia, w prawo, w lewo, tyłem): przy nich bryła dosuwa się do sąsiadów i do ściany. */
+export const RIGHT_TURNS = Object.freeze([0, 90, -90, 180]);
+/** Obrót bryły w stopniach (dodatni: front w prawo), sprowadzony do przedziału (-180, 180]. */
+export function normTurn(t) {
+  let a = Math.round(Number(t) || 0) % 360;
+  if (a > 180) a -= 360;
+  if (a <= -180) a += 360;
+  return a;
+}
+const isRight = t => RIGHT_TURNS.includes(normTurn(t));
 
 const rad = d => (d * Math.PI) / 180;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -163,10 +173,10 @@ export function anchorOf(V, x, z) {
   return p ? { ax: round1((p[0] / V.width) * 100), ay: round1((p[1] / V.height) * 100) } : null;
 }
 
-/** Połowy wymiarów bryły wzdłuż osi świata x i z (dla obrotów co 90°). */
+/** Połowy wymiarów bryły wzdłuż osi świata x i z (obrys z góry, dla dowolnego obrotu). */
 function halfExtents(box) {
-  const side = Math.abs(box.turn % 180) === 90;
-  return side ? { hx: box.d / 2, hz: box.w / 2 } : { hx: box.w / 2, hz: box.d / 2 };
+  const t = rad(box.turn || 0), c = Math.abs(Math.cos(t)), s = Math.abs(Math.sin(t));
+  return { hx: (c * box.w + s * box.d) / 2, hz: (s * box.w + c * box.d) / 2 };
 }
 
 /** Osiem narożników bryły w świecie: [lx, ly, lz] w układzie mebla (front przy lz = -d/2). */
@@ -333,7 +343,8 @@ export const WALL_SNAP_CM = 25;
  * @returns {{ box: Box, wall: 'back' | 'left' | 'right' | null }}
  */
 export function toWall(V, box, others = []) {
-  const W = box.e > 0 ? null : wallsOf(V, others), o = W && W.known ? boxWorld(V, box) : null;
+  // mebel obrócony o kąt inny niż prosty stoi swobodnie (nie dosuwa się do ściany)
+  const W = box.e > 0 || !isRight(box.turn) ? null : wallsOf(V, others), o = W && W.known ? boxWorld(V, box) : null;
   if (!W || !o) return { box, wall: null };
   const m = halfExtents(box);
   let { x, z } = o;
@@ -371,11 +382,11 @@ export function snap(V, box, others, tol = 12) {
   if (!o) return out;
   let { x, z } = o;
   const m = halfExtents(box);
-  const same = others.filter(b => b !== box && b.turn === box.turn && TURNS.includes(b.turn) && overlapsInHeight(box, b)).map(b => ({ b, w: boxWorld(V, b), e: halfExtents(b) })).filter(r => r.w);
-  if (!same.length || !TURNS.includes(box.turn)) return out;
+  const same = others.filter(b => b !== box && b.turn === box.turn && isRight(b.turn) && overlapsInHeight(box, b)).map(b => ({ b, w: boxWorld(V, b), e: halfExtents(b) })).filter(r => r.w);
+  if (!same.length || !isRight(box.turn)) return out;
   const side = Math.abs(box.turn) === 90;
   // oś „w głąb ściany” (tył mebla) i oś boczna (wzdłuż ściany)
-  const backOf = (c, e, turn) => (turn === 0 ? c.z + e.hz : turn === 90 ? c.x - e.hx : c.x + e.hx);
+  const backOf = (c, e, turn) => (turn === 0 ? c.z + e.hz : turn === 180 ? c.z - e.hz : turn === 90 ? c.x - e.hx : c.x + e.hx);
   const myBack = backOf({ x, z }, m, box.turn);
   let best = null;
   for (const r of same) {
@@ -410,7 +421,7 @@ function overlapsInHeight(a, b) {
 
 /** Odstęp (cm) między bryłami stojącymi w jednej linii, np. do podpisu „odstęp 20 cm”; null, gdy nie stoją obok siebie. */
 export function gapBetween(V, a, b) {
-  if (a.turn !== b.turn || !TURNS.includes(a.turn) || !overlapsInHeight(a, b)) return null;
+  if (a.turn !== b.turn || !isRight(a.turn) || !overlapsInHeight(a, b)) return null;
   const wa = boxWorld(V, a), wb = boxWorld(V, b);
   if (!wa || !wb) return null;
   const ea = halfExtents(a), eb = halfExtents(b), side = Math.abs(a.turn) === 90;
@@ -482,13 +493,13 @@ export function freeSpot(V, box, others) {
   const tries = [[spot(50, 0.6), null]];
   const m = halfExtents(box);
   for (const o of others) {
-    const w = o.turn === box.turn && TURNS.includes(o.turn) ? boxWorld(V, o) : null;
+    const w = o.turn === box.turn && isRight(o.turn) ? boxWorld(V, o) : null;
     if (!w) continue;
     const e = halfExtents(o);
     // tył na linii tyłu tamtej bryły (pod tą samą ścianą), bok przy boku: przy ścianie na wprost najpierw w stronę
     // środka zdjęcia, przy bocznej ścianie najpierw w głąb pokoju
-    const spots = box.turn === 0
-      ? (o.ax < 50 ? [1, -1] : [-1, 1]).map(dir => [w.x + dir * (e.hx + m.hx), w.z + e.hz - m.hz])
+    const spots = box.turn === 0 || box.turn === 180
+      ? (o.ax < 50 ? [1, -1] : [-1, 1]).map(dir => [w.x + dir * (e.hx + m.hx), box.turn === 0 ? w.z + e.hz - m.hz : w.z - e.hz + m.hz])
       : [1, -1].map(dir => [box.turn === 90 ? w.x - e.hx + m.hx : w.x + e.hx - m.hx, w.z + dir * (e.hz + m.hz)]);
     for (const [x, z] of spots) {
       const a = anchorOf(V, x, z);
@@ -568,11 +579,12 @@ export function describeBox(V, box) {
   if (!s) return null;
   const pc = (v, of) => Math.round(clamp((v / of) * 100, 0, 100));
   const rect = (x0, y0, x1, y1) => ({ x0: pc(x0, V.width), y0: pc(y0, V.height), x1: pc(x1, V.width), y1: pc(y1, V.height) });
-  const facing = box.turn === 90 ? 'right' : box.turn === -90 ? 'left' : 'camera';
+  // kierunek frontu: najbliższy z czterech (do zdjęcia, w prawo, w lewo, tyłem) i dokładny kąt dla modelu obrazów
+  const angle = normTurn(box.turn), facing = Math.abs(angle) < 45 ? 'camera' : Math.abs(angle) > 135 ? 'away' : angle > 0 ? 'right' : 'left';
   const f = s.faces.find(x => x.kind === 'front');
   const xs = f ? f.pts.map(p => p[0]) : [], ys = f ? f.pts.map(p => p[1]) : [];
   const front = f ? rect(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)) : null;
-  return { ...rect(s.bbox.x0, s.bbox.y0, s.bbox.x1, s.bbox.y1), floor: Math.round(box.ay), front, facing };
+  return { ...rect(s.bbox.x0, s.bbox.y0, s.bbox.x1, s.bbox.y1), floor: Math.round(box.ay), front, facing, angle };
 }
 
 // ---------------------------------------------------------------------------

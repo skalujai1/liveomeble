@@ -299,3 +299,25 @@ test('meble stojące: przy ścianie dosuwają się do niej (ława też), nie wch
   assert.deepEqual(rb.toWall(V0, b0), { box: b0, wall: null });
 });
 
+test('obrót o dowolny kąt: kąt i kierunek frontu dla modelu, dosuwanie tylko przy kątach prostych', () => {
+  assert.deepEqual([rb.normTurn(370), rb.normTurn(-190), rb.normTurn(180), rb.normTurn(-180), rb.normTurn(29.6)], [10, 170, 180, 180, 30]);
+  const V = rb.view(1024, 682, { horizon: 46, height: 130, fov: 75, vp: 50, walls: { back: [50, 66], left: [12, 64], right: [88, 64] } });
+  const lawa = { ax: 50, ay: 75, turn: 30, w: 102, h: 49, d: 67 };
+  const d30 = rb.describeBox(V, lawa);
+  assert.deepEqual([d30.facing, d30.angle], ['camera', 30]);
+  assert.deepEqual([rb.describeBox(V, { ...lawa, turn: 120 }).facing, rb.describeBox(V, { ...lawa, turn: -100 }).facing, rb.describeBox(V, { ...lawa, turn: 180 }).facing], ['right', 'left', 'away']);
+  // obrys z góry obróconej bryły jest szerszy niż sam front (narożniki wystają)
+  const flat = rb.shapes(V, { ...lawa, turn: 0 }).bbox, rot = rb.shapes(V, lawa).bbox;
+  assert.ok(rot.x1 - rot.x0 > (flat.x1 - flat.x0) * 0.9, 'obrócona ława ma sensowny obrys');
+  // przy 30° nie dosuwa się do sąsiada ani do ściany; przy 180° dosuwa się do ściany tyłem do zdjęcia
+  const W = rb.wallsOf(V);
+  const nearWall = { ...lawa, ...rb.anchorOf(V, 0, W.zb - 60) };
+  assert.equal(rb.toWall(V, nearWall).wall, null, '30°: stoi swobodnie');
+  const other = { ...lawa, turn: 30, ...rb.anchorOf(V, 120, W.zb - 200) };
+  assert.deepEqual(rb.snap(V, { ...lawa, ...rb.anchorOf(V, 10, W.zb - 200) }, [other], 12).back, false);
+  assert.equal(rb.gapBetween(V, other, { ...other, ...rb.anchorOf(V, 0, W.zb - 200) }), null);
+  const away = rb.toWall(V, { ...lawa, turn: 180, ...rb.anchorOf(V, 0, W.zb - 45) });
+  assert.equal(away.wall, 'back');
+  assert.ok(Math.abs(rb.boxWorld(V, away.box).z + 33.5 - W.zb) < 2, '180°: dosunięta do ściany');
+});
+

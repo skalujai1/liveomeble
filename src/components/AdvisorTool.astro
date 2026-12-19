@@ -282,6 +282,20 @@ const tip = (t: string) => t.charAt(0).toLocaleUpperCase('pl') + t.slice(1);
               </div>
               <p class="advisor-studio__scale-hint" id="studio-wielkosc-opis">{tool.visual.scaleHint}</p>
             </div>
+            <div class="advisor-studio__scale advisor-studio__turn" data-studio-turn hidden>
+              <label class="advisor-studio__scale-label" for="studio-obrot" data-studio-turn-label>{tool.visual.turnLabel}</label>
+              <div class="advisor-studio__scale-row">
+                <button class="advisor-studio__scale-btn" type="button" data-studio-turn-step="-15" aria-label={tool.visual.turnLess} title={tool.visual.turnLess}>
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v5h5" /><path d="M4.6 9A8 8 0 1 1 4 14" /></svg>
+                </button>
+                <input class="advisor-studio__scale-input" id="studio-obrot" type="range" min="0" max="360" step="5" value="0" aria-describedby="studio-obrot-opis" data-studio-turn-input />
+                <button class="advisor-studio__scale-btn" type="button" data-studio-turn-step="15" aria-label={tool.visual.turnMore} title={tool.visual.turnMore}>
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v5h-5" /><path d="M19.4 9A8 8 0 1 0 20 14" /></svg>
+                </button>
+                <output class="advisor-studio__scale-value" for="studio-obrot" data-studio-turn-value>0°</output>
+              </div>
+              <p class="advisor-studio__scale-hint" id="studio-obrot-opis">{tool.visual.turnHint}</p>
+            </div>
             <p class="visually-hidden" role="status" data-studio-live></p>
           </div>
           <div class="advisor-studio__side">

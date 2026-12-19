@@ -37,5 +37,11 @@
  "Szukaj kolekcji": "Kollektion suchen",
  "Wpisz nazwę, np. DANTE": "Namen eingeben, z. B. DANTE",
  "Wyczyść wyszukiwanie": "Suche löschen",
- "Nie ma kolekcji o tej nazwie. Sprawdź pisownię albo wyczyść pole, żeby zobaczyć wszystkie.": "Keine Kollektion mit diesem Namen. Prüfen Sie die Schreibweise oder leeren Sie das Feld, um alle zu sehen."
+ "Nie ma kolekcji o tej nazwie. Sprawdź pisownię albo wyczyść pole, żeby zobaczyć wszystkie.": "Keine Kollektion mit diesem Namen. Prüfen Sie die Schreibweise oder leeren Sie das Feld, um alle zu sehen.",
+ "Obrót: {name}": "Drehung: {name}",
+ "0° to front do zdjęcia. Przy 0°, 90°, 180° i 270° mebel dosuwa się do ściany i do sąsiadów.": "0° heißt: Front zur Kamera. Bei 0°, 90°, 180° und 270° rückt das Möbel an die Wand und an seine Nachbarn.",
+ "Obróć w lewo o 15°": "Um 15° nach links drehen",
+ "Obróć w prawo o 15°": "Um 15° nach rechts drehen",
+ "obrócony o {deg}°": "um {deg}° gedreht",
+ "tyłem do zdjęcia": "Rückseite zur Kamera"
 }

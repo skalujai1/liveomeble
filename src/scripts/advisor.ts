@@ -13,7 +13,7 @@ import { track } from './analytics';
 import { discountPercent } from '../lib/pricing.js';
 import {
   DEFAULT_CAMERA, SCALE_LIMITS, TOUCH_CM, basePoint, clampAnchor, cleanCamera, cropBack, describeBox, dimsFor, elevationFor, frameFor, freeSpot,
-  guideSvg, keepTouching, moveBy, nearestInLine, nextTurn, placeAt, placeBase, placeOnWall, scaledCamera, shapes, snap, toFrame, toWall, view, wallPointOf,
+  guideSvg, keepTouching, moveBy, nearestInLine, normTurn, placeAt, placeBase, placeOnWall, scaledCamera, shapes, snap, toFrame, toWall, view, wallPointOf,
 } from '../lib/room-box.js';
 
 type Boot = {
@@ -504,6 +504,11 @@ export function initAdvisor() {
   const stScaleInput = $<HTMLInputElement>('[data-studio-scale-input]');
   const stScaleOut = $('[data-studio-scale-value]');
   const stScaleSteps = $$<HTMLButtonElement>('[data-studio-scale-step]');
+  const stTurn = $('[data-studio-turn]');
+  const stTurnInput = $<HTMLInputElement>('[data-studio-turn-input]');
+  const stTurnOut = $('[data-studio-turn-value]');
+  const stTurnLabel = $('[data-studio-turn-label]');
+  const stTurnSteps = $$<HTMLButtonElement>('[data-studio-turn-step]');
   const ST = {
     picked: [] as Product[], result: null as string | null, spots: [] as { n: number; x: number; y: number }[], forPhoto: '', busy: false, showOriginal: false, made: [] as Product[],
     boxes: {} as Record<string, Box>, // bryły mebli na zdjęciu klienta (adres mebla → bryła), wysyłane z wizualizacją
@@ -515,7 +520,10 @@ export function initAdvisor() {
   const shortName = (p: Product) => nameOf(p).split(/\s+/).filter(w => w.toLocaleUpperCase('pl') !== p.collection.toLocaleUpperCase('pl')).join(' ') || nameOf(p);
   const sizeOf = (b: Box) => `${Math.round(b.w)} × ${Math.round(b.h)} cm`;
   const fmt = (s: string | undefined, vars: Record<string, string | number>) => (s || '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
-  const turnName = (turn: number) => (turn === 90 ? V.turnLeft : turn === -90 ? V.turnRight : V.turnFront) || '';
+  const turnName = (turn: number) => {
+    const t = normTurn(turn);
+    return (t === 90 ? V.turnLeft : t === -90 ? V.turnRight : t === 0 ? V.turnFront : t === 180 ? V.turnAway : fmt(V.turnDeg, { deg: (t + 360) % 360 })) || '';
+  };
   // bryła mebla z katalogu: wymiary z karty (brakujące typowe dla rodzaju), półka i lustro wiszą nad podłogą
   const baseBox = (p: Product): Box => ({ ax: 50, ay: 78, turn: 0, ...dimsFor(p.type, p.dims || ''), e: elevationFor(p.type) });
   const clampN = (v: number, lo: number, hi: number) => Math.min(Math.max(lo, hi), Math.max(lo, v));
@@ -528,6 +536,7 @@ export function initAdvisor() {
   // podpowiedź pod zdjęciem: co można zrobić (przeciągnąć z listy albo przesunąć bryłę), do pierwszego przesunięcia albo zamknięcia
   let coachOff = false, coachT = 0, liveT = 0;
   let fresh = ''; // bryła właśnie postawiona kliknięciem: jednorazowe pojawienie się
+  let turnFor = ''; // bryła, którą obraca suwak obrotu, gdy żadna nie jest wybrana (ostatnio postawiona albo przesunięta)
   const labelOf = (p: Product) => `${ST.picked.findIndex(x => x.url === p.url) + 1}. ${nameOf(p)}`;
   /** Komunikat dla czytników ekranu (uprzejmy): postawienie, przesunięcie, obrót i zdjęcie bryły ze zdjęcia. */
   const say = (p: Product, text?: string, extra = '') => {
@@ -818,7 +827,8 @@ export function initAdvisor() {
     const num = h('b', { class: 'advisor-studio__chip-n' });
     const name = h('span', { class: 'advisor-studio__chip-name' });
     const size = h('span', { class: 'advisor-studio__chip-size' });
-    const rot = h('button', { class: 'advisor-studio__chip-btn', type: 'button', onclick: () => rotate(p), hidden: onWall(baseBox(p)) }, icon(ROTATE_ICON)) as HTMLButtonElement;
+    // obrót: suwak 0–360° pod zdjęciem; przycisk na etykiecie wybiera bryłę i przenosi do suwaka
+    const rot = h('button', { class: 'advisor-studio__chip-btn', type: 'button', onclick: () => { select(p.url); turnFor = p.url; paintTurn(); stTurnInput.focus(); }, hidden: onWall(baseBox(p)) }, icon(ROTATE_ICON)) as HTMLButtonElement;
     const del = h('button', { class: 'advisor-studio__chip-btn', type: 'button', onclick: () => unplace(p) }, icon(CLOSE_ICON)) as HTMLButtonElement;
     const hint = h('span', { class: 'advisor-studio__chip-hint', 'aria-hidden': 'true', hidden: true });
     const chip = h('div', { class: 'advisor-studio__chip', 'data-chip': p.url },
@@ -855,6 +865,7 @@ export function initAdvisor() {
   }
   /** Rysuje bryły w perspektywie zdjęcia: ściany, krawędzie, numer na froncie, etykieta nad bryłą (bez nachodzenia). */
   function paintBoxes() {
+    paintTurn();
     const d = photoSize(), c = contentRect();
     if (!d || !c.width || stBoxes.hidden) return;
     const vw = view(d.w, d.h, effCam());
@@ -921,6 +932,8 @@ export function initAdvisor() {
   function select(url: string) {
     if (sel === url) return;
     sel = url;
+    if (url) turnFor = url;
+    paintTurn();
     for (const [u, el] of boxEls) { el.svg.classList.toggle('is-selected', u === url); el.chip.classList.toggle('is-selected', u === url); }
   }
   stFrame.addEventListener('pointerdown', e => { if (!(e.target as Element).closest('.advisor-studio__box, .advisor-studio__chip')) select(''); });
@@ -1027,6 +1040,7 @@ export function initAdvisor() {
     dragEnd = { url: d.p.url, t: performance.now() }; // klik, który kończy to przeciąganie, nie stawia bryły drugi raz
     const vw = viewNow();
     if (e.type === 'pointerup' && d.over && ST.boxes[d.p.url] && ST.picked.some(x => x.url === d.p.url) && vw) {
+      turnFor = d.p.url;
       const rel = relation(vw, d.p);
       if (d.kind === 'box') coachDone();
       say(d.p, d.start ? V.saidMoved : V.saidPlaced, rel);
@@ -1045,6 +1059,7 @@ export function initAdvisor() {
     if (!ST.boxes[p.url] && vw) {
       ST.boxes[p.url] = freeSpot(vw, baseBox(p), othersOf(p));
       fresh = p.url;
+      turnFor = p.url;
       const rel = relation(vw, p);
       say(p, V.saidPlaced, rel);
       hint(p, rel);
@@ -1060,7 +1075,7 @@ export function initAdvisor() {
     const box = ST.boxes[p.url], vw = viewNow();
     if (!box || !vw || ST.busy || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); unplace(p); return; }
-    if ((e.key === 'r' || e.key === 'R') && !onWall(box)) { e.preventDefault(); rotate(p); return; }
+    if ((e.key === 'r' || e.key === 'R') && !onWall(box)) { e.preventDefault(); rotate(p, e.shiftKey ? -15 : 15); return; }
     const step = e.shiftKey ? 5 : 1;
     const mv = ({ ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] } as Record<string, number[]>)[e.key];
     if (!mv) return;
@@ -1078,17 +1093,48 @@ export function initAdvisor() {
     say(p, V.saidMoved, rel);
     saveState();
   }
-  /** Obrót bryły: frontem do zdjęcia → przy lewej ścianie → przy prawej ścianie; w nowym ustawieniu też się dosuwa. */
-  function rotate(p: Product) {
-    const box = ST.boxes[p.url], vw = viewNow();
-    if (!box || !vw || ST.busy || onWall(box)) return; // mebel wiszący: obrót wynika ze ściany, na której wisi
-    ST.boxes[p.url] = settle(vw, p, { ...box, turn: nextTurn(box.turn) });
-    const rel = relation(vw, p);
-    hint(p, rel);
-    paintBoxes();
-    say(p, fmt(V.saidTurned, { turn: turnName(ST.boxes[p.url].turn) }), rel);
+  /** Obrót bryły o krok (R, Shift+R, przyciski przy suwaku). */
+  function rotate(p: Product, step: number) {
+    const box = ST.boxes[p.url];
+    if (!box) return;
+    setTurn(p, box.turn + step, true);
     saveState();
   }
+  /** Obrót bryły o dowolny kąt (suwak 0–360°): przy kątach prostych (±4°) przyciąga do nich, a wtedy dosuwa się do ściany
+   *  i do sąsiadów; przy innych kątach mebel stoi swobodnie. Mebel wiszący obraca się sam według ściany, na której wisi. */
+  function setTurn(p: Product, deg: number, announce = false) {
+    const box = ST.boxes[p.url], vw = viewNow();
+    if (!box || !vw || ST.busy || onWall(box)) return;
+    let t = normTurn(deg);
+    const right = [0, 90, -90, 180].find(r => Math.abs(normTurn(t - r)) <= 4);
+    if (right !== undefined) t = right;
+    if (t !== box.turn) {
+      const next = { ...box, turn: t };
+      ST.boxes[p.url] = right !== undefined ? settle(vw, p, next) : next;
+      coachDone();
+    }
+    turnFor = p.url;
+    const rel = relation(vw, p);
+    hint(p, rel, !announce);
+    paintBoxes();
+    if (announce) say(p, fmt(V.saidTurned, { turn: turnName(ST.boxes[p.url].turn) }), rel);
+  }
+  /** Suwak obrotu pod zdjęciem: dla wybranej (albo ostatnio postawionej) bryły mebla stojącego. */
+  function paintTurn() {
+    const p = ST.picked.find(q => q.url === (sel || turnFor));
+    const box = p ? ST.boxes[p.url] : null;
+    const show = !!p && !!box && !onWall(box) && !ST.busy && !(ST.result && !ST.showOriginal);
+    stTurn.hidden = !show;
+    if (!show || !p || !box) return;
+    const deg = (normTurn(box.turn) + 360) % 360;
+    if (document.activeElement !== stTurnInput || Number(stTurnInput.value) % 360 !== deg) stTurnInput.value = String(deg);
+    stTurnOut.textContent = `${deg}°`;
+    stTurnLabel.textContent = fmt(V.turnLabel, { name: labelOf(p) });
+  }
+  const turnProduct = () => ST.picked.find(q => q.url === (sel || turnFor));
+  stTurnInput.addEventListener('input', () => { const p = turnProduct(); if (p) setTurn(p, Number(stTurnInput.value)); });
+  stTurnInput.addEventListener('change', () => { const p = turnProduct(); if (p) { setTurn(p, Number(stTurnInput.value), true); saveState(); } });
+  stTurnSteps.forEach(b => b.addEventListener('click', () => { const p = turnProduct(); if (p) rotate(p, Number(b.dataset.studioTurnStep)); }));
   function unplace(p: Product) {
     say(p, V.saidRemoved);
     delete ST.boxes[p.url];

@@ -37,5 +37,11 @@
  "Szukaj kolekcji": "Search collections",
  "Wpisz nazwę, np. DANTE": "Type a name, e.g. DANTE",
  "Wyczyść wyszukiwanie": "Clear search",
- "Nie ma kolekcji o tej nazwie. Sprawdź pisownię albo wyczyść pole, żeby zobaczyć wszystkie.": "No collection has that name. Check the spelling or clear the field to see them all."
+ "Nie ma kolekcji o tej nazwie. Sprawdź pisownię albo wyczyść pole, żeby zobaczyć wszystkie.": "No collection has that name. Check the spelling or clear the field to see them all.",
+ "Obrót: {name}": "Rotation: {name}",
+ "0° to front do zdjęcia. Przy 0°, 90°, 180° i 270° mebel dosuwa się do ściany i do sąsiadów.": "0° means the front faces the camera. At 0°, 90°, 180° and 270° the piece snaps to the wall and to its neighbours.",
+ "Obróć w lewo o 15°": "Rotate left by 15°",
+ "Obróć w prawo o 15°": "Rotate right by 15°",
+ "obrócony o {deg}°": "rotated by {deg}°",
+ "tyłem do zdjęcia": "back facing the camera"
 }

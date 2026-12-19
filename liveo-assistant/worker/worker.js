@@ -142,8 +142,11 @@ Do not add any other furniture, decorations, people, text, watermarks or logos.`
 // Bryły (od 19.12): klient ustawia meble jako szare bryły w perspektywie zdjęcia, o prawdziwych wymiarach z katalogu
 // (src/lib/room-box.js w kodzie strony). Obraz 2 to kopia zdjęcia z ponumerowanymi bryłami: bryła wyznacza miejsce,
 // wielkość i kierunek frontu mebla, a w treści jest jej obrys w procentach zdjęcia. Mebel bez bryły model ustawia sam.
+/** Obrót o kąt inny niż prosty: front obrócony o tyle stopni w prawo albo w lewo od ustawienia frontem do aparatu. */
+const TURNED = a => `turned ${Math.abs(a)}° from facing the camera, with its front turned towards the ${a > 0 ? 'right' : 'left'}${Math.abs(a) > 90 ? ' and away from the camera' : ''} (exactly as the box is turned)`;
 const FACING = {
   camera: 'its front facing the camera',
+  away: 'its back facing the camera and its front facing away from it',
   right: 'standing along the left wall with its front facing right',
   left: 'standing along the right wall with its front facing left',
 };
@@ -164,7 +167,7 @@ ${items.map((it, i) => {
     const b = it.box;
     if (!b) return `${head}: no box, place it in a natural free spot`;
     const front = b.front ? `; its front fills exactly the lighter front face of the box (about ${b.front.x0}–${b.front.x1}% of the width and ${b.front.y0}–${b.front.y1}% of the height), the darker faces are its sides and top` : '';
-    return `${head}: fills box ${i + 1} exactly (the whole box spans about ${b.x0}–${b.x1}% of the width and ${b.y0}–${b.y1}% of the height of the photo), ${FACING[b.facing]}${front}`;
+    return `${head}: fills box ${i + 1} exactly (the whole box spans about ${b.x0}–${b.x1}% of the width and ${b.y0}–${b.y1}% of the height of the photo), ${b.angle ? TURNED(b.angle) : FACING[b.facing]}${front}`;
   }).join('\n')}
 Each piece takes the place of its box: the same position, the same outline in the photo, standing on the floor where the box stands (a wall shelf or mirror hangs on the wall where its box is). Keep each piece's real width, height and depth: it is exactly as deep as its box (a 67 cm deep coffee table stays that deep, never a narrow bench). The front of a piece covers only the box's lighter front face, never the whole box: a box seen at an angle shows the piece's side as well, so do not stretch the front over the side. Pieces whose boxes touch must touch each other; keep the gaps between boxes. ${PROPORTIONS}
 Keep everything else exactly as it is: walls, floor, windows, lighting and all existing objects. ${FRAME} ${KEEP} If a box overlaps existing furniture, keep that furniture and stand the new piece right next to it.
@@ -265,7 +268,10 @@ export function readVisual(body) {
   const box = b => {
     if (!b || typeof b !== 'object' || !['x0', 'y0', 'x1', 'y1'].every(k => Number.isFinite(b[k]))) return null;
     const r = (o, k) => Math.round(Math.min(100, Math.max(0, o[k])));
-    const o = { x0: r(b, 'x0'), y0: r(b, 'y0'), x1: r(b, 'x1'), y1: r(b, 'y1'), facing: ['camera', 'right', 'left'].includes(b.facing) ? b.facing : 'camera' };
+    const o = { x0: r(b, 'x0'), y0: r(b, 'y0'), x1: r(b, 'x1'), y1: r(b, 'y1'), facing: ['camera', 'right', 'left', 'away'].includes(b.facing) ? b.facing : 'camera' };
+    // dokładny obrót (suwak 0–360° w doradcy): stopnie, dodatni = front w prawo; kąty proste opisuje już facing
+    const angle = Math.round(Number(b.angle));
+    if (Number.isFinite(angle) && Math.abs(angle) <= 180 && ![0, 90, -90, 180, -180].includes(angle)) o.angle = angle;
     if (!(o.x1 > o.x0 && o.y1 > o.y0)) return null;
     // obrys samego frontu (jaśniejsza ściana bryły): bez niego modele rozciągały front na całą bryłę razem z bokiem
     const f = b.front;

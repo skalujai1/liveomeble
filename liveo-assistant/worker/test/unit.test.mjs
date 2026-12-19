@@ -362,6 +362,19 @@ test('doradca Liveo w kopii na skaluj.ai: profil jakości (Sunburst, prompt z k�
 });
 
 // --- bryły (od 19.12): meble jako szare bryły w perspektywie zdjęcia -----------------------
+test('wizualizacja: bryła obrócona o dowolny kąt (suwak 0–360°): kąt w prompcie, kąty proste jak dotąd', async () => {
+  const { readVisual, VIS_PROMPT_BOXES } = await import('../worker.js');
+  const base = { image: IMG, name: 'Ława INTENSO LA03', dims: 'szer. 102 × wys. 49 × gł. 67 cm' };
+  const body = boxes => ({ room: IMG, guide: IMG, consent: true, aspect: '3:2', items: boxes.map(b => ({ ...base, box: { x0: 30, y0: 60, x1: 55, y1: 80, ...b } })) });
+  const turned = readVisual(body([{ facing: 'camera', angle: 30 }])).items[0].box;
+  assert.equal(turned.angle, 30);
+  assert.match(VIS_PROMPT_BOXES(readVisual(body([{ facing: 'camera', angle: 30 }])).items), /turned 30° from facing the camera, with its front turned towards the right \(exactly as the box is turned\)/);
+  assert.match(VIS_PROMPT_BOXES(readVisual(body([{ facing: 'away', angle: -135 }])).items), /turned 135° from facing the camera, with its front turned towards the left and away from the camera/);
+  assert.match(VIS_PROMPT_BOXES(readVisual(body([{ facing: 'away', angle: 180 }])).items), /its back facing the camera and its front facing away from it/);
+  assert.equal(readVisual(body([{ facing: 'right', angle: 90 }])).items[0].box.angle, undefined, 'kąt prosty: tylko facing');
+  assert.equal(readVisual(body([{ facing: 'camera', angle: 'dużo' }])).items[0].box.angle, undefined);
+});
+
 test('dimsEn: wymiary z katalogu po angielsku (szerokość, wysokość, głębokość, długość)', async () => {
   const { dimsEn } = await import('../worker.js');
   assert.equal(dimsEn('szer. 102 × wys. 49 × gł. 67 cm'), '102 cm wide × 49 cm high × 67 cm deep');
