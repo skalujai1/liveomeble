@@ -8,7 +8,7 @@ import { collections, defaultVariant, productsSorted, type Collection, type Prod
 import hotspots from '../content/hotspots.json';
 
 /** Gotowe pliki WebP w public/: `${base}-${w}.webp` dla każdej szerokości z `widths`; w × h = oryginał. */
-export type PublicImage = { base: string; widths: number[]; w: number; h: number };
+export type PublicImage = { base: string; widths: number[]; w: number; h: number; /** powiększone modelem (tools/data/aranzacje-hd.json) */ ai?: boolean };
 
 export type ImageRef = {
   /** Obraz z src/assets (astro:assets) — dziś nieużywany przez katalog, zostaje dla treści redakcyjnych. */
@@ -134,7 +134,7 @@ export function collectionImages(c: Collection): ImageRef[] {
 export function roomImage(roomSlug: string, _frame: 'wide' | 'tall' = 'wide', index = 0): ImageRef | null {
   // duże kadry (nagłówki, pasy na pełną szerokość): tylko zdjęcia od 1600 px; mniejsze dopiero, gdy innych nie ma
   const of = (onlySharp: boolean) => collections.flatMap(c => (c.arrangements as (PublicImage & { room: string })[])
-    .filter(a => a.room === roomSlug && (!onlySharp || isSharp(a))).slice(0, 1).map(a => ({ a, c })));
+    .filter(a => a.room === roomSlug && (!onlySharp || (isSharp(a) && !a.ai))).slice(0, 1).map(a => ({ a, c })));
   const sharp = of(true);
   const hits = sharp.length ? sharp : of(false);
   if (hits.length) {
@@ -202,7 +202,7 @@ export function typeSceneImage(typeId: string, list: Product[]): ImageRef | null
   // różne rodzaje z tego samego pokoju dostają różne zdjęcia (przesunięcie według kolejności rodzaju)
   const shift = Object.keys(TYPE_ROOM).filter(k => TYPE_ROOM[k] === room).indexOf(typeId);
   const hits = order.filter(c => withType.has(c.slug)).flatMap(c => (c.arrangements as (PublicImage & { room: string })[])
-    .filter(a => a.room === room && isSharp(a)).slice(0, 1).map(a => ({ a, c })));
+    .filter(a => a.room === room && isSharp(a) && !a.ai).slice(0, 1).map(a => ({ a, c })));
   if (hits.length) {
     const { a, c } = hits[Math.max(0, shift) % hits.length];
     return ref(a, `Kolekcja ${c.name} ${roomLocative(room)}`);

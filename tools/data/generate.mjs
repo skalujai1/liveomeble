@@ -56,6 +56,10 @@ const IMAGES = existsSync(join(ROOT, 'public/katalog/manifest.json'))
 // Liveo spoza kart, zdjęcia wariantów MARGO ze sklepu (karta podaje tylko miniatury na Dysku Google)
 const SERWER_PATH = join(ROOT, 'tools/data/serwer-liveo.json');
 const SERWER = existsSync(SERWER_PATH) ? JSON.parse(readFileSync(SERWER_PATH, 'utf8')) : {};
+// Aranżacje powiększone modelem (tools/data/aranzacje-hd.json, fetch-images.mjs): na stronie z flagą „ai”, żeby
+// automatyczny wybór nagłówków pomieszczeń, rodzajów mebli i promocji został przy zdjęciach z serwera Liveo.
+const HD_PATH = join(ROOT, 'tools/data/aranzacje-hd.json');
+const HD = existsSync(HD_PATH) ? JSON.parse(readFileSync(HD_PATH, 'utf8')).zdjecia ?? {} : {};
 const ON_SERVER = new Set([...Object.values(SERWER.fix ?? {}), ...Object.values(SERWER.animations ?? {})]);
 
 // ---------------------------------------------------------------------------
@@ -402,7 +406,7 @@ const collections = [...collMap.keys()].map(collName => {
     const img = image(u);
     if (!img) return null;
     const votes = [...(arrRoom.get(u) || new Map())].sort((a, b) => b[1] - a[1]);
-    return { ...img, url: u, room: votes[0]?.[0] ?? collRooms[0] };
+    return { ...img, url: u, room: votes[0]?.[0] ?? collRooms[0], ...(HD[u] && img.w >= 1600 ? { ai: true } : {}) };
   }).filter(Boolean)
     // najpierw zdjęcia tej kolekcji (nazwa w pliku), potem wspólne z innych kart (np. stół z kolekcji G-TE przy IRMA)
     .map((a, i) => ({ a, i, own: decodeURIComponent(a.url).toLowerCase().replace(/[^a-z0-9]/g, '').includes(collName.toLowerCase().replace(/[^a-z0-9]/g, '')) }))

@@ -11,7 +11,7 @@ interface Props { products: Product[] }
 const { products } = Astro.props;
 const t = section(pages.home, 'promocje');
 // duży kadr tylko dla kolekcji ze zdjęciem w wysokiej rozdzielczości
-const lead = promoCollections.find(x => isSharp(collectionImage(x.collection)?.pub));
+const lead = promoCollections.find(x => { const pub = collectionImage(x.collection)?.pub; return isSharp(pub) && !pub?.ai; });
 const tiles = lead ? [lead, ...promoCollections.filter(x => x !== lead).slice(0, 4)] : [];
 ---
 {promoProducts.length > 0 && (

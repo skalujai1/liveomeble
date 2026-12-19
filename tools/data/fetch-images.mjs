@@ -29,6 +29,10 @@ export const ARRANGEMENTS_PER_COLLECTION = 8;
 
 export const https = u => u.replace(/^http:\/\//, 'https://');
 const fixed = u => SERWER.fix?.[https(u)] ?? https(u);
+// Aranżacje powiększone modelem (tools/data/aranzacje-hd.json, pliki w tools/data/aranzacje-hd/): zamiast małego
+// oryginału z serwera Liveo bierzemy wersję HD z repo (ten sam kadr, sprawdzona obok oryginału, zgodność od 0,95).
+const HD_PATH = join(ROOT, 'tools/data/aranzacje-hd.json');
+export const HD = existsSync(HD_PATH) ? JSON.parse(readFileSync(HD_PATH, 'utf8')).zdjecia ?? {} : {};
 const photosOf = v => SERWER.photos?.[v.symbol] ?? v.photos;
 
 // lista zadań: url → [szerokości, zapasowe adresy, adres do sprawdzenia w pierwszej kolejności]
@@ -48,7 +52,7 @@ for (const coll of new Set([...Object.keys(karty.arrangements), ...Object.keys(S
   const list = [...(karty.arrangements[coll] ?? []), ...(SERWER.arrangements?.[coll] ?? [])].map(fixed);
   // pierwsza aranżacja kolekcji to jej hero na cały ekran: dostaje też 3200 px (ekrany o podwójnej gęstości)
   [...new Set(list)].slice(0, ARRANGEMENTS_PER_COLLECTION).forEach((u, i) => {
-    const big = /_720px\.jpe?g$/i.test(u) ? u.replace(/_720px(\.jpe?g)$/i, '_2160px$1') : null;
+    const big = !HD[u] && /_720px\.jpe?g$/i.test(u) ? u.replace(/_720px(\.jpe?g)$/i, '_2160px$1') : null;
     jobs.set(u, [[1280, 1920, 2400, ...(i === 0 ? [3200] : [])], [], big, i === 0]);
   });
 }
@@ -59,6 +63,7 @@ const manifest = existsSync(MANIFEST) && !force ? JSON.parse(readFileSync(MANIFE
 const ok = (u, want = []) => {
   const e = manifest[u];
   if (!e) return false;
+  if ((HD[u]?.plik ?? null) !== (e.hd ?? null)) return false; // nowa albo wycofana wersja HD: przetworzyć od nowa
   if (e.alias) return ok(e.alias, want);
   const need = new Set([...e.widths, ...want.map(w => Math.min(w, e.w))]);
   return [...need].every(w => e.widths.includes(w) && existsSync(join(OUT, `${e.key}-${w}.webp`)));
@@ -88,12 +93,17 @@ console.log(`Zdjęcia katalogu: ${jobs.size} w kartach, do pobrania ${todo.lengt
 let done = 0, failed = 0;
 async function one([url, widths, fallbacks = [], first], original = url, tried = null) {
   if (first) return one([first, widths, [url, ...fallbacks]], original, first);
-  const key = createHash('sha1').update(url).digest('hex').slice(0, 10) + '-' + url.split('/').pop().replace(/\.[a-z]+$/i, '').replace(/[^a-z0-9_-]+/gi, '').slice(0, 40).toLowerCase();
+  const hd = HD[url]?.plik ?? null;
+  const key = createHash('sha1').update(url).digest('hex').slice(0, 10) + '-' + url.split('/').pop().replace(/\.[a-z]+$/i, '').replace(/[^a-z0-9_-]+/gi, '').slice(0, 40).toLowerCase() + (hd ? '-hd' : '');
   try {
-    // aranżacje PANDORA są w TIFF po ok. 230 MB — dłuższy limit czasu
-    const res = await fetch(url, { signal: AbortSignal.timeout(/\.tiff?$/i.test(url) ? 600_000 : 60_000) });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const buf = Buffer.from(await res.arrayBuffer());
+    let buf;
+    if (hd) buf = readFileSync(join(ROOT, 'tools/data/aranzacje-hd', hd));
+    else {
+      // aranżacje PANDORA są w TIFF po ok. 230 MB — dłuższy limit czasu
+      const res = await fetch(url, { signal: AbortSignal.timeout(/\.tiff?$/i.test(url) ? 600_000 : 60_000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      buf = Buffer.from(await res.arrayBuffer());
+    }
     const img = sharp(buf, { failOn: 'none' }).rotate();
     const { width, height } = await img.metadata();
     const made = [];
@@ -103,7 +113,7 @@ async function one([url, widths, fallbacks = [], first], original = url, tried =
       await img.clone().resize({ width: tw, withoutEnlargement: true }).webp({ quality: tw > 1500 ? 72 : 78, effort: 5 }).toFile(join(OUT, `${key}-${tw}.webp`));
       made.push(tw);
     }
-    manifest[url] = { key, w: width, h: height, widths: made, ...(tried && url === original ? { tried } : {}) };
+    manifest[url] = { key, w: width, h: height, widths: made, ...(hd ? { hd } : {}), ...(tried && url === original ? { tried } : {}) };
     if (original !== url) manifest[original] = { alias: url };
   } catch (e) {
     if (fallbacks.length) return one([fallbacks[0], widths, fallbacks.slice(1)], original, tried);

@@ -1,0 +1,278 @@
+{
+ "_opis": "Aranżacje, które serwer Liveo ma tylko w małej wersji (720 px wysokości, MARGO 1536×1024), powiększone modelem obrazów w CI (liveo-assistant/worker/test/zdjecia-hd.mjs, 19.12.2026): ten sam kadr dosunięty do oryginału co do piksela, kropki na meblach zostają na miejscu. Zgodność = korelacja jasności z oryginałem; poniżej 0,95 zostaje oryginał. fetch-images.mjs bierze plik z tools/data/aranzacje-hd/ zamiast oryginału, generate.mjs oznacza aranżację „ai”.",
+ "zdjecia": {
+  "https://upload.liveomeble.pl/img/irma-dab/IRMA_03_v2_720px.jpg": {
+   "plik": "irma-0.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.996,
+   "roznicaKolorow": 3.4,
+   "oryginal": "1225x720"
+  },
+  "https://upload.liveomeble.pl/img/irma-bialy/IRMA_06_720px.jpg": {
+   "plik": "irma-1.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.988,
+   "roznicaKolorow": 5.7,
+   "oryginal": "1187x720"
+  },
+  "https://upload.liveomeble.pl/img/irma-bialy/IRMA_09_720px.jpg": {
+   "plik": "irma-2.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.978,
+   "roznicaKolorow": 6.5,
+   "oryginal": "1244x720"
+  },
+  "https://upload.liveomeble.pl/img/irma-bialy/IRMA_08_720px.jpg": {
+   "plik": "irma-3.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.989,
+   "roznicaKolorow": 6.0,
+   "oryginal": "968x720"
+  },
+  "https://upload.liveomeble.pl/img/irma-bialy/IRMA_05_v2_720px.jpg": {
+   "plik": "irma-4.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.983,
+   "roznicaKolorow": 7.0,
+   "oryginal": "1200x720"
+  },
+  "https://upload.liveomeble.pl/img/york/YORK_01_720px.jpg": {
+   "plik": "york-0.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.982,
+   "roznicaKolorow": 6.3,
+   "oryginal": "958x720"
+  },
+  "https://upload.liveomeble.pl/img/york/YORK_03_720px.jpg": {
+   "plik": "york-1.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.973,
+   "roznicaKolorow": 7.2,
+   "oryginal": "1113x720"
+  },
+  "https://upload.liveomeble.pl/img/york/YORK_06_720px.jpg": {
+   "plik": "york-2.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.999,
+   "roznicaKolorow": 3.3,
+   "oryginal": "977x720"
+  },
+  "https://upload.liveomeble.pl/img/york/YORK_02_720px.jpg": {
+   "plik": "york-3.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.987,
+   "roznicaKolorow": 5.7,
+   "oryginal": "1257x720"
+  },
+  "https://upload.liveomeble.pl/img/york/YORK_04_720px.jpg": {
+   "plik": "york-4.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.981,
+   "roznicaKolorow": 6.7,
+   "oryginal": "1337x720"
+  },
+  "https://upload.liveomeble.pl/img/york/YORK_05_720px.jpg": {
+   "plik": "york-5.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.996,
+   "roznicaKolorow": 3.5,
+   "oryginal": "1100x720"
+  },
+  "https://upload.liveomeble.pl/img/york/YORK_07_720px.jpg": {
+   "plik": "york-6.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.995,
+   "roznicaKolorow": 3.8,
+   "oryginal": "933x720"
+  },
+  "https://upload.liveomeble.pl/img/lionel/LIONEL_01_720px.jpg": {
+   "plik": "lionel-0.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.994,
+   "roznicaKolorow": 3.8,
+   "oryginal": "1121x720"
+  },
+  "https://upload.liveomeble.pl/img/lionel/LIONEL_04_720px.jpg": {
+   "plik": "lionel-1.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.998,
+   "roznicaKolorow": 3.4,
+   "oryginal": "1089x720"
+  },
+  "https://upload.liveomeble.pl/img/lionel/LIONEL_03_720px.jpg": {
+   "plik": "lionel-2.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.994,
+   "roznicaKolorow": 4.2,
+   "oryginal": "1195x720"
+  },
+  "https://upload.liveomeble.pl/img/lionel/LIONEL_05_720px.jpg": {
+   "plik": "lionel-3.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.996,
+   "roznicaKolorow": 2.9,
+   "oryginal": "1079x720"
+  },
+  "https://upload.liveomeble.pl/img/lionel/LIONEL_02_720px.jpg": {
+   "plik": "lionel-4.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.999,
+   "roznicaKolorow": 2.1,
+   "oryginal": "1320x720"
+  },
+  "https://upload.liveomeble.pl/img/lionel/LIONEL_06_720px.jpg": {
+   "plik": "lionel-5.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.959,
+   "roznicaKolorow": 6.5,
+   "oryginal": "1007x720"
+  },
+  "https://upload.liveomeble.pl/img/lionel/LIONEL_07_720px.jpg": {
+   "plik": "lionel-6.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.997,
+   "roznicaKolorow": 3.6,
+   "oryginal": "1021x720"
+  },
+  "https://upload.liveomeble.pl/img/lionel/LIONEL_08_720px.jpg": {
+   "plik": "lionel-7.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.993,
+   "roznicaKolorow": 4.7,
+   "oryginal": "1072x720"
+  },
+  "https://upload.liveomeble.pl/img/ivo/IVO_02_720px.jpg": {
+   "plik": "ivo-0.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.989,
+   "roznicaKolorow": 5.0,
+   "oryginal": "1080x720"
+  },
+  "https://upload.liveomeble.pl/img/ivo/IVO_04_720px.jpg": {
+   "plik": "ivo-1.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.999,
+   "roznicaKolorow": 2.5,
+   "oryginal": "1120x720"
+  },
+  "https://upload.liveomeble.pl/img/ivo/IVO_01_720px.jpg": {
+   "plik": "ivo-2.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.997,
+   "roznicaKolorow": 3.6,
+   "oryginal": "1154x720"
+  },
+  "https://upload.liveomeble.pl/img/ivo/IVO_03_720px.jpg": {
+   "plik": "ivo-3.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.999,
+   "roznicaKolorow": 2.5,
+   "oryginal": "1193x720"
+  },
+  "https://upload.liveomeble.pl/img/naomi/NAOMI_03_720px.jpg": {
+   "plik": "naomi-0.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.999,
+   "roznicaKolorow": 2.1,
+   "oryginal": "1144x720"
+  },
+  "https://upload.liveomeble.pl/img/naomi/NAOMI_07_720px.jpg": {
+   "plik": "naomi-2.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.961,
+   "roznicaKolorow": 8.2,
+   "oryginal": "1638x720"
+  },
+  "https://upload.liveomeble.pl/img/brando/BRANDO_02_720px.jpg": {
+   "plik": "brando-0.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.971,
+   "roznicaKolorow": 7.6,
+   "oryginal": "1257x720"
+  },
+  "https://upload.liveomeble.pl/img/brando/BRANDO_R01_720px.jpg": {
+   "plik": "brando-1.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.999,
+   "roznicaKolorow": 2.6,
+   "oryginal": "1280x720"
+  },
+  "https://upload.liveomeble.pl/img/brando/BRANDO_R02_720px.jpg": {
+   "plik": "brando-2.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.991,
+   "roznicaKolorow": 5.2,
+   "oryginal": "1080x720"
+  },
+  "https://upload.liveomeble.pl/img/brando/BRANDO_01_720px.jpg": {
+   "plik": "brando-3.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.991,
+   "roznicaKolorow": 4.4,
+   "oryginal": "1079x720"
+  },
+  "https://upload.liveomeble.pl/img/brando/BRANDO_R03_720px.jpg": {
+   "plik": "brando-5.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.999,
+   "roznicaKolorow": 2.7,
+   "oryginal": "1280x720"
+  },
+  "https://drive.google.com/uc?export=download&id=1sk-pnyRD0wosAiq1xxfBYTYp_GDP6hEv": {
+   "plik": "margo-0.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.984,
+   "roznicaKolorow": 8.9,
+   "oryginal": "1536x1024"
+  },
+  "https://drive.google.com/uc?export=download&id=19we1OuOkLHOuhQ3rdlUGMf1j6ke8WLmN": {
+   "plik": "margo-1.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.971,
+   "roznicaKolorow": 10.6,
+   "oryginal": "1536x1024"
+  },
+  "https://drive.google.com/uc?export=download&id=1MMdq5wEiKKt3iWF_VxTWaAjkTh46_c20": {
+   "plik": "margo-2.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.986,
+   "roznicaKolorow": 9.7,
+   "oryginal": "1536x1024"
+  },
+  "https://drive.google.com/uc?export=download&id=1RgWt5bcuuaACxpTcTBDg5gM1-Km-nvU4": {
+   "plik": "margo-3.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.985,
+   "roznicaKolorow": 7.1,
+   "oryginal": "1536x1024"
+  },
+  "https://drive.google.com/uc?export=download&id=1lVB_I9pGbKgYSzfLhYoc4P1_dN_XuQEP": {
+   "plik": "margo-4.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.984,
+   "roznicaKolorow": 6.5,
+   "oryginal": "1536x1024"
+  },
+  "https://drive.google.com/uc?export=download&id=1WjjmabZNMUcvSCNU_XwrMbHUjeffLSs_": {
+   "plik": "margo-5.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.98,
+   "roznicaKolorow": 7.0,
+   "oryginal": "1536x1024"
+  },
+  "https://drive.google.com/uc?export=download&id=1fA26wDuc3muPzgBNVotzMQaqnQP-Z8s1": {
+   "plik": "margo-6.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.973,
+   "roznicaKolorow": 9.0,
+   "oryginal": "1536x1024"
+  },
+  "https://drive.google.com/uc?export=download&id=1EPeYlyiq5UUGOCLFN4UT-uSXzOTPBq_r": {
+   "plik": "margo-7.webp",
+   "model": "bytedance-seed/seedream-5-5",
+   "zgodnosc": 0.976,
+   "roznicaKolorow": 10.6,
+   "oryginal": "1536x1024"
+  }
+ }
+}
