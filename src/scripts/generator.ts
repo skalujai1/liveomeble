@@ -1,11 +1,13 @@
 // Generator aranżacji (/generator/): meble z okna katalogu (scripts/catalog-picker.ts), ustawienia sceny, generowanie
-// w Workerze doradcy (POST …/generator z kluczem dostępu), galeria ostatnich 12 wyników w IndexedDB, opisy postów.
+// w Workerze doradcy (POST …/generator z kluczem dostępu), ostatnie 12 wyników w IndexedDB, opisy postów.
+// Scena pokazuje albo wybrany wynik, albo nowy kadr: makietę z wybranymi meblami na tle w palecie stylu, która
+// reaguje na każdą zmianę w panelu i w czasie generowania zamienia się w pokaz postępu.
 // Bez analityki i ciasteczek; jedyne zapytania poza stroną idą do Workera. Klucz w localStorage, nigdy w konsoli.
 import { CHAT_URL } from '../config';
 import { estimateProgress, loadBar, rememberMs, setLoadBar, typicalMs } from '../lib/load-progress';
 import { openCatalogPicker, pieces, type CatalogData, type PickItem, type PickMode } from './catalog-picker';
 
-type Opt = { v: string; label: string; loc?: string; gen?: string; in?: string; tag?: string; phrase?: string; ratio?: string };
+type Opt = { v: string; label: string; loc?: string; gen?: string; in?: string; tag?: string; phrase?: string; ratio?: string; sw?: string[] };
 type Boot = {
   catalogUrl: string; max: number; maxSet: number;
   rooms: Opt[]; styles: Opt[]; lights: Opt[]; formats: Opt[];
@@ -14,6 +16,8 @@ type Settings = { room: string; style: string; light: string; aspect: string; qu
 type Result = {
   id: string; created: number; seq: number; image: string; iw: number; ih: number; model: string; ms: number;
   items: PickItem[]; mode: PickMode; settings: Settings;
+  /** Miniatura (JPEG do 360 px) do paska ostatnich aranżacji i poświaty na ścianie; starsze wyniki dostają ją po wczytaniu. */
+  thumb?: string;
 };
 
 const KEY_STORE = 'liveo-generator-key';
@@ -22,6 +26,17 @@ const DB_NAME = 'liveo-generator';
 const DB_STORE = 'wyniki';
 const KEEP = 12;
 const TIMEOUT_MS = 240_000;
+// Etapy pokazywane w czasie generowania: opowieść do paska postępu (model nie podaje, co akurat robi).
+const PHASES: [number, string][] = [
+  [0, 'Czytam zdjęcia mebli'], [0.1, 'Buduję pomieszczenie'], [0.3, 'Ustawiam światło'],
+  [0.5, 'Rozstawiam meble'], [0.7, 'Dobieram dodatki'], [0.88, 'Wywołuję kadr'],
+];
+// Typowa wysokość rodzaju mebla (cm), gdy karta nie ma wymiarów: tylko do proporcji makiety (jak TYPICAL_H w lib/images).
+const TYPICAL_H: Record<string, number> = {
+  szafa: 205, regal: 190, witryna: 195, komoda: 90, rtv: 52, szafka: 195, polka: 22, lawa: 45, stol: 76, biurko: 76,
+  lozko: 95, szafka_nocna: 55, toaletka: 78, lustro: 70, szafka_na_buty: 100, wieszak: 190, kuchnia: 90, kredens: 140,
+};
+const HANGING = new Set(['polka', 'lustro']);
 // Adres Workera: ten sam co czat, ścieżka /generator. Zamiana bez literału zaczynającego się od „/generator”:
 // kopia strony na skaluj.ai (tools/deploy/subpath.mjs) dopisuje przedrostek do adresów od korzenia strony,
 // a Worker jest na innej domenie.
@@ -65,6 +80,11 @@ function h(tag: string, attrs?: Record<string, unknown> | null, ...kids: Kid[]):
   kids.forEach(add);
   return el;
 }
+const svg = (tag: string, attrs: Record<string, string | number>) => {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+  return el;
+};
 const icon = (paths: string, cls = 'gen-ico') => {
   const t = document.createElement('template');
   t.innerHTML = `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths}</svg>`;
@@ -72,13 +92,9 @@ const icon = (paths: string, cls = 'gen-ico') => {
 };
 const I = {
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
-  down: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
-  text: '<path d="M5 6h14M5 11h14M5 16h9"/>',
-  again: '<path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/>',
-  use: '<path d="M4 7h10M4 12h7M4 17h10M17 9l3 3-3 3"/>',
-  trash: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>',
   alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>',
-  check: '<path d="M5 12.5 10 17 19 7.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  zoom: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
 };
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {
@@ -110,12 +126,30 @@ async function toDataUrl(src: string) {
   const blob = await res.blob();
   return await new Promise<string>((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = bad; r.readAsDataURL(blob); });
 }
-const imageSize = (src: string) => new Promise<{ w: number; h: number }>(ok => {
+/** Rozmiar gotowego zdjęcia i jego miniatura (JPEG, dłuższy bok do `max` px); przy błędzie zera i pusty napis. */
+const inspect = (src: string, max = 360) => new Promise<{ w: number; h: number; thumb: string }>(ok => {
   const img = new Image();
-  img.onload = () => ok({ w: img.naturalWidth || 4, h: img.naturalHeight || 5 });
-  img.onerror = () => ok({ w: 0, h: 0 });
+  img.onload = () => {
+    const w = img.naturalWidth, hh = img.naturalHeight;
+    let thumb = '';
+    try {
+      const k = Math.min(1, max / Math.max(w, hh, 1));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(hh * k));
+      c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+      thumb = c.toDataURL('image/jpeg', 0.8);
+    } catch { thumb = ''; }
+    ok({ w, h: hh, thumb });
+  };
+  img.onerror = () => ok({ w: 0, h: 0, thumb: '' });
   img.src = src;
 });
+/** Wysokość mebla w cm: z wymiarów karty („wys. 193,5”), inaczej typowa dla rodzaju. */
+const heightOf = (it: PickItem) => {
+  const m = /wys\.\s*([\d.,]+)/.exec(it.dims || '');
+  const v = m ? parseFloat(m[1].replace(',', '.')) : 0;
+  return v > 0 ? v : TYPICAL_H[it.type] ?? 90;
+};
 
 // ----- IndexedDB: ostatnie wyniki (strona działa i bez niej) -------------------------------------------------------
 const db = (() => {
@@ -167,6 +201,7 @@ export function initGenerator() {
   const noteCount = $('[data-gen-note-count]');
   const goBtn = $<HTMLButtonElement>('[data-gen-go]');
   const goText = goBtn.querySelector<HTMLElement>('[data-gen-go-text]')!;
+  const kbd = goBtn.querySelector<HTMLElement>('[data-gen-kbd]');
   const need = $('[data-gen-need]');
   const keySaved = $('[data-gen-key-saved]');
   const keyForm = $<HTMLFormElement>('[data-gen-key-form]');
@@ -177,11 +212,14 @@ export function initGenerator() {
   const stage = $('[data-gen-stage]');
   const stageTitle = $('#gen-podglad');
   const frame = $('[data-gen-frame]');
+  const glow = $('[data-gen-glow]');
   const empty = $('[data-gen-empty]');
+  const openBtn = $<HTMLButtonElement>('[data-gen-open]');
   const formatLabel = $('[data-gen-format-label]');
   const resultBar = $('[data-gen-result]');
   const resultMeta = $('[data-gen-result-meta]');
   const caption = $('[data-gen-caption]');
+  const captionClose = $<HTMLButtonElement>('[data-gen-caption-close]');
   const captionText = $<HTMLTextAreaElement>('[data-gen-caption-text]');
   const copyBtn = $<HTMLButtonElement>('[data-gen-copy]');
   const copyOk = $('[data-gen-copy-ok]');
@@ -192,7 +230,8 @@ export function initGenerator() {
 
   const sel = { items: [] as PickItem[], mode: 'manual' as PickMode };
   let results: Result[] = [];
-  let activeId: string | null = null;
+  let activeId: string | null = null; // null = nowy kadr (makieta), inaczej wynik pokazany na scenie
+  let freshId: string | null = null; // wynik, który właśnie przyszedł: pokazuje się z „wywołaniem”
   let busy: null | { started: number; settings: Settings; items: PickItem[]; timer: number; typ: number } = null;
   let failure: null | { message: string; code: string; settings: Settings; items: PickItem[]; mode: PickMode } = null;
   let captionOpen = false;
@@ -247,8 +286,12 @@ export function initGenerator() {
   };
   const saveState = () => store.set(STATE_STORE, JSON.stringify({ items: sel.items, mode: sel.mode, settings: settings() }));
   const paintNote = () => { noteCount.textContent = `${note.value.length} / 300`; };
-  // zmiana ustawień: pusty podgląd od razu pokazuje wybrany format (wynik i generowanie mają własny)
-  form.addEventListener('change', () => { saveState(); if (frame.dataset.state === 'empty') paintStage(); else paintFormat(); });
+  // zmiana pomieszczenia, stylu, światła albo formatu: scena pokazuje nowy kadr z tymi ustawieniami (wynik zostaje
+  // w pasku ostatnich aranżacji); uwagi go nie przełączają, bo często opisują poprawkę do oglądanego zdjęcia
+  form.addEventListener('change', e => {
+    saveState();
+    if ((e.target as HTMLElement).matches('input[type="radio"]')) showDraft();
+  });
   form.addEventListener('submit', e => e.preventDefault());
   note.addEventListener('input', () => { paintNote(); saveState(); });
 
@@ -335,39 +378,31 @@ export function initGenerator() {
   function renderTiles() {
     const n = sel.items.length, slots = slotsNow();
     tiles.classList.toggle('is-six', slots > 4);
-    tiles.replaceChildren(...Array.from({ length: slots }, (_, i) => {
-      const it = sel.items[i];
-      if (!it) {
-        return h('li', { class: 'gen-tile is-empty' },
-          h('button', { class: 'gen-tile__add', type: 'button', 'data-slot': i, onclick: () => openPicker({ slot: i, kind: 'slot' }) },
-            h('span', { class: 'gen-tile__plus', 'aria-hidden': 'true' }, '+'),
-            h('span', { class: 'gen-tile__label' }, 'Dodaj mebel')));
-      }
-      return h('li', { class: 'gen-tile' },
-        h('button', { class: 'gen-tile__open', type: 'button', 'data-slot': i, 'aria-label': `${it.name}, ${it.color}. Zmień w katalogu`, onclick: () => openPicker({ slot: i, kind: 'slot' }) },
-          h('span', { class: 'gen-tile__media' }, h('img', { src: it.img, alt: '', width: it.w, height: it.h, decoding: 'async' })),
-          h('span', { class: 'gen-tile__text', 'aria-hidden': 'true' },
-            h('span', { class: 'gen-tile__name' }, it.kind),
-            h('span', { class: 'gen-tile__code' }, it.code),
-            h('span', { class: 'gen-tile__color' }, h('i', { style: `--c1:${it.hex[0] ?? '#d6cfc5'};--c2:${it.hex[1] ?? it.hex[0] ?? '#d6cfc5'}` }), colourShort(it.color)))),
-        h('button', { class: 'gen-tile__x', type: 'button', 'aria-label': `Usuń: ${it.name}`, title: 'Usuń', onclick: () => removeItem(i) }, icon(I.x)));
-    }));
+    const kids = sel.items.map((it, i) => h('li', { class: 'gen-tile' },
+      h('button', { class: 'gen-tile__open', type: 'button', 'data-slot': i, 'aria-label': `${it.name}, ${it.color}. Zmień w katalogu`, title: `${it.name} · ${it.color}`, onclick: () => openPicker({ slot: i, kind: 'slot' }) },
+        h('span', { class: 'gen-tile__media' },
+          h('img', { src: it.img, alt: '', width: it.w, height: it.h, decoding: 'async' }),
+          h('i', { class: 'gen-tile__dot', style: `--c1:${it.hex[0] ?? '#d6cfc5'};--c2:${it.hex[1] ?? it.hex[0] ?? '#d6cfc5'}` })),
+        h('span', { class: 'gen-tile__text', 'aria-hidden': 'true' },
+          h('span', { class: 'gen-tile__name' }, it.kind),
+          h('span', { class: 'gen-tile__code' }, it.code))),
+      h('button', { class: 'gen-tile__x', type: 'button', 'aria-label': `Usuń: ${it.name}`, title: 'Usuń', onclick: () => removeItem(i) }, icon(I.x))));
+    // jeden kafel „dodaj” za wybranymi meblami; bez mebli szeroki, z zaproszeniem do katalogu
+    if (!n) {
+      kids.push(h('li', { class: 'gen-tile is-empty is-wide' },
+        h('button', { class: 'gen-tile__add', type: 'button', 'data-slot': 0, onclick: () => openPicker({ slot: 0, kind: 'slot' }) },
+          h('span', { class: 'gen-tile__plus', 'aria-hidden': 'true' }, '+'),
+          h('span', { class: 'gen-tile__label' }, 'Wybierz meble z katalogu'))));
+    } else if (n < slots) {
+      kids.push(h('li', { class: 'gen-tile is-empty' },
+        h('button', { class: 'gen-tile__add', type: 'button', 'data-slot': n, 'aria-label': 'Dodaj mebel', title: 'Dodaj mebel', onclick: () => openPicker({ slot: n, kind: 'slot' }) },
+          h('span', { class: 'gen-tile__plus', 'aria-hidden': 'true' }, '+'))));
+    }
+    tiles.replaceChildren(...kids);
     count.textContent = `${n} z ${slots}`;
     changeBtn.hidden = !n;
     clearBtn.hidden = !n;
     paintGo();
-    paintSteps();
-  }
-  /** Pusty podgląd prowadzi przez kroki: po wyborze mebli pierwszy krok jest odhaczony i mówi, co wybrano. */
-  const step1 = $('[data-gen-step="1"]');
-  const step1Text = step1.querySelector<HTMLElement>('[data-gen-step-text]')!;
-  const step1Default = step1Text.textContent || '';
-  const openBtn = $<HTMLButtonElement>('[data-gen-open]');
-  function paintSteps() {
-    const n = sel.items.length;
-    step1.classList.toggle('is-done', n > 0);
-    step1Text.textContent = n ? `${upperFirst(pieces(n))}: ${listJoin(unique(sel.items.map(i => lowerFirst(i.kind))))}.` : step1Default;
-    openBtn.textContent = n ? 'Zmień meble' : 'Otwórz katalog';
   }
   function removeItem(i: number) {
     const it = sel.items[i];
@@ -375,12 +410,13 @@ export function initGenerator() {
     if (!sel.items.length) sel.mode = 'manual';
     renderTiles();
     saveState();
+    showDraft();
     if (it) say(`Usunięto: ${it.name}.`);
     (tiles.querySelector<HTMLElement>(`[data-slot="${Math.min(i, sel.items.length)}"]`) ?? tiles.querySelector<HTMLElement>('button'))?.focus();
   }
   clearBtn.addEventListener('click', () => {
     sel.items = []; sel.mode = 'manual';
-    renderTiles(); saveState(); say('Wybór mebli wyczyszczony.');
+    renderTiles(); saveState(); showDraft(); say('Wybór mebli wyczyszczony.');
     tiles.querySelector<HTMLElement>('button')?.focus();
   });
   changeBtn.addEventListener('click', () => openPicker({ slot: 0, kind: 'change' }));
@@ -404,13 +440,14 @@ export function initGenerator() {
         sel.mode = items.length ? info.mode : 'manual';
         renderTiles();
         saveState();
+        showDraft();
         say(items.length ? `Wybrane meble: ${items.length}.` : 'Wybór mebli wyczyszczony.');
         if (info.go) window.setTimeout(() => void generate(sel.items, settings(), sel.mode), 0);
       },
       returnFocus: () => {
         if (lastOpener.kind === 'change' && !changeBtn.hidden) return changeBtn;
-        if (lastOpener.kind === 'empty' && !empty.hidden) return $('[data-gen-open]');
-        return tiles.querySelector<HTMLElement>(`[data-slot="${Math.min(lastOpener.slot, Math.max(0, slotsNow() - 1))}"]`) ?? tiles.querySelector<HTMLElement>('button');
+        if (lastOpener.kind === 'empty' && !empty.hidden) return openBtn;
+        return tiles.querySelector<HTMLElement>(`[data-slot="${Math.min(lastOpener.slot, sel.items.length)}"]`) ?? tiles.querySelector<HTMLElement>('button');
       },
     });
   }
@@ -419,10 +456,20 @@ export function initGenerator() {
   function paintGo() {
     goBtn.disabled = !!busy || !sel.items.length;
     goBtn.setAttribute('aria-busy', String(!!busy));
-    goText.textContent = busy ? 'Generuję…' : 'Generuj aranżację';
+    if (!busy) { goText.textContent = 'Generuj aranżację'; goBtn.style.removeProperty('--gp'); }
     need.hidden = !!sel.items.length || !!busy;
   }
   goBtn.addEventListener('click', () => void generate(sel.items, settings(), sel.mode));
+  // ⌘↵ / Ctrl+Enter generuje z dowolnego miejsca strony (poza otwartym oknem katalogu); Esc zamyka opis posta
+  if (kbd) kbd.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ ↵' : 'Ctrl ↵';
+  document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) return;
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      if (!sel.items.length) { say('Najpierw dodaj meble.'); return; }
+      void generate(sel.items, settings(), sel.mode);
+    } else if (e.key === 'Escape' && captionOpen) closeCaption();
+  });
 
   // ----- generowanie ---------------------------------------------------------------------------------------------
   async function generate(items: PickItem[], s: Settings, mode: PickMode) {
@@ -435,6 +482,7 @@ export function initGenerator() {
     // pasek z procentem szacowanym z czasu (model nie podaje postępu): typowy czas to mediana ostatnich generacji tu
     busy = { started: Date.now(), settings: s, items: items.map(x => ({ ...x })), timer: 0, typ: typicalMs('generator', 35000) };
     busy.timer = window.setInterval(paintProgress, 200);
+    goText.textContent = 'Generuję…';
     // wyłączony przycisk gubi fokus: klawiatura i czytnik ekranu przechodzą do podglądu
     if (document.activeElement === goBtn || document.activeElement === document.body) stageTitle.focus({ preventScroll: true });
     paintGo();
@@ -469,8 +517,8 @@ export function initGenerator() {
       const image = data.image as string;
       clearInterval(busy.timer);
       rememberMs('generator', Date.now() - busy.started);
-      setLoadBar(frame.querySelector('.gen-busy .load-bar'), 1);
-      const [size] = await Promise.all([imageSize(image), new Promise(r => setTimeout(r, 350))]); // pełny pasek widać chwilę
+      setProgress(1);
+      const [size] = await Promise.all([inspect(image), new Promise(r => setTimeout(r, 350))]); // pełny pasek widać chwilę
       const [aw, ah] = s.aspect.split(':').map(Number);
       const created = Date.now();
       const day = dayOf(created);
@@ -479,10 +527,11 @@ export function initGenerator() {
         id: `${created.toString(36)}-${Math.random().toString(36).slice(2, 7)}`, created, seq, image,
         iw: size.w || aw * 100, ih: size.h || ah * 100,
         model: typeof data.model === 'string' ? data.model : '', ms: typeof data.ms === 'number' ? data.ms : Math.round(performance.now() - t0),
-        items: busy.items, mode, settings: s,
+        items: busy.items, mode, settings: s, ...(size.thumb ? { thumb: size.thumb } : {}),
       };
       results = [r, ...results];
       activeId = r.id;
+      freshId = r.id;
       void db.put(r);
       for (const old of results.slice(KEEP)) void db.del(old.id);
       results = results.slice(0, KEEP);
@@ -496,48 +545,196 @@ export function initGenerator() {
       busy = null;
       paintGo();
       paintStage();
+      freshId = null;
+      // karta w tle: tytuł mówi, że zdjęcie czeka; wraca do zwykłego po powrocie na kartę
+      document.title = document.hidden && !failure ? `Gotowe · ${TITLE}` : TITLE;
       renderGallery();
     }
   }
+  /** Postęp 0–1 na pasku w kadrze, w rozpuszczaniu mebli (--gp), na przycisku i w nazwie etapu. */
+  function setProgress(p: number) {
+    const el = frame.querySelector<HTMLElement>('.gen-busy:not(.is-leaving)');
+    setLoadBar(el?.querySelector('.load-bar'), p);
+    el?.style.setProperty('--gp', p.toFixed(4));
+    document.title = `${Math.floor(p * 100)}% · ${TITLE}`;
+    goBtn.style.setProperty('--gp', p.toFixed(4));
+    goText.textContent = `Generuję… ${Math.floor(p * 100)}%`;
+    const phrase = el?.querySelector<HTMLElement>('.gen-canvas__phrase');
+    const text = [...PHASES].reverse().find(([from]) => p >= from)?.[1] ?? PHASES[0][1];
+    if (phrase && phrase.textContent !== text) {
+      phrase.textContent = text;
+      phrase.classList.remove('is-swap');
+      void phrase.offsetWidth; // animacja zmiany etapu od początku
+      phrase.classList.add('is-swap');
+    }
+  }
   function paintProgress() {
-    if (busy) setLoadBar(frame.querySelector('.gen-busy .load-bar'), estimateProgress(Date.now() - busy.started, busy.typ));
+    if (busy) setProgress(estimateProgress(Date.now() - busy.started, busy.typ));
   }
 
-  // ----- scena: pusty stan, generowanie, wynik, błąd -------------------------------------------------------------
+  // ----- scena: pusty kadr, makieta (nowy kadr), generowanie, wynik, błąd ---------------------------------------
   const ratioOf = (aspect: string) => { const [w, h] = aspect.split(':').map(Number); return w && h ? { w, h } : { w: 4, h: 5 }; };
   function setFrameRatio(w: number, h: number) {
-    frame.style.setProperty('--ar', `${w} / ${h}`);
-    frame.style.setProperty('--arn', String(w / h));
+    frame.style.setProperty('--arn', (w / h).toFixed(4));
     frame.dataset.shape = w / h > 1.2 ? 'wide' : w / h < 0.7 ? 'tall' : 'mid';
+  }
+  // Pasek wyniku pojawia się i znika pod sceną, więc na szerokim ekranie kadr zmienia rozmiar: przechodzi do nowego
+  // płynnie (FLIP), bez skoku w chwili, gdy pokazuje się gotowe zdjęcie. Na telefonie scena ma wysokość kadru: bez tego.
+  const fit = frame.parentElement!;
+  const wide = matchMedia('(min-width: 64rem)');
+  const measure = () => {
+    const r = fit.getBoundingClientRect();
+    return { w: frame.offsetWidth, h: frame.offsetHeight, fw: r.width, fh: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2, vw: innerWidth, vh: innerHeight };
+  };
+  let box = measure();
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => {
+      const prev = box, now = (box = measure());
+      const moved = Math.abs(now.fh - prev.fh) > 1 || Math.abs(now.fw - prev.fw) > 1;
+      if (!moved || !wide.matches || now.vw !== prev.vw || now.vh !== prev.vh || reduced() || !prev.w || !now.w) return;
+      frame.animate(
+        [{ transform: `translate(${(prev.cx - now.cx).toFixed(1)}px, ${(prev.cy - now.cy).toFixed(1)}px) scale(${(prev.w / now.w).toFixed(4)}, ${(prev.h / now.h).toFixed(4)})` }, { transform: 'none' }],
+        { duration: 720, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+    });
+    ro.observe(fit);
+    ro.observe(frame);
   }
   const active = () => results.find(r => r.id === activeId) ?? null;
   function paintFormat() {
     const fmt = opt(B.formats, radio('aspect'));
     formatLabel.textContent = `${fmt.label} · ${fmt.ratio}`;
   }
+  const palette = (style: string) => { const sw = opt(B.styles, style).sw ?? []; return [sw[0] ?? '#ebe4d8', sw[1] ?? '#b8977a', sw[2] ?? '#3b3936']; };
+
+  const TITLE = document.title;
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !busy) document.title = TITLE; });
+  let lastFloor = 0.6; // linia podłogi ostatnio zbudowanego układu mebli (dla rysunku pomieszczenia)
+  /** Podłoga pomieszczenia w perspektywie: deski zbiegające się do punktu nad linią podłogi; rysują się z postępem. */
+  function roomEl(ratio: number, floor: number) {
+    const W = Math.round(1000 * ratio), fy = Math.round(floor * 1000), vy = fy - 230, cx = W / 2;
+    const spread = (1000 - vy) / (fy - vy);
+    const lines: Node[] = [svg('path', { d: `M0 ${fy}H${W}`, pathLength: 1, style: '--a:0.04' })];
+    for (let j = -8; j <= 8; j++) {
+      const x = cx + (j * W) / 12;
+      lines.push(svg('path', { d: `M${x.toFixed(1)} ${fy}L${(cx + (x - cx) * spread).toFixed(1)} 1000`, pathLength: 1, style: `--a:${(0.07 + Math.abs(j) * 0.018).toFixed(3)}` }));
+    }
+    const el = svg('svg', { class: 'gen-room', viewBox: `0 0 ${W} 1000`, preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' });
+    el.append(...lines);
+    return el;
+  }
+  /** Meble na linii podłogi w prawdziwych proporcjach wysokości; przy wielu meblach w wąskim kadrze dwa rzędy. */
+  function piecesEl(items: PickItem[], ratio: number, still: boolean) {
+    const GAP = 0.08;
+    const heights = items.map(heightOf), top = Math.max(...heights, 1);
+    const units = items.map((it, i) => ({ it, rel: heights[i] / top, wide: (it.w / Math.max(1, it.h)) * (heights[i] / top), i }));
+    const widthOf = (row: typeof units) => row.reduce((a, u) => a + u.wide, 0) + GAP * Math.max(0, row.length - 1);
+    // jeden rząd albo dwa: wybieramy układ, w którym meble wychodzą większe (wysokość rzędu jako ułamek kadru)
+    let rows = [units];
+    if (units.length > 2) {
+      let best = units.length, bestMax = Infinity;
+      for (let k = 1; k < units.length; k++) {
+        const m = Math.max(widthOf(units.slice(0, k)), widthOf(units.slice(k)));
+        if (m < bestMax) { bestMax = m; best = k; }
+      }
+      const one = Math.min(0.52, (0.84 * ratio) / widthOf(units));
+      const two = Math.min(0.27, (0.84 * ratio) / bestMax);
+      if (two > one) rows = [units.slice(0, best), units.slice(best)];
+    }
+    // linia podłogi dolnego rzędu jako ułamek wysokości kadru (obszar mebli to 15–75% wysokości, rzędy w jego środku)
+    const rowH = rows.length > 1 ? Math.min(0.27, (0.84 * ratio) / Math.max(...rows.map(widthOf))) : Math.min(0.52, (0.84 * ratio) / widthOf(units));
+    const stack = rows.length * rowH + (rows.length - 1) * 0.04;
+    lastFloor = 0.45 + stack / 2;
+    return h('ul', { class: `gen-pieces${still ? ' is-still' : ''}`, 'aria-label': 'Meble w kadrze' }, rows.map(row =>
+      h('li', { class: 'gen-pieces__row', style: `--fit:${widthOf(row).toFixed(3)};--rh:${rows.length > 1 ? 27 : 52}` }, row.map(u =>
+        h('img', {
+          src: u.it.img, alt: u.it.name, width: u.it.w, height: u.it.h, decoding: 'async', style: `--h:${u.rel.toFixed(3)};--i:${u.i}`,
+          'data-hang': (HANGING.has(u.it.type) || /wisz[aą]c/i.test(u.it.name)) && u.rel < 0.45 ? '' : null,
+        })))));
+  }
+  const piecesKey = (items: PickItem[], aspect: string) => `${aspect}|${items.map(i => `${i.id}:${i.color}`).join(',')}`;
+
+  /** Płótno kadru: paleta stylu, światło, meble; `busy` dokłada przechodzące światło, etap i pasek postępu. */
+  function canvasEl(kind: 'ready' | 'busy', items: PickItem[], s: Settings, still: boolean) {
+    const [s1, s2, s3] = palette(s.style);
+    const { w, h: hh } = ratioOf(s.aspect);
+    const fmt = opt(B.formats, s.aspect);
+    const list = piecesEl(items, w / hh, still), floor = lastFloor;
+    const el = h('div', { class: `gen-state gen-canvas gen-${kind}`, 'data-light': s.light, 'data-key': piecesKey(items, s.aspect), style: `--s1:${s1};--s2:${s2};--s3:${s3};--floor:${floor.toFixed(4)}` },
+      h('div', { class: 'gen-canvas__aura', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
+      h('div', { class: 'gen-canvas__light', 'aria-hidden': 'true' }, h('i', { 'data-l': 'dzien' }), h('i', { 'data-l': 'zlota' }), h('i', { 'data-l': 'wieczor' })),
+      kind === 'busy' ? [roomEl(w / hh, floor), h('div', { class: 'gen-canvas__patch', 'aria-hidden': 'true' })] : null,
+      list,
+      kind === 'busy' ? [h('div', { class: 'gen-canvas__sweep', 'aria-hidden': 'true' }), h('div', { class: 'gen-canvas__wash', 'aria-hidden': 'true' })] : null,
+      h('p', { class: 'gen-canvas__top' }, h('span', null, collectionsOf({ items }).join(' · ')), h('span', null, `${fmt.label} · ${fmt.ratio}`)),
+      h('div', { class: 'gen-canvas__foot' },
+        h('div', { class: 'gen-canvas__text' },
+          h('p', { class: 'gen-canvas__kicker' }, kind === 'busy' ? 'Generuję aranżację' : `Nowy kadr · ${pieces(items.length)}`),
+          h('p', { class: 'gen-canvas__phrase', 'aria-hidden': kind === 'busy' ? 'true' : null }, kind === 'busy' ? PHASES[0][1] : upperFirst(listJoin(unique(items.map(i => lowerFirst(i.kind)))))),
+          h('p', { class: 'gen-canvas__meta' }, metaLine(s))),
+        kind === 'busy' && busy ? loadBar('Postęp generowania', estimateProgress(Date.now() - busy.started, busy.typ)) : null));
+    return el;
+  }
+  const metaLine = (s: Settings) => [opt(B.rooms, s.room).label, opt(B.styles, s.style).label, opt(B.lights, s.light).label].join(' · ');
+  /** Makieta już na scenie: zmiana stylu, światła i formatu przemalowuje ją w miejscu (płynne przejścia zamiast przebudowy). */
+  function updateReady(el: HTMLElement, items: PickItem[], s: Settings) {
+    const [s1, s2, s3] = palette(s.style);
+    el.style.setProperty('--s1', s1); el.style.setProperty('--s2', s2); el.style.setProperty('--s3', s3);
+    el.dataset.light = s.light;
+    const key = piecesKey(items, s.aspect);
+    const { w, h: hh } = ratioOf(s.aspect);
+    if (el.dataset.key !== key) {
+      const sameItems = el.dataset.key?.split('|')[1] === key.split('|')[1];
+      el.querySelector('.gen-pieces')?.replaceWith(piecesEl(items, w / hh, sameItems));
+      el.dataset.key = key;
+    }
+    const fmt = opt(B.formats, s.aspect);
+    const top = el.querySelectorAll('.gen-canvas__top span');
+    top[0].textContent = collectionsOf({ items }).join(' · ');
+    top[1].textContent = `${fmt.label} · ${fmt.ratio}`;
+    el.querySelector('.gen-canvas__kicker')!.textContent = `Nowy kadr · ${pieces(items.length)}`;
+    el.querySelector('.gen-canvas__phrase')!.textContent = upperFirst(listJoin(unique(items.map(i => lowerFirst(i.kind)))));
+    el.querySelector('.gen-canvas__meta')!.textContent = metaLine(s);
+  }
+  /** Nowy stan na wierzch; poprzedni zostaje pod spodem, aż nowy się pojawi (bez mignięcia tła kadru). */
+  function swapState(next: HTMLElement | null, holdMs = 480) {
+    const old = [...frame.querySelectorAll<HTMLElement>('.gen-state:not(.is-leaving)')];
+    if (next) frame.append(next);
+    for (const el of old) {
+      if (!next || reduced()) { el.remove(); continue; }
+      el.classList.add('is-leaving');
+      el.setAttribute('aria-hidden', 'true');
+      el.inert = true;
+      window.setTimeout(() => el.remove(), holdMs);
+    }
+  }
+  /** Poświata na ścianie: paleta stylu, a przy gotowym zdjęciu jego miniatura (zostaje w tle na czas wygaszania). */
+  function setGlow(image: string | null, style = settings().style) {
+    palette(style).forEach((c, i) => glow.style.setProperty(`--g${i + 1}`, c));
+    if (image) glow.style.setProperty('--gimg', `url("${image}")`);
+    glow.classList.toggle('has-img', !!image);
+  }
   function paintStage() {
     const s = settings();
     paintFormat();
-    frame.querySelectorAll('.gen-state').forEach(el => el.remove());
     const r = active();
-    let state: 'empty' | 'busy' | 'error' | 'result' = 'empty';
+    const live = frame.querySelector<HTMLElement>('.gen-state:not(.is-leaving)');
+    let state: 'empty' | 'ready' | 'busy' | 'error' | 'result' = 'empty';
     if (busy) {
       state = 'busy';
-      const { w, h: hh } = ratioOf(busy.settings.aspect);
-      setFrameRatio(w, hh);
-      frame.append(h('div', { class: 'gen-state gen-busy' },
-        h('div', { class: 'gen-busy__shine', 'aria-hidden': 'true' }),
-        h('div', { class: 'gen-busy__body' },
-          h('p', { class: 'gen-busy__title' }, 'Generuję aranżację'),
-          loadBar('Postęp generowania', estimateProgress(Date.now() - busy.started, busy.typ)),
-          h('ul', { class: 'gen-busy__items', 'aria-label': 'Meble w kadrze' },
-            busy.items.map(it => h('li', null, h('img', { src: it.img, alt: it.name, width: it.w, height: it.h, decoding: 'async' })))))));
+      if (!live?.classList.contains('gen-busy')) {
+        const { w, h: hh } = ratioOf(busy.settings.aspect);
+        setFrameRatio(w, hh);
+        // z makiety tych samych mebli przechodzimy bez ponownego wjazdu packshotów
+        const still = !!live?.classList.contains('gen-ready') && live.dataset.key === piecesKey(busy.items, busy.settings.aspect);
+        swapState(canvasEl('busy', busy.items, busy.settings, still));
+        setGlow(null, busy.settings.style);
+      }
     } else if (failure) {
       state = 'error';
       const { w, h: hh } = ratioOf(failure.settings.aspect);
       setFrameRatio(w, hh);
       const f = failure;
-      frame.append(h('div', { class: 'gen-state gen-error', role: 'alert' },
+      swapState(h('div', { class: 'gen-state gen-error', role: 'alert' },
         icon(I.alert, 'gen-ico gen-error__ico'),
         h('p', { class: 'gen-error__title' }, 'Nie udało się wygenerować'),
         h('p', { class: 'gen-error__msg' }, f.message),
@@ -545,20 +742,66 @@ export function initGenerator() {
           f.code === 'unauthorized'
             ? h('button', { class: 'gen-btn gen-btn--dark', type: 'button', onclick: () => askForKey('Wklej poprawny klucz dostępu i zapisz.') }, 'Zmień klucz')
             : h('button', { class: 'gen-btn gen-btn--dark', type: 'button', onclick: () => void generate(f.items, f.settings, f.mode) }, 'Spróbuj ponownie'),
-          r ? h('button', { class: 'gen-btn gen-btn--line', type: 'button', onclick: () => { failure = null; paintStage(); } }, 'Pokaż ostatni wynik') : null)));
+          results.length ? h('button', { class: 'gen-btn gen-btn--line', type: 'button', onclick: () => { failure = null; activeId ??= results[0].id; paintStage(); renderGallery(); } }, 'Pokaż ostatni wynik') : null)));
+      setGlow(null, f.settings.style);
     } else if (r) {
       state = 'result';
-      setFrameRatio(r.iw, r.ih);
-      frame.append(h('figure', { class: 'gen-state gen-shot' },
-        h('img', { class: 'gen-shot__img', src: r.image, alt: altOf(r), width: r.iw, height: r.ih, decoding: 'async' })));
+      if (live?.dataset.id !== r.id) {
+        setFrameRatio(r.iw, r.ih);
+        const fresh = freshId === r.id;
+        swapState(h('figure', { class: `gen-state gen-shot${fresh ? ' is-new' : ''}`, 'data-id': r.id },
+          h('img', { class: 'gen-shot__img', src: r.image, alt: altOf(r), width: r.iw, height: r.ih, decoding: 'async' }),
+          h('button', { class: 'gen-shot__zoom', type: 'button', 'aria-label': 'Powiększ aranżację', title: 'Powiększ', onclick: () => zoom(r) }, h('span', null, icon(I.zoom)))),
+          fresh ? 1700 : 480);
+      }
+      setGlow(r.thumb || null, r.settings.style);
+    } else if (sel.items.length) {
+      state = 'ready';
+      const { w, h: hh } = ratioOf(s.aspect);
+      setFrameRatio(w, hh);
+      if (live?.classList.contains('gen-ready')) updateReady(live, sel.items, s);
+      else swapState(canvasEl('ready', sel.items, s, false));
+      setGlow(null, s.style);
     } else {
       const { w, h: hh } = ratioOf(s.aspect);
       setFrameRatio(w, hh);
+      swapState(null);
+      setGlow(null);
     }
-    empty.hidden = state !== 'empty';
+    // pusty kadr to to samo płótno: bierze paletę stylu i światło z panelu; znika dopiero pod nowym stanem
+    palette(s.style).forEach((c, i) => empty.style.setProperty(`--s${i + 1}`, c));
+    empty.dataset.light = s.light;
+    empty.inert = state !== 'empty';
+    if (state === 'empty') empty.hidden = false;
+    else if (!empty.hidden) {
+      if (reduced()) empty.hidden = true;
+      else window.setTimeout(() => { if (frame.dataset.state !== 'empty') empty.hidden = true; }, 480);
+    }
     frame.dataset.state = state;
     stage.classList.toggle('has-result', state === 'result');
     paintResultBar(state === 'result' ? r : null);
+  }
+  /** Zmiana w panelu: scena wraca do nowego kadru (albo odświeża makietę, jeśli już ją pokazuje). */
+  function showDraft() {
+    if (busy) return;
+    const was = activeId;
+    activeId = null;
+    failure = null;
+    captionOpen = false;
+    paintStage();
+    if (was) renderGallery();
+  }
+  /** Gotowe zdjęcie na cały ekran (sprawdzenie szczegółów przed publikacją); klik albo Esc zamyka. */
+  function zoom(r: Result) {
+    const back = document.activeElement as HTMLElement | null;
+    const dlg = h('dialog', { class: 'gen-zoom', 'aria-label': 'Powiększenie aranżacji' },
+      h('img', { src: r.image, alt: altOf(r), width: r.iw, height: r.ih }),
+      h('button', { class: 'gen-zoom__close', type: 'button', 'aria-label': 'Zamknij powiększenie', title: 'Zamknij' }, icon(I.x))) as HTMLDialogElement;
+    dlg.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('close', () => { dlg.remove(); document.documentElement.classList.remove('gen-zoomed'); back?.focus({ preventScroll: true }); });
+    document.body.append(dlg);
+    document.documentElement.classList.add('gen-zoomed');
+    dlg.showModal();
   }
   const collectionsOf = (r: { items: PickItem[] }) => unique(r.items.map(i => i.cn));
   const altOf = (r: Result) => `Aranżacja: ${listJoin(r.items.map(i => i.name))}, ${lowerFirst(opt(B.rooms, r.settings.room).label)}, styl ${lowerFirst(opt(B.styles, r.settings.style).label)}`;
@@ -576,6 +819,13 @@ export function initGenerator() {
     resultBar.querySelector('[data-act="caption"]')?.setAttribute('aria-expanded', String(captionOpen));
     if (captionOpen) paintCaption(r);
   }
+  function closeCaption() {
+    if (!captionOpen) return;
+    captionOpen = false;
+    paintStage();
+    resultBar.querySelector<HTMLElement>('[data-act="caption"]')?.focus({ preventScroll: true });
+  }
+  captionClose.addEventListener('click', closeCaption);
   resultBar.addEventListener('click', e => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-act]');
     const r = active();
@@ -605,7 +855,7 @@ export function initGenerator() {
       applySettings(r.settings);
       renderTiles();
       saveState();
-      paintStage();
+      showDraft();
       say('Meble i ustawienia wczytane do panelu.');
       if (matchMedia('(max-width: 63.99rem)').matches) $('[data-gen-panel]').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
     } else if (what === 'delete') {
@@ -630,7 +880,7 @@ export function initGenerator() {
       paintStage();
       renderGallery();
       say('Aranżacja usunięta.');
-      (list.querySelector<HTMLElement>('.gen-card__open') ?? goBtn).focus({ preventScroll: true });
+      (list.querySelector<HTMLElement>('.gen-thumb:not(.gen-thumb--new) .gen-thumb__open') ?? goBtn).focus({ preventScroll: true });
     } else if (what === 'show') {
       activeId = r.id;
       failure = null;
@@ -731,29 +981,33 @@ export function initGenerator() {
     copyOk.className = `gen-caption__ok${ok ? '' : ' is-error'}`;
   });
 
-  // ----- galeria -----------------------------------------------------------------------------------------------
-  const actBtn = (what: string, label: string, ico: string, r: Result, extra: Record<string, unknown> = {}) =>
-    h('button', { class: `gen-act gen-act--${what}`, type: 'button', 'data-act': what, onclick: (e: Event) => act(what, r, e.currentTarget as HTMLButtonElement), ...extra },
-      icon(ico), h('span', { class: 'gen-act__text' }, label));
+  // ----- ostatnie aranżacje: pasek miniatur pod sceną (akcje wyniku są w pasku nad nim) -----------------------------
   function renderGallery() {
     gallery.hidden = !results.length;
     galleryCount.textContent = `${results.length} z ${KEEP}`;
-    list.replaceChildren(...results.map(r => {
-      const on = r.id === activeId && !failure && !busy;
-      const meta = metaOf(r);
-      return h('li', { class: `gen-card${on ? ' is-active' : ''}` },
-        h('button', { class: 'gen-card__open', type: 'button', 'aria-label': `Pokaż na podglądzie: ${meta.slice(0, 3).join(', ')}, ${meta[4]}`, 'aria-pressed': String(on), onclick: () => act('show', r) },
-          h('span', { class: 'gen-card__mat' }, h('img', { src: r.image, alt: '', width: r.iw, height: r.ih, loading: 'lazy', decoding: 'async' })),
-          on ? h('span', { class: 'gen-card__flag' }, 'Na podglądzie') : null),
-        h('p', { class: 'gen-card__meta' }, h('b', null, meta[0]), h('span', null, `${meta[1]} · ${meta[2]}`), h('span', null, `${meta[3]} · ${meta[4]}`)),
-        h('div', { class: 'gen-card__acts' },
-          actBtn('download', 'Pobierz', I.down, r),
-          actBtn('caption', 'Opis posta', I.text, r),
-          actBtn('again', 'Jeszcze raz', I.again, r, { disabled: !!busy }),
-          actBtn('use', 'Użyj ustawień', I.use, r),
-          actBtn('delete', 'Usuń', I.trash, r)));
-    }));
+    const draft = !activeId && !failure;
+    list.replaceChildren(
+      h('li', { class: `gen-thumb gen-thumb--new${draft ? ' is-active' : ''}` },
+        h('button', { class: 'gen-thumb__open', type: 'button', 'aria-label': 'Nowy kadr', title: 'Nowy kadr', 'aria-pressed': String(draft), onclick: () => { showDraft(); renderGallery(); } }, icon(I.plus))),
+      ...results.map(r => {
+        const on = r.id === activeId && !failure;
+        const meta = metaOf(r);
+        return h('li', { class: `gen-thumb${on ? ' is-active' : ''}` },
+          h('button', { class: 'gen-thumb__open', type: 'button', 'aria-label': `Pokaż na podglądzie: ${meta.slice(0, 3).join(', ')}, ${meta[4]}`, title: `${meta.slice(0, 3).join(' · ')} · ${meta[4]}`, 'aria-pressed': String(on), onclick: () => act('show', r) },
+            h('img', { src: r.thumb || r.image, alt: '', width: r.iw, height: r.ih, loading: 'lazy', decoding: 'async' })));
+      }));
     resultBar.querySelectorAll<HTMLButtonElement>('[data-act="again"]').forEach(b => { b.disabled = !!busy; });
+  }
+  /** Starsze wyniki bez miniatury: po jednej, w tle; miniatura trafia też do IndexedDB. */
+  async function backfillThumbs() {
+    for (const r of results.filter(x => !x.thumb)) {
+      const { thumb } = await inspect(r.image);
+      if (!thumb || !results.includes(r)) continue;
+      r.thumb = thumb;
+      void db.put(r);
+      renderGallery();
+      if (r.id === activeId && frame.dataset.state === 'result') setGlow(thumb);
+    }
   }
 
   // ----- start -------------------------------------------------------------------------------------------------
@@ -781,6 +1035,7 @@ export function initGenerator() {
     if (!activeId) activeId = results[0]?.id ?? null;
     paintStage();
     renderGallery();
+    void backfillThumbs();
   });
 }
 

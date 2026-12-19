@@ -1,6 +1,7 @@
 ---
 // Szkielet narzędzia (generator aranżacji, /generator/): bez nagłówka i stopki strony, bez okna wyboru kraju,
-// przełącznika języka i czatu doradcy. Cienki pasek z logo, tytułem i linkiem do strony; te same fonty i tokeny.
+// przełącznika języka i czatu doradcy. Cienki pasek z logo, tytułem i linkiem do strony (na komputerze leży na ciemnej
+// scenie, obok panelu); te same fonty i tokeny. Uwaga o sprawdzeniu aranżacji przed publikacją jest w panelu strony.
 // BaseLayout się tu nie nadaje: dokłada menu, stopkę, zgody, czat, hreflang do /en/ i /de/ (generator jest tylko po
 // polsku) oraz przejścia między stronami, które w narzędziu z dużym oknem katalogu tylko by przeszkadzały.
 // SEO: noindex, nofollow; canonical na siebie (wymaga go kontrola tools/check/run-all.mjs), bez hreflang i JSON-LD.
@@ -38,7 +39,7 @@ const canonical = new URL(path, SITE_URL).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f9f8f6" />
+    <meta name="theme-color" content="#191411" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-pl.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/gilda-display-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -71,8 +72,5 @@ const canonical = new URL(path, SITE_URL).href;
     <main id="tresc" tabindex="-1">
       <slot />
     </main>
-    <footer class="gen-foot">
-      <p>Narzędzie wewnętrzne Liveo Meble. Aranżacje tworzy model AI na podstawie zdjęć mebli z katalogu: przed publikacją sprawdź kolory, uchwyty i proporcje.</p>
-    </footer>
   </body>
 </html>

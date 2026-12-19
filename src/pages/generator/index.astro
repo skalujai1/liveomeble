@@ -21,16 +21,17 @@ const rooms = [
   { v: 'mlodziezowy', label: 'Pokój młodzieżowy', gen: 'pokoju młodzieżowego', tag: 'pokojmlodziezowy' },
   { v: 'kuchnia', label: 'Kuchnia', gen: 'kuchni', tag: 'kuchnia' },
 ];
-// Trzy kolory stylu (próbka przy nazwie): tło, drewno lub tkanina, akcent.
+// Trzy kolory stylu (mała scena przy nazwie i paleta kadru na podglądzie): ściana, drewno lub tkanina, akcent.
+// short = napis pod obrazkiem w panelu (pełna nazwa w podpowiedzi i w opisach).
 const styles = [
-  { v: 'japandi', label: 'Japandi', in: 'w stylu japandi', tag: 'japandi', sw: ['#ebe4d8', '#b8977a', '#3b3936'] },
-  { v: 'skandynawski', label: 'Skandynawski', in: 'w stylu skandynawskim', tag: 'stylskandynawski', sw: ['#f3f1ec', '#d9c4a3', '#9fadb0'] },
-  { v: 'nowoczesny', label: 'Nowoczesny', in: 'w stylu nowoczesnym', tag: 'nowoczesnewnetrza', sw: ['#e7e6e3', '#77736d', '#1f1e1c'] },
-  { v: 'loft', label: 'Loft', in: 'w stylu loftowym', tag: 'loft', sw: ['#9a5a40', '#77726b', '#2b2826'] },
-  { v: 'klasyczny', label: 'Klasyczny', in: 'w stylu klasycznym', tag: 'klasycznewnetrza', sw: ['#efe5d3', '#a57d55', '#5b3d2e'] },
-  { v: 'glamour', label: 'Glamour', in: 'w stylu glamour', tag: 'glamour', sw: ['#f0e4e0', '#c9a45c', '#2c2b36'] },
-  { v: 'boho', label: 'Boho', in: 'w stylu boho', tag: 'boho', sw: ['#eadcc4', '#c57f4f', '#707c50'] },
-  { v: 'minimalistyczny', label: 'Minimalistyczny', in: 'w stylu minimalistycznym', tag: 'minimalizm', sw: ['#f7f6f3', '#d8d5cf', '#a8a49d'] },
+  { v: 'japandi', label: 'Japandi', short: 'Japandi', in: 'w stylu japandi', tag: 'japandi', sw: ['#ebe4d8', '#b8977a', '#3b3936'] },
+  { v: 'skandynawski', label: 'Skandynawski', short: 'Skandi', in: 'w stylu skandynawskim', tag: 'stylskandynawski', sw: ['#f3f1ec', '#d9c4a3', '#9fadb0'] },
+  { v: 'nowoczesny', label: 'Nowoczesny', short: 'Nowoczesny', in: 'w stylu nowoczesnym', tag: 'nowoczesnewnetrza', sw: ['#e7e6e3', '#77736d', '#1f1e1c'] },
+  { v: 'loft', label: 'Loft', short: 'Loft', in: 'w stylu loftowym', tag: 'loft', sw: ['#9a5a40', '#77726b', '#2b2826'] },
+  { v: 'klasyczny', label: 'Klasyczny', short: 'Klasyczny', in: 'w stylu klasycznym', tag: 'klasycznewnetrza', sw: ['#efe5d3', '#a57d55', '#5b3d2e'] },
+  { v: 'glamour', label: 'Glamour', short: 'Glamour', in: 'w stylu glamour', tag: 'glamour', sw: ['#f0e4e0', '#c9a45c', '#2c2b36'] },
+  { v: 'boho', label: 'Boho', short: 'Boho', in: 'w stylu boho', tag: 'boho', sw: ['#eadcc4', '#c57f4f', '#707c50'] },
+  { v: 'minimalistyczny', label: 'Minimalistyczny', short: 'Minimal', in: 'w stylu minimalistycznym', tag: 'minimalizm', sw: ['#f7f6f3', '#d8d5cf', '#a8a49d'] },
 ];
 const lights = [
   { v: 'dzien', label: 'Dzień', phrase: 'w dziennym świetle' },
@@ -47,7 +48,7 @@ const boot = {
   catalogUrl: '/generator/katalog.json',
   max: MAX,
   maxSet: MAX_SET,
-  rooms, styles: styles.map(({ sw, ...s }) => s), lights, formats: formats.map(({ w, h, ...f }) => f),
+  rooms, styles: styles.map(({ short, ...s }) => s), lights, formats: formats.map(({ w, h, ...f }) => f),
 };
 // jednoliterowe a, i, o, u, w, z nie zostają na końcu wiersza (twarda spacja), jak w składzie strony (sierotki)
 const nb = (t: string) => t.replace(/(^|[\s(„])([aiouwzAIOUWZ]) +/g, '$1$2\u00a0');
@@ -59,6 +60,81 @@ const shape = (w: number, h: number) => {
 ---
 <GeneratorLayout title="Generator aranżacji | Liveo" description="Narzędzie wewnętrzne Liveo: aranżacje z meblami z katalogu do postów na Facebooku i Instagramie." {path}>
   <div class="gen" data-gen>
+    <section class="gen-stage" aria-labelledby="gen-podglad" data-gen-stage>
+      <h2 class="visually-hidden" id="gen-podglad" tabindex="-1">Podgląd aranżacji</h2>
+      <div class="gen-wall">
+        <div class="gen-fit">
+          <div class="gen-frame" data-gen-frame data-state="empty" style="--arn: 0.8">
+            <div class="gen-glow" data-gen-glow aria-hidden="true"></div>
+            <div class="gen-empty gen-canvas" data-gen-empty data-light="dzien">
+              <div class="gen-canvas__aura" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="gen-canvas__light" aria-hidden="true"><i data-l="dzien"></i><i data-l="zlota"></i><i data-l="wieczor"></i></div>
+              <!-- zarys mebli w miejscu, w którym staną wybrane packshoty -->
+              <svg class="gen-ghost" viewBox="0 0 400 180" aria-hidden="true" focusable="false">
+                <path style="--i:0" pathLength="1" d="M0 172H400" />
+                <path style="--i:1" pathLength="1" d="M22 164V112h118v52H22M30 164v8M132 164v8M61 112v52M101 112v52" />
+                <path style="--i:2" pathLength="1" d="M166 124v-6h88v6zM172 124v48M248 124v48" />
+                <path style="--i:3" pathLength="1" d="M210 -130V50M197 66a13 13 0 0 1 26 0z" />
+                <path style="--i:4" pathLength="1" d="M276 172V34h44v138M276 108h44M298 34v74" />
+                <path style="--i:5" pathLength="1" d="M332 172V34h44v138M332 108h44M339 42h30v58h-30zM339 62h30M339 81h30" />
+              </svg>
+              <p class="gen-canvas__top"><span>Liveo</span><span data-gen-format-label>Post · 4:5</span></p>
+              <div class="gen-empty__text">
+                <p class="gen-canvas__kicker">Nowa aranżacja</p>
+                <p class="gen-empty__title">{nb('Zacznij od mebli')}</p>
+                <p class="gen-empty__lead">{nb(`Do ${MAX} mebli albo cała kolekcja z katalogu Liveo. Wnętrze, styl i światło ustawisz obok.`)}</p>
+                <button class="gen-btn gen-btn--dark" type="button" data-gen-open>
+                  <span>Otwórz katalog</span>
+                  <svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gen-dock">
+        <div class="gen-result" data-gen-result hidden>
+          <p class="gen-result__meta" data-gen-result-meta></p>
+          <div class="gen-result__acts">
+            <button class="gen-act gen-act--primary" type="button" data-act="download"><svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span class="gen-act__text">Pobierz</span></button>
+            <button class="gen-act" type="button" data-act="caption" aria-expanded="false"><svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 11h14M5 16h9" /></svg><span class="gen-act__text">Opis posta</span></button>
+            <button class="gen-act" type="button" data-act="again"><svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" /></svg><span class="gen-act__text">Jeszcze raz</span></button>
+            <button class="gen-act" type="button" data-act="use"><svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h7M4 17h10M17 9l3 3-3 3" /></svg><span class="gen-act__text">Użyj ustawień</span></button>
+            <button class="gen-act" type="button" data-act="delete"><svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" /></svg><span class="gen-act__text">Usuń</span></button>
+          </div>
+        </div>
+        <section class="gen-strip" aria-labelledby="gen-galeria" data-gen-gallery hidden>
+          <div class="gen-strip__head">
+            <h2 class="gen-strip__title" id="gen-galeria">Ostatnie</h2>
+            <p class="gen-strip__note" title="Zapisane w tej przeglądarce"><span data-gen-gallery-count>0 z 12</span></p>
+          </div>
+          <ol class="gen-strip__list" data-gen-list></ol>
+        </section>
+      </div>
+
+      <div class="gen-caption" data-gen-caption hidden>
+        <div class="gen-caption__head">
+          <p class="gen-caption__title" id="gen-opis-tytul">Opis posta</p>
+          <button class="gen-caption__close" type="button" aria-label="Zamknij opis posta" title="Zamknij" data-gen-caption-close><svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <fieldset class="gen-caption__variants">
+          <legend class="visually-hidden">Wariant opisu</legend>
+          <div class="gen-seg">
+            <label><input type="radio" name="wariant" value="short" checked /><span>Krótki</span></label>
+            <label><input type="radio" name="wariant" value="long" /><span>Opisowy</span></label>
+            <label><input type="radio" name="wariant" value="ask" /><span>Pytanie</span></label>
+          </div>
+        </fieldset>
+        <label class="visually-hidden" for="gen-opis">Treść opisu posta</label>
+        <textarea class="gen-caption__text" id="gen-opis" rows="8" data-gen-caption-text></textarea>
+        <div class="gen-caption__foot">
+          <button class="gen-btn gen-btn--dark" type="button" data-gen-copy>Kopiuj</button>
+          <p class="gen-caption__ok" role="status" data-gen-copy-ok></p>
+        </div>
+      </div>
+    </section>
+
     <aside class="gen-panel" aria-label="Meble i ustawienia aranżacji" data-gen-panel>
       <form class="gen-panel__body" data-gen-form>
         <section class="gen-sec" aria-labelledby="gen-meble">
@@ -67,14 +143,12 @@ const shape = (w: number, h: number) => {
             <p class="gen-sec__meta" data-gen-count>0 z {MAX}</p>
           </div>
           <ul class="gen-tiles" data-gen-tiles>
-            {Array.from({ length: MAX }, (_, i) => (
-              <li class="gen-tile is-empty">
-                <button class="gen-tile__add" type="button" data-slot={i}>
-                  <span class="gen-tile__plus" aria-hidden="true">+</span>
-                  <span class="gen-tile__label">Dodaj mebel</span>
-                </button>
-              </li>
-            ))}
+            <li class="gen-tile is-empty is-wide">
+              <button class="gen-tile__add" type="button" data-slot="0">
+                <span class="gen-tile__plus" aria-hidden="true">+</span>
+                <span class="gen-tile__label">Wybierz meble z katalogu</span>
+              </button>
+            </li>
           </ul>
           <p class="gen-sec__links">
             <button class="gen-link" type="button" data-gen-change hidden>Zmień wybór</button>
@@ -84,7 +158,7 @@ const shape = (w: number, h: number) => {
 
         <section class="gen-sec" aria-labelledby="gen-ustawienia">
           <div class="gen-sec__head">
-            <h2 class="gen-sec__title" id="gen-ustawienia"><span class="gen-sec__n" aria-hidden="true">02</span>Ustawienia</h2>
+            <h2 class="gen-sec__title" id="gen-ustawienia"><span class="gen-sec__n" aria-hidden="true">02</span>Wnętrze</h2>
           </div>
           <fieldset class="gen-opt">
             <legend class="gen-opt__legend">Pomieszczenie</legend>
@@ -96,35 +170,40 @@ const shape = (w: number, h: number) => {
           </fieldset>
           <fieldset class="gen-opt">
             <legend class="gen-opt__legend">Styl</legend>
-            <div class="gen-chips">
+            <div class="gen-picks gen-picks--4">
               {styles.map((s, i) => (
-                <label class="gen-chip gen-chip--style">
-                  <input type="radio" name="style" value={s.v} checked={i === 0} />
-                  <span><i class="gen-swatch" aria-hidden="true" style={`--s1:${s.sw[0]};--s2:${s.sw[1]};--s3:${s.sw[2]}`}></i>{s.label}</span>
+                <label class="gen-pick gen-pick--style" title={s.label}>
+                  <input type="radio" name="style" value={s.v} checked={i === 0} aria-label={s.label} />
+                  <span class="gen-pick__art" aria-hidden="true" style={`--s1:${s.sw[0]};--s2:${s.sw[1]};--s3:${s.sw[2]}`}></span>
+                  <span class="gen-pick__label" aria-hidden="true">{s.short}</span>
                 </label>
               ))}
             </div>
           </fieldset>
           <fieldset class="gen-opt">
             <legend class="gen-opt__legend">Światło</legend>
-            <div class="gen-chips">
+            <div class="gen-picks gen-picks--3">
               {lights.map((l, i) => (
-                <label class="gen-chip"><input type="radio" name="light" value={l.v} checked={i === 0} /><span>{l.label}</span></label>
+                <label class="gen-pick gen-pick--light">
+                  <input type="radio" name="light" value={l.v} checked={i === 0} />
+                  <span class="gen-pick__art" aria-hidden="true" data-light={l.v}></span>
+                  <span class="gen-pick__label">{l.label}</span>
+                </label>
               ))}
             </div>
           </fieldset>
           <fieldset class="gen-opt">
             <legend class="gen-opt__legend">Format</legend>
-            <div class="gen-chips gen-chips--formats">
+            <div class="gen-picks gen-picks--4">
               {formats.map((f, i) => {
                 const r = shape(f.w, f.h);
                 return (
-                  <label class="gen-chip gen-chip--format">
+                  <label class="gen-pick gen-pick--format">
                     <input type="radio" name="aspect" value={f.v} checked={i === 0} />
-                    <span>
-                      <svg class="gen-aspect" viewBox="0 0 18 18" aria-hidden="true"><rect x={r.x + 0.5} y={r.y + 0.5} width={r.w - 1} height={r.h - 1} /></svg>
-                      {f.label} <small>{f.ratio}</small>
+                    <span class="gen-pick__art" aria-hidden="true">
+                      <svg class="gen-aspect" viewBox="0 0 18 18"><rect x={r.x + 0.5} y={r.y + 0.5} width={r.w - 1} height={r.h - 1} /></svg>
                     </span>
+                    <span class="gen-pick__label">{f.label} <small>{f.ratio}</small></span>
                   </label>
                 );
               })}
@@ -132,17 +211,21 @@ const shape = (w: number, h: number) => {
           </fieldset>
           <div class="gen-opt gen-opt--note">
             <label class="gen-opt__legend" for="gen-uwagi">Uwagi <span class="gen-opt__optional">(opcjonalnie)</span></label>
-            <textarea class="gen-note" id="gen-uwagi" name="uwagi" rows="3" maxlength="300" placeholder="np. zielona ściana, dużo roślin, widok na ogród" data-gen-note></textarea>
+            <textarea class="gen-note" id="gen-uwagi" name="uwagi" rows="2" maxlength="300" placeholder="np. zielona ściana, dużo roślin, widok na ogród" data-gen-note></textarea>
             <p class="gen-note__count" data-gen-note-count aria-hidden="true">0 / 300</p>
           </div>
         </section>
+        <footer class="gen-panel__note"><p>{nb('Aranżacje tworzy model AI na podstawie zdjęć mebli z katalogu. Przed publikacją sprawdź kolory, uchwyty i proporcje.')}</p></footer>
       </form>
 
       <div class="gen-panel__foot">
-        <button class="gen-go" type="button" data-gen-go disabled>
-          <span data-gen-go-text>Generuj aranżację</span>
-          <svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-        </button>
+        <div class="gen-gobar">
+          <button class="gen-go" type="button" data-gen-go disabled>
+            <span class="gen-go__text" data-gen-go-text>Generuj aranżację</span>
+            <kbd class="gen-go__kbd" data-gen-kbd aria-hidden="true"></kbd>
+            <svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+          </button>
+        </div>
         <p class="gen-go__hint"><span data-gen-need>Najpierw dodaj meble. </span>Zwykle 30–60 s</p>
         <section class="gen-key" aria-labelledby="gen-klucz">
           <div class="gen-key__row">
@@ -164,64 +247,6 @@ const shape = (w: number, h: number) => {
         </section>
       </div>
     </aside>
-
-    <section class="gen-stage" aria-labelledby="gen-podglad" data-gen-stage>
-      <h2 class="visually-hidden" id="gen-podglad" tabindex="-1">Podgląd aranżacji</h2>
-      <div class="gen-stage__mat">
-        <div class="gen-stage__fit">
-          <div class="gen-frame" data-gen-frame data-state="empty" style="--ar: 4 / 5; --arn: 0.8">
-            <div class="gen-empty" data-gen-empty>
-              <p class="gen-empty__kicker">Nowa aranżacja</p>
-              <p class="gen-empty__title">{nb('Kadr do posta w trzech krokach')}</p>
-              <ol class="gen-empty__steps">
-                <li data-gen-step="1">
-                  <span class="gen-empty__n" aria-hidden="true"><span class="gen-empty__num">01</span><svg class="gen-ico gen-empty__check" viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7.5" /></svg></span>
-                  <b>Dodaj meble</b><span data-gen-step-text>{nb(`Do ${MAX} mebli albo całą kolekcję z katalogu Liveo.`)}</span>
-                </li>
-                <li><span class="gen-empty__n" aria-hidden="true">02</span><b>Ustaw wnętrze</b><span>{nb('Pomieszczenie, styl, światło i format posta.')}</span></li>
-                <li><span class="gen-empty__n" aria-hidden="true">03</span><b>Generuj</b><span>{nb('Gotowy kadr do pobrania jako JPG, z opisem posta.')}</span></li>
-              </ol>
-              <button class="gen-btn gen-btn--dark" type="button" data-gen-open>Otwórz katalog</button>
-              <p class="gen-empty__format" data-gen-format-label>Post · 4:5</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="gen-result" data-gen-result hidden>
-        <p class="gen-result__meta" data-gen-result-meta></p>
-        <div class="gen-result__acts">
-          <button class="gen-act gen-act--primary" type="button" data-act="download"><svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span class="gen-act__text">Pobierz</span></button>
-          <button class="gen-act" type="button" data-act="caption" aria-expanded="false"><svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 11h14M5 16h9" /></svg><span class="gen-act__text">Opis posta</span></button>
-          <button class="gen-act" type="button" data-act="again"><svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" /></svg><span class="gen-act__text">Jeszcze raz</span></button>
-          <button class="gen-act" type="button" data-act="use"><svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h7M4 17h10M17 9l3 3-3 3" /></svg><span class="gen-act__text">Użyj ustawień</span></button>
-          <button class="gen-act" type="button" data-act="delete"><svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" /></svg><span class="gen-act__text">Usuń</span></button>
-        </div>
-        <div class="gen-caption" data-gen-caption hidden>
-          <fieldset class="gen-caption__variants">
-            <legend class="gen-opt__legend">Opis posta</legend>
-            <div class="gen-seg">
-              <label><input type="radio" name="wariant" value="short" checked /><span>Krótki</span></label>
-              <label><input type="radio" name="wariant" value="long" /><span>Opisowy</span></label>
-              <label><input type="radio" name="wariant" value="ask" /><span>Pytanie do obserwujących</span></label>
-            </div>
-          </fieldset>
-          <label class="visually-hidden" for="gen-opis">Treść opisu posta</label>
-          <textarea class="gen-caption__text" id="gen-opis" rows="8" data-gen-caption-text></textarea>
-          <div class="gen-caption__foot">
-            <button class="gen-btn gen-btn--dark" type="button" data-gen-copy>Kopiuj</button>
-            <p class="gen-caption__ok" role="status" data-gen-copy-ok></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="gen-gallery" aria-labelledby="gen-galeria" data-gen-gallery hidden>
-      <div class="gen-gallery__head">
-        <h2 class="gen-gallery__title" id="gen-galeria">Ostatnie aranżacje</h2>
-        <p class="gen-gallery__note"><span data-gen-gallery-count>0 z 12</span> · zapisane w tej przeglądarce</p>
-      </div>
-      <ol class="gen-gallery__list" data-gen-list></ol>
-    </section>
     <noscript><p class="gen-noscript">Generator działa w przeglądarce i wymaga włączonego JavaScriptu.</p></noscript>
   </div>
   <p class="visually-hidden" role="status" data-gen-live></p>
