@@ -206,6 +206,21 @@ export function moveBy(V, box, du, dv) {
   return clampAnchor(V, { ...box, ax: box.ax + (du / V.width) * 100, ay: box.ay + (dv / V.height) * 100 });
 }
 
+/** Środek spodu bryły na zdjęciu (px): dla mebli stojących kotwica, dla wiszących punkt na wysokości `e` nad nią. */
+export function basePoint(V, box) {
+  const o = boxWorld(V, box);
+  return o ? project(V, [o.x, box.e || 0, o.z]) : null;
+}
+
+/** Bryła ze środkiem spodu pod palcem (u, v px): półka i lustro wiszą pod palcem, a nie 1–1,5 m nad nim.
+ *  Dla mebli stojących to samo co placeAt; gdy na wysokości `e` nie ma punktu pod palcem (np. nad horyzontem), też placeAt. */
+export function placeBase(V, box, u, v) {
+  if (!(box.e > 0)) return placeAt(V, box, u, v);
+  const p = toPlane(V, u, v, box.e);
+  const a = p && anchorOf(V, p.x, p.z);
+  return a ? clampAnchor(V, { ...box, ...a }) : placeAt(V, box, u, v);
+}
+
 /** Kolejny obrót z TURNS (0 → 90 → -90 → 0). */
 export function nextTurn(turn) {
   const i = TURNS.indexOf(turn);

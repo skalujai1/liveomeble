@@ -126,7 +126,7 @@ const NO_ROOM = 'If no free spot is ideal, use the best free floor or wall space
 const ON_TOP = 'If a chosen position falls on existing furniture, stand the new piece right next to that furniture in the nearest free space and leave the existing furniture where it is.';
 // 19.12 (testy na meblach REMI i MILTON): ława w dziwnej perspektywie, komoda o złych proporcjach. Kadr zdjęcia
 // i proporcje mebli (szer. : wys. : gł. z wymiarów) wprost w każdym prompcie jakości.
-const FRAME = 'Keep the exact camera viewpoint, lens and framing of the first image: do not zoom, crop, rotate, re-frame or change the perspective, so the result lines up with the first image everywhere except where new furniture stands.';
+const FRAME = 'Keep the exact camera viewpoint, lens and framing of the first image: do not zoom, crop, rotate, re-frame or change the perspective, so the result lines up with the first image everywhere except where new furniture stands. Soft blurred strips along the edges of the first image, if any, are only padding: leave them as they are and put nothing in them.';
 const PROPORTIONS = 'Draw every new piece with its true proportions from its real size (width : height : depth) and in the same perspective as the room: vertical edges stay vertical, horizontal edges follow the floor and wall lines of the room towards the same vanishing points, and the visible top matches the camera height. Never stretch, squash, enlarge or shrink a piece to fill space.';
 
 const VIS_PROMPT = items => `Edit the FIRST image: it is a photo of the customer's room. Insert the furniture shown in the next ${items.length === 1 ? 'image' : `${items.length} images`} into this room so the result looks like a real photograph:

@@ -241,15 +241,17 @@ const tip = (t: string) => t.charAt(0).toLocaleUpperCase('pl') + t.slice(1);
             </div>
           </details>
         </aside>
-        <!-- Studio wizualizacji: zdjęcie klienta zawsze na górze, do 3 mebli dodanych plusem przy kartach,
-             po wygenerowaniu kropki z nazwą i linkiem (scripts/advisor.ts → Worker /wizualizacja) -->
+        <!-- Studio wizualizacji: zdjęcie klienta zawsze na górze, do 3 mebli dodanych plusem przy kartach, przeciągnięte
+             na zdjęcie jako szare bryły w prawdziwej wielkości i perspektywie, po wygenerowaniu kropki z nazwą i linkiem
+             (scripts/advisor.ts, lib/room-box.js → Worker /wizualizacja) -->
         <section class="advisor-studio" data-studio hidden aria-labelledby="studio-tytul">
           <div class="advisor-studio__stage">
             <div class="advisor-studio__frame" data-studio-frame>
               <img class="advisor-studio__img" data-studio-img alt="Twoje zdjęcie pokoju" width="1024" height="768" />
               <ul class="advisor-studio__spots" data-studio-spots aria-label="Meble na wizualizacji"></ul>
-              {/* meble w miejscach wskazanych przez klienta: krążek z miniaturą i etykietą, przeciągany (miniatury z listy obok) */}
-              <div class="advisor-studio__pins" data-studio-pins hidden></div>
+              {/* meble w miejscach wskazanych przez klienta: bryła w perspektywie zdjęcia i etykieta z wymiarami, przeciągana
+                  (miniatury z listy obok), obracana do ściany, dosuwana do sąsiadów */}
+              <div class="advisor-studio__boxes" data-studio-boxes hidden></div>
               {/* podczas przeciągania miniatury z listy: zdjęcie pokazuje, że tu się upuszcza */}
               <p class="advisor-studio__drop" aria-hidden="true">
                 <svg class="ico" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg>
@@ -264,6 +266,21 @@ const tip = (t: string) => t.charAt(0).toLocaleUpperCase('pl') + t.slice(1);
               <button class="advisor-studio__coach-x" type="button" data-studio-coach-close aria-label={tool.visual.hintClose} title={tool.visual.hintClose}>
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
               </button>
+            </div>
+            {/* skala wszystkich brył naraz (wysokość aparatu w lib/room-box.js), gdy odczyt zdjęcia się pomylił */}
+            <div class="advisor-studio__scale" data-studio-scale hidden>
+              <label class="advisor-studio__scale-label" for="studio-wielkosc">{tool.visual.scaleLabel}</label>
+              <div class="advisor-studio__scale-row">
+                <button class="advisor-studio__scale-btn" type="button" data-studio-scale-step="-5" aria-label={tool.visual.scaleDown} title={tool.visual.scaleDown}>
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg>
+                </button>
+                <input class="advisor-studio__scale-input" id="studio-wielkosc" type="range" min="70" max="140" step="5" value="100" aria-describedby="studio-wielkosc-opis" data-studio-scale-input />
+                <button class="advisor-studio__scale-btn" type="button" data-studio-scale-step="5" aria-label={tool.visual.scaleUp} title={tool.visual.scaleUp}>
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg>
+                </button>
+                <output class="advisor-studio__scale-value" for="studio-wielkosc" data-studio-scale-value>100%</output>
+              </div>
+              <p class="advisor-studio__scale-hint" id="studio-wielkosc-opis">{tool.visual.scaleHint}</p>
             </div>
             <p class="visually-hidden" role="status" data-studio-live></p>
           </div>

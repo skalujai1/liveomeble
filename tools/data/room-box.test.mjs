@@ -2,8 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEFAULT_CAMERA, anchorOf, boxWorld, cleanCamera, cropBack, describeBox, dimsFor, elevationFor, frameFor, freeSpot, gapBetween,
-  guideSvg, keepTouching, moveBy, nearestInLine, nextTurn, parseDims, placeAt, project, scaledCamera, shapes, snap, toFrame,
+  DEFAULT_CAMERA, anchorOf, basePoint, boxWorld, cleanCamera, cropBack, describeBox, dimsFor, elevationFor, frameFor, freeSpot, gapBetween,
+  guideSvg, keepTouching, moveBy, nearestInLine, nextTurn, parseDims, placeAt, placeBase, project, scaledCamera, shapes, snap, toFrame,
   toPlane, view,
 } from '../../src/lib/room-box.js';
 
@@ -196,4 +196,23 @@ test('opis bryły: obrys samego frontu (jaśniejsza ściana) w obrysie całej br
   // ta sama bryła po lewej stronie: front zwrócony do środka pokoju, a obok niego długi bok bryły
   const s = describeBox(V, { ...chest, ax: 20, turn: 90 });
   assert.ok(s.front && s.front.x0 > s.x0 + 5 && s.front.x1 === s.x1, JSON.stringify(s));
+});
+
+test('mebel wiszący pod palcem: spód lustra (100 cm nad podłogą) tam, gdzie palec; mebel stojący jak placeAt', () => {
+  const V150 = view(1280, 853, { horizon: 46, height: 150, fov: 80 });
+  const mirror = { ax: 50, ay: 80, turn: 0, ...dimsFor('lustro', 'szer. 108 × wys. 74 cm'), e: elevationFor('lustro') };
+  const b = placeBase(V150, mirror, 500, 470);
+  const p = basePoint(V150, b);
+  near(p[0], 500, 1, 'spód w poziomie'); near(p[1], 470, 1, 'spód w pionie');
+  assert.ok(b.ay > 470 / 8.53 + 5, 'kotwica na podłodze niżej na zdjęciu');
+  // lustro na wysokości aparatu (100 cm) leży na horyzoncie: bez punktu pod palcem zostaje placeAt
+  assert.deepEqual(placeBase(V, mirror, 500, 470), placeAt(V, mirror, 500, 470));
+  const rtv = { ax: 50, ay: 80, turn: 0, w: 160, h: 50, d: 40 };
+  assert.deepEqual(placeBase(V, rtv, 500, 700), placeAt(V, rtv, 500, 700));
+  near(basePoint(V, placeAt(V, rtv, 500, 700))[1], 700, 0.6);
+  // półka nad aparatem (135 cm > 100 cm): palec pod horyzontem nie trafia w jej wysokość, zostaje placeAt
+  const shelf = { ...rtv, h: 22, d: 23, e: elevationFor('polka') };
+  assert.deepEqual(placeBase(V, shelf, 500, 700), placeAt(V, shelf, 500, 700));
+  const up = placeBase(V, shelf, 500, 300);
+  near(basePoint(V, up)[1], 300, 1, 'półka nad horyzontem pod palcem');
 });
