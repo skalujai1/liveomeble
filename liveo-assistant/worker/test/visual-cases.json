@@ -215,5 +215,44 @@
       }
     ],
     "poprawka": "Switch off the LED lights in both pieces of furniture and put a small green plant on the TV cabinet."
+  },
+  {
+    "id": "7-dante-zlota-godzina",
+    "opis": "Salon po skosie w złotej godzinie (zdjęcie z test/pokoje-testowe.mjs), bryły DANTE wzdłuż długiej ściany: RTV na środku, witryna z prawej, komoda z lewej za fotelem. Kamera z modelu. Przykład przed/po do case study na skaluj.ai.",
+    "room": "./fixtures/salon-zlota-godzina.jpg",
+    "aspect": "3:2",
+    "kamera": "auto",
+    "items": [
+      {
+        "name": "Szafka RTV DANTE DT01",
+        "type": "rtv",
+        "dims": "szer. 164,5 × wys. 61 × gł. 40 cm",
+        "img": "/katalog/c89ab3c81b-dt01_az_a-1000.webp",
+        "bryla": {
+          "ax": 49,
+          "ay": 72
+        }
+      },
+      {
+        "name": "Witryna wysoka DANTE DT14",
+        "type": "witryna",
+        "dims": "szer. 93 × wys. 197 × gł. 40 cm",
+        "img": "/katalog/09b659cdf6-dt14_az_a-1000.webp",
+        "bryla": {
+          "ax": 67,
+          "ay": 68.5
+        }
+      },
+      {
+        "name": "Komoda DANTE DT03",
+        "type": "komoda",
+        "dims": "szer. 108,5 × wys. 88 × gł. 40 cm",
+        "img": "/katalog/51d66208e0-dt03_az_a-1000.webp",
+        "bryla": {
+          "ax": 31,
+          "ay": 76.5
+        }
+      }
+    ]
   }
 ]
