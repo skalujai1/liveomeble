@@ -463,7 +463,8 @@
   "Pokaż wszystkie kolekcje (${alts.length - shown.length})": "Alle Kollektionen anzeigen (${alts.length - shown.length})",
   "Zwiń listę kolekcji": "Weniger Kollektionen anzeigen",
   "Twoje zdjęcie": "Ihr Foto",
-  "Postęp wizualizacji": "Fortschritt der Visualisierung"
+  "Postęp wizualizacji": "Fortschritt der Visualisierung",
+  "Najlepiej dopasowany komplet": "Am besten passendes Set"
  },
  "src/scripts/analytics.ts": {
   "kod pocztowy": "kod pocztowy"

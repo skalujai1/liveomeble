@@ -1459,6 +1459,7 @@ export function initAdvisor() {
     const mainEl = h('article', { class: 'advisor-set', 'aria-labelledby': 'komplet-tytul' },
       h('header', { class: 'advisor-set__head' },
         h('div', null,
+          h('p', { class: 'advisor-set__kicker' }, 'Najlepiej dopasowany komplet'),
           h('h3', { class: 'advisor-set__title', id: 'komplet-tytul', tabindex: '-1' }, `Kolekcja ${main.collection}`),
           h('p', { class: 'advisor-set__why' }, why || `Meble z jednej kolekcji ${forWhom}.`)),
         h('div', { class: 'advisor-match' },
