@@ -1290,17 +1290,31 @@ export function initAdvisor() {
     const pal = mainEl.querySelector<HTMLElement>('.advisor-match .advisor-palette');
     if (pal) renderPalette(pal, S.analysis.palette);
 
+    // „Też pasują”: najpierw 2 kolekcje, pod nimi pasek na całą szerokość ze strzałką, który rozwija wszystkie pozostałe
+    // i zwija je z powrotem (S.alts: 2 albo 999, więc lista zostaje rozwinięta, gdy zmieni się liczba kolekcji)
+    const open = alts.length > 2 && S.alts >= alts.length;
     const shown = alts.slice(0, S.alts);
+    const chev = h('span', { class: 'advisor-alts__chev', 'aria-hidden': 'true' });
+    chev.innerHTML = '<svg class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+    const toggleAlts = () => {
+      S.alts = open ? 2 : 999;
+      renderResults().then(() => {
+        const b = results.querySelector<HTMLElement>('.advisor-alts__toggle');
+        if (!b) return;
+        b.focus({ preventScroll: true });
+        if (open) b.scrollIntoView({ block: 'nearest' });
+      });
+    };
     const altsEl = shown.length ? h('section', { class: 'advisor-alts', 'aria-labelledby': 'inne-tytul' },
       h('h3', { class: 'advisor-alts__title', id: 'inne-tytul' }, `Też pasują ${forWhom}`),
-      h('ul', { class: 'advisor-alts__list' }, shown.map(s => h('li', { class: 'advisor-alt' },
+      h('ul', { class: 'advisor-alts__list', id: 'inne-lista' }, shown.map(s => h('li', { class: 'advisor-alt' },
         h('div', { class: 'advisor-alt__thumbs', 'aria-hidden': 'true' }, s.items.slice(0, 4).map(it => h('img', { src: it.img, alt: '', loading: 'lazy', width: 160, height: 160 }))),
         h('div', { class: 'advisor-alt__body' },
           h('p', { class: 'advisor-alt__name' }, `Kolekcja ${s.collection}`),
           h('p', { class: 'advisor-alt__meta' }, finishChip(s.color), h('span', null, pieces(s.items.length)))),
         h('button', { class: 'btn btn--secondary', type: 'button', onclick: () => pickSet(s.collection) }, 'Pokaż ten komplet')))),
-      alts.length > shown.length && h('button', { class: 'link-button advisor-alts__more', type: 'button', onclick: () => { S.alts += 2; renderResults(); } },
-        `Pokaż kolejne kolekcje (${alts.length - shown.length})`)) : null;
+      alts.length > 2 && h('button', { class: 'advisor-alts__toggle', type: 'button', 'aria-expanded': String(open), 'aria-controls': 'inne-lista', onclick: toggleAlts },
+        h('span', null, open ? 'Zwiń listę kolekcji' : `Pokaż wszystkie kolekcje (${alts.length - shown.length})`), chev)) : null;
 
     results.replaceChildren(mainEl, altsEl ?? '');
     renderChosen(main);

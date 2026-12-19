@@ -433,7 +433,6 @@
   "Też pasują ${forWhom}": "Also a good fit ${forWhom}",
   "Kolekcja ${s.collection}": "${s.collection} collection",
   "Pokaż ten komplet": "Show this set",
-  "Pokaż kolejne kolekcje (${alts.length - shown.length})": "Show more collections (${alts.length - shown.length})",
   "pusta odpowiedź": "empty response",
   "[Liveo] asystent AI niedostępny — tryb lokalny": "[Liveo] AI assistant unavailable — local mode",
   "Kontakt z Liveo": "Contact Liveo",
@@ -452,7 +451,9 @@
   "Napisz, czego szukasz, np. „biała komoda”, „jaśniejsze” albo „szafa do przedpokoju”. Możesz też użyć ustawień poniżej.": "Tell me what you’re looking for, e.g. “white chest of drawers”, “lighter” or “hallway wardrobe”. You can also use the settings below.",
   "Nie zrozumiałem tego polecenia. Spróbuj np. „biała komoda”, „jaśniejsze” albo „szafa do przedpokoju”.": "I didn’t understand that. Try e.g. “white chest of drawers”, “lighter” or “hallway wardrobe”.",
   "Twój komplet: kolekcja ${set.collection}": "Your set: ${set.collection} collection",
-  "Wróć do kompletów": "Back to sets"
+  "Wróć do kompletów": "Back to sets",
+  "Pokaż wszystkie kolekcje (${alts.length - shown.length})": "Show all collections (${alts.length - shown.length})",
+  "Zwiń listę kolekcji": "Show fewer collections"
  },
  "src/scripts/analytics.ts": {
   "kod pocztowy": "kod pocztowy"
