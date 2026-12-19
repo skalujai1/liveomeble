@@ -94,7 +94,7 @@ const I = {
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
   alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
-  zoom: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
+  enlarge: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
 };
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {
@@ -751,7 +751,7 @@ export function initGenerator() {
         const fresh = freshId === r.id;
         swapState(h('figure', { class: `gen-state gen-shot${fresh ? ' is-new' : ''}`, 'data-id': r.id },
           h('img', { class: 'gen-shot__img', src: r.image, alt: altOf(r), width: r.iw, height: r.ih, decoding: 'async' }),
-          h('button', { class: 'gen-shot__zoom', type: 'button', 'aria-label': 'Powiększ aranżację', title: 'Powiększ', onclick: () => zoom(r) }, h('span', null, icon(I.zoom)))),
+          h('button', { class: 'gen-shot__zoom', type: 'button', 'aria-label': 'Powiększ aranżację', title: 'Powiększ', onclick: () => zoom(r) }, h('span', null, icon(I.enlarge)))),
           fresh ? 1700 : 480);
       }
       setGlow(r.thumb || null, r.settings.style);
