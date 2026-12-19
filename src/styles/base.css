@@ -255,7 +255,7 @@ fieldset.field { border: 0; padding: 0; }
 .band__note { font-size: var(--text-sm); color: var(--color-text-muted); }
 .facts { display: grid; border-top: var(--border); }
 .facts__row { display: grid; gap: var(--space-1) var(--space-5); padding-block: var(--space-3); border-bottom: var(--border); }
-@media (min-width: 40rem) { .facts__row { grid-template-columns: 12rem 1fr; } }
+@media (min-width: 40rem) { .facts__row { grid-template-columns: 12rem minmax(0, 1fr); } }
 .facts dt { font-weight: var(--weight-medium); }
 .explainer { display: grid; gap: var(--space-4); }
 .explainer__term { font-weight: var(--weight-bold); }
