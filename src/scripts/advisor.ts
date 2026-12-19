@@ -1306,6 +1306,8 @@ export function initAdvisor() {
       const photo = await loadImg(photoSrc);
       const fr = frameFor(photo.naturalWidth, photo.naturalHeight);
       const vw = view(fr.w, fr.h, cam);
+      // obrys brył w procentach zdjęcia (wynik przycinamy do kadru zdjęcia): kropki mebli z bryłą stają w ich obrębie
+      const regions = boxes.map(b => (b ? describeBox(vw, b) : null));
       // bryły: obrys na zdjęciu w procentach kadru i kierunek frontu; mebel bez bryły model ustawia sam
       const items = await Promise.all(picked.map(async (p, i) => {
         const box = boxes[i] ? toFrame(describeBox(vw, boxes[i]!), fr) : null;
@@ -1339,7 +1341,7 @@ export function initAdvisor() {
       Object.assign(ST, { result: image, spots: [], made: picked, showOriginal: false });
       status('');
       track('wizualizacja_ai', { mebli: picked.length, bryly: items.filter(it => it.box).length });
-      void loadSpots(image, picked); // kropki po chwili, obraz już widać
+      void loadSpots(image, picked, regions); // kropki po chwili, obraz już widać
     } catch (err) {
       ST.showOriginal = !ST.result;
       status((err as Error).message || 'Wizualizacja jest chwilowo niedostępna.', 'error');
@@ -1349,7 +1351,25 @@ export function initAdvisor() {
       updateStudio();
     }
   }
-  async function loadSpots(image: string, picked: Product[]) {
+  type Spot = { n: number; x: number; y: number };
+  type Region = ReturnType<typeof describeBox>;
+  /** Kropka mebla z bryłą: punkt z lokalizatora tylko w obrębie bryły (z zapasem), inaczej środek frontu bryły. Model
+   *  wstawia mebel w miejsce bryły, a lokalizator szuka po nazwie i myli go z podobnym meblem, który już stał na zdjęciu
+   *  (19.12: kropka „Witryna DT13” na istniejącej szafie z przeszkleniem, a nowa witryna stała przy lewej krawędzi). */
+  function spotsInBoxes(located: Spot[], regions: Region[], count: number): Spot[] {
+    const PAD = 6, at = (v: number) => Math.round(Math.min(97, Math.max(3, v)) * 10) / 10;
+    const out: Spot[] = [];
+    for (let i = 0; i < count; i++) {
+      const n = i + 1, sp = located.find(s => s.n === n), r = regions[i];
+      if (!r) { if (sp) out.push(sp); continue; }
+      if (sp && sp.x >= r.x0 - PAD && sp.x <= r.x1 + PAD && sp.y >= r.y0 - PAD && sp.y <= r.y1 + PAD) { out.push(sp); continue; }
+      const f = r.front ?? r;
+      out.push({ n, x: at((f.x0 + f.x1) / 2), y: at((f.y0 + f.y1) / 2) });
+    }
+    return out;
+  }
+  async function loadSpots(image: string, picked: Product[], regions: Region[] = []) {
+    let located: Spot[] = [];
     try {
       const res = await fetch(`${visUrl}/kropki`, {
         method: 'POST',
@@ -1357,10 +1377,11 @@ export function initAdvisor() {
         body: JSON.stringify({ image, names: picked.map(nameOf), consent: true }),
       });
       const data = await res.json().catch(() => ({}));
-      if (ST.result !== image || !Array.isArray(data.spots)) return; // w międzyczasie nowa wizualizacja
-      ST.spots = data.spots;
-      updateStudio();
-    } catch { /* bez kropek obraz dalej jest użyteczny */ }
+      if (Array.isArray(data.spots)) located = data.spots;
+    } catch { /* bez lokalizatora: kropki mebli z bryłą i tak staną na bryłach */ }
+    if (ST.result !== image) return; // w międzyczasie nowa wizualizacja
+    ST.spots = spotsInBoxes(located, regions, picked.length);
+    updateStudio();
   }
   stGo.addEventListener('click', () => void generate());
   stConsentCheck.addEventListener('change', () => {
