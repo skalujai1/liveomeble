@@ -1041,6 +1041,7 @@ export function initAdvisor() {
     const vw = viewNow();
     if (e.type === 'pointerup' && d.over && ST.boxes[d.p.url] && ST.picked.some(x => x.url === d.p.url) && vw) {
       turnFor = d.p.url;
+      select(d.p.url); // upuszczony mebel jest wybrany: suwak obrotu dotyczy jego (półka i lustro: bez suwaka)
       const rel = relation(vw, d.p);
       if (d.kind === 'box') coachDone();
       say(d.p, d.start ? V.saidMoved : V.saidPlaced, rel);
