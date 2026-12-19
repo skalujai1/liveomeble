@@ -779,7 +779,7 @@ export function initAdvisor() {
 
   // ----- bryły na zdjęciu: SVG na całym kadrze (viewBox = piksele zdjęcia), ściany od najdalszej, etykieta nad bryłą ------
   type BoxEl = {
-    svg: SVGSVGElement; g: SVGGElement; faces: SVGGElement; edges: SVGGElement; mark: SVGGElement; clip: SVGClipPathElement; pic: SVGImageElement; hit: SVGPathElement;
+    svg: SVGSVGElement; g: SVGGElement; faces: SVGGElement; edges: SVGGElement; tags: SVGGElement; mark: SVGGElement; clip: SVGClipPathElement; pic: SVGImageElement; hit: SVGPathElement;
     chip: HTMLElement; num: HTMLElement; name: HTMLElement; size: HTMLElement; rot: HTMLButtonElement; del: HTMLButtonElement; hint: HTMLElement;
   };
   const boxEls = new Map<string, BoxEl>();
@@ -815,7 +815,8 @@ export function initAdvisor() {
     defs.append(clip, filter);
     const pic = sv('image', { class: 'advisor-studio__pic', href: p.img, preserveAspectRatio: 'xMidYMax meet', 'clip-path': `url(#lv-bryla-${id})`, filter: `url(#lv-bez-tla-${id})` }) as SVGImageElement;
     const faces = sv('g', {}) as SVGGElement, edges = sv('g', {}) as SVGGElement, mark = sv('g', { class: 'advisor-studio__badge' }) as SVGGElement;
-    shape.append(defs, faces, pic, edges, mark);
+    const tags = sv('g', { class: 'advisor-studio__tags', 'aria-hidden': 'true' }) as SVGGElement; // „przód”, „tył”, „bok” na ścianach bryły
+    shape.append(defs, faces, pic, edges, tags, mark);
     const hit = sv('path', { class: 'advisor-studio__hit' }) as SVGPathElement;
     const svg = sv('svg', { class: 'advisor-studio__box-svg', 'data-box': p.url }) as SVGSVGElement;
     g.append(shape, hit);
@@ -835,7 +836,7 @@ export function initAdvisor() {
       h('span', { class: 'advisor-studio__chip-grab', 'aria-hidden': 'true', onpointerdown: grab }, num, name, size), rot, del, hint);
     chip.addEventListener('focusin', () => select(p.url));
     for (const el of [svg, chip]) el.addEventListener('animationend', () => el.classList.remove('is-new'));
-    return { svg, g, faces, edges, mark, clip, pic, hit, chip, num, name, size, rot, del, hint };
+    return { svg, g, faces, edges, tags, mark, clip, pic, hit, chip, num, name, size, rot, del, hint };
   }
   /** Bryły wybranych mebli na zdjęciu klienta (nie na gotowej wizualizacji). Elementy powstają raz na mebel, potem są
    *  tylko przerysowywane, więc fokus i przeciąganie trwają. Kolejność w DOM = numer mebla (kolejność klawisza Tab). */
@@ -896,6 +897,18 @@ export function initAdvisor() {
       el.mark.replaceChildren(sv('circle', { cx: at[0].toFixed(1), cy: at[1].toFixed(1), r: (10 * k).toFixed(1) }),
         Object.assign(sv('text', { x: at[0].toFixed(1), y: at[1].toFixed(1), dy: '0.35em', 'font-size': (12 * k).toFixed(1) }), { textContent: String(n) }));
       el.hit.setAttribute('d', s.faces.map(f => `M${pts(f)}Z`).join(''));
+      // podpisy ścian: widać, czy mebel stoi przodem, bokiem czy tyłem (tylko na ścianach dość dużych na ekranie)
+      el.tags.replaceChildren(...s.faces.flatMap(f => {
+        const word = f.kind === 'front' ? V.faceFront : f.kind === 'back' ? V.faceBack : f.kind === 'left' || f.kind === 'right' ? V.faceSide : '';
+        if (!word) return [];
+        const xs = f.pts.map(q => q[0]), ys = f.pts.map(q => q[1]);
+        const wide = (Math.max(...xs) - Math.min(...xs)) / k, high = (Math.max(...ys) - Math.min(...ys)) / k;
+        if (wide < 34 || high < (f.kind === 'front' ? 46 : 18)) return [];
+        const cx = xs.reduce((a, b) => a + b, 0) / xs.length, cy0 = ys.reduce((a, b) => a + b, 0) / ys.length;
+        const cy = f.kind === 'front' ? Math.min(Math.max(...ys) - 9 * k, cy0 + 19 * k) : cy0; // na froncie pod numerem
+        return [Object.assign(sv('text', { x: cx.toFixed(1), y: cy.toFixed(1), dy: '0.35em', 'font-size': (9.5 * k).toFixed(1), 'stroke-width': (3 * k).toFixed(1) }),
+          { textContent: word.toLocaleUpperCase('pl') })];
+      }));
       for (const [part, text] of [[el.num, `${n}.`], [el.name, shortName(p)], [el.size, sizeOf(box)]] as const) if (part.textContent !== text) part.textContent = text;
       el.rot.disabled = el.del.disabled = busy;
       el.rot.title = fmt(V.rotate, { turn: turnName(box.turn) });

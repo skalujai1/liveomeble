@@ -43,5 +43,8 @@
  "Obróć w lewo o 15°": "Rotate left by 15°",
  "Obróć w prawo o 15°": "Rotate right by 15°",
  "obrócony o {deg}°": "rotated by {deg}°",
- "tyłem do zdjęcia": "back facing the camera"
+ "tyłem do zdjęcia": "back facing the camera",
+ "przód": "front",
+ "tył": "back",
+ "bok": "side"
 }

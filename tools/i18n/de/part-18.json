@@ -43,5 +43,8 @@
  "Obróć w lewo o 15°": "Um 15° nach links drehen",
  "Obróć w prawo o 15°": "Um 15° nach rechts drehen",
  "obrócony o {deg}°": "um {deg}° gedreht",
- "tyłem do zdjęcia": "Rückseite zur Kamera"
+ "tyłem do zdjęcia": "Rückseite zur Kamera",
+ "przód": "vorne",
+ "tył": "hinten",
+ "bok": "Seite"
 }

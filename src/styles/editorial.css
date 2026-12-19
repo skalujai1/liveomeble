@@ -1186,6 +1186,7 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 /* podgląd mebla w bryle: packshot bez białego tła, przygaszony, żeby obrys i numer bryły zostały czytelne */
 .advisor-studio__pic { opacity: 0.7; }
 .advisor-studio__edge { fill: none; stroke: #1f1915; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.advisor-studio__tags text { fill: #1f1915; stroke: rgb(255 255 255 / 0.85); stroke-linejoin: round; paint-order: stroke; font-family: var(--font-sans); font-weight: 600; letter-spacing: 0.08em; text-anchor: middle; pointer-events: none; }
 .advisor-studio__box:hover .advisor-studio__face, .advisor-studio__box-svg.is-dragging .advisor-studio__face { fill-opacity: 0.58; }
 .advisor-studio__box-svg.is-selected .advisor-studio__edge, .advisor-studio__box:focus-visible .advisor-studio__edge { stroke: var(--color-brass); stroke-width: 2.25px; }
 .advisor-studio__box-svg.is-selected .advisor-studio__face, .advisor-studio__box:focus-visible .advisor-studio__face { stroke: rgb(31 25 21 / 0.72); stroke-width: 5px; }
