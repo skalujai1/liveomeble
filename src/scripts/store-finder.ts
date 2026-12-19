@@ -9,6 +9,8 @@ type Store = {
   id: string; name: string; address: string; city: string; district?: string; postcode: string; country: string; voivodeship: string;
   lat: number; lng: number; phone: string | null; email: string | null; collections: string[]; offer: string[]; approx: boolean;
   services: Record<string, boolean>; openingHours: string | null; distanceKm?: number;
+  /** Kolekcje ze sklepu internetowego salonu: kolekcja → karta produktu; no = wyszukiwanie nic nie znalazło. */
+  web?: { site: string; has: Record<string, string>; no: string[] };
 };
 type Texts = {
   errors: Record<string, string>;
@@ -88,21 +90,33 @@ function setupFinder(root: HTMLElement) {
     const H = `h${Math.min(6, t.headingLevel)}` as 'h3';
     const addr = `${s.address}, ${s.postcode} ${s.city}${s.country === 'SI' ? ', Słowenia' : ''}`;
     const services = Object.entries(s.services).filter(([, on]) => on).map(([k]) => it.services[k]).filter(Boolean);
-    const collLinks = el('span', { class: 'store__collections-list' });
-    // kolekcje salonu alfabetycznie, jak na całej stronie
-    [...s.collections].sort((a, b) => (t.collectionNames[a] ?? a).localeCompare(t.collectionNames[b] ?? b, 'pl')).forEach((c, i) => {
-      if (i) collLinks.append(', ');
-      collLinks.append(el('a', { href: `/kolekcje/${c}/` }, t.collectionNames[c] ?? c.toUpperCase()));
-    });
+    const name = (c: string) => t.collectionNames[c] ?? c.toUpperCase();
+    // kolekcje alfabetycznie, jak na całej stronie: ze sklepu internetowego salonu, gdy go sprawdziliśmy, inaczej z listy Liveo
+    const linkList = (list: string[]) => {
+      const span = el('span', { class: 'store__collections-list' });
+      [...list].sort((a, b) => name(a).localeCompare(name(b), 'pl')).forEach((c, i) => {
+        if (i) span.append(', ');
+        span.append(el('a', { href: `/kolekcje/${c}/` }, name(c)));
+      });
+      return span;
+    };
+    const web = s.web;
+    const proof = collection && web?.has[collection];
+    const highlight = !collection ? null
+      : proof ? el('p', { class: 'store__highlight store__highlight--web' }, `${fill(it.webHas, { collection: name(collection) })} `,
+        el('a', { href: proof, target: '_blank', rel: 'noopener' }, it.webProof))
+      : web?.no.includes(collection) ? el('p', { class: 'store__highlight store__highlight--no' }, fill(it.webNo, { collection: name(collection) }))
+      : el('p', { class: 'store__highlight' }, fill(it.highlight, { collection: name(collection) }));
     const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr)}`;
     return el('li', { class: 'store', 'data-store-id': s.id },
       el(H, { class: 'store__name' }, s.name),
       s.distanceKm != null ? el('p', { class: 'store__distance' }, fill(it.distance, { km: km(s.distanceKm) })) : null,
-      collection ? el('p', { class: 'store__highlight' }, fill(it.highlight, { collection: t.collectionNames[collection] ?? collection })) : null,
+      highlight,
       el('p', { class: 'store__address' }, addr),
       s.offer?.length ? el('p', { class: 'store__offer' }, `${it.offer}: ${s.offer.join(', ')}`) : null,
       s.approx ? el('p', { class: 'store__approx' }, it.approx) : null,
-      s.collections.length < Object.keys(t.collectionNames).length ? el('p', { class: 'store__collections' }, `${it.collections}: `, collLinks) : null,
+      web ? el('p', { class: 'store__collections' }, `${it.webList}: `, linkList(Object.keys(web.has)), ' · ', el('a', { href: web.site, target: '_blank', rel: 'noopener' }, it.webSite))
+        : s.collections.length < Object.keys(t.collectionNames).length ? el('p', { class: 'store__collections' }, `${it.collections}: `, linkList(s.collections)) : null,
       services.length ? el('p', { class: 'store__services' }, services.join(' · ')) : null,
       s.openingHours ? el('p', { class: 'store__hours' }, `${it.hours}: ${s.openingHours}`) : null,
       el('p', { class: 'store__actions' },
@@ -156,9 +170,14 @@ function setupFinder(root: HTMLElement) {
         note.hidden = false;
       }
     }
-    // Baza salonów (liveomeble.pl) nie podaje kolekcji salonu: przy wybranej kolekcji jasno, że trzeba zapytać w salonie
+    // Baza salonów (liveomeble.pl) nie podaje kolekcji salonu: przy wybranej kolekcji jasno, skąd wiemy (sklepy internetowe
+    // salonów) i że w pozostałych trzeba zapytać; do tego najbliższy salon, który ma ją w sklepie internetowym.
     if (collection && note.hidden && t.item.collectionNote) {
-      note.textContent = fill(t.item.collectionNote, { collection: t.collectionNames[collection] ?? collection });
+      const nearestWeb = all.find(s => s.web?.has[collection]);
+      note.textContent = [
+        fill(t.item.collectionNote, { collection: t.collectionNames[collection] ?? collection }),
+        nearestWeb && t.item.nearestWeb ? fill(t.item.nearestWeb, { collection: t.collectionNames[collection] ?? collection, name: nearestWeb.name, km: km(nearestWeb.distanceKm!) }) : '',
+      ].filter(Boolean).join(' ');
       note.hidden = false;
     }
     list.replaceChildren();

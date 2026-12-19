@@ -338,6 +338,9 @@ fieldset.field { border: 0; padding: 0; }
 .store__name { font-size: var(--text-base); }
 .store__distance { font-weight: var(--weight-medium); }
 .store__highlight, .store__services, .store__hours, .store__address, .store__collections { font-size: var(--text-sm); }
+.store__highlight--web { color: var(--color-success); font-weight: var(--weight-medium); }
+.store__highlight--web a { font-weight: var(--weight-regular, 400); }
+.store__highlight--no { color: var(--color-text-muted); }
 .store__actions { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-2); }
 .store--compact { padding: var(--space-3) 0; border: 0; border-bottom: var(--border); }
 .store-directory { margin-top: var(--space-6); }

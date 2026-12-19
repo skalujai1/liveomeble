@@ -1571,5 +1571,12 @@
  "Za dużo prób logowania. Spróbuj ponownie za {minutes}.",
  "Lista salonów pochodzi z liveomeble.pl i nie mówi, które kolekcje są w danym salonie. Przed wizytą zapytaj o kolekcję {collection}.",
  "Kolor frontu",
- "Kolor korpusu (obudowy)"
+ "Kolor korpusu (obudowy)",
+ "Kolekcja {collection} jest w sklepie internetowym salonu.",
+ "Zobacz na stronie salonu",
+ "W sklepie internetowym salonu nie znaleźliśmy kolekcji {collection}. Zapytaj przed wizytą, czy salon ją zamówi.",
+ "W sklepie internetowym salonu",
+ "Sklep internetowy salonu",
+ "Kolekcje sprawdziliśmy w sklepach internetowych salonów, które je mają (stan na 19.12.2026). W pozostałych salonach zapytaj o kolekcję {collection} przed wizytą.",
+ "Najbliższy salon z kolekcją {collection} w sklepie internetowym: {name}, {km} km."
 ]

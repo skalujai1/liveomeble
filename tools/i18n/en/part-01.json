@@ -1571,5 +1571,12 @@
   "Zapytaj w salonie o kolekcję {collection}": "Ask the showroom about the {collection} collection",
   "Lista salonów pochodzi z liveomeble.pl i nie mówi, które kolekcje są w danym salonie. Przed wizytą zapytaj o kolekcję {collection}.": "The list of showrooms comes from liveomeble.pl and does not say which collections each showroom has. Ask about the {collection} collection before your visit.",
   "Kolor frontu": "Front colour",
-  "Kolor korpusu (obudowy)": "Carcass colour (body)"
+  "Kolor korpusu (obudowy)": "Carcass colour (body)",
+  "Kolekcja {collection} jest w sklepie internetowym salonu.": "The {collection} collection is in the showroom's online shop.",
+  "Zobacz na stronie salonu": "See it on the showroom's website",
+  "W sklepie internetowym salonu nie znaleźliśmy kolekcji {collection}. Zapytaj przed wizytą, czy salon ją zamówi.": "We didn't find the {collection} collection in the showroom's online shop. Before you visit, ask whether they can order it.",
+  "W sklepie internetowym salonu": "In the showroom's online shop",
+  "Sklep internetowy salonu": "Showroom's online shop",
+  "Kolekcje sprawdziliśmy w sklepach internetowych salonów, które je mają (stan na 19.12.2026). W pozostałych salonach zapytaj o kolekcję {collection} przed wizytą.": "We checked collections in the online shops of showrooms that have one (as of 19.12.2026). At other showrooms, ask about the {collection} collection before you visit.",
+  "Najbliższy salon z kolekcją {collection} w sklepie internetowym: {name}, {km} km.": "Nearest showroom with the {collection} collection in its online shop: {name}, {km} km."
 }

@@ -1,0 +1,699 @@
+{
+ "_info": "Kolekcje Liveo w sklepach internetowych salonów partnerskich: tylko salony pewnie dopasowane do sklepu (ta sama firma albo adres). has: kolekcja → karta produktu na stronie salonu; no: kolekcje, których wyszukiwanie na stronie salonu nie znalazło. Wyszukiwarka zwraca najwyżej 10 wyników, więc listy to minimum.",
+ "updated": "2026-12-19",
+ "stores": {
+  "rs-102": {
+   "site": "https://meblewiwa.pl/",
+   "has": {
+    "ate": "https://meblewiwa.pl/produkt/ate-at05-witryna-lewostronna/",
+    "dante": "https://meblewiwa.pl/kategoria-produktu/meble/komody/",
+    "ivo": "https://meblewiwa.pl/produkt/ivo-iv04-kredens/",
+    "lionel": "https://meblewiwa.pl/kategoria-produktu/meble/szafy/",
+    "milton": "https://meblewiwa.pl/kategoria-produktu/meble/komody/",
+    "york": "https://meblewiwa.pl/kategoria-produktu/meble/szafy/"
+   }
+  },
+  "rs-111": {
+   "site": "https://meble-jaroslaw.pl/",
+   "has": {
+    "aris": "https://www.meble-jaroslaw.pl/kolekcje/aris/97-aris-as-4",
+    "forrest": "https://www.meble-jaroslaw.pl/kolekcje/forrest/278-forrest-fr-19-160-180",
+    "irma": "https://www.meble-jaroslaw.pl/kolekcje/irma/285-irma-im7",
+    "ivo": "https://www.meble-jaroslaw.pl/kolekcje/ivo/146-ivo-iv-13",
+    "lionel": "https://www.meble-jaroslaw.pl/kolekcje/lionel/302-lionel-li-6",
+    "snobi": "https://www.meble-jaroslaw.pl/kolekcje/snobi/192-snobi-sb-3",
+    "york": "https://www.meble-jaroslaw.pl/kolekcje/york"
+   }
+  },
+  "rs-115": {
+   "site": "https://meblebondyrz.pl/",
+   "has": {
+    "aris": "https://meblebondyrz.pl/porownaj/stoly/",
+    "ferro": "https://meblebondyrz.pl/ferro/ferro-fe11",
+    "forrest": "https://meblebondyrz.pl/porownaj/szafy/",
+    "irma": "https://meblebondyrz.pl/porownaj/lozka/bez-pojemnika/",
+    "ivo": "https://meblebondyrz.pl/porownaj/stoly/",
+    "snobi": "https://meblebondyrz.pl/snobi/snobi-sb12",
+    "york": "https://meblebondyrz.pl/york/york-y01"
+   }
+  },
+  "rs-125": {
+   "site": "https://m4meble.pl/",
+   "has": {
+    "aris": "https://m4meble.pl/aris-as02,id7131.html",
+    "forrest": "https://m4meble.pl/forrest-fr-2-szafka-rtv,id517.html",
+    "irma": "https://m4meble.pl/komody-i-kredensy,c57.html",
+    "lionel": "https://m4meble.pl/witryna-lionel-li7,id4351.html",
+    "york": "https://m4meble.pl/sklep,1,liveo-meble.html"
+   }
+  },
+  "rs-140": {
+   "site": "https://meblebolex.pl/",
+   "has": {
+    "intenso": "https://meblebolex.pl/?intenso%2C219=",
+    "irma": "https://meblebolex.pl/?irma-bialy%2C115=",
+    "remi": "https://www.meblebolex.pl/?remi%2C197=",
+    "snobi": "https://meblebolex.pl/?snobi%2C181="
+   }
+  },
+  "rs-156": {
+   "site": "https://elmer-meble.pl/",
+   "has": {
+    "aston": "https://www.elmer-meble.pl/pl/p/ASTON-AN-03-KOMODA/718",
+    "besto": "https://www.elmer-meble.pl/meble/jadalnia/stoly"
+   }
+  },
+  "rs-16": {
+   "site": "https://ordom.pl/",
+   "has": {
+    "aris": "https://ordom.pl/meble-skrzyniowe/komody/system-aris-as-3-23681.html",
+    "besto": "https://ordom.pl/meble-skrzyniowe/kolekcje-mebli-do-salonu/system-besto-24783.html",
+    "irma": "https://ordom.pl/meble-skrzyniowe/witryny/witryny-1d/system-irma-im6-b-14611.html",
+    "ivo": "https://ordom.pl/meble-skrzyniowe/kolekcje-mebli-do-salonu/system-ivo-19280.html",
+    "kubo": "https://ordom.pl/meble-skrzyniowe/lozka/system-kubo-kb-10-25325.html",
+    "snobi": "https://ordom.pl/meble-skrzyniowe/komody/system-snobi-sb-4-23215.html",
+    "york": "https://ordom.pl/meble-skrzyniowe/stoly/"
+   }
+  },
+  "rs-17": {
+   "site": "https://burzynscymeble.pl/",
+   "has": {
+    "aris": "https://www.burzynscymeble.pl/YORK-Y08-szafa-z-lustrem-p5506",
+    "aston": "https://www.burzynscymeble.pl/Liveomeble-52-c741",
+    "brando": "https://www.burzynscymeble.pl/BRANDO-B04-kredens-p15748",
+    "dante": "https://www.burzynscymeble.pl/DANTE-DT05-KOMODA-bialy-mat-p15657",
+    "ferro": "https://www.burzynscymeble.pl/FERRO-FE04-witryna-niska-dab-cremona-torro-czarny-p15753",
+    "forrest": "https://www.burzynscymeble.pl/Liveomeble-52-c741",
+    "g-te": "https://www.burzynscymeble.pl/Liveomeble-52-c741",
+    "intenso": "https://www.burzynscymeble.pl/INTENSO-IT05-komoda-p5351",
+    "irma": "https://www.burzynscymeble.pl/YORK-Y08-szafa-z-lustrem-p5506",
+    "ivo": "https://www.burzynscymeble.pl/IVO-IV01-szafka-RTV-p5378",
+    "kubo": "https://www.burzynscymeble.pl/KUBO-KB02-komoda-dab-Nagano-bialy-polysk-p5392",
+    "lionel": "https://www.burzynscymeble.pl/LIONEL-LI03-komoda-p5405",
+    "mati": "https://www.burzynscymeble.pl/MATI-MI05-komoda-p5425",
+    "milton": "https://www.burzynscymeble.pl/Milton-ML01-szafka-RTV-dab-Cremona-Torro-kaszmir-mat-p14692",
+    "naomi": "https://www.burzynscymeble.pl/Liveomeble-52-c741",
+    "remi": "https://www.burzynscymeble.pl/REMI-RM06-komoda-4-kolory-p5456",
+    "snobi": "https://www.burzynscymeble.pl/Liveomeble",
+    "tiffany": "https://www.burzynscymeble.pl/Zestaw-kuchenny-tiffany-220-cm-bialy-polysk-szary-polysk-p3422",
+    "vena": "https://www.burzynscymeble.pl/Lozko-z-pojemnikiem-160-200-cm-VENA-VN10-160-dab-Mavelie-p19160",
+    "york": "https://www.burzynscymeble.pl/YORK-Y08-szafa-z-lustrem-p5506"
+   }
+  },
+  "rs-177": {
+   "site": "https://migas.pl/",
+   "has": {
+    "aris": "https://migas.pl/produkt-5254--system-aris-(uniwersalny).html",
+    "dante": "https://migas.pl/nowosci-1-nameasc.html",
+    "milton": "https://migas.pl/nowosci-1-nameasc.html",
+    "remi": "https://migas.pl/produkt-5561--systemi-remi-4kolorystyki-(uniwersalny).html"
+   }
+  },
+  "rs-2": {
+   "site": "https://mebledlawszystkich.pl/",
+   "has": {
+    "aris": "https://mebledlawszystkich.pl/pl/c/Kolekcja-ARIS/296",
+    "aston": "https://mebledlawszystkich.pl/pl/c/BogFran/40",
+    "ate": "https://mebledlawszystkich.pl/pl/c/Kolekcja-ATE/300",
+    "brando": "https://mebledlawszystkich.pl/pl/p/Komoda-duza-z-szufladami-biala-polysk-BRANDO-B3/39",
+    "dante": "https://mebledlawszystkich.pl/pl/p/Witryna-wysoka-z-szuflada-Szafka-przeszklona-Dab-Szary-Czarny-DANTE-DT14/14445",
+    "ferro": "https://mebledlawszystkich.pl/pl/c/Kolekcja-FERRO/354",
+    "forrest": "https://mebledlawszystkich.pl/pl/c/Kolekcja-FORREST/59",
+    "irma": "https://mebledlawszystkich.pl/pl/c/Kolekcja-IRMA/52",
+    "ivo": "https://mebledlawszystkich.pl/pl/c/BogFran/40",
+    "lionel": "https://mebledlawszystkich.pl/pl/c/Kolekcja-LIONEL/53",
+    "mati": "https://mebledlawszystkich.pl/pl/c/Kolekcja-MATI/353",
+    "milton": "https://mebledlawszystkich.pl/pl/c/BogFran/40",
+    "montana": "https://mebledlawszystkich.pl/pl/c/BogFran/40",
+    "naomi": "https://mebledlawszystkich.pl/pl/c/BogFran/40",
+    "remi": "https://mebledlawszystkich.pl/pl/p/Szafka-na-buty-klapowa-waska-Castello-REMI-RM11/11743",
+    "snobi": "https://mebledlawszystkich.pl/pl/c/Kolekcja-SNOBI/297",
+    "tiffany": "https://mebledlawszystkich.pl/pl/c/Strefa-Nowosci/39",
+    "york": "https://mebledlawszystkich.pl/pl/c/Kolekcja-YORK/56"
+   }
+  },
+  "rs-220": {
+   "site": "https://marmex.pl/",
+   "has": {
+    "aris": "https://marmex.pl/system-mebli-pokojowych-aris-zestaw-c",
+    "irma": "https://www.marmex.pl/irma-bialy-dab/",
+    "ivo": "https://www.marmex.pl/zestaw-mebli-pokojowych-ivo-1-komoda-witryna-stol-/",
+    "remi": "https://www.marmex.pl/remi-bialy-dab-castello-evoke-sonoma/",
+    "snobi": "https://www.marmex.pl/witryna-72-5-duza-snobi-07-slupek-przeszklony-rega/"
+   }
+  },
+  "rs-247": {
+   "site": "https://amakmeble.pl/",
+   "has": {
+    "aris": "https://www.amakmeble.pl/bogfran-aris-zestaw-mebli-iii.html",
+    "brando": "https://www.amakmeble.pl/oferta-mebli/meble-systemowe/brando/polka-wiszaca-brando-b8.html",
+    "ferro": "https://www.amakmeble.pl/liveo-meble-(36-130-ranizow.-ul-borki-5-)-komoda-ferro-fe02.html",
+    "forrest": "https://www.amakmeble.pl/bogfran-szafka-forrest-fr5.html",
+    "irma": "https://www.amakmeble.pl/bogfran-witryna-(lewa)-irma-im6.html",
+    "ivo": "https://www.amakmeble.pl/bogfran-komoda-ivo-iv3.html",
+    "lionel": "https://www.amakmeble.pl/bogfran-komoda-lionel-li2.html",
+    "milton": "https://www.amakmeble.pl/liveo-meble-szafka-rtv-milton-ml01.html",
+    "montana": "https://www.amakmeble.pl/oferta-mebli/meble-systemowe/montana.html",
+    "naomi": "https://www.amakmeble.pl/bogfran-komoda-naomi-na3.html",
+    "snobi": "https://www.amakmeble.pl/bogfran-snobi-komoda-sb2.html",
+    "tiffany": "https://www.amakmeble.pl/bogfran-meble-kuchenne-zestaw-tiffany-180.html",
+    "york": "https://www.amakmeble.pl/bogfran-york-y1-szafka-rtv.html"
+   },
+   "no": [
+    "dante"
+   ]
+  },
+  "rs-248": {
+   "site": "https://amakmeble.pl/",
+   "has": {
+    "aris": "https://www.amakmeble.pl/bogfran-aris-zestaw-mebli-iii.html",
+    "brando": "https://www.amakmeble.pl/oferta-mebli/meble-systemowe/brando/polka-wiszaca-brando-b8.html",
+    "ferro": "https://www.amakmeble.pl/liveo-meble-(36-130-ranizow.-ul-borki-5-)-komoda-ferro-fe02.html",
+    "forrest": "https://www.amakmeble.pl/bogfran-szafka-forrest-fr5.html",
+    "irma": "https://www.amakmeble.pl/bogfran-witryna-(lewa)-irma-im6.html",
+    "ivo": "https://www.amakmeble.pl/bogfran-komoda-ivo-iv3.html",
+    "lionel": "https://www.amakmeble.pl/bogfran-komoda-lionel-li2.html",
+    "milton": "https://www.amakmeble.pl/liveo-meble-szafka-rtv-milton-ml01.html",
+    "montana": "https://www.amakmeble.pl/oferta-mebli/meble-systemowe/montana.html",
+    "naomi": "https://www.amakmeble.pl/bogfran-komoda-naomi-na3.html",
+    "snobi": "https://www.amakmeble.pl/bogfran-snobi-komoda-sb2.html",
+    "tiffany": "https://www.amakmeble.pl/bogfran-meble-kuchenne-zestaw-tiffany-180.html",
+    "york": "https://www.amakmeble.pl/bogfran-york-y1-szafka-rtv.html"
+   },
+   "no": [
+    "dante"
+   ]
+  },
+  "rs-249": {
+   "site": "https://agmar-meble.pl/",
+   "has": {
+    "besto": "https://agmar-meble.pl/2710-besto",
+    "brando": "https://agmar-meble.pl/-brando/5377-komoda-brando-b2.html",
+    "ferro": "https://agmar-meble.pl/2720-ferro",
+    "forrest": "https://agmar-meble.pl/741--forrest",
+    "g-te": "https://agmar-meble.pl/2726-g-te",
+    "intenso": "https://agmar-meble.pl/-intenso/8715-komoda-intenso-it02.html",
+    "irma": "https://agmar-meble.pl/995-irma",
+    "ivo": "https://agmar-meble.pl/1752--ivo",
+    "kubo": "https://agmar-meble.pl/-kubo/8724-komoda-kubo-kb01.html",
+    "lionel": "https://agmar-meble.pl/757--lionel",
+    "mati": "https://agmar-meble.pl/2740-mati",
+    "naomi": "https://agmar-meble.pl/779--naomi",
+    "remi": "https://agmar-meble.pl/2655--remi",
+    "snobi": "https://agmar-meble.pl/2568-snobi",
+    "york": "https://agmar-meble.pl/2110--york"
+   }
+  },
+  "rs-256": {
+   "site": "https://wexpol.pl/",
+   "has": {
+    "irma": "https://wexpol.pl/category/producenci-bog-fran-irma",
+    "lionel": "https://www.wexpol.pl/category/producenci-bog-fran",
+    "naomi": "https://wexpol.pl/naomi-komoda-na2.html"
+   }
+  },
+  "rs-260": {
+   "site": "https://mebledarlowo.pl/",
+   "has": {
+    "aris": "https://www.mebledarlowo.pl/aris-dab-evoke-czarny-polysk-c-24_226.html",
+    "ate": "https://www.mebledarlowo.pl/biurka-c-1.html",
+    "lionel": "https://www.mebledarlowo.pl/komoda-lionel-li3-meble-bialy-polysk-mdf-dab-sonoma-truflowa-szafka-biala-kartapdf-455.html"
+   }
+  },
+  "rs-282": {
+   "site": "https://meblowy.salon/",
+   "has": {
+    "dante": "https://meblowy.salon/szafka-rtv-dante-kaszmir-dt02",
+    "ivo": "https://meblowy.salon/komoda-ivo-iv3",
+    "milton": "https://meblowy.salon/pl/producer/Liveo-Meble/34",
+    "snobi": "https://meblowy.salon/snobi-komoda-sb2",
+    "york": "https://meblowy.salon/meble-do-przedpokoju-york"
+   }
+  },
+  "rs-286": {
+   "site": "https://meblezagrosze.pl/",
+   "has": {
+    "aris": "https://www.meblezagrosze.pl/842-liveo-meble",
+    "aston": "https://www.meblezagrosze.pl/842-liveo-meble",
+    "ate": "https://www.meblezagrosze.pl/1727-ate",
+    "brando": "https://www.meblezagrosze.pl/1017-brando",
+    "dante": "https://www.meblezagrosze.pl/842-liveo-meble",
+    "ferro": "https://www.meblezagrosze.pl/2334-ferro",
+    "forrest": "https://www.meblezagrosze.pl/842-liveo-meble",
+    "irma": "https://www.meblezagrosze.pl/12922-komoda-irma-im3-biala.html",
+    "ivo": "https://www.meblezagrosze.pl/1022-ivo",
+    "lionel": "https://www.meblezagrosze.pl/1023-lionel",
+    "mati": "https://www.meblezagrosze.pl/1969-mati",
+    "naomi": "https://www.meblezagrosze.pl/273-komoda-naomi-na3.html",
+    "remi": "https://www.meblezagrosze.pl/1674-remi-dab-sonoma",
+    "snobi": "https://www.meblezagrosze.pl/842-liveo-meble",
+    "tiffany": "https://www.meblezagrosze.pl/757-zestawy-kuchenne",
+    "york": "https://www.meblezagrosze.pl/1029-york"
+   }
+  },
+  "rs-322": {
+   "site": "https://sklepmebletelenga.pl/",
+   "has": {
+    "aris": "https://sklepmebletelenga.pl/pl/c/Salon/16/1/default/4/f_producer_36/1/f_producer_29/1/pricefrom/600/priceto/900",
+    "brando": "https://sklepmebletelenga.pl/pl/p/System-BRANDO-bialy-polyskbialybeton/1423",
+    "irma": "https://sklepmebletelenga.pl/pl/c/Komody/28/1/default/2/f_producer_29/1",
+    "ivo": "https://sklepmebletelenga.pl/pl/c/Szafy-ubraniowe-otwierane/70",
+    "lionel": "https://sklepmebletelenga.pl/pl/c/Komody/28/1/default/2/f_producer_29/1",
+    "naomi": "https://sklepmebletelenga.pl/pl/c/Komody/54/1/full/9/f_producer_29/1",
+    "york": "https://sklepmebletelenga.pl/pl/c/Komody/54/1/full/9/f_producer_29/1"
+   }
+  },
+  "rs-323": {
+   "site": "https://sklepmebletelenga.pl/",
+   "has": {
+    "aris": "https://sklepmebletelenga.pl/pl/c/Salon/16/1/default/4/f_producer_36/1/f_producer_29/1/pricefrom/600/priceto/900",
+    "brando": "https://sklepmebletelenga.pl/pl/p/System-BRANDO-bialy-polyskbialybeton/1423",
+    "irma": "https://sklepmebletelenga.pl/pl/c/Komody/28/1/default/2/f_producer_29/1",
+    "ivo": "https://sklepmebletelenga.pl/pl/c/Szafy-ubraniowe-otwierane/70",
+    "lionel": "https://sklepmebletelenga.pl/pl/c/Komody/28/1/default/2/f_producer_29/1",
+    "naomi": "https://sklepmebletelenga.pl/pl/c/Komody/54/1/full/9/f_producer_29/1",
+    "york": "https://sklepmebletelenga.pl/pl/c/Komody/54/1/full/9/f_producer_29/1"
+   }
+  },
+  "rs-328": {
+   "site": "https://mebleada.pl/",
+   "has": {
+    "aris": "https://www.mebleada.pl/producent/liveo.html",
+    "ate": "https://www.mebleada.pl/producent/liveo.html",
+    "brando": "https://www.mebleada.pl/producent/liveo/brando.html",
+    "forrest": "https://www.mebleada.pl/producent/liveo.html",
+    "irma": "https://www.mebleada.pl/producent/liveo/irma-biala",
+    "ivo": "https://www.mebleada.pl/producent/liveo.html",
+    "lionel": "https://www.mebleada.pl/producent/liveo.html",
+    "mati": "https://www.mebleada.pl/producent/liveo/mati-",
+    "naomi": "https://www.mebleada.pl/producent/liveo/naomi.html",
+    "remi": "https://www.mebleada.pl/produkt/komody/komoda-remi-rm05-w-kolorze-bialym-i-blatem-dab-evoke.html",
+    "snobi": "https://www.mebleada.pl/producent/liveo.html",
+    "york": "https://www.mebleada.pl/producent/liveo/york.html"
+   }
+  },
+  "rs-335": {
+   "site": "https://meblewierch.pl/",
+   "has": {
+    "irma": "https://meblewierch.pl/produkt/witryna-irma-im6-im7/",
+    "york": "https://meblewierch.pl/kolekcja-york/"
+   }
+  },
+  "rs-34": {
+   "site": "https://meblepyton.org/",
+   "has": {
+    "aris": "https://www.meblepyton.org/785-system-aris",
+    "forrest": "https://www.meblepyton.org/46-system-mebli-f",
+    "irma": "https://www.meblepyton.org/642-system-irma",
+    "lionel": "https://www.meblepyton.org/501-system-mebli-lionel"
+   }
+  },
+  "rs-342": {
+   "site": "https://meblealfa.pl/",
+   "has": {
+    "aris": "https://meblealfa.pl/produkt/komoda-aris-as3/",
+    "ate": "https://meblealfa.pl/produkt/witryna-lewa-liveo-ate-at05/",
+    "brando": "https://meblealfa.pl/kategoria-produktu/producenci/liveo/",
+    "forrest": "https://meblealfa.pl/kategoria-produktu/producenci/liveo/",
+    "irma": "https://meblealfa.pl/produkt/komoda-irma-im4/",
+    "ivo": "https://meblealfa.pl/tag-produktu/ivo/",
+    "lionel": "https://meblealfa.pl/produkt/komoda-lionel-li2/",
+    "naomi": "https://meblealfa.pl/kategoria-produktu/producenci/liveo/",
+    "tiffany": "https://meblealfa.pl/kategoria-produktu/producenci/liveo/",
+    "york": "https://meblealfa.pl/kategoria-produktu/producenci/liveo/"
+   }
+  },
+  "rs-343": {
+   "site": "https://meblealfa.pl/",
+   "has": {
+    "aris": "https://meblealfa.pl/produkt/komoda-aris-as3/",
+    "ate": "https://meblealfa.pl/produkt/witryna-lewa-liveo-ate-at05/",
+    "brando": "https://meblealfa.pl/kategoria-produktu/producenci/liveo/",
+    "forrest": "https://meblealfa.pl/kategoria-produktu/producenci/liveo/",
+    "irma": "https://meblealfa.pl/produkt/komoda-irma-im4/",
+    "ivo": "https://meblealfa.pl/tag-produktu/ivo/",
+    "lionel": "https://meblealfa.pl/produkt/komoda-lionel-li2/",
+    "naomi": "https://meblealfa.pl/kategoria-produktu/producenci/liveo/",
+    "tiffany": "https://meblealfa.pl/kategoria-produktu/producenci/liveo/",
+    "york": "https://meblealfa.pl/kategoria-produktu/producenci/liveo/"
+   }
+  },
+  "rs-348": {
+   "site": "https://mebleada.pl/",
+   "has": {
+    "aris": "https://www.mebleada.pl/producent/liveo.html",
+    "ate": "https://www.mebleada.pl/producent/liveo.html",
+    "brando": "https://www.mebleada.pl/producent/liveo/brando.html",
+    "forrest": "https://www.mebleada.pl/producent/liveo.html",
+    "irma": "https://www.mebleada.pl/producent/liveo/irma-biala",
+    "ivo": "https://www.mebleada.pl/producent/liveo.html",
+    "lionel": "https://www.mebleada.pl/producent/liveo.html",
+    "mati": "https://www.mebleada.pl/producent/liveo/mati-",
+    "naomi": "https://www.mebleada.pl/producent/liveo/naomi.html",
+    "remi": "https://www.mebleada.pl/produkt/komody/komoda-remi-rm05-w-kolorze-bialym-i-blatem-dab-evoke.html",
+    "snobi": "https://www.mebleada.pl/producent/liveo.html",
+    "york": "https://www.mebleada.pl/producent/liveo/york.html"
+   }
+  },
+  "rs-354": {
+   "site": "https://meblezagrosze.pl/",
+   "has": {
+    "aris": "https://www.meblezagrosze.pl/842-liveo-meble",
+    "aston": "https://www.meblezagrosze.pl/842-liveo-meble",
+    "ate": "https://www.meblezagrosze.pl/1727-ate",
+    "brando": "https://www.meblezagrosze.pl/1017-brando",
+    "dante": "https://www.meblezagrosze.pl/842-liveo-meble",
+    "ferro": "https://www.meblezagrosze.pl/2334-ferro",
+    "forrest": "https://www.meblezagrosze.pl/842-liveo-meble",
+    "irma": "https://www.meblezagrosze.pl/12922-komoda-irma-im3-biala.html",
+    "ivo": "https://www.meblezagrosze.pl/1022-ivo",
+    "lionel": "https://www.meblezagrosze.pl/1023-lionel",
+    "mati": "https://www.meblezagrosze.pl/1969-mati",
+    "naomi": "https://www.meblezagrosze.pl/273-komoda-naomi-na3.html",
+    "remi": "https://www.meblezagrosze.pl/1674-remi-dab-sonoma",
+    "snobi": "https://www.meblezagrosze.pl/842-liveo-meble",
+    "tiffany": "https://www.meblezagrosze.pl/757-zestawy-kuchenne",
+    "york": "https://www.meblezagrosze.pl/1029-york"
+   }
+  },
+  "rs-366": {
+   "site": "https://meblujdom.pl/",
+   "has": {
+    "aris": "https://meblujdom.pl/592-meble-aris-liveo",
+    "dante": "https://meblujdom.pl/808-dante-liveo-eleganckie-meble-z-oswietleniem",
+    "forrest": "https://meblujdom.pl/25-polki-wiszace",
+    "irma": "https://meblujdom.pl/szafa-irma-im-14-id9091.html",
+    "ivo": "https://meblujdom.pl/402-meble-ivo-liveo",
+    "lionel": "https://meblujdom.pl/25-polki-wiszace",
+    "mati": "https://meblujdom.pl/740-system-mebli-mati-liveo",
+    "milton": "https://meblujdom.pl/799-kolekcja-milton-liveo-eleganckie-wnetrze",
+    "naomi": "https://meblujdom.pl/szafa-naomi-na-7-id4079.html",
+    "remi": "https://meblujdom.pl/684-kolekcja-mebli-remi-liveo-dab-evoke-castello",
+    "snobi": "https://meblujdom.pl/komoda-snobi-sb-4-id14957.html",
+    "vena": "https://meblujdom.pl/1132-meble-sypialniane-vena-dab-mavelie-nowoczesna-elegancja",
+    "york": "https://meblujdom.pl/3_liveo-bogfran"
+   }
+  },
+  "rs-367": {
+   "site": "https://nowakmeble.eu/",
+   "has": {
+    "aris": "https://nowakmeble.eu/pl/p/Komoda-ARIS-AS4-LAMELE-dab-evoke-czarny-polysk/8506",
+    "brando": "https://nowakmeble.eu/pl/p/Komoda-Brando-3/5586",
+    "forrest": "https://nowakmeble.eu/pl/p/Szafka-RTV-Forrest-2/5657",
+    "irma": "https://nowakmeble.eu/pl/p/Zestaw-mebli-do-salonu-Irma/10887",
+    "ivo": "https://nowakmeble.eu/pl/p/Komoda-Ivo-2/5596",
+    "lionel": "https://nowakmeble.eu/pl/p/Komoda-Lionel-3/5622",
+    "naomi": "https://nowakmeble.eu/pl/p/Komoda-Naomi-2/5609",
+    "snobi": "https://nowakmeble.eu/pl/p/Komoda-z-jedna-szuflada-na-nozkach-SNOBI-SB3/8979",
+    "tiffany": "https://nowakmeble.eu/pl/p/Zestaw-mebli-kuchennych-260-cm-Tiffany-/8766",
+    "york": "https://nowakmeble.eu/liveo"
+   }
+  },
+  "rs-370": {
+   "site": "https://sklep.meblarz.pl/",
+   "has": {
+    "aris": "https://www.sklep.meblarz.pl/aris,2503.html",
+    "ate": "https://www.sklep.meblarz.pl/50366,ate-11-szafa.html",
+    "besto": "https://www.sklep.meblarz.pl/besto,2822.html",
+    "brando": "https://www.sklep.meblarz.pl/26882,brando-komoda-b3.html",
+    "dante": "https://www.sklep.meblarz.pl/59084,dante-dt06-komoda-bialy-mat.html",
+    "g-te": "https://www.sklep.meblarz.pl/g-te,2824.html",
+    "intenso": "https://www.sklep.meblarz.pl/55956,intenso-it03-komoda.html",
+    "ivo": "https://www.sklep.meblarz.pl/ivo,1866.html",
+    "margo": "https://www.sklep.meblarz.pl/margo,3061.html",
+    "mati": "https://www.sklep.meblarz.pl/55162,mati-mi03-komoda.html",
+    "milton": "https://www.sklep.meblarz.pl/57538,milton-ml03-komoda-kaszmir.html",
+    "naomi": "https://www.sklep.meblarz.pl/naomi,841.html",
+    "remi": "https://www.sklep.meblarz.pl/remi,2613.html",
+    "york": "https://www.sklep.meblarz.pl/york,2077.html"
+   }
+  },
+  "rs-376": {
+   "site": "https://supermeble24.pl/",
+   "has": {
+    "aris": "https://supermeble24.pl/pl/p/Aris-komoda-AS5/1675",
+    "aston": "https://supermeble24.pl/kolekcje-mebli/kolekcja-mebli-aston",
+    "ate": "https://supermeble24.pl/meble/szafy/1/full/4/pricefrom/350",
+    "brando": "https://supermeble24.pl/pl/p/Komoda-Brando-B3/456",
+    "forrest": "https://supermeble24.pl/meble/szafy/1/full/4/pricefrom/350",
+    "irma": "https://supermeble24.pl/meble/szafy/1/full/4/pricefrom/350",
+    "ivo": "https://supermeble24.pl/kolekcje-mebli/kolekcja-mebli-ivo",
+    "remi": "https://supermeble24.pl/pomieszczenia/sypialnia/szafki-nocne",
+    "snobi": "https://supermeble24.pl/pl/p/Snobi-komoda-SB-4/1568",
+    "york": "https://supermeble24.pl/meble/stoly-i-krzesla"
+   }
+  },
+  "rs-379": {
+   "site": "https://migas.pl/",
+   "has": {
+    "aris": "https://migas.pl/produkt-5254--system-aris-(uniwersalny).html",
+    "dante": "https://migas.pl/nowosci-1-nameasc.html",
+    "milton": "https://migas.pl/nowosci-1-nameasc.html",
+    "remi": "https://migas.pl/produkt-5561--systemi-remi-4kolorystyki-(uniwersalny).html"
+   }
+  },
+  "rs-383": {
+   "site": "https://sklep.meblegrafit.pl/",
+   "has": {
+    "aris": "https://sklep.meblegrafit.pl/pl/c/Meble-pokojowe/318",
+    "aston": "https://sklep.meblegrafit.pl/pl/p/ASTON-AN14-POLKA-WISZACA/5433",
+    "ate": "https://sklep.meblegrafit.pl/pl/p/ATE-AT05-WITRYNA-LEWOSTRONNA/5281",
+    "besto": "https://sklep.meblegrafit.pl/pl/p/BESTO-BT02-KOMODA/5453",
+    "forrest": "https://sklep.meblegrafit.pl/pl/p/FORREST-FR09-SZAFA/5638",
+    "irma": "https://sklep.meblegrafit.pl/pl/p/Szafka-RTV-IRMA-IM01/5252",
+    "mati": "https://sklep.meblegrafit.pl/pl/c/Meble-pokojowe/318",
+    "york": "https://sklep.meblegrafit.pl/pl/p/YORK-Y09-SZAFA-Z-LUSTREM/5297"
+   }
+  },
+  "rs-385": {
+   "site": "https://asseri.pl/",
+   "has": {
+    "dante": "https://asseri.pl/produkt/dante-07-szeroka-komoda-z-szufladami-na-nozkach-185-cm-wybor-kolorow/",
+    "ferro": "https://asseri.pl/produkt/ferro-16-polka-scienna-wiszaca-z-lamelami-126-cm-dab-cremona/"
+   }
+  },
+  "rs-395": {
+   "site": "https://mona-meble.pl/",
+   "has": {
+    "ivo": "https://mona-meble.pl/produkt/ivo-02/",
+    "york": "https://mona-meble.pl/produkt/york-y1/"
+   }
+  },
+  "rs-397": {
+   "site": "https://mebledlawszystkich.pl/",
+   "has": {
+    "aris": "https://mebledlawszystkich.pl/pl/c/Kolekcja-ARIS/296",
+    "aston": "https://mebledlawszystkich.pl/pl/c/BogFran/40",
+    "ate": "https://mebledlawszystkich.pl/pl/c/Kolekcja-ATE/300",
+    "brando": "https://mebledlawszystkich.pl/pl/p/Komoda-duza-z-szufladami-biala-polysk-BRANDO-B3/39",
+    "dante": "https://mebledlawszystkich.pl/pl/p/Witryna-wysoka-z-szuflada-Szafka-przeszklona-Dab-Szary-Czarny-DANTE-DT14/14445",
+    "ferro": "https://mebledlawszystkich.pl/pl/c/Kolekcja-FERRO/354",
+    "forrest": "https://mebledlawszystkich.pl/pl/c/Kolekcja-FORREST/59",
+    "irma": "https://mebledlawszystkich.pl/pl/c/Kolekcja-IRMA/52",
+    "ivo": "https://mebledlawszystkich.pl/pl/c/BogFran/40",
+    "lionel": "https://mebledlawszystkich.pl/pl/c/Kolekcja-LIONEL/53",
+    "mati": "https://mebledlawszystkich.pl/pl/c/Kolekcja-MATI/353",
+    "milton": "https://mebledlawszystkich.pl/pl/c/BogFran/40",
+    "montana": "https://mebledlawszystkich.pl/pl/c/BogFran/40",
+    "naomi": "https://mebledlawszystkich.pl/pl/c/BogFran/40",
+    "remi": "https://mebledlawszystkich.pl/pl/p/Szafka-na-buty-klapowa-waska-Castello-REMI-RM11/11743",
+    "snobi": "https://mebledlawszystkich.pl/pl/c/Kolekcja-SNOBI/297",
+    "tiffany": "https://mebledlawszystkich.pl/pl/c/Strefa-Nowosci/39",
+    "york": "https://mebledlawszystkich.pl/pl/c/Kolekcja-YORK/56"
+   }
+  },
+  "rs-4": {
+   "site": "https://arexmeble.pl/",
+   "has": {
+    "aris": "https://arexmeble.pl/85-aris",
+    "ate": "https://arexmeble.pl/86-ate",
+    "besto": "https://arexmeble.pl/84-liveo-",
+    "brando": "https://arexmeble.pl/84-liveo-",
+    "dante": "https://arexmeble.pl/90-dante",
+    "ferro": "https://arexmeble.pl/15-regaly?page=3",
+    "forrest": "https://arexmeble.pl/84-liveo-",
+    "intenso": "https://arexmeble.pl/84-liveo-",
+    "irma": "https://arexmeble.pl/15-regaly?page=3",
+    "ivo": "https://arexmeble.pl/84-liveo-",
+    "lionel": "https://arexmeble.pl/2426-lozko-madryt.html",
+    "mati": "https://arexmeble.pl/97-mati",
+    "milton": "https://arexmeble.pl/84-liveo-",
+    "montana": "https://arexmeble.pl/84-liveo-",
+    "remi": "https://arexmeble.pl/84-liveo-"
+   }
+  },
+  "rs-423": {
+   "site": "https://amakmeble.pl/",
+   "has": {
+    "aris": "https://www.amakmeble.pl/bogfran-aris-zestaw-mebli-iii.html",
+    "brando": "https://www.amakmeble.pl/oferta-mebli/meble-systemowe/brando/polka-wiszaca-brando-b8.html",
+    "ferro": "https://www.amakmeble.pl/liveo-meble-(36-130-ranizow.-ul-borki-5-)-komoda-ferro-fe02.html",
+    "forrest": "https://www.amakmeble.pl/bogfran-szafka-forrest-fr5.html",
+    "irma": "https://www.amakmeble.pl/bogfran-witryna-(lewa)-irma-im6.html",
+    "ivo": "https://www.amakmeble.pl/bogfran-komoda-ivo-iv3.html",
+    "lionel": "https://www.amakmeble.pl/bogfran-komoda-lionel-li2.html",
+    "milton": "https://www.amakmeble.pl/liveo-meble-szafka-rtv-milton-ml01.html",
+    "montana": "https://www.amakmeble.pl/oferta-mebli/meble-systemowe/montana.html",
+    "naomi": "https://www.amakmeble.pl/bogfran-komoda-naomi-na3.html",
+    "snobi": "https://www.amakmeble.pl/bogfran-snobi-komoda-sb2.html",
+    "tiffany": "https://www.amakmeble.pl/bogfran-meble-kuchenne-zestaw-tiffany-180.html",
+    "york": "https://www.amakmeble.pl/bogfran-york-y1-szafka-rtv.html"
+   },
+   "no": [
+    "dante"
+   ]
+  },
+  "rs-425": {
+   "site": "https://szczawnicka.pl/",
+   "has": {
+    "aston": "https://szczawnicka.pl/witryny/witryna-aston-an06-liveo",
+    "ate": "https://centrummeblowe.pl/szafki-rtv/rtv-ate-at01-liveo",
+    "besto": "https://szczawnicka.pl/regaly/regal-l-p-besto-bt07-liveo",
+    "brando": "https://szczawnicka.pl/stoliki-kawowe-i-lawy/lawa-brando-b09-liveo",
+    "ferro": "https://szczawnicka.pl/szafki-rtv/rtv-ferro-fe01-liveo",
+    "forrest": "https://centrummeblowe.pl/stoliki?page=4",
+    "g-te": "https://centrummeblowe.pl/kolekcje/g-te",
+    "intenso": "https://szczawnicka.pl/komoda-bufet-kredens/komoda-intenso-it02-liveo",
+    "irma": "https://szczawnicka.pl/komoda-bufet-kredens/komoda-irma-im04-dabbialy-polysk-liveo",
+    "ivo": "https://centrummeblowe.pl/witryny/witryna-ivo-iv07-liveo",
+    "kubo": "https://szczawnicka.pl/szafki-nocne/szafka-nocna-kb11-liveo",
+    "lionel": "https://szczawnicka.pl/komoda-bufet-kredens/komoda-lionel-li03-liveo",
+    "mati": "https://szczawnicka.pl/wieszaki/wieszak-mati-mi15-liveo",
+    "milton": "https://szczawnicka.pl/szafki-rtv/rtv-milton-ml01-antracyt-mat-liveo",
+    "naomi": "https://centrummeblowe.pl/stoliki?page=4",
+    "remi": "https://szczawnicka.pl/szafki-rtv/rtv-remi-rm01-dab-evoke-liveo",
+    "snobi": "https://szczawnicka.pl/polki/polka-snobi-sb12-liveo",
+    "york": "https://szczawnicka.pl/stoly/stol-york-y15-liveo"
+   }
+  },
+  "rs-444": {
+   "site": "https://m4meble.pl/",
+   "has": {
+    "aris": "https://m4meble.pl/aris-as02,id7131.html",
+    "forrest": "https://m4meble.pl/forrest-fr-2-szafka-rtv,id517.html",
+    "irma": "https://m4meble.pl/komody-i-kredensy,c57.html",
+    "lionel": "https://m4meble.pl/witryna-lionel-li7,id4351.html",
+    "york": "https://m4meble.pl/sklep,1,liveo-meble.html"
+   }
+  },
+  "rs-445": {
+   "site": "https://wexpol.pl/",
+   "has": {
+    "irma": "https://wexpol.pl/category/producenci-bog-fran-irma",
+    "lionel": "https://www.wexpol.pl/category/producenci-bog-fran",
+    "naomi": "https://wexpol.pl/naomi-komoda-na2.html"
+   }
+  },
+  "rs-447": {
+   "site": "https://mebleada.pl/",
+   "has": {
+    "aris": "https://www.mebleada.pl/producent/liveo.html",
+    "ate": "https://www.mebleada.pl/producent/liveo.html",
+    "brando": "https://www.mebleada.pl/producent/liveo/brando.html",
+    "forrest": "https://www.mebleada.pl/producent/liveo.html",
+    "irma": "https://www.mebleada.pl/producent/liveo/irma-biala",
+    "ivo": "https://www.mebleada.pl/producent/liveo.html",
+    "lionel": "https://www.mebleada.pl/producent/liveo.html",
+    "mati": "https://www.mebleada.pl/producent/liveo/mati-",
+    "naomi": "https://www.mebleada.pl/producent/liveo/naomi.html",
+    "remi": "https://www.mebleada.pl/produkt/komody/komoda-remi-rm05-w-kolorze-bialym-i-blatem-dab-evoke.html",
+    "snobi": "https://www.mebleada.pl/producent/liveo.html",
+    "york": "https://www.mebleada.pl/producent/liveo/york.html"
+   }
+  },
+  "rs-49": {
+   "site": "https://gama-sklep.com.pl/",
+   "has": {
+    "aris": "https://www.gama-sklep.com.pl/category/meble-pokojowe-aris-45761",
+    "ate": "https://www.gama-sklep.com.pl/producers/type/2/szafy-17237",
+    "besto": "https://www.gama-sklep.com.pl/item/duza-komoda-pokojowa-besto-bt3-275370",
+    "brando": "https://www.gama-sklep.com.pl/producers/type/liveo-meble-2/zestaw-mebli-19304",
+    "dante": "https://www.gama-sklep.com.pl/item/toaletka-w-dekorze-dab-cremona-torro-zielony-mat-dante-dt19z-291636",
+    "ferro": "https://www.gama-sklep.com.pl/producers/type/liveo-meble-2/lozka-17294",
+    "forrest": "https://www.gama-sklep.com.pl/de/item/szafka-rtv-forrest-fr-2-10966",
+    "g-te": "https://www.gama-sklep.com.pl/producers/type/liveo-meble-2/witryny-17236",
+    "intenso": "https://www.gama-sklep.com.pl/category/meble-do-salonu-intenso-46547",
+    "irma": "https://www.gama-sklep.com.pl/producers/type/2/szafy-17237",
+    "kubo": "https://www.gama-sklep.com.pl/item/mlodziezowa-szafa-narozna-kubo-kb06-275498",
+    "lionel": "https://www.gama-sklep.com.pl/producers/type/liveo-meble-2/lawy-17579",
+    "mati": "https://www.gama-sklep.com.pl/producers/type/liveo-meble-2/lozka-17294",
+    "naomi": "https://www.gama-sklep.com.pl/item/komoda-naomi-na-2-orzechwenge-28043",
+    "remi": "https://www.gama-sklep.com.pl/de/item/komoda-z-szufladami-remi-rm02-209292",
+    "snobi": "https://www.gama-sklep.com.pl/producers/type/liveo-meble-2/polki-wiszace-17242",
+    "york": "https://www.gama-sklep.com.pl/producers/type/liveo-meble-2/szafki-rtv-17567"
+   }
+  },
+  "rs-5": {
+   "site": "https://meblodom.com.pl/",
+   "has": {
+    "aris": "https://meblodom.com.pl/aris",
+    "aston": "https://meble-do.pl/asto-an-03-komoda-3d-1s-liveo.html",
+    "ate": "https://meble-do.pl/ate-at-05-witryna-l-liveo.html",
+    "forrest": "https://meble-do.pl/manufacturers/liveo-bogfran?p=20",
+    "ivo": "https://meble-do.pl/manufacturers/liveo-bogfran?p=20",
+    "lionel": "https://meblodom.com.pl/lionel-komoda-li-2-1",
+    "mati": "https://meble-do.pl/manufacturers/liveo-bogfran?p=20",
+    "milton": "https://meble-do.pl/manufacturers/liveo-bogfran?p=20",
+    "remi": "https://meblodom.com.pl/remi-10-szafa-2d-4-kolory",
+    "snobi": "https://meblodom.com.pl/snobi-sb-4-komoda",
+    "vena": "https://meblodom.com.pl/komoda-vena-vn02",
+    "york": "https://meble-do.pl/york-y1-szafka-rtv-stolik-meble-bogfran-dab-grandson.html"
+   }
+  },
+  "rs-71": {
+   "site": "https://ajron.pl/",
+   "has": {
+    "aris": "https://ajron.pl/produkt/komoda-aris-as3/",
+    "ate": "https://ajron.pl/kategoria/producenci/bogfran/",
+    "forrest": "https://ajron.pl/produkt/szafka-forrest-fr4/",
+    "irma": "https://ajron.pl/produkt/witryna-prawa-irma-im7/",
+    "york": "https://ajron.pl/kategoria/producenci/bogfran/"
+   }
+  },
+  "rs-88": {
+   "site": "https://wiro-meble.pl/",
+   "has": {
+    "aris": "https://wiro-meble.pl/pl/aris/2301-komoda-as02-aris-liveo-meble.html",
+    "aston": "https://wiro-meble.pl/pl/aston-liveo-meble/9357-komoda-an02-aston-liveo-meble.html",
+    "ate": "https://wiro-meble.pl/pl/brand/31-liveo-meble",
+    "brando": "https://wiro-meble.pl/pl/69-komody?page=9",
+    "dante": "https://wiro-meble.pl/pl/dante/11314-komoda-dt04-dante-liveo-meble.html",
+    "ferro": "https://wiro-meble.pl/pl/69-komody?page=13",
+    "forrest": "https://wiro-meble.pl/pl/forrest/2820-komoda-fr05-forrest-liveo-meble.html",
+    "intenso": "https://wiro-meble.pl/93-bielizniarka",
+    "irma": "https://wiro-meble.pl/irma/2670-komoda-im04-irma-liveo-meble.html",
+    "ivo": "https://wiro-meble.pl/pl/ivo/2576-komoda-iv-03-ivo-liveo-meble.html",
+    "lionel": "https://wiro-meble.pl/last/collection/81_LIONEL",
+    "mati": "https://wiro-meble.pl/mati/9390-loze-mi18-mati-liveo-meble.html",
+    "milton": "https://wiro-meble.pl/pl/69-komody?page=13",
+    "naomi": "https://wiro-meble.pl/pl/naomi/2742-komoda-na03-naomi-liveo-meble.html",
+    "remi": "https://wiro-meble.pl/remi/8108-komoda-remi-rm05-liveo-meble.html",
+    "snobi": "https://wiro-meble.pl/pl/snobi/2417-szafa-sb11-snobi-liveo-meble.html",
+    "york": "https://wiro-meble.pl/pl/york/2521-szafa-y08-york-liveo-meble.html"
+   }
+  },
+  "rs-9": {
+   "site": "https://meblejawor.com.pl/",
+   "has": {
+    "aris": "https://meblejawor.com.pl/producent/23-liveo-meble",
+    "aston": "https://meblejawor.com.pl/producent/23-liveo-meble",
+    "ate": "https://meblejawor.com.pl/producent/23-liveo-meble",
+    "besto": "https://meblejawor.com.pl/6851-lozko-140-besto-bt12-z-pojemnikiem",
+    "brando": "https://meblejawor.com.pl/6859-komoda-brando-b03",
+    "dante": "https://meblejawor.com.pl/8087-10805-komoda-dante-dt05",
+    "forrest": "https://meblejawor.com.pl/producent/23-liveo-meble",
+    "intenso": "https://meblejawor.com.pl/6964-szafka-rtv-intenso-it01",
+    "irma": "https://meblejawor.com.pl/5255-komoda-irma-im05",
+    "ivo": "https://meblejawor.com.pl/1781-komoda-ivo-iv2",
+    "kubo": "https://meblejawor.com.pl/producent/23-liveo-meble",
+    "lionel": "https://meblejawor.com.pl/6990-komoda-lionel-li03",
+    "mati": "https://meblejawor.com.pl/producent/23-liveo-meble",
+    "milton": "https://meblejawor.com.pl/9165-13439-szafka-rtv-milton-ml01",
+    "naomi": "https://meblejawor.com.pl/producent/23-liveo-meble",
+    "remi": "https://meblejawor.com.pl/producent/23-liveo-meble",
+    "snobi": "https://meblejawor.com.pl/7040-komoda-snobi-sb03",
+    "york": "https://meblejawor.com.pl/415-szafka-rtv-york-y1"
+   }
+  }
+ }
+}

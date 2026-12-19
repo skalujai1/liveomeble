@@ -1571,5 +1571,12 @@
  "Zapytaj w salonie o kolekcję {collection}": "Fragen Sie im Studio nach der Kollektion {collection}",
  "Lista salonów pochodzi z liveomeble.pl i nie mówi, które kolekcje są w danym salonie. Przed wizytą zapytaj o kolekcję {collection}.": "Die Liste der Studios stammt von liveomeble.pl und nennt nicht die Kollektionen der einzelnen Studios. Fragen Sie vor dem Besuch nach der Kollektion {collection}.",
  "Kolor frontu": "Frontfarbe",
- "Kolor korpusu (obudowy)": "Korpusfarbe (Gehäuse)"
+ "Kolor korpusu (obudowy)": "Korpusfarbe (Gehäuse)",
+ "Kolekcja {collection} jest w sklepie internetowym salonu.": "Die Kollektion {collection} ist im Onlineshop des Studios.",
+ "Zobacz na stronie salonu": "Auf der Website des Studios ansehen",
+ "W sklepie internetowym salonu nie znaleźliśmy kolekcji {collection}. Zapytaj przed wizytą, czy salon ją zamówi.": "Im Onlineshop des Studios haben wir die Kollektion {collection} nicht gefunden. Fragen Sie vor dem Besuch, ob das Studio sie bestellt.",
+ "W sklepie internetowym salonu": "Im Onlineshop des Studios",
+ "Sklep internetowy salonu": "Onlineshop des Studios",
+ "Kolekcje sprawdziliśmy w sklepach internetowych salonów, które je mają (stan na 19.12.2026). W pozostałych salonach zapytaj o kolekcję {collection} przed wizytą.": "Die Kollektionen haben wir in den Onlineshops der Studios geprüft, die einen haben (Stand 19.12.2026). In den übrigen Studios fragen Sie vor dem Besuch nach der Kollektion {collection}.",
+ "Najbliższy salon z kolekcją {collection} w sklepie internetowym: {name}, {km} km.": "Nächstes Studio mit der Kollektion {collection} im Onlineshop: {name}, {km} km."
 }

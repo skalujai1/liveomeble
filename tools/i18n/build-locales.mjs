@@ -19,7 +19,7 @@ import { SKIP_KEYS, wanted } from './split.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const DIST = join(ROOT, 'dist');
 const I18N = join(ROOT, 'tools/i18n');
-const SKIP_FILES = /(resellers|postcodes|kody-pocztowe)\.json$/;
+const SKIP_FILES = /(resellers|postcodes|kody-pocztowe|salony-kolekcje)\.json$/;
 // adresy plików wspólnych dla wszystkich języków (bez przedrostka)
 const ASSET = /^\/(katalog|og|brand|fonts|liveo-assistant|media|favicon|robots|sitemap|llms)/;
 

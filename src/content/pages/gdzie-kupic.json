@@ -70,7 +70,13 @@
         "phone": "Zadzwoń",
         "email": "Napisz",
         "highlight": "Zapytaj w salonie o kolekcję {collection}",
-        "collectionNote": "Lista salonów pochodzi z liveomeble.pl i nie mówi, które kolekcje są w danym salonie. Przed wizytą zapytaj o kolekcję {collection}.",
+        "webHas": "Kolekcja {collection} jest w sklepie internetowym salonu.",
+        "webProof": "Zobacz na stronie salonu",
+        "webNo": "W sklepie internetowym salonu nie znaleźliśmy kolekcji {collection}. Zapytaj przed wizytą, czy salon ją zamówi.",
+        "webList": "W sklepie internetowym salonu",
+        "webSite": "Sklep internetowy salonu",
+        "collectionNote": "Kolekcje sprawdziliśmy w sklepach internetowych salonów, które je mają (stan na 19.12.2026). W pozostałych salonach zapytaj o kolekcję {collection} przed wizytą.",
+        "nearestWeb": "Najbliższy salon z kolekcją {collection} w sklepie internetowym: {name}, {km} km.",
         "offer": "Oferta",
         "approx": "Pinezka jest przybliżona. Dokładny adres sprawdź przed wyjazdem."
       },
@@ -127,7 +133,7 @@
     "items": [
       {
         "q": "Jak znaleźć najbliższy salon z meblami Liveo?",
-        "a": "Wpisz kod pocztowy w wyszukiwarce na tej stronie. Pokażemy salony partnerskie od najbliższego. Wyniki możesz zawęzić do jednej kolekcji."
+        "a": "Wpisz kod pocztowy w wyszukiwarce na tej stronie. Pokażemy salony partnerskie od najbliższego. Gdy wybierzesz kolekcję, przy salonach ze sklepem internetowym zobaczysz, czy ją tam mają."
       },
       {
         "q": "Dlaczego pytacie o kod pocztowy, a nie o lokalizację?",
@@ -135,7 +141,7 @@
       },
       {
         "q": "Czy każdy salon ma wszystkie kolekcje Liveo?",
-        "a": "Nie. Każdy salon sam wybiera kolekcje, które sprzedaje. Przy salonie podajemy listę jego kolekcji, a filtr „Kolekcja” pokaże tylko salony z wybraną."
+        "a": "Nie. Każdy salon sam wybiera kolekcje, które sprzedaje. Jeśli salon ma sklep internetowy, przy salonie pokazujemy kolekcje Liveo z jego strony. O pozostałe zapytaj w salonie przed wizytą."
       },
       {
         "q": "Czy sklep zamówi mebel, którego nie ma na ekspozycji?",
@@ -143,7 +149,7 @@
       },
       {
         "q": "Jak dokładna jest odległość do salonu?",
-        "a": "Odległość jest przybliżona: liczymy ją w linii prostej od środka okręgu pocztowego, czyli obszaru o tych samych dwóch pierwszych cyfrach kodu. Trasa samochodem będzie dłuższa."
+        "a": "Odległość jest przybliżona: liczymy ją w linii prostej od miejscowości z kodu pocztowego. Trasa samochodem będzie dłuższa."
       },
       {
         "q": "Czy sklep dowiezie i zmontuje meble?",
