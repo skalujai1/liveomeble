@@ -165,7 +165,7 @@
   transition: background-color 800ms var(--ease-out);
 }
 .gen-canvas__aura { position: absolute; inset: -18%; filter: blur(calc(5cqmin + 18px)); transform: translateZ(0); }
-.gen-canvas__aura i { position: absolute; border-radius: 50%; transition: background-color 800ms var(--ease-out); }
+.gen-canvas__aura i { position: absolute; border-radius: 50%; will-change: transform; transition: background-color 800ms var(--ease-out); }
 .gen-canvas__aura i:nth-child(1) { left: 2%; top: 4%; width: 56%; height: 50%; background: var(--s2); opacity: 0.5; }
 .gen-canvas__aura i:nth-child(2) { right: 0; top: 34%; width: 50%; height: 54%; background: color-mix(in srgb, var(--s3) 46%, var(--s1)); opacity: 0.42; }
 .gen-canvas__aura i:nth-child(3) { left: 20%; bottom: 2%; width: 62%; height: 40%; background: #fff; opacity: 0.7; }
@@ -266,11 +266,12 @@
   .gen-empty__text > :nth-child(3) { animation-delay: 240ms; }
   .gen-empty__text > :nth-child(4) { animation-delay: 300ms; }
   .gen-ghost path { stroke-dasharray: 1; animation: gen-draw 1500ms var(--ease-in-out) both; animation-delay: calc(var(--i, 0) * 130ms + 200ms); }
-  /* Plamy poświaty krążą tylko w czasie generowania. Wcześniej krążyły bez przerwy: rozmycie na całym kadrze liczone
-     w każdej klatce obciążało kartę graficzną laptopa i przy powrocie do karty Chrome przycinał się (19.12). */
-  .gen-busy .gen-canvas__aura i:nth-child(1) { animation: gen-drift-a 6.5s var(--ease-in-out) infinite alternate; }
-  .gen-busy .gen-canvas__aura i:nth-child(2) { animation: gen-drift-b 8s var(--ease-in-out) infinite alternate; }
-  .gen-busy .gen-canvas__aura i:nth-child(3) { animation: gen-drift-c 5.5s var(--ease-in-out) infinite alternate; }
+  .gen-canvas__aura i:nth-child(1) { animation: gen-drift-a 17s var(--ease-in-out) infinite alternate; }
+  .gen-canvas__aura i:nth-child(2) { animation: gen-drift-b 21s var(--ease-in-out) infinite alternate; }
+  .gen-canvas__aura i:nth-child(3) { animation: gen-drift-c 14s var(--ease-in-out) infinite alternate; }
+  .gen-busy .gen-canvas__aura i:nth-child(1) { animation-duration: 6.5s; }
+  .gen-busy .gen-canvas__aura i:nth-child(2) { animation-duration: 8s; }
+  .gen-busy .gen-canvas__aura i:nth-child(3) { animation-duration: 5.5s; }
   .gen-pieces__row img { animation: gen-rise 800ms var(--ease-expo) both; animation-delay: calc(var(--i, 0) * 80ms + 140ms); }
   .gen-pieces.is-still img { animation: none; }
   .gen-busy .gen-canvas__sweep { animation: gen-sweep 3.6s var(--ease-in-out) infinite; }

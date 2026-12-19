@@ -77,4 +77,9 @@ const dots = [...cells.values()].map(c => ({
     c.addEventListener('click', () => { location.hash = `woj-${c.dataset.region}`; }));
   addEventListener('hashchange', openFromHash);
   openFromHash();
+  // Puls fabryki i „tu jesteś” tylko, gdy mapa jest na ekranie (editorial.css: .is-onscreen)
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-onscreen', e.isIntersecting)));
+    document.querySelectorAll('.poland-map').forEach(m => io.observe(m));
+  } else document.querySelectorAll('.poland-map').forEach(m => m.classList.add('is-onscreen'));
 </script>

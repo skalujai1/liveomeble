@@ -653,10 +653,11 @@ h1, h2, .section__title { letter-spacing: -0.01em; }
   /* Fala od Raniżowa: kropki rosną z zera, opóźnienie wg odległości od fabryki */
   .js .poland-map .poland-map__store { scale: 0; transition: scale 900ms var(--ease-expo) var(--d, 0ms), fill var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out); }
   .js .poland-map.is-in .poland-map__store { scale: 1; }
-  /* Kilka pulsów zamiast pętli bez końca: animacja elementu SVG to przeliczenie stylu i układu całej mapy (ok. 450 kropek)
-     w każdej klatce, a przy stronie otwartej w tle cały czas obciążała komputer (pomiar 19.12: 60 przeliczeń na sekundę) */
-  .poland-map__me.is-visible { animation: pm-ping 2.4s var(--ease-out) 3; transform-box: fill-box; transform-origin: center; }
-  .poland-map__hq-pulse { transform-box: fill-box; transform-origin: center; animation: pm-hq 2.8s var(--ease-out) 4; }
+  .poland-map__me.is-visible { animation: pm-ping 2.4s var(--ease-out) infinite; transform-box: fill-box; transform-origin: center; }
+  .poland-map__hq-pulse { transform-box: fill-box; transform-origin: center; animation: pm-hq 2.8s var(--ease-out) infinite; }
+  /* Puls tylko wtedy, gdy mapa jest na ekranie: animacja elementu SVG przelicza styl i układ całej mapy (ok. 450 kropek)
+     w każdej klatce (pomiar 19.12: 60 przeliczeń na sekundę także po przewinięciu dalej). Na ekranie wygląda jak dotąd. */
+  .js .poland-map:not(.is-onscreen) :is(.poland-map__hq-pulse, .poland-map__me) { animation-play-state: paused; }
   @keyframes pm-hq { 0% { scale: 1; opacity: 0.35; } 100% { scale: 2.6; opacity: 0; } }
   @keyframes pm-ping { 0%, 100% { stroke-width: 3; } 50% { stroke-width: 9; stroke: rgb(47 70 55 / 0.25); } }
 }
