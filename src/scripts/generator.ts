@@ -232,6 +232,7 @@ export function initGenerator() {
   let results: Result[] = [];
   let activeId: string | null = null; // null = nowy kadr (makieta), inaczej wynik pokazany na scenie
   let freshId: string | null = null; // wynik, który właśnie przyszedł: pokazuje się z „wywołaniem”
+  let freshImg: HTMLImageElement | null = null; // jego zdjęcie, już zdekodowane
   let busy: null | { started: number; settings: Settings; items: PickItem[]; timer: number; typ: number } = null;
   let failure: null | { message: string; code: string; settings: Settings; items: PickItem[]; mode: PickMode } = null;
   let captionOpen = false;
@@ -529,9 +530,13 @@ export function initGenerator() {
         model: typeof data.model === 'string' ? data.model : '', ms: typeof data.ms === 'number' ? data.ms : Math.round(performance.now() - t0),
         items: busy.items, mode, settings: s, ...(size.thumb ? { thumb: size.thumb } : {}),
       };
+      // zdjęcie dekoduje się, zanim trafi do kadru: „wywołanie” zaczyna się od gotowych pikseli, bez mignięcia pustym kadrem
+      const shot = shotImg(r);
+      await shot.decode().catch(() => {});
       results = [r, ...results];
       activeId = r.id;
       freshId = r.id;
+      freshImg = shot;
       void db.put(r);
       for (const old of results.slice(KEEP)) void db.del(old.id);
       results = results.slice(0, KEEP);
@@ -546,6 +551,7 @@ export function initGenerator() {
       paintGo();
       paintStage();
       freshId = null;
+      freshImg = null;
       // karta w tle: tytuł mówi, że zdjęcie czeka; wraca do zwykłego po powrocie na kartę
       document.title = document.hidden && !failure ? `Gotowe · ${TITLE}` : TITLE;
       renderGallery();
@@ -594,7 +600,7 @@ export function initGenerator() {
       if (!moved || !wide.matches || now.vw !== prev.vw || now.vh !== prev.vh || reduced() || !prev.w || !now.w) return;
       frame.animate(
         [{ transform: `translate(${(prev.cx - now.cx).toFixed(1)}px, ${(prev.cy - now.cy).toFixed(1)}px) scale(${(prev.w / now.w).toFixed(4)}, ${(prev.h / now.h).toFixed(4)})` }, { transform: 'none' }],
-        { duration: 720, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+        { duration: 820, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
     });
     ro.observe(fit);
     ro.observe(frame);
@@ -647,13 +653,13 @@ export function initGenerator() {
     return h('ul', { class: `gen-pieces${still ? ' is-still' : ''}`, 'aria-label': 'Meble w kadrze' }, rows.map(row =>
       h('li', { class: 'gen-pieces__row', style: `--fit:${widthOf(row).toFixed(3)};--rh:${rows.length > 1 ? 27 : 52}` }, row.map(u =>
         h('img', {
-          src: u.it.img, alt: u.it.name, width: u.it.w, height: u.it.h, decoding: 'async', style: `--h:${u.rel.toFixed(3)};--i:${u.i}`,
+          src: u.it.img, alt: u.it.name, width: u.it.w, height: u.it.h, decoding: 'sync', style: `--h:${u.rel.toFixed(3)};--i:${u.i}`,
           'data-hang': (HANGING.has(u.it.type) || /wisz[aą]c/i.test(u.it.name)) && u.rel < 0.45 ? '' : null,
         })))));
   }
   const piecesKey = (items: PickItem[], aspect: string) => `${aspect}|${items.map(i => `${i.id}:${i.color}`).join(',')}`;
 
-  /** Płótno kadru: paleta stylu, światło, meble; `busy` dokłada przechodzące światło, etap i pasek postępu. */
+  /** Płótno kadru: paleta stylu, światło, meble; `busy` dokłada rysunek podłogi, etap i pasek postępu. */
   function canvasEl(kind: 'ready' | 'busy', items: PickItem[], s: Settings, still: boolean) {
     const [s1, s2, s3] = palette(s.style);
     const { w, h: hh } = ratioOf(s.aspect);
@@ -664,7 +670,7 @@ export function initGenerator() {
       h('div', { class: 'gen-canvas__light', 'aria-hidden': 'true' }, h('i', { 'data-l': 'dzien' }), h('i', { 'data-l': 'zlota' }), h('i', { 'data-l': 'wieczor' })),
       kind === 'busy' ? [roomEl(w / hh, floor), h('div', { class: 'gen-canvas__patch', 'aria-hidden': 'true' })] : null,
       list,
-      kind === 'busy' ? [h('div', { class: 'gen-canvas__sweep', 'aria-hidden': 'true' }), h('div', { class: 'gen-canvas__wash', 'aria-hidden': 'true' })] : null,
+      kind === 'busy' ? h('div', { class: 'gen-canvas__wash', 'aria-hidden': 'true' }) : null,
       h('p', { class: 'gen-canvas__top' }, h('span', null, collectionsOf({ items }).join(' · ')), h('span', null, `${fmt.label} · ${fmt.ratio}`)),
       h('div', { class: 'gen-canvas__foot' },
         h('div', { class: 'gen-canvas__text' },
@@ -750,7 +756,7 @@ export function initGenerator() {
         setFrameRatio(r.iw, r.ih);
         const fresh = freshId === r.id;
         swapState(h('figure', { class: `gen-state gen-shot${fresh ? ' is-new' : ''}`, 'data-id': r.id },
-          h('img', { class: 'gen-shot__img', src: r.image, alt: altOf(r), width: r.iw, height: r.ih, decoding: 'async' }),
+          fresh && freshImg ? freshImg : shotImg(r),
           h('button', { class: 'gen-shot__zoom', type: 'button', 'aria-label': 'Powiększ aranżację', title: 'Powiększ', onclick: () => zoom(r) }, h('span', null, icon(I.enlarge)))),
           fresh ? 1700 : 480);
       }
@@ -781,6 +787,9 @@ export function initGenerator() {
     stage.classList.toggle('has-result', state === 'result');
     paintResultBar(state === 'result' ? r : null);
   }
+  // decoding="sync": przy asynchronicznym dekodowaniu przeglądarka pomija obraz na klatkę, gdy kadr zmienia rozmiar
+  // (pasek wyniku pod sceną), i zdjęcie albo meble znikają na mgnienie
+  const shotImg = (r: Result) => h('img', { class: 'gen-shot__img', src: r.image, alt: altOf(r), width: r.iw, height: r.ih, decoding: 'sync' }) as HTMLImageElement;
   /** Zmiana w panelu: scena wraca do nowego kadru (albo odświeża makietę, jeśli już ją pokazuje). */
   function showDraft() {
     if (busy) return;
