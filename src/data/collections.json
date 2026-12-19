@@ -519,54 +519,67 @@
     ],
     "arrangements": [
       {
-        "base": "/katalog/1f521a3f07-irma_03_v2_720px",
+        "base": "/katalog/1f521a3f07-irma_03_v2_720px-hd",
         "widths": [
-          1225
+          1280,
+          1920,
+          1960
         ],
-        "w": 1225,
-        "h": 720,
+        "w": 1960,
+        "h": 1152,
         "url": "https://upload.liveomeble.pl/img/irma-dab/IRMA_03_v2_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/c051f92448-irma_06_720px",
+        "base": "/katalog/c051f92448-irma_06_720px-hd",
         "widths": [
-          1187
+          1280,
+          1896
         ],
-        "w": 1187,
-        "h": 720,
+        "w": 1896,
+        "h": 1150,
         "url": "https://upload.liveomeble.pl/img/irma-bialy/IRMA_06_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/8410940805-irma_09_720px",
+        "base": "/katalog/8410940805-irma_09_720px-hd",
         "widths": [
-          1244
+          1280,
+          1920,
+          1986
         ],
-        "w": 1244,
-        "h": 720,
+        "w": 1986,
+        "h": 1150,
         "url": "https://upload.liveomeble.pl/img/irma-bialy/IRMA_09_720px.jpg",
-        "room": "sypialnia"
+        "room": "sypialnia",
+        "ai": true
       },
       {
-        "base": "/katalog/975a801734-irma_08_720px",
+        "base": "/katalog/975a801734-irma_08_720px-hd",
         "widths": [
-          968
+          1280,
+          1920,
+          2048
         ],
-        "w": 968,
-        "h": 720,
+        "w": 2048,
+        "h": 1523,
         "url": "https://upload.liveomeble.pl/img/irma-bialy/IRMA_08_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/7209b9019d-irma_05_v2_720px",
+        "base": "/katalog/7209b9019d-irma_05_v2_720px-hd",
         "widths": [
-          1200
+          1280,
+          1920
         ],
-        "w": 1200,
-        "h": 720,
+        "w": 1920,
+        "h": 1152,
         "url": "https://upload.liveomeble.pl/img/irma-bialy/IRMA_05_v2_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
         "base": "/katalog/c0e8c36a60-irma_02_v2_720px",
@@ -850,75 +863,95 @@
     ],
     "arrangements": [
       {
-        "base": "/katalog/59c524fc5a-york_01_720px",
-        "widths": [
-          958
-        ],
-        "w": 958,
-        "h": 720,
-        "url": "https://upload.liveomeble.pl/img/york/YORK_01_720px.jpg",
-        "room": "salon"
-      },
-      {
-        "base": "/katalog/acdee6c36b-york_03_720px",
-        "widths": [
-          1113
-        ],
-        "w": 1113,
-        "h": 720,
-        "url": "https://upload.liveomeble.pl/img/york/YORK_03_720px.jpg",
-        "room": "sypialnia"
-      },
-      {
-        "base": "/katalog/869a2fa5cb-york_06_720px",
-        "widths": [
-          977
-        ],
-        "w": 977,
-        "h": 720,
-        "url": "https://upload.liveomeble.pl/img/york/YORK_06_720px.jpg",
-        "room": "salon"
-      },
-      {
-        "base": "/katalog/fe85764071-york_02_720px",
-        "widths": [
-          1257
-        ],
-        "w": 1257,
-        "h": 720,
-        "url": "https://upload.liveomeble.pl/img/york/YORK_02_720px.jpg",
-        "room": "salon"
-      },
-      {
-        "base": "/katalog/948526fc79-york_04_720px",
+        "base": "/katalog/59c524fc5a-york_01_720px-hd",
         "widths": [
           1280,
-          1337
+          1920,
+          2036
         ],
-        "w": 1337,
-        "h": 720,
+        "w": 2036,
+        "h": 1530,
+        "url": "https://upload.liveomeble.pl/img/york/YORK_01_720px.jpg",
+        "room": "salon",
+        "ai": true
+      },
+      {
+        "base": "/katalog/acdee6c36b-york_03_720px-hd",
+        "widths": [
+          1280,
+          1920,
+          2048
+        ],
+        "w": 2048,
+        "h": 1325,
+        "url": "https://upload.liveomeble.pl/img/york/YORK_03_720px.jpg",
+        "room": "sypialnia",
+        "ai": true
+      },
+      {
+        "base": "/katalog/869a2fa5cb-york_06_720px-hd",
+        "widths": [
+          1280,
+          1920,
+          2048
+        ],
+        "w": 2048,
+        "h": 1509,
+        "url": "https://upload.liveomeble.pl/img/york/YORK_06_720px.jpg",
+        "room": "salon",
+        "ai": true
+      },
+      {
+        "base": "/katalog/fe85764071-york_02_720px-hd",
+        "widths": [
+          1280,
+          1920,
+          2011
+        ],
+        "w": 2011,
+        "h": 1152,
+        "url": "https://upload.liveomeble.pl/img/york/YORK_02_720px.jpg",
+        "room": "salon",
+        "ai": true
+      },
+      {
+        "base": "/katalog/948526fc79-york_04_720px-hd",
+        "widths": [
+          1280,
+          1920,
+          2048
+        ],
+        "w": 2048,
+        "h": 1103,
         "url": "https://upload.liveomeble.pl/img/york/YORK_04_720px.jpg",
-        "room": "sypialnia"
+        "room": "sypialnia",
+        "ai": true
       },
       {
-        "base": "/katalog/60f8f7038c-york_05_720px",
+        "base": "/katalog/60f8f7038c-york_05_720px-hd",
         "widths": [
-          1100
+          1280,
+          1920,
+          2048
         ],
-        "w": 1100,
-        "h": 720,
+        "w": 2048,
+        "h": 1341,
         "url": "https://upload.liveomeble.pl/img/york/YORK_05_720px.jpg",
-        "room": "sypialnia"
+        "room": "sypialnia",
+        "ai": true
       },
       {
-        "base": "/katalog/fdc3609953-york_07_720px",
+        "base": "/katalog/fdc3609953-york_07_720px-hd",
         "widths": [
-          933
+          1280,
+          1920,
+          1988
         ],
-        "w": 933,
-        "h": 720,
+        "w": 1988,
+        "h": 1534,
         "url": "https://upload.liveomeble.pl/img/york/YORK_07_720px.jpg",
-        "room": "sypialnia"
+        "room": "sypialnia",
+        "ai": true
       }
     ],
     "productCount": 23,
@@ -1061,85 +1094,107 @@
     ],
     "arrangements": [
       {
-        "base": "/katalog/6e6724ab33-lionel_01_720px",
-        "widths": [
-          1121
-        ],
-        "w": 1121,
-        "h": 720,
-        "url": "https://upload.liveomeble.pl/img/lionel/LIONEL_01_720px.jpg",
-        "room": "salon"
-      },
-      {
-        "base": "/katalog/4fb6ad59d7-lionel_04_720px",
-        "widths": [
-          1089
-        ],
-        "w": 1089,
-        "h": 720,
-        "url": "https://upload.liveomeble.pl/img/lionel/LIONEL_04_720px.jpg",
-        "room": "sypialnia"
-      },
-      {
-        "base": "/katalog/7ae2a0d480-lionel_03_720px",
-        "widths": [
-          1195
-        ],
-        "w": 1195,
-        "h": 720,
-        "url": "https://upload.liveomeble.pl/img/lionel/LIONEL_03_720px.jpg",
-        "room": "sypialnia"
-      },
-      {
-        "base": "/katalog/a7ecd29f5a-lionel_05_720px",
-        "widths": [
-          1079
-        ],
-        "w": 1079,
-        "h": 720,
-        "url": "https://upload.liveomeble.pl/img/lionel/LIONEL_05_720px.jpg",
-        "room": "salon"
-      },
-      {
-        "base": "/katalog/162f72617e-lionel_02_720px",
+        "base": "/katalog/6e6724ab33-lionel_01_720px-hd",
         "widths": [
           1280,
-          1320
+          1920,
+          2048
         ],
-        "w": 1320,
-        "h": 720,
+        "w": 2048,
+        "h": 1315,
+        "url": "https://upload.liveomeble.pl/img/lionel/LIONEL_01_720px.jpg",
+        "room": "salon",
+        "ai": true
+      },
+      {
+        "base": "/katalog/4fb6ad59d7-lionel_04_720px-hd",
+        "widths": [
+          1280,
+          1920,
+          2048
+        ],
+        "w": 2048,
+        "h": 1354,
+        "url": "https://upload.liveomeble.pl/img/lionel/LIONEL_04_720px.jpg",
+        "room": "sypialnia",
+        "ai": true
+      },
+      {
+        "base": "/katalog/7ae2a0d480-lionel_03_720px-hd",
+        "widths": [
+          1280,
+          1912
+        ],
+        "w": 1912,
+        "h": 1152,
+        "url": "https://upload.liveomeble.pl/img/lionel/LIONEL_03_720px.jpg",
+        "room": "sypialnia",
+        "ai": true
+      },
+      {
+        "base": "/katalog/a7ecd29f5a-lionel_05_720px-hd",
+        "widths": [
+          1280,
+          1920,
+          2046
+        ],
+        "w": 2046,
+        "h": 1366,
+        "url": "https://upload.liveomeble.pl/img/lionel/LIONEL_05_720px.jpg",
+        "room": "salon",
+        "ai": true
+      },
+      {
+        "base": "/katalog/162f72617e-lionel_02_720px-hd",
+        "widths": [
+          1280,
+          1920,
+          2048
+        ],
+        "w": 2048,
+        "h": 1117,
         "url": "https://upload.liveomeble.pl/img/lionel/LIONEL_02_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/387939163f-lionel_06_720px",
+        "base": "/katalog/387939163f-lionel_06_720px-hd",
         "widths": [
-          1007
+          1280,
+          1920,
+          2048
         ],
-        "w": 1007,
-        "h": 720,
+        "w": 2048,
+        "h": 1464,
         "url": "https://upload.liveomeble.pl/img/lionel/LIONEL_06_720px.jpg",
-        "room": "sypialnia"
+        "room": "sypialnia",
+        "ai": true
       },
       {
-        "base": "/katalog/8160c8e36c-lionel_07_720px",
+        "base": "/katalog/8160c8e36c-lionel_07_720px-hd",
         "widths": [
-          1021
+          1280,
+          1920,
+          1936
         ],
-        "w": 1021,
-        "h": 720,
+        "w": 1936,
+        "h": 1365,
         "url": "https://upload.liveomeble.pl/img/lionel/LIONEL_07_720px.jpg",
-        "room": "sypialnia"
+        "room": "sypialnia",
+        "ai": true
       },
       {
-        "base": "/katalog/9b933532a9-lionel_08_720px",
+        "base": "/katalog/9b933532a9-lionel_08_720px-hd",
         "widths": [
-          1072
+          1280,
+          1920,
+          2031
         ],
-        "w": 1072,
-        "h": 720,
+        "w": 2031,
+        "h": 1364,
         "url": "https://upload.liveomeble.pl/img/lionel/LIONEL_08_720px.jpg",
-        "room": "sypialnia"
+        "room": "sypialnia",
+        "ai": true
       }
     ],
     "productCount": 21,
@@ -2118,44 +2173,55 @@
     ],
     "arrangements": [
       {
-        "base": "/katalog/ead431a723-ivo_02_720px",
+        "base": "/katalog/ead431a723-ivo_02_720px-hd",
         "widths": [
-          1080
+          1280,
+          1920,
+          2046
         ],
-        "w": 1080,
-        "h": 720,
+        "w": 2046,
+        "h": 1364,
         "url": "https://upload.liveomeble.pl/img/ivo/IVO_02_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/b3ace48f2a-ivo_04_720px",
+        "base": "/katalog/b3ace48f2a-ivo_04_720px-hd",
         "widths": [
-          1120
+          1280,
+          1920,
+          2048
         ],
-        "w": 1120,
-        "h": 720,
+        "w": 2048,
+        "h": 1317,
         "url": "https://upload.liveomeble.pl/img/ivo/IVO_04_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/0568c47d52-ivo_01_720px",
+        "base": "/katalog/0568c47d52-ivo_01_720px-hd",
         "widths": [
-          1154
+          1280,
+          1920,
+          2048
         ],
-        "w": 1154,
-        "h": 720,
+        "w": 2048,
+        "h": 1278,
         "url": "https://upload.liveomeble.pl/img/ivo/IVO_01_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/32bf332dd8-ivo_03_720px",
+        "base": "/katalog/32bf332dd8-ivo_03_720px-hd",
         "widths": [
-          1193
+          1280,
+          1909
         ],
-        "w": 1193,
-        "h": 720,
+        "w": 1909,
+        "h": 1152,
         "url": "https://upload.liveomeble.pl/img/ivo/IVO_03_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       }
     ],
     "productCount": 13,
@@ -2194,14 +2260,17 @@
     ],
     "arrangements": [
       {
-        "base": "/katalog/fa394f2732-naomi_03_720px",
+        "base": "/katalog/fa394f2732-naomi_03_720px-hd",
         "widths": [
-          1144
+          1280,
+          1920,
+          2048
         ],
-        "w": 1144,
-        "h": 720,
+        "w": 2048,
+        "h": 1289,
         "url": "https://upload.liveomeble.pl/img/naomi/NAOMI_03_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
         "base": "/katalog/d86f8f3b60-naomi_01_720px",
@@ -2214,15 +2283,17 @@
         "room": "salon"
       },
       {
-        "base": "/katalog/3f95b0e4dd-naomi_07_720px",
+        "base": "/katalog/3f95b0e4dd-naomi_07_720px-hd",
         "widths": [
           1280,
-          1638
+          1920,
+          1995
         ],
-        "w": 1638,
-        "h": 720,
+        "w": 1995,
+        "h": 877,
         "url": "https://upload.liveomeble.pl/img/naomi/NAOMI_07_720px.jpg",
-        "room": "sypialnia"
+        "room": "sypialnia",
+        "ai": true
       }
     ],
     "productCount": 13,
@@ -2844,44 +2915,56 @@
     ],
     "arrangements": [
       {
-        "base": "/katalog/159ede0f15-brando_02_720px",
+        "base": "/katalog/159ede0f15-brando_02_720px-hd",
         "widths": [
-          1257
+          1280,
+          1920,
+          1991
         ],
-        "w": 1257,
-        "h": 720,
+        "w": 1991,
+        "h": 1140,
         "url": "https://upload.liveomeble.pl/img/brando/BRANDO_02_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/0dd5de80b3-brando_r01_720px",
+        "base": "/katalog/0dd5de80b3-brando_r01_720px-hd",
         "widths": [
-          1280
+          1280,
+          1920,
+          2048
         ],
-        "w": 1280,
-        "h": 720,
+        "w": 2048,
+        "h": 1152,
         "url": "https://upload.liveomeble.pl/img/brando/BRANDO_R01_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/f41aa3243b-brando_r02_720px",
+        "base": "/katalog/f41aa3243b-brando_r02_720px-hd",
         "widths": [
-          1080
+          1280,
+          1920,
+          2046
         ],
-        "w": 1080,
-        "h": 720,
+        "w": 2046,
+        "h": 1364,
         "url": "https://upload.liveomeble.pl/img/brando/BRANDO_R02_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/4150619203-brando_01_720px",
+        "base": "/katalog/4150619203-brando_01_720px-hd",
         "widths": [
-          1079
+          1280,
+          1920,
+          2046
         ],
-        "w": 1079,
-        "h": 720,
+        "w": 2046,
+        "h": 1366,
         "url": "https://upload.liveomeble.pl/img/brando/BRANDO_01_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
         "base": "/katalog/3a5472674b-brando_03_720px",
@@ -2894,14 +2977,17 @@
         "room": "salon"
       },
       {
-        "base": "/katalog/8ff1870cd0-brando_r03_720px",
+        "base": "/katalog/8ff1870cd0-brando_r03_720px-hd",
         "widths": [
-          1280
+          1280,
+          1920,
+          2048
         ],
-        "w": 1280,
-        "h": 720,
+        "w": 2048,
+        "h": 1152,
         "url": "https://upload.liveomeble.pl/img/brando/BRANDO_R03_720px.jpg",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       }
     ],
     "productCount": 10,
@@ -2997,92 +3083,108 @@
     ],
     "arrangements": [
       {
-        "base": "/katalog/2c0a66ee4d-ucexportdownloadid1sk-pnyrd0wosaiq1xxfby",
+        "base": "/katalog/2c0a66ee4d-ucexportdownloadid1sk-pnyrd0wosaiq1xxfby-hd",
         "widths": [
           1280,
-          1536
+          1920,
+          2046
         ],
-        "w": 1536,
-        "h": 1024,
+        "w": 2046,
+        "h": 1364,
         "url": "https://drive.google.com/uc?export=download&id=1sk-pnyRD0wosAiq1xxfBYTYp_GDP6hEv",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/a1df7d25aa-ucexportdownloadid19we1ouoklhouhq3rdlugm",
+        "base": "/katalog/a1df7d25aa-ucexportdownloadid19we1ouoklhouhq3rdlugm-hd",
         "widths": [
           1280,
-          1536
+          1920,
+          2046
         ],
-        "w": 1536,
-        "h": 1024,
+        "w": 2046,
+        "h": 1364,
         "url": "https://drive.google.com/uc?export=download&id=19we1OuOkLHOuhQ3rdlUGMf1j6ke8WLmN",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/4cf6cbf64a-ucexportdownloadid1mmdq5weikkt3iwf_vxtwa",
+        "base": "/katalog/4cf6cbf64a-ucexportdownloadid1mmdq5weikkt3iwf_vxtwa-hd",
         "widths": [
           1280,
-          1536
+          1920,
+          2046
         ],
-        "w": 1536,
-        "h": 1024,
+        "w": 2046,
+        "h": 1364,
         "url": "https://drive.google.com/uc?export=download&id=1MMdq5wEiKKt3iWF_VxTWaAjkTh46_c20",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/f653ba643c-ucexportdownloadid1rgwt5bcuuaacxptctbdg5",
+        "base": "/katalog/f653ba643c-ucexportdownloadid1rgwt5bcuuaacxptctbdg5-hd",
         "widths": [
           1280,
-          1536
+          1920,
+          2046
         ],
-        "w": 1536,
-        "h": 1024,
+        "w": 2046,
+        "h": 1364,
         "url": "https://drive.google.com/uc?export=download&id=1RgWt5bcuuaACxpTcTBDg5gM1-Km-nvU4",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/b0e4447641-ucexportdownloadid1lvb_i9pgbkgyszflhyoc4",
+        "base": "/katalog/b0e4447641-ucexportdownloadid1lvb_i9pgbkgyszflhyoc4-hd",
         "widths": [
           1280,
-          1536
+          1920,
+          2046
         ],
-        "w": 1536,
-        "h": 1024,
+        "w": 2046,
+        "h": 1364,
         "url": "https://drive.google.com/uc?export=download&id=1lVB_I9pGbKgYSzfLhYoc4P1_dN_XuQEP",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/c7615206be-ucexportdownloadid1wjjmabznmucvscnu_xwrm",
+        "base": "/katalog/c7615206be-ucexportdownloadid1wjjmabznmucvscnu_xwrm-hd",
         "widths": [
           1280,
-          1536
+          1920,
+          2046
         ],
-        "w": 1536,
-        "h": 1024,
+        "w": 2046,
+        "h": 1364,
         "url": "https://drive.google.com/uc?export=download&id=1WjjmabZNMUcvSCNU_XwrMbHUjeffLSs_",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/fb9e1da0ca-ucexportdownloadid1fa26wduc3mupzgbnvotzm",
+        "base": "/katalog/fb9e1da0ca-ucexportdownloadid1fa26wduc3mupzgbnvotzm-hd",
         "widths": [
           1280,
-          1536
+          1920,
+          2046
         ],
-        "w": 1536,
-        "h": 1024,
+        "w": 2046,
+        "h": 1364,
         "url": "https://drive.google.com/uc?export=download&id=1fA26wDuc3muPzgBNVotzMQaqnQP-Z8s1",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       },
       {
-        "base": "/katalog/a33a4662bd-ucexportdownloadid1epeylyiq5uugoclfn4ut-",
+        "base": "/katalog/a33a4662bd-ucexportdownloadid1epeylyiq5uugoclfn4ut--hd",
         "widths": [
           1280,
-          1536
+          1920,
+          2046
         ],
-        "w": 1536,
-        "h": 1024,
+        "w": 2046,
+        "h": 1364,
         "url": "https://drive.google.com/uc?export=download&id=1EPeYlyiq5UUGOCLFN4UT-uSXzOTPBq_r",
-        "room": "salon"
+        "room": "salon",
+        "ai": true
       }
     ],
     "productCount": 1,
