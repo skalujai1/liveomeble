@@ -8,8 +8,8 @@ import { sitemapLastmod } from './tools/sitemap-lastmod.mjs';
 import { buildPerf } from './src/lib/build-perf.mjs';
 
 const lastmod = sitemapLastmod();
-// Poza mapą strony: strefa partnera (noindex, nofollow) i 404.
-const NOT_IN_SITEMAP = /\/(strefa-partnera|404)\/?$/;
+// Poza mapą strony: strefa partnera i generator aranżacji (noindex, nofollow) oraz 404.
+const NOT_IN_SITEMAP = /\/(strefa-partnera|generator|404)\/?$/;
 
 // Stare adresy liveomeble.pl → nowe (docs/ia.md, rozdz. 8; lista [niezweryfikowana] — uzupełnić po crawlu starej strony
 // i danych z Google Search Console). Na hostingu statycznym Astro tworzy stronę z meta refresh + canonical;

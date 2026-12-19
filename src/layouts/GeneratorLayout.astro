@@ -1,0 +1,78 @@
+---
+// Szkielet narzędzia (generator aranżacji, /generator/): bez nagłówka i stopki strony, bez okna wyboru kraju,
+// przełącznika języka i czatu doradcy. Cienki pasek z logo, tytułem i linkiem do strony; te same fonty i tokeny.
+// BaseLayout się tu nie nadaje: dokłada menu, stopkę, zgody, czat, hreflang do /en/ i /de/ (generator jest tylko po
+// polsku) oraz przejścia między stronami, które w narzędziu z dużym oknem katalogu tylko by przeszkadzały.
+// SEO: noindex, nofollow; canonical na siebie (wymaga go kontrola tools/check/run-all.mjs), bez hreflang i JSON-LD.
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/generator.css';
+import { SITE_URL } from '../config';
+import { site } from '../lib/site';
+
+export interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+const { title, description, path } = Astro.props;
+const canonical = new URL(path, SITE_URL).href;
+---
+<!doctype html>
+<html lang="pl" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content={site.brand.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f9f8f6" />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-pl.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/gilda-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/gilda-display-pl.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/italiana-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style is:inline>
+      /* Fonty self-hosted jak w BaseLayout: podzbiór latin + osobny plik z polskimi znakami. Licencja OFL: /fonts/OFL-*.txt */
+      @font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2010-2027,U+2030-203A,U+20AC,U+2122,U+2190-2193,U+2212,U+2215}
+      @font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/inter-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
+      @font-face{font-family:"Gilda Display";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/gilda-display-latin.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2010-2027,U+2030-203A,U+20AC,U+2122,U+2190-2193,U+2212,U+2215}
+      @font-face{font-family:"Gilda Display";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/gilda-display-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
+      @font-face{font-family:"Italiana";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/italiana-latin.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2010-2027,U+2030-203A,U+20AC,U+2122,U+2190-2193,U+2212,U+2215}
+    </style>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="gen-body">
+    <a class="skip-link" href="#tresc">{site.skipLink}</a>
+    <header class="gen-bar">
+      <div class="gen-bar__row">
+        <a class="gen-bar__logo" href="/"><img src="/brand/liveo-logo.svg" alt={site.brand.logoAlt} width="86" height="32" /></a>
+        <span class="gen-bar__rule" aria-hidden="true"></span>
+        <h1 class="gen-bar__title">Generator aranżacji</h1>
+        <p class="gen-bar__tag">Kadry do postów na Facebooku i Instagramie</p>
+        <a class="gen-bar__back" href="/">
+          <svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          <span>Strona Liveo</span>
+        </a>
+      </div>
+    </header>
+    <main id="tresc" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="gen-foot">
+      <p>Narzędzie wewnętrzne Liveo Meble. Aranżacje tworzy model AI na podstawie zdjęć mebli z katalogu: przed publikacją sprawdź kolory, uchwyty i proporcje.</p>
+    </footer>
+  </body>
+</html>

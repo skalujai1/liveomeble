@@ -13,6 +13,7 @@
 // nie logujemy treści rozmów ani obrazów (RODO) – w logach tylko model, status i czas.
 
 import BUNDLED_KNOWLEDGE from '../data/wiedza.txt';
+import { generatorEndpoint, keyEndpoint } from './generator.js';
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const IMAGES_URL = 'https://openrouter.ai/api/v1/images';
@@ -83,6 +84,8 @@ export default {
     }
     if (url.pathname === '/wizualizacja') return visualize(req, env, cors);
     if (url.pathname === '/wizualizacja/kropki') return spotsEndpoint(req, env, cors);
+    if (url.pathname === '/generator') return generatorEndpoint(req, env, cors);
+    if (url.pathname === '/generator/klucz') return keyEndpoint(req, env, cors);
     if (url.pathname !== '/chat') return json({ error: 'not_found' }, 404, cors.headers);
     if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, cors.headers);
     if (!cors.allowed) return json({ error: 'origin_not_allowed' }, 403, cors.headers);

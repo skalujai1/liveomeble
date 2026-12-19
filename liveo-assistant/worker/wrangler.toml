@@ -24,6 +24,12 @@ FAST_ORIGINS = "https://skaluj.ai"
 IMAGE_MODELS_FAST = "black-forest-labs/flux-3-1-image,google/gemini-3.1-flash-image"
 # Testy porównawcze modeli (nagłówek X-Bench): tu tylko SHA-256 klucza, sam klucz jest poza repo.
 BENCH_SHA256 = "b71d54b50b8ea49d6414fd1daa86e5961f154631cad8edf35f44bf9fb8a8d2fb"
+# Generator aranżacji (skaluj.ai/liveomeble/generator/, POST /generator): tylko SHA-256 klucza, sam klucz poza repo.
+GENERATOR_SHA256 = "18aa0149ff84410b7a68ed09ac217bf2e94ec11f828dae36a3c59079a7e13247"
+# Modele generatora po kolei: Seedream 5.5 (detale packshotów, 2K), zapasowo GPT Image 2.6 Sunburst; na końcu IMAGE_FALLBACK.
+GENERATOR_MODEL = "bytedance-seed/seedream-5-5,openai/gpt-image-2.6-sunburst"
+# Jakość obrazów do postów przy modelach OpenAI (medium albo high).
+GENERATOR_QUALITY = "high"
 # Kolejność modeli (pierwszy główny, kolejne zapasowe). Tylko płatne – bez ":free".
 MODELS = "google/gemini-2.5-flash-lite,meta-llama/llama-3.3-70b-instruct,google/gemini-2.0-flash-001"
 # Opcjonalnie: aktualna baza wiedzy ze strony (cache 5 min). Puste = wersja z paczki (data/wiedza.txt).

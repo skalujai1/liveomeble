@@ -67,8 +67,8 @@ for (const lang of langs) {
   mkdirSync(join(W, 'tools'), { recursive: true }); cpSync(join(ROOT, 'tools/sitemap-lastmod.mjs'), join(W, 'tools/sitemap-lastmod.mjs'));
   cpSync(join(ROOT, 'public'), join(W, 'public'), { recursive: true, filter: s => !/[\\/]public[\\/]katalog([\\/]|$)/.test(s) });
   symlinkSync(join(ROOT, 'node_modules'), join(W, 'node_modules'), 'junction');
-  // obrazy OG, robots i llms.txt zostają z wersji polskiej
-  for (const p of ['src/pages/og', 'src/pages/robots.txt.ts', 'src/pages/llms.txt.ts', 'src/pages/llms-full.txt.ts']) rmSync(join(W, p), { recursive: true, force: true });
+  // obrazy OG, robots i llms.txt zostają z wersji polskiej; generator aranżacji (narzędzie) jest tylko po polsku
+  for (const p of ['src/pages/og', 'src/pages/generator', 'src/pages/robots.txt.ts', 'src/pages/llms.txt.ts', 'src/pages/llms-full.txt.ts']) rmSync(join(W, p), { recursive: true, force: true });
 
   // język i kurs
   let loc = readFileSync(join(W, 'src/i18n/locale.js'), 'utf8').replace(/export const LOCALE = '[a-z]+';/, `export const LOCALE = '${lang}';`);
