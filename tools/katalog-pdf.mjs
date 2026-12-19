@@ -66,6 +66,13 @@ function img(im, want, q = 74) {
   return null;
 }
 const existsImg = im => !!im?.base && (im.widths ?? []).some(w => existsSync(join(PUB, `${im.base}-${w}.webp`)));
+const packshot = p => (p?.variants.find(v => v.images?.packshot) ?? p?.variants[0])?.images?.packshot;
+/** Do czterech mebli kolekcji, najpierw po jednym z każdego rodzaju (strona otwierająca kolekcji bez zdjęć aranżacji). */
+function pieces(list, max = 4) {
+  const withImg = list.filter(p => existsImg(packshot(p)));
+  const first = [...new Map(withImg.map(p => [p.type, p]).reverse()).values()].reverse();
+  return [...first, ...withImg.filter(p => !first.includes(p))].slice(0, max);
+}
 const num = n => (n == null ? '' : String(n).replace('.', ','));
 const dims = p => {
   const d = p.dims ?? {};
@@ -94,7 +101,7 @@ const dot = f => { const a = hex[f.front] ?? hex[f.body] ?? '#ccc', b = hex[f.bo
 const swatches = (list, max = 7) => list.slice(0, max).map(dot).join('') + (list.length > max ? `<span class="sw-more">+${list.length - max}</span>` : '');
 
 // ---------- plan stron ----------
-const PER_PAGE = 8, PER_INDEX = 36;
+const PER_PAGE = 8;
 const colls = [...collections].sort((a, b) => a.name.localeCompare(b.name, 'pl'));
 const plan = colls.map(c => {
   const list = products.filter(p => p.collection === c.slug)
@@ -106,6 +113,8 @@ const plan = colls.map(c => {
   const productPages = Math.ceil(list.length / PER_PAGE);
   return { c, list, extra, filler, productPages, pages: 1 + productPages + (extra.length ? 1 : 0) };
 }).filter(x => x.list.length);
+// spis kolekcji: 6 rzędów miniatur; do 36 kolekcji w 6 kolumnach, powyżej w 7 (42 na stronie)
+const INDEX_COLS = plan.length <= 36 ? 6 : 7, PER_INDEX = INDEX_COLS * 6;
 const indexPages = Math.ceil(plan.length / PER_INDEX);
 let pageNo = 2 + indexPages; // 1 okładka, potem spis
 for (const x of plan) { x.start = pageNo; pageNo += x.pages; }
@@ -143,9 +152,10 @@ pages.push(`<section class="page cover">
 // ---------- spis kolekcji z miniaturami ----------
 for (let i = 0; i < plan.length; i += PER_INDEX) {
   const tiles = plan.slice(i, i + PER_INDEX).map(x => {
-    const src = img(x.c.arrangements?.[0], 400, 70);
+    // kolekcja bez zdjęć aranżacji: miniaturą jest pierwszy mebel na białym tle
+    const scene = img(x.c.arrangements?.[0], 400, 70), src = scene ?? img(packshot(x.list[0]), 400, 74);
     return `<li><a href="#k-${x.c.slug}">
-      <span class="index__img">${src ? `<img src="${src}" alt="">` : ''}</span>
+      <span class="index__img${scene ? '' : ' index__img--piece'}">${src ? `<img src="${src}" alt="">` : ''}</span>
       <span class="index__row"><span class="index__name">${esc(x.c.name)}</span><span class="index__n">${x.start}</span></span>
     </a></li>`;
   }).join('');
@@ -157,7 +167,7 @@ for (let i = 0; i < plan.length; i += PER_INDEX) {
       </div>
       <p class="index__lead">Każdą kolekcję projektujemy jako całość. Meble z jednej kolekcji mają te same kolory i wykończenie, więc urządzisz nimi cały pokój albo kilka pokoi w jednym stylu.</p>
     </header>
-    <ol class="index__grid">${tiles}</ol>
+    <ol class="index__grid index__grid--${INDEX_COLS}">${tiles}</ol>
     ${foot(2 + i / PER_INDEX, 'Spis kolekcji')}
   </section>`);
 }
@@ -171,7 +181,7 @@ plan.forEach((x, ci) => {
   const typesTxt = types.filter(t => list.some(p => p.type === t.id)).map(t => t.plural).join(', ').toLowerCase().replace(/\brtv\b/g, 'RTV');
   const pageRange = x.productPages > 1 ? `s. ${x.start + 1}–${x.start + x.productPages}` : `s. ${x.start + 1}`;
   pages.push(`<section class="page opener" id="k-${c.slug}">
-    <div class="opener__media">${hero ? `<img src="${hero}" alt="">` : ''}</div>
+    ${hero ? `<div class="opener__media"><img src="${hero}" alt=""></div>` : `<div class="opener__media opener__media--pieces">${pieces(list).map(p => `<figure><img src="${img(packshot(p), 620, 76)}" alt=""></figure>`).join('')}</div>`}
     <div class="opener__copy">
       <p class="kicker">Kolekcja <span>${pad2(ci + 1)} / ${plan.length}</span>${c.isNew ? ' <b>Nowość</b>' : ''}</p>
       <h2 class="opener__name">${esc(c.name)}</h2>
@@ -292,6 +302,9 @@ img { display: block; }
 .index__grid a { display: block; }
 .index__img { display: block; height: 17mm; background: var(--linen); overflow: hidden; }
 .index__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.index__grid--7 { grid-template-columns: repeat(7, 1fr); gap: 3.6mm 4mm; }
+.index__img--piece { background: #fff; }
+.index__img--piece img { object-fit: contain; object-position: 50% 50%; padding: 1.5mm; }
 .index__row { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1.5mm; }
 .index__name { font: 400 10.5pt/1 Italiana, Gilda, serif; letter-spacing: .03em; }
 .index__n { font: 500 7pt/1 Inter; font-variant-numeric: tabular-nums; color: var(--soft); }
@@ -300,6 +313,9 @@ img { display: block; }
 .opener { display: grid; grid-template-columns: 186mm 1fr; }
 .opener__media { height: 210mm; background: var(--linen); }
 .opener__media img { width: 100%; height: 100%; object-fit: cover; }
+.opener__media--pieces { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 16mm 12mm; padding: 0 16mm; background: #fff; }
+.opener__media--pieces figure { display: flex; align-items: center; justify-content: center; width: 70mm; height: 62mm; }
+.opener__media--pieces img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 .opener__copy { padding: 19mm 14mm 20mm 12mm; }
 .opener .foot > :not(.foot__n) { visibility: hidden; }
 .opener__name { margin: 5mm 0 5mm; font: 400 42pt/.95 Italiana, Gilda, serif; letter-spacing: .01em; }
