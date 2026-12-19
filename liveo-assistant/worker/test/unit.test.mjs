@@ -364,7 +364,7 @@ test('doradca Liveo w kopii na skaluj.ai: profil jakości (Sunburst, prompt z k�
 // --- bryły (od 19.12): meble jako szare bryły w perspektywie zdjęcia -----------------------
 test('wizualizacja: bryły: kopia z bryłami jako obraz 2, obrys i kierunek frontu w prompcie, kadr i proporcje', async () => {
   const items = [
-    { image: IMG, name: 'Szafka RTV REMI RM01', dims: 'szer. 160 × wys. 50 × gł. 40 cm', box: { x0: 22.4, y0: 61, x1: 48.7, y1: 74.2, facing: 'camera' } },
+    { image: IMG, name: 'Szafka RTV REMI RM01', dims: 'szer. 160 × wys. 50 × gł. 40 cm', box: { x0: 22.4, y0: 61, x1: 48.7, y1: 74.2, facing: 'camera', front: { x0: 24, y0: 63, x1: 47, y1: 74 } } },
     { image: IMG, name: 'Witryna REMI RM07', dims: '', box: { x0: 5, y0: 20, x1: 14, y1: 80, facing: 'right' }, place: { x: 9, y: 50 } },
     { image: IMG, name: 'Ława REMI LA07', dims: '' },
   ];
@@ -374,8 +374,9 @@ test('wizualizacja: bryły: kopia z bryłami jako obraz 2, obrys i kierunek fron
   const b = calls[0].body;
   assert.equal(b.input_references.length, 5, 'pokój, kopia z bryłami, 3 meble');
   assert.match(b.prompt, /Image 2 is the same photo with numbered grey 3D boxes/);
-  assert.match(b.prompt, /image 3: "Szafka RTV REMI RM01", real size szer\. 160 × wys\. 50 × gł\. 40 cm: fills box 1 exactly \(about 22–49% of the width and 61–74% of the height of the photo\), its front facing the camera/);
-  assert.match(b.prompt, /image 4: "Witryna REMI RM07": fills box 2 exactly .* standing along the left wall with its front facing right/);
+  assert.match(b.prompt, /image 3: "Szafka RTV REMI RM01", real size szer\. 160 × wys\. 50 × gł\. 40 cm: fills box 1 exactly \(the whole box spans about 22–49% of the width and 61–74% of the height of the photo\), its front facing the camera; its front fills exactly the lighter front face of the box \(about 24–47% of the width and 63–74% of the height\)/);
+  assert.match(b.prompt, /do not stretch the front over the side/);
+  assert.match(b.prompt, /image 4: "Witryna REMI RM07": fills box 2 exactly .* standing along the left wall with its front facing right\n/);
   assert.match(b.prompt, /image 5: "Ława REMI LA07": no box, place it in a natural free spot/);
   assert.match(b.prompt, /Pieces whose boxes touch must touch each other/);
   assert.match(b.prompt, /Keep the exact camera viewpoint, lens and framing of the first image/);
@@ -386,8 +387,10 @@ test('wizualizacja: bryły: kopia z bryłami jako obraz 2, obrys i kierunek fron
 test('readVisual: bryła poza zakresem przycięta, pusta odrzucona, bez wskazówki zostaje miejsce ze środka bryły', async () => {
   const { readVisual } = await import('../worker.js');
   const base = { room: IMG, consent: true };
-  let r = readVisual({ ...base, guide: IMG, items: [{ image: IMG, name: 'A', box: { x0: -10, y0: 5, x1: 140, y1: 90, facing: 'gora' } }] });
-  assert.deepEqual(r.items[0].box, { x0: 0, y0: 5, x1: 100, y1: 90, facing: 'camera' });
+  let r = readVisual({ ...base, guide: IMG, items: [{ image: IMG, name: 'A', box: { x0: -10, y0: 5, x1: 140, y1: 90, facing: 'gora', front: { x0: 30, y0: 10, x1: 20, y1: 80 } } }] });
+  assert.deepEqual(r.items[0].box, { x0: 0, y0: 5, x1: 100, y1: 90, facing: 'camera' }, 'zły front pominięty');
+  r = readVisual({ ...base, guide: IMG, items: [{ image: IMG, name: 'A', box: { x0: 10, y0: 5, x1: 40, y1: 90, front: { x0: 12.4, y0: 9.6, x1: 33, y1: 90 } } }] });
+  assert.deepEqual(r.items[0].box.front, { x0: 12, y0: 10, x1: 33, y1: 90 });
   r = readVisual({ ...base, guide: IMG, items: [{ image: IMG, name: 'A', box: { x0: 50, y0: 5, x1: 40, y1: 90 } }, { image: IMG, name: 'B', box: { x0: 'a' } }] });
   assert.equal(r.items[0].box, undefined);
   assert.equal(r.items[1].box, undefined);

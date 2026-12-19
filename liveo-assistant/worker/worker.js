@@ -149,9 +149,11 @@ export const VIS_PROMPT_BOXES = items => `Edit the FIRST image: it is a photo of
 ${items.map((it, i) => {
     const head = `- image ${i + 3}: "${it.name}"${it.dims ? `, real size ${it.dims}` : ''}`;
     const b = it.box;
-    return b ? `${head}: fills box ${i + 1} exactly (about ${b.x0}–${b.x1}% of the width and ${b.y0}–${b.y1}% of the height of the photo), ${FACING[b.facing]}` : `${head}: no box, place it in a natural free spot`;
+    if (!b) return `${head}: no box, place it in a natural free spot`;
+    const front = b.front ? `; its front fills exactly the lighter front face of the box (about ${b.front.x0}–${b.front.x1}% of the width and ${b.front.y0}–${b.front.y1}% of the height), the darker faces are its sides and top` : '';
+    return `${head}: fills box ${i + 1} exactly (the whole box spans about ${b.x0}–${b.x1}% of the width and ${b.y0}–${b.y1}% of the height of the photo), ${FACING[b.facing]}${front}`;
   }).join('\n')}
-Each piece takes the place of its box: the same position, the same outline in the photo, standing on the floor where the box stands (a wall shelf or mirror hangs where its box is). Pieces whose boxes touch must touch each other; keep the gaps between boxes. ${PROPORTIONS}
+Each piece takes the place of its box: the same position, the same outline in the photo, standing on the floor where the box stands (a wall shelf or mirror hangs where its box is). The front of a piece covers only the box's lighter front face, never the whole box: a box seen at an angle shows the piece's side as well, so do not stretch the front over the side. Pieces whose boxes touch must touch each other; keep the gaps between boxes. ${PROPORTIONS}
 Keep everything else exactly as it is: walls, floor, windows, lighting and all existing objects. ${FRAME} ${KEEP} If a box overlaps existing furniture, keep that furniture and stand the new piece right next to it.
 Keep each piece's design, colours, materials, handles, legs, number of doors and drawers exactly as in its product photo.
 Add realistic contact shadows and light that matches the room. Do not add any other furniture, decorations, people, text, watermarks, logos, boxes, circles or numbers.`;
@@ -249,9 +251,16 @@ export function readVisual(body) {
   // Bryła mebla (od 19.12): obrys bryły na zdjęciu w % (x0, y0, x1, y1) i kierunek frontu; ma pierwszeństwo przed kółkiem.
   const box = b => {
     if (!b || typeof b !== 'object' || !['x0', 'y0', 'x1', 'y1'].every(k => Number.isFinite(b[k]))) return null;
-    const r = k => Math.round(Math.min(100, Math.max(0, b[k])));
-    const o = { x0: r('x0'), y0: r('y0'), x1: r('x1'), y1: r('y1'), facing: ['camera', 'right', 'left'].includes(b.facing) ? b.facing : 'camera' };
-    return o.x1 > o.x0 && o.y1 > o.y0 ? o : null;
+    const r = (o, k) => Math.round(Math.min(100, Math.max(0, o[k])));
+    const o = { x0: r(b, 'x0'), y0: r(b, 'y0'), x1: r(b, 'x1'), y1: r(b, 'y1'), facing: ['camera', 'right', 'left'].includes(b.facing) ? b.facing : 'camera' };
+    if (!(o.x1 > o.x0 && o.y1 > o.y0)) return null;
+    // obrys samego frontu (jaśniejsza ściana bryły): bez niego modele rozciągały front na całą bryłę razem z bokiem
+    const f = b.front;
+    if (f && typeof f === 'object' && ['x0', 'y0', 'x1', 'y1'].every(k => Number.isFinite(f[k]))) {
+      const fr = { x0: r(f, 'x0'), y0: r(f, 'y0'), x1: r(f, 'x1'), y1: r(f, 'y1') };
+      if (fr.x1 > fr.x0 && fr.y1 > fr.y0) o.front = fr;
+    }
+    return o;
   };
   const items = list.map(it => {
     const name = text(it?.name, 120);
