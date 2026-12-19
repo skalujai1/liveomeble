@@ -1,0 +1,433 @@
+/*
+ * Doradca wnętrz w układzie generatora aranżacji (components/AdvisorTool.astro, klasy adv-*; generator: generator.css).
+ * Po lewej ciemna ściana (espresso) z punktowym światłem i ziarnem, na niej kadr jak podświetlona odbitka: puste pole
+ * zdjęcia z zarysem mebli, zdjęcie klienta, studio z bryłami albo wybrany komplet. Po prawej jasny pulpit: numer
+ * i nazwa kroku, ustawienia (małe wersaliki, kafle), na dole duży ciemny przycisk kroku ze strzałką w mosiądzu.
+ * Od 64rem ściana i pulpit na wysokość okna pod nagłówkiem strony; niżej ściana nad pulpitem, a przycisk kroku
+ * przyklejony do dołu ekranu, dopóki narzędzie jest na ekranie. Komplety (krok 3) są pod spodem, na jasnym tle.
+ * Starsze reguły doradcy (theme.css, editorial.css) zostają dla elementów rysowanych przez skrypt (bryły, kropki,
+ * karty kompletów); tu są nadpisane tylko te, które zmieniły miejsce albo tło. Ruch: wyłączany przez prefers-reduced-motion.
+ */
+.adv {
+  --adv-bar-h: 3.75rem;
+  --adv-panel-w: 25.5rem;
+  --adv-wall: #191411;
+  --adv-on: rgb(255 255 255 / 0.94);
+  --adv-on-muted: rgb(255 255 255 / 0.62);
+  --adv-on-rule: rgb(255 255 255 / 0.1);
+  --adv-sheet: color-mix(in srgb, #fff 58%, var(--color-bg));
+  --adv-cream: color-mix(in srgb, var(--color-brass) 9%, var(--color-surface));
+  --adv-rule: var(--color-line);
+  --adv-rule-strong: color-mix(in srgb, var(--color-line-strong) 55%, transparent);
+  --adv-h: max(calc(100svh - var(--header-h)), 38rem);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  position: relative; padding: 0; scroll-margin-top: var(--header-h);
+}
+/* okruszki zostają w HTML (BreadcrumbList i kontrola), ale nie rozbijają ekranu narzędzia */
+.page-advisor .breadcrumbs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.adv :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.adv-stage :focus-visible, .adv-bar :focus-visible { outline-color: var(--color-brass); }
+.adv-noscript { padding: 1rem var(--gutter); background: var(--adv-cream); }
+
+/* ---------- Pasek: nazwa narzędzia i kroki (jasne napisy na ścianie) ---------- */
+.adv-bar { position: relative; z-index: 5; display: flex; align-items: center; gap: 1rem; min-height: var(--adv-bar-h); padding: 0 clamp(1rem, 2.4vw, 2rem); background: var(--adv-wall); color: var(--adv-on); }
+.adv-bar__title { flex: none; margin: 0; font: var(--weight-display) 1.25rem/1 var(--font-display); letter-spacing: 0; white-space: nowrap; color: #fff; }
+.adv-bar__rule { flex: none; width: 1px; height: 1.375rem; background: rgb(255 255 255 / 0.22); }
+.adv .advisor-steps { --h: auto; position: static; flex: 1; min-width: 0; margin: 0; }
+.adv .advisor-steps__list { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+.adv .advisor-steps__item::before { content: none; }
+.adv .advisor-steps__btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; height: auto; padding: 0; border: 0; background: none;
+  color: var(--adv-on-muted); font: var(--weight-medium) 0.6875rem/1.2 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase;
+  cursor: pointer; transition: color var(--dur-fast) var(--ease-out);
+}
+.adv .advisor-steps__btn:disabled { color: rgb(255 255 255 / 0.36); cursor: default; }
+.adv .advisor-steps__btn:not(:disabled):not([aria-current]):hover { color: #fff; }
+.adv .advisor-steps__btn:not(:disabled):not([aria-current]):hover .advisor-steps__label { text-decoration: none; }
+.adv .advisor-steps__btn[aria-current="step"] { color: #fff; }
+.adv .advisor-steps__btn[aria-current="step"] .advisor-steps__label { box-shadow: 0 1px 0 var(--color-brass); }
+.adv .advisor-steps__n { display: inline-flex; width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; color: var(--color-brass); font: inherit; letter-spacing: 0.1em; }
+.adv .advisor-steps__btn:disabled .advisor-steps__n { color: inherit; }
+.adv .advisor-steps__btn[aria-current="step"] .advisor-steps__n, .adv .advisor-steps__item.is-done .advisor-steps__n { background: none; color: var(--color-brass); box-shadow: none; }
+.adv .advisor-steps__check { width: 0.875rem; height: 0.875rem; stroke-width: 2.2; }
+.adv .advisor-steps__label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; padding-block: 0.25rem; }
+.adv .advisor-steps__now { display: none; }
+
+/* ---------- Układ: ściana i pulpit (od 64rem obok siebie na wysokość okna; niżej ściana nad pulpitem) ---------- */
+.adv-app { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "side" "foot"; }
+.adv-stage { grid-area: stage; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr); min-width: 0; background: var(--adv-wall); color: var(--adv-on); }
+.adv-side { grid-area: side; min-width: 0; padding: 1.5rem 1.5rem 1.25rem; background: var(--adv-sheet); color: var(--color-text); font-size: 0.9375rem; line-height: 1.5; }
+.adv-foot { grid-area: foot; position: relative; z-index: 6; min-width: 0; padding: 1rem 1.5rem 1.125rem; background: var(--adv-sheet); box-shadow: 0 -1px 0 var(--adv-rule), 0 -14px 24px -18px rgb(31 25 21 / 0.18); }
+@media (min-width: 64rem) {
+  .adv-bar { position: absolute; inset: 0 var(--adv-panel-w) auto 0; height: var(--adv-bar-h); background: none; }
+  .adv-app { grid-template-columns: minmax(0, 1fr) var(--adv-panel-w); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "stage side" "stage foot"; height: var(--adv-h); }
+  .adv-stage { padding-top: var(--adv-bar-h); }
+  .adv-side { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+  /* przewinięcie do studia (start wizualizacji) zostawia pasek kroków pod menu strony */
+  .adv .advisor-studio { scroll-margin-top: calc(var(--header-h) + var(--adv-bar-h)); }
+}
+@media (min-width: 64rem) and (max-width: 76rem) { .adv { --adv-panel-w: 23rem; } }
+
+/* ---------- Ściana: punktowe światło z góry i lekkie ziarno (jak w generatorze) ---------- */
+.adv-stage::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(58% 52% at 50% 42%, rgb(210 173 120 / 0.13), transparent 72%),
+    radial-gradient(120% 80% at 50% -10%, rgb(74 52 39 / 0.55), transparent 62%);
+}
+.adv-stage::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.07;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.adv-wall { position: relative; display: grid; grid-template-rows: minmax(0, 1fr); min-width: 0; min-height: 0; padding: clamp(1.25rem, 4.5vh, 3.25rem) clamp(1rem, 4vw, 4.5rem); }
+.adv-fit { display: grid; place-items: center; min-width: 0; min-height: 0; container-type: inline-size; }
+.adv-frame {
+  position: relative; width: min(100cqw, 62svh * var(--ar, 1.3333)); aspect-ratio: var(--ar, 1.3333);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.05), 0 2px 4px rgb(0 0 0 / 0.3), 0 28px 60px -18px rgb(0 0 0 / 0.65);
+}
+@media (min-width: 64rem) {
+  .adv-fit { height: 100%; container-type: size; }
+  .adv-frame { width: min(100cqw, 100cqh * var(--ar, 1.3333)); }
+}
+
+/* Puste płótno: kolory papieru, poświata, zarys mebli, zaproszenie (jak pusty kadr generatora) */
+.adv-canvas { --s1: #ebe4d8; --s2: #b8977a; --s3: #3b3936; overflow: hidden; container-type: size; container-name: frame; background: color-mix(in srgb, var(--s1) 42%, #f7f4ef); color: var(--color-text); }
+.adv-canvas__aura { position: absolute; inset: -18%; filter: blur(calc(5cqmin + 18px)); transform: translateZ(0); pointer-events: none; }
+.adv-canvas__aura i { position: absolute; border-radius: 50%; }
+.adv-canvas__aura i:nth-child(1) { left: 2%; top: 4%; width: 56%; height: 50%; background: var(--s2); opacity: 0.5; }
+.adv-canvas__aura i:nth-child(2) { right: 0; top: 34%; width: 50%; height: 54%; background: color-mix(in srgb, var(--s3) 46%, var(--s1)); opacity: 0.42; }
+.adv-canvas__aura i:nth-child(3) { left: 20%; bottom: 2%; width: 62%; height: 40%; background: #fff; opacity: 0.7; }
+.adv-canvas::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, rgb(255 255 255 / 0.6), transparent 48%); }
+.adv-ghost {
+  position: absolute; left: 8%; top: 14%; width: 84%; height: 30%; overflow: visible; pointer-events: none;
+  fill: none; stroke: color-mix(in srgb, var(--color-text) 36%, transparent); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round;
+}
+.adv-canvas__top {
+  position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: clamp(0.875rem, 4.4cqw, 1.75rem);
+  font: var(--weight-medium) 0.625rem/1.3 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 84%, transparent);
+}
+.adv-canvas__text { position: absolute; inset: auto 0 0; display: grid; justify-items: start; gap: clamp(0.5rem, 2.2cqh, 1rem); padding: clamp(0.875rem, 4.4cqw, 1.75rem); }
+.adv-canvas__text > p { margin: 0; }
+.adv-canvas__kicker { font: var(--weight-medium) 0.625rem/1.3 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: color-mix(in srgb, var(--color-brass-ink) 50%, var(--color-text)); }
+.adv .adv-canvas__title { max-width: 16ch; font: var(--weight-display) clamp(1.75rem, 8cqw, 3.5rem)/1.02 var(--font-display); letter-spacing: -0.015em; text-wrap: balance; color: var(--color-text); }
+.adv .adv-canvas__lead { max-width: 38ch; font-size: clamp(0.8125rem, 2.4cqw, 0.9375rem); line-height: 1.55; color: color-mix(in srgb, var(--color-text) 86%, transparent); }
+.adv-canvas__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: clamp(0.125rem, 1.2cqh, 0.5rem); }
+.adv .adv-canvas__hint { margin: 0; font-size: 0.8125rem; color: color-mix(in srgb, var(--color-text) 72%, transparent); }
+@container frame (max-height: 26rem) { .adv-canvas__lead { display: none; } }
+@container frame (max-height: 17rem) { .adv-ghost { top: 12%; height: 22%; } .adv-canvas__kicker, .adv-canvas__hint { display: none; } }
+
+/* Upuszczanie zdjęcia na ścianę kroku 1 */
+.adv-drop[aria-busy="true"] { cursor: progress; }
+.adv .advisor-drop__over {
+  position: absolute; inset: 1rem; z-index: 4; display: none; place-items: center;
+  background: rgb(25 20 17 / 0.72); box-shadow: inset 0 0 0 2px var(--color-brass); color: #fff;
+  font: var(--weight-display) clamp(1.75rem, 3vw, 2.5rem)/1 var(--font-display);
+}
+.adv-drop.is-over .advisor-drop__over { display: grid; }
+.adv .advisor-drop__error { z-index: 5; }
+
+/* Mebel ze strony mebla czeka na zdjęcie: packshot w miejscu zarysu mebli */
+.advisor-start.is-pick .adv-ghost { display: none; }
+.adv .advisor-pick { position: absolute; inset: 9% 6% auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 1rem; height: 46%; background: none; box-shadow: none; }
+.adv .advisor-pick[hidden] { display: none; }
+.adv .advisor-pick__frame { position: relative; height: 100%; min-height: 0; mix-blend-mode: multiply; }
+.adv .advisor-pick__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.adv .advisor-pick__body { padding: 0; }
+.adv .advisor-pick__name { font-size: clamp(1.125rem, 4cqw, 1.625rem); }
+.advisor-start.is-pick .adv-canvas__title { font-size: clamp(1.5rem, 6.5cqw, 2.75rem); }
+
+/* Zdjęcie klienta (krok 2) i studio (krok 3): kadr w proporcjach zdjęcia (--ar ze skryptu), bez pasów */
+.adv-shot { background: #0f0c0a; }
+.adv .advisor-photo { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 0.875rem; min-height: 0; margin: 0; }
+.adv .advisor-photo__frame { aspect-ratio: var(--ar, 1.3333); overflow: hidden; border-radius: 0; background: #0f0c0a; }
+.adv .advisor-photo__frame.is-empty { background: var(--adv-sheet); }
+.adv .advisor-photo__img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.adv .advisor-photo__empty { color: var(--color-text-muted); }
+.adv .advisor-photo__empty p { margin: 0; font: var(--weight-display) 1.5rem/1.2 var(--font-display); color: var(--color-text); }
+.adv-photo__foot { display: flex; align-items: center; justify-content: center; gap: 0.875rem; min-height: 1.25rem; }
+.adv .advisor-photo__caption { font: var(--weight-medium) 0.625rem/1.2 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--adv-on-muted); white-space: nowrap; }
+.adv .adv-photo__foot .advisor-palette { width: min(18rem, 50%); height: 0.625rem; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12); }
+/* analiza zdjęcia: lista etapów jako karta na zdjęciu */
+.adv .advisor-progress {
+  position: absolute; left: 50%; top: 50%; z-index: 3; translate: -50% -50%; width: min(21rem, calc(100% - 2rem)); margin: 0;
+  padding: 1rem 1.25rem; background: rgb(25 20 17 / 0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; box-shadow: 0 20px 50px rgb(0 0 0 / 0.4);
+}
+.adv .advisor-progress[hidden] { display: none; }
+.adv .advisor-progress li { color: rgb(255 255 255 / 0.55); font-size: 0.875rem; }
+.adv .advisor-progress li.is-active { color: #fff; }
+.adv .advisor-progress__ic { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.3); }
+.adv .advisor-progress li.is-active .advisor-progress__ic { border-color: rgb(255 255 255 / 0.2); border-top-color: var(--color-brass); }
+.adv .advisor-progress li.is-done .advisor-progress__ic { background: var(--color-brass); color: var(--color-dark); }
+.adv .advisor-progress__note { color: rgb(255 255 255 / 0.62); }
+
+/* Studio: kadr, pod nim narzędzia brył i pasek wyniku z meblami kompletu */
+.adv .advisor-studio { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; align-items: stretch; min-width: 0; min-height: 0; margin: 0; padding: 0; gap: 0; background: none; }
+.adv .advisor-studio[hidden] { display: none; }
+.adv .advisor-studio__frame { overflow: hidden; background: #0f0c0a; }
+.adv .advisor-studio__img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+.adv-tools { display: grid; justify-items: center; gap: 0.625rem; padding: 0 clamp(1rem, 4vw, 4.5rem); }
+.adv-tools:not(:has(> :not([hidden]):not(.visually-hidden))) { display: none; }
+.adv-tools > * { width: min(100%, 36rem); }
+.adv .advisor-studio__coach { background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
+.adv .advisor-studio__scale { padding-top: 0; color: var(--adv-on); }
+.adv .advisor-studio__scale-label { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--adv-on-muted); }
+.adv .advisor-studio__scale-btn { border-color: rgb(255 255 255 / 0.22); background: transparent; color: #fff; }
+.adv .advisor-studio__scale-btn:hover:not(:disabled) { border-color: #fff; }
+.adv .advisor-studio__scale-input { accent-color: var(--color-brass); }
+.adv .advisor-studio__scale-value { color: #fff; }
+.adv .advisor-studio__scale-hint { color: var(--adv-on-muted); }
+.adv-dock { display: grid; gap: 0.75rem; padding: 0.875rem clamp(1rem, 2.4vw, 2rem) 1rem; }
+.adv-dock:not(:has(> :not([hidden]):not(:empty))) { display: none; }
+.adv .adv-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.375rem; margin: 0; font-size: 0.8125rem; }
+.adv-act {
+  display: inline-flex; align-items: center; gap: 0.4375rem; min-height: 2.5rem; padding: 0 0.875rem; border: 0;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); background: transparent; color: var(--adv-on);
+  font-size: 0.8125rem; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.adv-act:hover { background: rgb(255 255 255 / 0.07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4); color: #fff; }
+.adv-act[hidden] { display: none; }
+/* meble z bieżącego kompletu: rząd kafli na ścianie, jak „Ostatnie” w generatorze */
+.adv .advisor-studio__offer { gap: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--adv-on-rule); }
+.adv .advisor-studio__offer[hidden] { display: none; }
+.adv .advisor-studio__offer-title { margin: 0; font-size: 0.625rem; letter-spacing: 0.16em; color: var(--adv-on-muted); }
+.adv .advisor-studio__offer-list { grid-auto-columns: 7rem; scrollbar-color: rgb(255 255 255 / 0.2) transparent; }
+.adv .advisor-offer { background: rgb(255 255 255 / 0.94); }
+.adv .advisor-offer__pic { background: var(--adv-cream); }
+.adv .advisor-offer[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--color-brass); }
+.adv .advisor-offer[aria-pressed="true"] .advisor-offer__state { background: var(--color-brass); color: var(--color-dark); }
+.adv .advisor-offer--more { min-height: 7rem; background: transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); color: var(--adv-on); }
+.adv .advisor-offer--more:hover:not(:disabled) { box-shadow: inset 0 0 0 1px #fff; }
+/* wizualizacja w toku: napis i duża liczba procent na dole kadru, cienki pasek przy krawędzi (jak w generatorze) */
+.adv .advisor-studio__status { box-shadow: 0 20px 50px rgb(0 0 0 / 0.35); }
+.adv .advisor-studio__status.is-loading {
+  inset: auto 0 0; left: 0; top: auto; translate: none; width: auto; max-width: none; display: grid; gap: 0.75rem;
+  padding: 3rem clamp(1rem, 3vw, 1.75rem) 1.25rem; background: linear-gradient(transparent, rgb(15 12 10 / 0.78)); box-shadow: none; color: #fff;
+}
+.adv .advisor-studio__status-text { font-size: 0.9375rem; line-height: 1.4; }
+.adv .advisor-studio__status.is-loading .load-bar { display: block; }
+.adv .advisor-studio__status.is-loading .load-bar__track { position: absolute; inset: auto 0 0; height: 3px; border-radius: 0; background: rgb(255 255 255 / 0.16); }
+.adv .advisor-studio__status.is-loading .load-bar__fill { border-radius: 0; background: var(--color-brass); }
+.adv .advisor-studio__status.is-loading .load-bar__pct { display: block; min-width: 0; font: var(--weight-display) clamp(2.25rem, 5vw, 4.5rem)/0.82 var(--font-display); letter-spacing: -0.03em; text-align: left; font-variant-numeric: lining-nums; }
+
+/* Krok 3 bez zdjęcia: puste płótno zamiast studia, zamiast „Wstaw do zdjęcia” przycisk dodania zdjęcia */
+.adv-nophoto { display: none; }
+.adv-step--sets:has(.adv-studio[hidden]) .adv-nophoto { display: grid; }
+.adv-step--sets:has(.adv-studio[hidden]) :is(.adv-sec--studio, .advisor-studio__go, .advisor-studio__caption) { display: none; }
+.adv .adv-go--photo { display: none; }
+.adv-step--sets:has(.adv-studio[hidden]) .adv-go--photo { display: flex; }
+
+/* Krok 4: wybrany komplet na płótnie (zdjęcia mebli na podłodze) */
+.adv .adv-chosen .advisor-chosen {
+  position: absolute; inset: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; align-content: stretch; gap: 0.5rem;
+  padding: clamp(1rem, 5cqw, 2.25rem); background: none;
+}
+.adv .advisor-chosen__title { margin: 0; font: var(--weight-display) clamp(1.5rem, 6cqw, 2.75rem)/1.05 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.adv .advisor-chosen__meta { margin: 0; color: var(--color-text-muted); }
+.adv .advisor-chosen__thumbs { display: flex; align-items: flex-end; justify-content: center; gap: 2cqw; min-height: 0; padding-bottom: 0.75rem; box-shadow: inset 0 -1px 0 rgb(31 25 21 / 0.2); mix-blend-mode: multiply; }
+.adv .advisor-chosen__thumbs img { flex: 1 1 0; width: auto; min-width: 0; max-width: 22%; height: auto; max-height: 100%; aspect-ratio: auto; padding: 0; object-fit: contain; }
+/* „Wróć do kompletów” jest na dole pulpitu; ten ze skryptu (renderChosen) byłby drugi */
+.adv .adv-chosen .link-button { display: none; }
+/* od 64rem narzędzia pod kadrem w jednym rzędzie, mniejsze kafle kompletu: więcej miejsca na zdjęcie */
+@media (min-width: 64rem) {
+  .adv .advisor-studio__scale { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.125rem 1rem; }
+  .adv .advisor-studio__scale-hint { grid-column: 1 / -1; }
+  .adv .advisor-studio__coach-text { font-size: 0.75rem; }
+  .adv .advisor-studio__coach-text b { font-size: 0.875rem; }
+  .adv .advisor-studio__offer-list { grid-auto-columns: 5.75rem; }
+  .adv .advisor-offer { padding: 0.3125rem 0.3125rem 0.4375rem; gap: 0.3125rem; }
+  .adv .advisor-offer__name { -webkit-line-clamp: 1; font-size: 0.75rem; }
+  .adv .advisor-offer__state { top: 0.5rem; right: 0.5rem; width: 1.5rem; height: 1.5rem; }
+  .adv .advisor-offer--more { min-height: 0; }
+}
+
+/* ---------- Pulpit ---------- */
+.adv-sec + .adv-sec { margin-top: 1.625rem; padding-top: 1.375rem; border-top: 1px solid var(--adv-rule); }
+.adv-sec__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.adv .adv-sec__title { display: flex; align-items: baseline; gap: 0.625rem; margin: 0; font: var(--weight-display) 1.5rem/1.1 var(--font-display); letter-spacing: -0.005em; color: var(--color-text); }
+.adv .adv-sec__title:focus { outline: 0; }
+.adv .adv-sec__title--sm { font-size: 1.1875rem; line-height: 1.2; }
+.adv-sec__n { font: var(--weight-medium) 0.6875rem/1 var(--font-sans); letter-spacing: 0.16em; color: var(--color-brass-ink); }
+.adv .adv-sec__lead { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--color-text-muted); }
+.adv .adv-sec__text { margin: 0 0 1rem; font-size: 0.8125rem; line-height: 1.5; color: var(--color-text-muted); }
+.adv-opt { min-width: 0; margin: 1.125rem 0 0; padding: 0; border: 0; }
+.adv .adv-opt__legend { display: block; margin: 0 0 0.5rem; padding: 0; font: var(--weight-medium) 0.6875rem/1.2 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); }
+.adv-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.adv-chip { position: relative; display: inline-flex; }
+.adv-chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.adv-chip span {
+  display: inline-flex; align-items: center; min-height: 2.125rem; padding: 0 0.75rem;
+  box-shadow: inset 0 0 0 1px var(--adv-rule-strong); background: transparent; color: var(--color-text);
+  font-size: 0.8125rem; line-height: 1.2; white-space: nowrap; pointer-events: none;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.adv-chip:hover span { box-shadow: inset 0 0 0 1px var(--color-text); }
+.adv-chip input:checked + span { background: var(--color-dark); color: #fff; box-shadow: inset 0 0 0 1px var(--color-dark); }
+.adv-chip input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.adv-tips { display: grid; gap: 0.375rem; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; }
+.adv-tips li { display: flex; align-items: center; gap: 0.5rem; }
+.adv-tips .ico { flex: none; width: 1rem; height: 1rem; stroke-width: 2.2; color: var(--color-brass-ink); }
+.adv-privacy { display: flex; gap: 0.5rem; margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--adv-rule); font-size: 0.75rem; line-height: 1.55; color: var(--color-text-muted); }
+.adv-privacy .ico { flex: none; width: 1rem; height: 1rem; margin-top: 0.0625rem; color: var(--color-text); }
+.adv-privacy a { color: var(--color-text); }
+.adv .advisor-consent { margin: 1rem 0 0; max-width: none; padding: 0.75rem 0.875rem; background: var(--adv-cream); color: var(--color-text-muted); }
+.adv .advisor-consent a { color: var(--color-text); }
+/* pomieszczenia bez zdjęcia: małe zdjęcia z nazwą (jak style i światło w generatorze) */
+.adv-rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem 0.5rem; margin: 0; padding: 0; list-style: none; }
+.adv-room { display: grid; gap: 0.375rem; min-width: 0; color: var(--color-text-muted); text-decoration: none; }
+.adv-room .media { border-radius: 0; box-shadow: inset 0 0 0 1px rgb(31 25 21 / 0.12); transition: box-shadow var(--dur-fast) var(--ease-out); }
+.adv-room .media__img { filter: var(--photo-grade); }
+.adv-room .media__note { display: none; }
+.adv-room__name { overflow: hidden; font-size: 0.75rem; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; transition: color var(--dur-fast) var(--ease-out); }
+.adv-room:hover .media { box-shadow: 0 0 0 2px var(--adv-sheet), 0 0 0 3px var(--color-line-strong); }
+.adv-room:hover .adv-room__name { color: var(--color-text); }
+/* krok 2: co widzi doradca */
+.adv .advisor-seen__lead { margin: 0; font: var(--weight-display) 1.3125rem/1.4 var(--font-display); }
+.adv .advisor-seen__lead:empty { display: none; }
+.adv-seen__form[hidden] { display: none; }
+.adv .adv-seen__problem { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; }
+.adv .adv-seen__problem[hidden] { display: none; }
+/* krok 3: zdjęcie i pokój, meble na zdjęciu, dobór */
+.adv .advisor-summary { align-self: auto; padding: 0.625rem; background: var(--adv-cream); box-shadow: none; }
+.adv .advisor-summary__room { margin: 0; }
+.adv .advisor-studio__hint { margin-bottom: 0.875rem; }
+.adv .advisor-studio__picked li { background: #fff; box-shadow: inset 0 0 0 1px var(--adv-rule); }
+/* puste miejsce: pełny kontrast napisu na jasnym pulpicie (przygaszone tylko, gdy nie ma czego dodać) */
+.adv .advisor-studio__picked li.is-empty { background: transparent; box-shadow: inset 0 0 0 1px var(--adv-rule-strong); opacity: 1; }
+.adv .advisor-studio__picked li.is-empty:has(:disabled) { opacity: 0.6; }
+.adv .advisor-filters { display: block; padding: 0; background: none; }
+.adv .advisor-filters > .adv-opt:first-child { margin-top: 0; }
+.adv .advisor-ask { display: block; }
+.adv .advisor-ask__row { display: flex; gap: 0.5rem; }
+.adv .advisor-ask__row .field__control { flex: 1; min-width: 0; min-height: 2.75rem; background-color: var(--color-bg); }
+.adv .advisor-ask__reply { margin: 0.5rem 0 0; background: var(--adv-cream); }
+.adv .adv-select { width: 100%; min-height: 2.75rem; background-color: var(--color-bg); }
+.adv .adv-note { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--adv-rule); font-size: 0.75rem; line-height: 1.55; color: var(--color-text-muted); }
+/* krok 4: salony na pulpicie (pola jedno pod drugim) */
+.adv .advisor-shops { display: block; }
+.adv .advisor-shops .store-finder__form { grid-template-columns: minmax(0, 1fr); }
+.adv .advisor-shops :is(.store-finder__main, .store-finder__form) { padding: 0; background: none; }
+
+/* ---------- Przycisk kroku, przyciski i linki ---------- */
+.adv-foot__row { display: flex; gap: 0.5rem; }
+.adv-foot__row > .adv-go { flex: 1 1 0; }
+.adv-foot__row > [hidden] { display: none; }
+.adv .advisor-studio__go { margin: 0; }
+.adv-go {
+  position: relative; display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 3.5rem;
+  padding: 0 1.125rem 0 1.375rem; border: 0; background: var(--color-dark); color: #fff; cursor: pointer;
+  font: var(--weight-medium) 0.8125rem/1.2 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; text-align: left;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.adv-go > span { flex: 1; min-width: 0; }
+.adv-go::after { content: ""; flex: none; width: 1.25rem; height: 1.25rem; margin-left: auto; background: var(--color-brass); -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; transition: transform var(--dur) var(--ease-out); }
+.adv-go:hover:not(:disabled) { background: var(--color-dark-hover); }
+.adv-go:hover:not(:disabled)::after { transform: translateX(0.25rem); }
+.adv-go:disabled { background: color-mix(in srgb, var(--color-dark) 14%, var(--color-bg)); color: color-mix(in srgb, var(--color-text) 48%, transparent); cursor: not-allowed; }
+.adv-go:disabled::after { background: currentColor; }
+.adv-go[hidden] { display: none; }
+.adv-go--line, .adv-go.is-touch { background: transparent; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }
+.adv-go--line::after, .adv-go.is-touch::after { background: currentColor; }
+.adv-go--line:hover:not(:disabled), .adv-go.is-touch:hover:not(:disabled) { background: var(--color-text); color: var(--color-bg); }
+.adv .adv-go__hint { margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--color-text-muted); text-align: center; }
+.adv-foot__links { display: flex; justify-content: center; margin: 0.25rem 0 -0.375rem; }
+.adv .advisor-studio__buy { margin-top: 0.75rem; }
+
+.adv-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 1.25rem;
+  border: 0; font: var(--weight-medium) 0.75rem/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.adv-btn[hidden] { display: none; }
+.adv-btn--dark { background: var(--color-dark); color: #fff; }
+.adv-btn--dark::after { content: ""; flex: none; width: 1.125rem; height: 1.125rem; background: var(--color-brass); -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; transition: transform var(--dur) var(--ease-out); }
+.adv-btn--dark:hover { background: var(--color-dark-hover); }
+.adv-btn--dark:hover::after { transform: translateX(0.1875rem); }
+.adv-btn--line { background: transparent; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }
+.adv-btn--line:hover { background: var(--color-text); color: var(--color-bg); }
+.adv .advisor-ask__row .adv-btn::after { content: none; }
+.adv-link {
+  display: inline-flex; align-items: center; min-height: 2rem; padding: 0; border: 0; background: none;
+  font-size: 0.8125rem; font-weight: var(--weight-medium); color: var(--color-text); white-space: nowrap;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer;
+}
+.adv-link:hover { text-decoration-thickness: 2px; }
+.adv-link--muted { color: var(--color-text-muted); }
+
+/* ---------- Komplety pod narzędziem (krok 3) ---------- */
+.adv .adv-results { padding-top: var(--space-7); }
+.adv .adv-results:empty { display: none; }
+
+/* ---------- Telefon i tablet: ściana nad pulpitem, przycisk kroku przy dolnej krawędzi ekranu ---------- */
+@media (max-width: 63.99rem) {
+  .adv-bar { flex-wrap: wrap; gap: 0 0.75rem; padding: 0.875rem 1rem 0; }
+  .adv-bar__rule { display: none; }
+  .adv .advisor-steps { flex: 1 1 100%; }
+  /* kroki jako odcinki: zrobione i przyszłe wąskie (numer albo ptaszek), bieżący szeroki z nazwą */
+  .adv .advisor-steps__list { display: flex; flex-wrap: nowrap; gap: 0.25rem; }
+  .adv .advisor-steps__item { flex: 0 0 2.75rem; min-width: 0; }
+  .adv .advisor-steps__item:has([aria-current="step"]) { flex: 1 1 auto; }
+  .adv .advisor-steps__btn { width: 100%; justify-content: flex-start; min-height: 2.75rem; padding-top: 0.25rem; box-shadow: inset 0 -2px 0 rgb(255 255 255 / 0.14); }
+  .adv .advisor-steps__btn[aria-current="step"], .adv .advisor-steps__item.is-done .advisor-steps__btn { box-shadow: inset 0 -2px 0 var(--color-brass); }
+  .adv .advisor-steps__btn[aria-current="step"] .advisor-steps__label { box-shadow: none; }
+  .adv .advisor-steps__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .adv .advisor-steps__btn[aria-current="step"] .advisor-steps__label { position: static; width: auto; height: auto; overflow: hidden; clip-path: none; text-overflow: ellipsis; }
+  .adv-wall { padding: 1rem 1rem 1.25rem; }
+  .adv-canvas__acts { display: none; }
+  /* pulpit bez własnego pudełka: jego sekcje i przycisk kroku układają się jedną kolumną pod ścianą */
+  .adv-app { grid-template-areas: none; background: var(--adv-sheet); }
+  .adv-stage, .adv-foot { grid-area: auto; }
+  .adv-side { display: contents; }
+  .adv-side > * { margin-inline: 1rem; }
+  .adv-side > :first-child { margin-top: 1.25rem; }
+  .adv-side > :last-child { margin-bottom: 1.5rem; }
+  /* krok 3: przycisk i „Gdzie kupić” zaraz pod meblami na zdjęciu, dobór kompletu niżej */
+  .adv-step--sets .adv-stage { order: 1; }
+  .adv-step--sets .adv-side > .adv-sec:first-child { order: 2; }
+  .adv-step--sets .adv-side > .adv-sec--studio { order: 3; }
+  .adv-step--sets .adv-foot { order: 4; }
+  .adv-step--sets .adv-side > .advisor-filters { order: 5; }
+  .adv-step--sets .adv-side > .adv-note { order: 6; }
+  /* aparat i galeria obok siebie: krótsze napisy, bez strzałek */
+  .adv-foot__row:has(> [data-pick="camera"]:not([hidden])) .adv-go { justify-content: center; padding: 0 0.75rem; letter-spacing: 0.1em; text-align: center; }
+  .adv-foot__row:has(> [data-pick="camera"]:not([hidden])) .adv-go > span { flex: none; }
+  .adv-foot__row:has(> [data-pick="camera"]:not([hidden])) .adv-go::after { display: none; }
+  .adv-foot {
+    position: sticky; bottom: 0; z-index: 15; padding: 0.625rem 1rem calc(0.625rem + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--adv-sheet) 90%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: 0 -1px 0 var(--adv-rule);
+  }
+  /* po wizualizacji przycisk i „Gdzie kupić” stoją pod meblami (karta z kodem nie zasłania ekranu); w kroku 4
+     „Wróć do kompletów” nie wisi nad formularzem salonów */
+  .adv-foot:has(.advisor-studio__buy:not([hidden])), .adv-step[data-panel="3"] .adv-foot { position: relative; background: var(--adv-sheet); }
+  .adv .adv-go__hint { margin-top: 0.375rem; }
+  .adv-tools { padding: 0 1rem; }
+  .adv-dock { padding: 0.75rem 1rem 1rem; }
+}
+@media (max-width: 37.5rem) {
+  .adv-chip span { min-height: 2.75rem; padding: 0 0.875rem; }
+  .adv-link { min-height: 2.75rem; }
+  .adv-act { min-height: 2.75rem; }
+  .adv-rooms { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem 0.375rem; }
+  .adv .advisor-studio__offer-list { grid-auto-columns: 6.25rem; }
+}
+
+/* ---------- Ruch ---------- */
+.adv .advisor-panel:not([hidden]) { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .adv-step:not([hidden]) .adv-frame { animation: adv-in 520ms var(--ease-out) both; }
+  .adv-step:not([hidden]) .adv-side > * { animation: adv-rise 640ms var(--ease-expo) both; }
+  .adv-step:not([hidden]) .adv-side > :nth-child(2) { animation-delay: 60ms; }
+  .adv-step:not([hidden]) .adv-side > :nth-child(3) { animation-delay: 120ms; }
+  .adv-canvas__text > * { animation: adv-rise 800ms var(--ease-expo) both; animation-delay: 120ms; }
+  .adv-canvas__text > :nth-child(2) { animation-delay: 180ms; }
+  .adv-canvas__text > :nth-child(3) { animation-delay: 240ms; }
+  .adv-canvas__text > :nth-child(4) { animation-delay: 300ms; }
+  .adv-ghost path { stroke-dasharray: 1; animation: adv-draw 1500ms var(--ease-in-out) both; animation-delay: calc(var(--i, 0) * 130ms + 200ms); }
+  /* poświata pustego kadru stoi w miejscu (w generatorze dryfuje): rozmycie przeliczane co klatkę obciąża słabsze
+     komputery, a doradca bywa otwarty długo w tle */
+}
+@keyframes adv-in { from { opacity: 0; } }
+@keyframes adv-rise { from { opacity: 0; transform: translateY(0.75rem); } }
+@keyframes adv-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

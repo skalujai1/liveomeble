@@ -28,7 +28,15 @@
   "Najpierw tańsze komplety": "Günstigere Sets zuerst",
   "Ustawienia propozycji": "Einstellungen für Vorschläge",
   "Twoje zdjęcie pokoju": "Foto Ihres Raums",
-  "Meble na wizualizacji": "Möbel in der Visualisierung"
+  "Meble na wizualizacji": "Möbel in der Visualisierung",
+  "Nowa wizualizacja": "Neue Visualisierung",
+  "Zdjęcie pokoju": "Raumfoto",
+  "Zobacz meble u siebie": "Möbel in Ihrem Raum ansehen",
+  "Dodaj zdjęcie pokoju, a wstawimy do niego wybrane meble z kompletów poniżej.": "Fügen Sie ein Foto Ihres Raums hinzu, dann setzen wir die gewählten Möbel aus den Sets unten hinein.",
+  "Dodaj zdjęcie pokoju": "Raumfoto hinzufügen",
+  "Wróć do kompletów": "Zurück zu den Sets",
+  "Doradca wnętrz działa w przeglądarce i wymaga włączonego JavaScriptu. Bez niego przejrzyj": "Der Einrichtungsberater läuft im Browser und benötigt aktiviertes JavaScript. Stöbern Sie stattdessen in unseren",
+  "albo wybierz pomieszczenie poniżej.": "oder wählen Sie unten einen Raum."
  },
  "src/components/ArticleCard.astro": {
   "Czytaj artykuł": "Artikel lesen"
@@ -453,7 +461,9 @@
   "Twój komplet: kolekcja ${set.collection}": "Ihr Set: Kollektion ${set.collection}",
   "Wróć do kompletów": "Zurück zu den Sets",
   "Pokaż wszystkie kolekcje (${alts.length - shown.length})": "Alle Kollektionen anzeigen (${alts.length - shown.length})",
-  "Zwiń listę kolekcji": "Weniger Kollektionen anzeigen"
+  "Zwiń listę kolekcji": "Weniger Kollektionen anzeigen",
+  "Twoje zdjęcie": "Ihr Foto",
+  "Postęp wizualizacji": "Fortschritt der Visualisierung"
  },
  "src/scripts/analytics.ts": {
   "kod pocztowy": "kod pocztowy"

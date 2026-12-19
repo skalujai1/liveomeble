@@ -1,15 +1,21 @@
 ---
 // Pełny doradca wnętrz w czterech krokach: zdjęcie → pokój i kolory → komplety → gdzie kupić.
-// Logikę doboru i analizy zdjęć dzieli z małym czatem (liveo-assistant/widget: engine.js, recommender.js).
-// Zachowanie: src/scripts/advisor.ts. Kafle pomieszczeń prowadzą do /pomieszczenia/<slug>/ (wszystkie meble do pokoju).
+// Układ jak w generatorze aranżacji (styles/advisor-app.css): po lewej ciemna ściana z kadrem (pole zdjęcia, zdjęcie
+// klienta, studio z bryłami, wybrany komplet), po prawej jasny pulpit z numerowanym krokiem i ustawieniami, na dole
+// pulpitu duży przycisk kroku. Na telefonie ściana nad pulpitem, przycisk przyklejony do dołu ekranu. Komplety
+// (krok 3) są pod spodem na całą szerokość. Logikę doboru i analizy zdjęć dzieli z małym czatem
+// (liveo-assistant/widget: engine.js, recommender.js). Zachowanie: src/scripts/advisor.ts (szuka elementów po data-*).
+// Kafle pomieszczeń prowadzą do /pomieszczenia/<slug>/ (wszystkie meble do pokoju).
 import Media from './Media.astro';
+import Rich from './Rich.astro';
 import StoreFinder from './StoreFinder.astro';
 import { ASSISTANT, CHAT_URL } from '../config';
-import { arrangementByName, packshotFor, roomImage, srcOf } from '../lib/images';
-import { boardFinishes, collections, finishById, productsByCollection, rooms } from '../lib/site';
+import { roomImage } from '../lib/images';
+import { boardFinishes, rooms } from '../lib/site';
+import '../styles/advisor-app.css';
 
-interface Props { tool: any }
-const { tool } = Astro.props;
+interface Props { tool: any; h1: string; hero: any }
+const { tool, h1, hero } = Astro.props;
 const steps: { label: string; title: string; text: string }[] = tool.steps;
 
 const base = ASSISTANT.scriptUrl.replace(/[^/]+$/, '');
@@ -28,28 +34,32 @@ const boot = {
 const budgets = [500, 800, 1000, 1500, 2000];
 const tones = [{ v: '1', label: 'Jaśniejsze' }, { v: '0', label: 'Jak wnętrze' }, { v: '-1', label: 'Ciemniejsze' }];
 const check = '<path d="M20 6 9 17l-5-5"/>';
-// Przykład na zdjęciu kroku 1: komplet ATE (to jego aranżacja jest w tle), prawdziwe kolory i packshoty z katalogu
-const exColl = collections.find(c => c.slug === 'ate');
-const exItems = productsByCollection('ate');
-const exThumbs = ['AT01', 'AT03', 'AT07'].flatMap(sku => {
-  const p = exItems.find(x => x.sku === sku);
-  const pk = p && packshotFor(p, p.variants[0]);
-  return p && pk?.pub && !pk.approximate ? [{ src: srcOf(pk.pub, 480), w: pk.pub.w, h: pk.pub.h }] : [];
-});
-const exFinish = exColl?.finishes[0];
-const exDots = exFinish ? [...new Set([exFinish.front, exFinish.body ?? exFinish.front])].map(id => finishById.get(id)?.hex ?? '#ccc') : [];
 const tip = (t: string) => t.charAt(0).toLocaleUpperCase('pl') + t.slice(1);
+const n2 = (i: number) => String(i + 1).padStart(2, '0');
+// jednoliterowe a, i, o, u, w, z nie zostają na końcu wiersza (twarda spacja), jak w generatorze
+const nb = (t: string) => t.replace(/(^|[\s(„])([aiouwzAIOUWZ]) +/g, '$1$2\u00a0');
+// zarys mebli na pustym kadrze: te same linie co w generatorze (styles/advisor-app.css rysuje je po kolei)
+const ghost = [
+  'M0 172H400',
+  'M22 164V112h118v52H22M30 164v8M132 164v8M61 112v52M101 112v52',
+  'M166 124v-6h88v6zM172 124v48M248 124v48',
+  'M210 -130V50M197 66a13 13 0 0 1 26 0z',
+  'M276 172V34h44v138M276 108h44M298 34v74',
+  'M332 172V34h44v138M332 108h44M339 42h30v58h-30zM339 62h30M339 81h30',
+];
 ---
-<section class="advisor" id="doradca" aria-labelledby="doradca-tytul" data-advisor>
-  <div class="container">
-    <h2 class="visually-hidden" id="doradca-tytul">Doradca wnętrz w czterech krokach</h2>
+<section class="advisor adv" id="doradca" aria-labelledby="doradca-tytul" data-advisor>
+  {/* Pasek nad ścianą: nazwa narzędzia i kroki (na komputerze leży na ciemnej ścianie, obok pulpitu) */}
+  <header class="adv-bar">
+    <h1 class="adv-bar__title" id="doradca-tytul">{h1}</h1>
+    <span class="adv-bar__rule" aria-hidden="true"></span>
     <nav class="advisor-steps" aria-label="Kroki doradcy" style="--i: 0">
       <ol class="advisor-steps__list">
         {steps.map((s, i) => (
           <li class="advisor-steps__item">
             <button class="advisor-steps__btn" type="button" data-step-tab={i} aria-current={i === 0 ? 'step' : undefined} disabled={i > 0}>
               <span class="advisor-steps__n" aria-hidden="true">
-                <span class="advisor-steps__num">{i + 1}</span>
+                <span class="advisor-steps__num">{n2(i)}</span>
                 <svg class="ico advisor-steps__check" viewBox="0 0 24 24" set:html={check} />
               </span>
               <span class="advisor-steps__label"><span class="visually-hidden">Krok {i + 1}: </span>{s.label}</span>
@@ -57,209 +67,192 @@ const tip = (t: string) => t.charAt(0).toLocaleUpperCase('pl') + t.slice(1);
           </li>
         ))}
       </ol>
-      <span class="advisor-steps__marker" aria-hidden="true"></span>
       <p class="advisor-steps__now" aria-hidden="true">Krok <b data-step-n>1</b> z {steps.length} · <span data-step-label>{steps[0].label}</span></p>
     </nav>
+  </header>
+  <noscript><p class="adv-noscript">Doradca wnętrz działa w przeglądarce i wymaga włączonego JavaScriptu. Bez niego przejrzyj <a href="/kolekcje/">kolekcje</a> albo wybierz pomieszczenie poniżej.</p></noscript>
 
-    <!-- Krok 1: zdjęcie albo pomieszczenie. Jasne zdjęcie wnętrza z przykładem propozycji, obok lniany panel z polem zdjęcia;
-         całość przyjmuje upuszczone zdjęcie. Pomieszczenia są rzędem zdjęć. -->
-    <div class="advisor-panel" data-panel="0" aria-labelledby="krok-1">
-      <header class="advisor-panel__head visually-hidden">
-        <h2 class="advisor-panel__title" id="krok-1" tabindex="-1">{steps[0].title}</h2>
-      </header>
-      <div class="advisor-start">
-        <div class="advisor-drop" data-drop>
-          <div class="advisor-drop__photo">
-            {/* Komunikat (brak zgody, zły plik) jako karta na zdjęciu: nie wydłuża panelu i sam znika (scripts/advisor.ts) */}
-            <p class="advisor-drop__error" role="alert" data-drop-error hidden>
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5v.01" /></svg>
-              <span data-drop-error-text></span>
-            </p>
-            {/* Wejście ze strony mebla (?mebel=): zamiast zdjęcia przykładowego wnętrza wybrany mebel czeka na zdjęcie pokoju
-                (wypełnia scripts/advisor.ts z katalogu doradcy) */}
-            <div class="advisor-pick" data-pick-card hidden>
-              <div class="advisor-pick__frame" data-pick-frame></div>
-              <div class="advisor-pick__body">
-                <p class="advisor-pick__name"><span class="visually-hidden">{tool.product.label}: </span><a data-pick-link href="/meble/">{tool.product.loading}</a></p>
-                <p class="advisor-pick__meta" data-pick-meta></p>
-                <button class="link-button advisor-pick__remove" type="button" data-pick-remove>{tool.product.remove}</button>
+  {/* Krok 1: pusty kadr przyjmuje upuszczone zdjęcie; na pulpicie zgoda, wskazówki i pomieszczenia bez zdjęcia */}
+  <div class="advisor-panel adv-step" data-panel="0" aria-labelledby="krok-1">
+    <div class="adv-app advisor-start">
+      <div class="adv-stage">
+        <div class="adv-wall adv-drop" data-drop>
+          <div class="adv-fit">
+            <div class="adv-frame adv-canvas">
+              <div class="adv-canvas__aura" aria-hidden="true"><i></i><i></i><i></i></div>
+              <svg class="adv-ghost" viewBox="0 0 400 180" aria-hidden="true" focusable="false">
+                {ghost.map((d, i) => <path style={`--i:${i}`} pathLength="1" d={d} />)}
+              </svg>
+              <p class="adv-canvas__top" aria-hidden="true"><span>Liveo</span><span>Zdjęcie pokoju</span></p>
+              {/* Wejście ze strony mebla (?mebel=): wybrany mebel czeka na zdjęcie pokoju zamiast zarysu mebli
+                  (wypełnia scripts/advisor.ts z katalogu doradcy) */}
+              <div class="advisor-pick" data-pick-card hidden>
+                <div class="advisor-pick__frame" data-pick-frame></div>
+                <div class="advisor-pick__body">
+                  <p class="advisor-pick__name"><span class="visually-hidden">{tool.product.label}: </span><a data-pick-link href="/meble/">{tool.product.loading}</a></p>
+                  <p class="advisor-pick__meta" data-pick-meta></p>
+                  <button class="link-button advisor-pick__remove" type="button" data-pick-remove>{tool.product.remove}</button>
+                </div>
               </div>
-            </div>
-            <Media image={arrangementByName('54fea29f6c-ate_01_2160px', 'Salon z meblami ATE') ?? roomImage('salon', 'wide', 1)} alt="" widths={[1280, 1920]} sizes="(min-width: 64rem) 46rem, 100vw" ratio="16 / 10" class="advisor-drop__bg" placeholderLabel="Salon" />
-            {exColl && exThumbs.length > 1 && (
-              <div class="advisor-example" aria-hidden="true">
-                <p class="advisor-example__label">{tool.drop.example}</p>
-                <p class="advisor-example__name">Komplet {exColl.name}</p>
-                <p class="advisor-example__finish"><span>{exDots.map(c => <i style={`--c: ${c}`}></i>)}</span>{exFinish?.label}</p>
-                <span class="advisor-example__thumbs">{exThumbs.map(t => <img src={t.src} width={t.w} height={t.h} alt="" loading="lazy" decoding="async" />)}</span>
+              <div class="adv-canvas__text">
+                <p class="adv-canvas__kicker">Nowa wizualizacja</p>
+                <p class="adv-canvas__title advisor-drop__title">{nb(tool.drop.title)}</p>
+                <p class="adv-canvas__lead advisor-drop__lead">{nb(tool.drop.lead)}</p>
+                <div class="adv-canvas__acts">
+                  <button class="adv-btn adv-btn--dark" type="button" data-pick="camera" hidden><span data-pick-text>{tool.drop.camera}</span></button>
+                  <button class="adv-btn adv-btn--dark" type="button" data-pick="file" data-label-touch={tool.drop.gallery}><span data-pick-text>{tool.drop.pick}</span></button>
+                  <p class="adv-canvas__hint" data-desktop-only>{tool.drop.hint} · {tool.drop.formats}</p>
+                </div>
               </div>
-            )}
-          </div>
-          <div class="advisor-drop__body">
-            <p class="advisor-drop__title">{tool.drop.title}</p>
-            <p class="advisor-drop__lead">{tool.drop.lead}</p>
-            <div class="advisor-drop__actions">
-              <button class="btn btn--primary" type="button" data-pick="camera" hidden>{tool.drop.camera}</button>
-              <button class="btn btn--primary" type="button" data-pick="file" data-label-touch={tool.drop.gallery}>{tool.drop.pick}</button>
+              {/* Komunikat (brak zgody, zły plik) jako karta na kadrze: sam znika (scripts/advisor.ts) */}
+              <p class="advisor-drop__error" role="alert" data-drop-error hidden>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5v.01" /></svg>
+                <span data-drop-error-text></span>
+              </p>
             </div>
-            <label class="advisor-consent">
-              <input type="checkbox" data-consent-photo />
-              <span>{tool.consent.label} <a href={tool.consent.href} target="_blank" rel="noopener">{tool.consent.link}</a></span>
-            </label>
-            <p class="advisor-drop__hint" data-desktop-only>{tool.drop.hint} · {tool.drop.formats}</p>
-            <p class="advisor-drop__tips-title">{tool.tips.title}</p>
-            <ul class="advisor-drop__tips">
-              {tool.tips.items.map((t: string) => <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" set:html={check} />{tip(t)}</li>)}
-            </ul>
-            <input type="file" accept="image/*" hidden aria-label={tool.drop.pick} data-file />
-            <input type="file" accept="image/*" capture="environment" hidden aria-label={tool.drop.camera} data-camera />
           </div>
           <div class="advisor-drop__over" aria-hidden="true">Upuść zdjęcie</div>
         </div>
-        <div class="advisor-rooms">
-          <div class="advisor-rooms__head">
-            <h3 class="advisor-rooms__title">{tool.rooms.title}</h3>
-            <p class="advisor-rooms__note">{tool.rooms.note}</p>
+      </div>
+      <div class="adv-side">
+        <section class="adv-sec">
+          <div class="adv-sec__head">
+            <h2 class="adv-sec__title advisor-panel__title" id="krok-1" tabindex="-1"><span class="adv-sec__n" aria-hidden="true">{n2(0)}</span>{steps[0].label}</h2>
           </div>
-          <ul class="advisor-rooms__list">
+          <p class="adv-sec__lead"><Rich text={hero.lead} /></p>
+          <label class="advisor-consent">
+            <input type="checkbox" data-consent-photo />
+            <span>{tool.consent.label} <a href={tool.consent.href} target="_blank" rel="noopener">{tool.consent.link}</a></span>
+          </label>
+          <div class="adv-opt">
+            <p class="adv-opt__legend">{tool.tips.title}</p>
+            <ul class="adv-tips">
+              {tool.tips.items.map((t: string) => <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" set:html={check} />{tip(t)}</li>)}
+            </ul>
+          </div>
+          <p class="adv-privacy">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+            <span>{hero.privacy} {hero.aiNote} <a href={hero.privacyLink.href}>{hero.privacyLink.label}</a></span>
+          </p>
+          <input type="file" accept="image/*" hidden aria-label={tool.drop.pick} data-file />
+          <input type="file" accept="image/*" capture="environment" hidden aria-label={tool.drop.camera} data-camera />
+        </section>
+        <section class="adv-sec advisor-rooms" aria-labelledby="doradca-pokoje">
+          <div class="adv-sec__head">
+            <h3 class="adv-sec__title adv-sec__title--sm" id="doradca-pokoje">{tool.rooms.title}</h3>
+          </div>
+          <p class="adv-sec__text">{tool.rooms.note}</p>
+          <ul class="adv-rooms">
             {rooms.map(r => (
               <li>
-                <a class="advisor-room" href={`/pomieszczenia/${r.slug}/`}>
-                  <Media image={roomImage(r.slug, 'wide')} alt="" widths={[320, 480, 640]} sizes="(min-width: 64rem) 11rem, 42vw" ratio="4 / 5" placeholderLabel={r.name} />
-                  <span class="advisor-room__name">{r.name}</span>
+                <a class="adv-room" href={`/pomieszczenia/${r.slug}/`}>
+                  <Media image={roomImage(r.slug, 'wide')} alt="" widths={[160, 320]} sizes="6rem" ratio="4 / 3" placeholderLabel={r.name} />
+                  <span class="adv-room__name">{r.name}</span>
                 </a>
               </li>
             ))}
           </ul>
+        </section>
+      </div>
+      <div class="adv-foot">
+        <div class="adv-foot__row">
+          <button class="adv-go adv-go--alt" type="button" data-pick="camera" hidden><span data-pick-text>{tool.drop.camera}</span></button>
+          <button class="adv-go" type="button" data-pick="file" data-label-touch={tool.drop.gallery}><span data-pick-text>{tool.drop.pick}</span></button>
         </div>
+        <p class="adv-go__hint">{tool.drop.formats}</p>
       </div>
     </div>
+  </div>
 
-    <!-- Krok 2: co widzi doradca -->
-    <div class="advisor-panel" data-panel="1" aria-labelledby="krok-2" hidden>
-      <header class="advisor-panel__head">
-        <h2 class="advisor-panel__title" id="krok-2" tabindex="-1">{steps[1].title}</h2>
-        <p class="advisor-panel__text">{steps[1].text}</p>
-        <button class="advisor-panel__restart link-button" type="button" data-restart>Zacznij od nowa</button>
-      </header>
-      <div class="advisor-seen">
-        <figure class="advisor-photo">
-          <div class="advisor-photo__frame" data-photo-frame>
-            <div class="advisor-photo__empty" data-photo-empty>
-              <p>Bez zdjęcia</p>
-              <button class="btn btn--secondary" type="button" data-go="0">Dodaj zdjęcie</button>
+  {/* Krok 2: co widzi doradca. Zdjęcie na ścianie z paletą, na pulpicie pokój i ton mebli */}
+  <div class="advisor-panel adv-step" data-panel="1" aria-labelledby="krok-2" hidden>
+    <div class="adv-app">
+      <div class="adv-stage">
+        <div class="adv-wall">
+          <figure class="advisor-photo adv-photo">
+            <div class="adv-fit">
+              <div class="advisor-photo__frame adv-frame adv-shot" data-photo-frame>
+                <div class="advisor-photo__empty" data-photo-empty>
+                  <p>Bez zdjęcia</p>
+                  <button class="adv-btn adv-btn--dark" type="button" data-go="0"><span>Dodaj zdjęcie</span></button>
+                </div>
+                <ul class="advisor-progress" data-progress hidden>
+                  {['Wczytuję zdjęcie', 'Sprawdzam, co jest na zdjęciu', 'Rozpoznaję styl i kolory'].map(l => (
+                    <li><span class="advisor-progress__ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" set:html={check} /></span><span>{l}</span><span class="advisor-progress__note"></span></li>
+                  ))}
+                </ul>
+              </div>
             </div>
+            <figcaption class="adv-photo__foot">
+              <span class="advisor-photo__caption" data-palette-caption hidden>Kolory z Twojego zdjęcia</span>
+              <span class="advisor-palette" data-palette hidden></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="adv-side">
+        <section class="adv-sec">
+          <div class="adv-sec__head">
+            <h2 class="adv-sec__title advisor-panel__title" id="krok-2" tabindex="-1"><span class="adv-sec__n" aria-hidden="true">{n2(1)}</span>{steps[1].label}</h2>
+            <button class="adv-link adv-link--muted" type="button" data-restart>Zacznij od nowa</button>
           </div>
-          <div class="advisor-palette" data-palette hidden></div>
-          <figcaption class="advisor-photo__caption" data-palette-caption hidden>Kolory z Twojego zdjęcia</figcaption>
-        </figure>
-        <div class="advisor-seen__body" aria-live="polite">
-          <ul class="advisor-progress" data-progress hidden>
-            {['Wczytuję zdjęcie', 'Sprawdzam, co jest na zdjęciu', 'Rozpoznaję styl i kolory'].map(l => (
-              <li><span class="advisor-progress__ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" set:html={check} /></span><span>{l}</span><span class="advisor-progress__note"></span></li>
-            ))}
-          </ul>
-          <p class="advisor-seen__lead" data-seen-lead></p>
-          <div class="advisor-seen__form" data-seen-form hidden>
-            <fieldset class="chip-filter advisor-choice">
-              <legend class="chip-filter__legend">Pomieszczenie</legend>
-              {rooms.map(r => <label class="check"><input type="radio" name="pokoj-2" value={r.assistantKey} data-room-radio />{r.name}</label>)}
-            </fieldset>
-            <fieldset class="chip-filter advisor-choice">
-              <legend class="chip-filter__legend">Meble względem wnętrza</legend>
-              {tones.map(t => <label class="check"><input type="radio" name="ton-2" value={t.v} checked={t.v === '0'} data-tone-radio />{t.label}</label>)}
-            </fieldset>
-            <p class="cta-row">
-              <button class="btn btn--primary" type="button" data-show-sets disabled>Pokaż komplety</button>
-              <button class="btn btn--secondary" type="button" data-go="0">Inne zdjęcie</button>
+          <p class="adv-sec__text">{steps[1].text}</p>
+          <div class="adv-seen" aria-live="polite">
+            <p class="advisor-seen__lead" data-seen-lead></p>
+            <div class="adv-seen__form" data-seen-form hidden>
+              <fieldset class="adv-opt">
+                <legend class="adv-opt__legend">Pomieszczenie</legend>
+                <div class="adv-chips">
+                  {rooms.map(r => <label class="adv-chip"><input type="radio" name="pokoj-2" value={r.assistantKey} data-room-radio /><span>{r.name}</span></label>)}
+                </div>
+              </fieldset>
+              <fieldset class="adv-opt">
+                <legend class="adv-opt__legend">Meble względem wnętrza</legend>
+                <div class="adv-chips">
+                  {tones.map(t => <label class="adv-chip"><input type="radio" name="ton-2" value={t.v} checked={t.v === '0'} data-tone-radio /><span>{t.label}</span></label>)}
+                </div>
+              </fieldset>
+            </div>
+            <p class="adv-seen__problem" data-problem hidden>
+              <button class="adv-btn adv-btn--dark" type="button" data-go="0"><span>Dodaj inne zdjęcie</span></button>
+              <button class="adv-btn adv-btn--line" type="button" data-force-room><span>To jest pomieszczenie</span></button>
             </p>
           </div>
-          <p class="cta-row" data-problem hidden>
-            <button class="btn btn--primary" type="button" data-go="0">Dodaj inne zdjęcie</button>
-            <button class="btn btn--secondary" type="button" data-force-room>To jest pomieszczenie</button>
-          </p>
-        </div>
+        </section>
+      </div>
+      <div class="adv-foot">
+        <button class="adv-go" type="button" data-show-sets disabled>Pokaż komplety</button>
+        <p class="adv-foot__links"><button class="adv-link adv-link--muted" type="button" data-go="0">Inne zdjęcie</button></p>
       </div>
     </div>
+  </div>
 
-    <!-- Krok 3: komplety -->
-    <div class="advisor-panel" data-panel="2" aria-labelledby="krok-3" hidden>
-      <header class="advisor-panel__head">
-        <h2 class="advisor-panel__title" id="krok-3" tabindex="-1">{steps[2].title}</h2>
-        <p class="advisor-panel__text">{steps[2].text}</p>
-        <button class="advisor-panel__restart link-button" type="button" data-restart>Zacznij od nowa</button>
-      </header>
-      <div class="advisor-work">
-        <aside class="advisor-filters" aria-label="Ustawienia propozycji">
-          <div class="advisor-summary" data-summary>
-            <span class="advisor-summary__thumb" data-summary-thumb hidden></span>
-            <div>
-              <p class="advisor-summary__room" data-summary-room></p>
-              <div class="advisor-palette advisor-palette--small" data-summary-palette></div>
+  {/* Krok 3: studio wizualizacji na ścianie (zdjęcie klienta, do 3 mebli jako szare bryły w perspektywie, po
+      wygenerowaniu kropki z nazwą i linkiem: scripts/advisor.ts, lib/room-box.js → Worker /wizualizacja), na pulpicie
+      meble na zdjęciu i dobór, pod spodem komplety */}
+  <div class="advisor-panel adv-step adv-step--sets" data-panel="2" aria-labelledby="krok-3" hidden>
+    <div class="adv-app">
+      <div class="adv-stage">
+        <section class="advisor-studio adv-studio" data-studio hidden aria-labelledby="studio-tytul">
+          <div class="adv-wall">
+            <div class="adv-fit">
+              <div class="advisor-studio__frame adv-frame adv-shot" data-studio-frame>
+                <img class="advisor-studio__img" data-studio-img alt="Twoje zdjęcie pokoju" width="1024" height="768" />
+                <ul class="advisor-studio__spots" data-studio-spots aria-label="Meble na wizualizacji"></ul>
+                {/* meble w miejscach wskazanych przez klienta: bryła w perspektywie zdjęcia i etykieta z wymiarami,
+                    przeciągana (miniatury z pulpitu), obracana do ściany, dosuwana do sąsiadów */}
+                <div class="advisor-studio__boxes" data-studio-boxes hidden></div>
+                {/* podczas przeciągania miniatury z pulpitu: kadr pokazuje, że tu się upuszcza */}
+                <p class="advisor-studio__drop" aria-hidden="true">
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg>
+                  <span>{tool.visual.dropHere}</span>
+                </p>
+                <p class="advisor-studio__status" data-studio-status role="status" hidden></p>
+              </div>
             </div>
-            <button class="link-button" type="button" data-go="1">Zmień</button>
           </div>
-
-          <form class="advisor-ask" data-ask novalidate>
-            <label class="field__label" for="doradca-pytanie">{tool.ask.label}</label>
-            <div class="advisor-ask__row">
-              <input class="field__control" id="doradca-pytanie" name="q" type="text" autocomplete="off" enterkeyhint="search" placeholder={tool.ask.placeholder} maxlength="200" />
-              <button class="btn btn--dark" type="submit">{tool.ask.submit}</button>
-            </div>
-            <p class="advisor-ask__reply" role="status" data-ask-reply hidden></p>
-          </form>
-
-          <details class="advisor-settings" data-settings open>
-            <summary class="advisor-settings__summary">Ton i rodzaj mebla</summary>
-            <div class="advisor-settings__body">
-              <!-- Pokój zmienia „Zmień” przy zdjęciu (krok 2); pole zostaje dla skryptu, ale nie zagraca paska. -->
-              <div class="field" hidden>
-                <label class="field__label" for="doradca-pokoj">Pomieszczenie</label>
-                <select class="field__control" id="doradca-pokoj" data-f-room>
-                  {rooms.map(r => <option value={r.assistantKey}>{r.name}</option>)}
-                </select>
-              </div>
-              <fieldset class="chip-filter advisor-choice">
-                <legend class="chip-filter__legend">Meble względem wnętrza</legend>
-                {tones.map(t => <label class="check"><input type="radio" name="ton-3" value={t.v} checked={t.v === '0'} data-tone-radio />{t.label}</label>)}
-              </fieldset>
-              <!-- Budżet i „tańsze najpierw” wymagają cen — karty produktu Liveo ich nie mają, więc pola są ukryte. -->
-              <div class="field" hidden>
-                <label class="field__label" for="doradca-budzet">Budżet na jeden mebel</label>
-                <select class="field__control" id="doradca-budzet" data-f-budget>
-                  <option value="">Bez limitu</option>
-                  {budgets.map(b => <option value={b}>do {b.toLocaleString('pl-PL')} zł</option>)}
-                </select>
-              </div>
-              <div class="field">
-                <label class="field__label" for="doradca-rodzaj">Rodzaj mebla</label>
-                <select class="field__control" id="doradca-rodzaj" data-f-type>
-                  <option value="">Cały komplet</option>
-                </select>
-              </div>
-              <label class="check advisor-cheaper" hidden><input type="checkbox" data-f-cheaper />Najpierw tańsze komplety</label>
-            </div>
-          </details>
-        </aside>
-        <!-- Studio wizualizacji: zdjęcie klienta zawsze na górze, do 3 mebli dodanych plusem przy kartach, przeciągnięte
-             na zdjęcie jako szare bryły w prawdziwej wielkości i perspektywie, po wygenerowaniu kropki z nazwą i linkiem
-             (scripts/advisor.ts, lib/room-box.js → Worker /wizualizacja) -->
-        <section class="advisor-studio" data-studio hidden aria-labelledby="studio-tytul">
-          <div class="advisor-studio__stage">
-            <div class="advisor-studio__frame" data-studio-frame>
-              <img class="advisor-studio__img" data-studio-img alt="Twoje zdjęcie pokoju" width="1024" height="768" />
-              <ul class="advisor-studio__spots" data-studio-spots aria-label="Meble na wizualizacji"></ul>
-              {/* meble w miejscach wskazanych przez klienta: bryła w perspektywie zdjęcia i etykieta z wymiarami, przeciągana
-                  (miniatury z listy obok), obracana do ściany, dosuwana do sąsiadów */}
-              <div class="advisor-studio__boxes" data-studio-boxes hidden></div>
-              {/* podczas przeciągania miniatury z listy: zdjęcie pokazuje, że tu się upuszcza */}
-              <p class="advisor-studio__drop" aria-hidden="true">
-                <svg class="ico" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg>
-                <span>{tool.visual.dropHere}</span>
-              </p>
-              <p class="advisor-studio__status" data-studio-status role="status" hidden></p>
-            </div>
-            {/* Podpowiedź pod zdjęciem (nie zasłania mebli): przeciąganie jest opcjonalne; znika po pierwszym przesunięciu albo po zamknięciu */}
+          <div class="adv-tools">
+            {/* Podpowiedź pod kadrem (nie zasłania mebli): przeciąganie jest opcjonalne; znika po pierwszym przesunięciu albo po zamknięciu */}
             <div class="advisor-studio__coach" data-studio-coach hidden>
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3 9 6M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" /></svg>
               <p class="advisor-studio__coach-text"><b data-studio-coach-title>{tool.visual.hintDrag}</b> <span>{tool.visual.hintOptional}</span></p>
@@ -298,56 +291,156 @@ const tip = (t: string) => t.charAt(0).toLocaleUpperCase('pl') + t.slice(1);
             </div>
             <p class="visually-hidden" role="status" data-studio-live></p>
           </div>
-          <div class="advisor-studio__side">
-            <h3 class="advisor-studio__title" id="studio-tytul">{tool.visual.studioTitle}</h3>
-            <p class="advisor-studio__hint" data-studio-hint>{tool.visual.studioHint}</p>
-            <ol class="advisor-studio__picked" data-studio-picked></ol>
-            <label class="advisor-consent" data-studio-consent hidden>
-              <input type="checkbox" data-studio-consent-check />
-              <span>{tool.consent.label} <a href={tool.consent.href} target="_blank" rel="noopener">{tool.consent.link}</a></span>
-            </label>
-            <p class="advisor-studio__go"><button class="btn btn--primary" type="button" data-studio-go disabled>{tool.visual.go}</button></p>
-            {/* Po wizualizacji: gdzie kupić te meble (CTA w panelu obok, wjeżdża raz po wygenerowaniu). Kod pocztowy → strona salonów z kolekcją z wizualizacji
-                (/gdzie-kupic/?kod=&kolekcja=); po zgodzie w cookies kod podpowiada lib/postcode-guess.ts */}
-            <form class="advisor-studio__buy" action="/gdzie-kupic/" method="get" novalidate data-studio-buy hidden aria-labelledby="studio-kupic">
-              <div class="advisor-studio__buy-text">
-                <p class="advisor-studio__buy-title" id="studio-kupic">{tool.visual.buyTitle}</p>
-                <p class="advisor-studio__buy-lead">{tool.visual.buyText}</p>
-              </div>
-              <div class="advisor-studio__buy-row">
-                <label class="visually-hidden" for="studio-kod">{tool.visual.buyLabel}</label>
-                <input class="advisor-studio__buy-input" id="studio-kod" name="kod" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder={tool.visual.buyHint} aria-describedby="studio-kod-info" data-studio-buy-code />
-                <input type="hidden" name="kolekcja" value="" disabled data-studio-buy-collection />
-                <button class="btn btn--primary advisor-studio__buy-go" type="submit">{tool.visual.buyGo}</button>
-              </div>
-              <p class="advisor-studio__buy-info" id="studio-kod-info" data-studio-buy-info aria-live="polite" hidden></p>
-            </form>
-            <p class="advisor-studio__links">
-              <button class="link-button" type="button" data-studio-toggle hidden>{tool.visual.showOriginal}</button>
-              <a class="link" data-studio-download download="liveo-wizualizacja.jpg" href="#" hidden>{tool.visual.download}</a>
+          {/* Pod kadrem: przełącznik oryginału i pobieranie (jak pasek wyniku w generatorze) i meble z bieżącego kompletu */}
+          <div class="adv-dock">
+            <p class="advisor-studio__links adv-acts">
+              <button class="adv-act" type="button" data-studio-toggle hidden>{tool.visual.showOriginal}</button>
+              <a class="adv-act" data-studio-download download="liveo-wizualizacja.jpg" href="#" hidden>{tool.visual.download}</a>
             </p>
-            <p class="advisor-studio__caption">{tool.visual.caption}</p>
-          </div>
-          {/* Meble z bieżącego kompletu do dodania jednym kliknięciem, bez przewijania do kart niżej */}
-          <div class="advisor-studio__offer" data-studio-offer hidden>
-            <p class="advisor-studio__offer-title" id="studio-oferta" data-studio-offer-title></p>
-            <ul class="advisor-studio__offer-list" data-studio-offer-list aria-labelledby="studio-oferta"></ul>
+            <div class="advisor-studio__offer adv-strip" data-studio-offer hidden>
+              <p class="advisor-studio__offer-title" id="studio-oferta" data-studio-offer-title></p>
+              <ul class="advisor-studio__offer-list" data-studio-offer-list aria-labelledby="studio-oferta"></ul>
+            </div>
           </div>
         </section>
-        <div class="advisor-results" data-results aria-live="polite"></div>
+        {/* Bez zdjęcia (pomieszczenie wybrane bez zdjęcia): pusty kadr z zaproszeniem do dodania zdjęcia */}
+        <div class="adv-wall adv-nophoto">
+          <div class="adv-fit">
+            <div class="adv-frame adv-canvas">
+              <div class="adv-canvas__aura" aria-hidden="true"><i></i><i></i><i></i></div>
+              <svg class="adv-ghost" viewBox="0 0 400 180" aria-hidden="true" focusable="false">
+                {ghost.map((d, i) => <path style={`--i:${i}`} pathLength="1" d={d} />)}
+              </svg>
+              <div class="adv-canvas__text">
+                <p class="adv-canvas__kicker">Bez zdjęcia</p>
+                <p class="adv-canvas__title">Zobacz meble u siebie</p>
+                <p class="adv-canvas__lead">{nb('Dodaj zdjęcie pokoju, a wstawimy do niego wybrane meble z kompletów poniżej.')}</p>
+                <div class="adv-canvas__acts">
+                  <button class="adv-btn adv-btn--dark" type="button" data-go="0"><span>Dodaj zdjęcie</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="adv-side">
+        <section class="adv-sec">
+          <div class="adv-sec__head">
+            <h2 class="adv-sec__title advisor-panel__title" id="krok-3" tabindex="-1"><span class="adv-sec__n" aria-hidden="true">{n2(2)}</span>{steps[2].label}</h2>
+            <button class="adv-link adv-link--muted" type="button" data-restart>Zacznij od nowa</button>
+          </div>
+          <div class="advisor-summary" data-summary>
+            <span class="advisor-summary__thumb" data-summary-thumb hidden></span>
+            <div>
+              <p class="advisor-summary__room" data-summary-room></p>
+              <div class="advisor-palette advisor-palette--small" data-summary-palette></div>
+            </div>
+            <button class="adv-link" type="button" data-go="1">Zmień</button>
+          </div>
+        </section>
+        <section class="adv-sec adv-sec--studio" aria-labelledby="studio-tytul">
+          <div class="adv-sec__head">
+            <h3 class="adv-sec__title adv-sec__title--sm" id="studio-tytul">{tool.visual.studioTitle}</h3>
+          </div>
+          <p class="adv-sec__text advisor-studio__hint" data-studio-hint>{tool.visual.studioHint}</p>
+          <ol class="advisor-studio__picked" data-studio-picked></ol>
+          <label class="advisor-consent" data-studio-consent hidden>
+            <input type="checkbox" data-studio-consent-check />
+            <span>{tool.consent.label} <a href={tool.consent.href} target="_blank" rel="noopener">{tool.consent.link}</a></span>
+          </label>
+        </section>
+        <section class="adv-sec advisor-filters" aria-label="Ustawienia propozycji">
+          <form class="advisor-ask adv-opt" data-ask novalidate>
+            <label class="adv-opt__legend" for="doradca-pytanie">{tool.ask.label}</label>
+            <div class="advisor-ask__row">
+              <input class="field__control" id="doradca-pytanie" name="q" type="text" autocomplete="off" enterkeyhint="search" placeholder={tool.ask.placeholder} maxlength="200" />
+              <button class="adv-btn adv-btn--dark" type="submit">{tool.ask.submit}</button>
+            </div>
+            <p class="advisor-ask__reply" role="status" data-ask-reply hidden></p>
+          </form>
+          <div class="adv-settings" data-settings>
+            {/* Pokój zmienia „Zmień” przy zdjęciu (krok 2); pole zostaje dla skryptu */}
+            <div class="field" hidden>
+              <label class="field__label" for="doradca-pokoj">Pomieszczenie</label>
+              <select class="field__control" id="doradca-pokoj" data-f-room>
+                {rooms.map(r => <option value={r.assistantKey}>{r.name}</option>)}
+              </select>
+            </div>
+            <fieldset class="adv-opt">
+              <legend class="adv-opt__legend">Meble względem wnętrza</legend>
+              <div class="adv-chips">
+                {tones.map(t => <label class="adv-chip"><input type="radio" name="ton-3" value={t.v} checked={t.v === '0'} data-tone-radio /><span>{t.label}</span></label>)}
+              </div>
+            </fieldset>
+            {/* Budżet i „tańsze najpierw” wymagają cen — karty produktu Liveo ich nie mają, więc pola są ukryte. */}
+            <div class="field" hidden>
+              <label class="field__label" for="doradca-budzet">Budżet na jeden mebel</label>
+              <select class="field__control" id="doradca-budzet" data-f-budget>
+                <option value="">Bez limitu</option>
+                {budgets.map(b => <option value={b}>do {b.toLocaleString('pl-PL')} zł</option>)}
+              </select>
+            </div>
+            <div class="adv-opt">
+              <label class="adv-opt__legend" for="doradca-rodzaj">Rodzaj mebla</label>
+              <select class="field__control adv-select" id="doradca-rodzaj" data-f-type>
+                <option value="">Cały komplet</option>
+              </select>
+            </div>
+            <label class="check advisor-cheaper" hidden><input type="checkbox" data-f-cheaper />Najpierw tańsze komplety</label>
+          </div>
+        </section>
+        <p class="adv-note advisor-studio__caption">{tool.visual.caption}</p>
+      </div>
+      <div class="adv-foot">
+        <p class="advisor-studio__go"><button class="adv-go" type="button" data-studio-go disabled>{tool.visual.go}</button></p>
+        <button class="adv-go adv-go--photo" type="button" data-go="0">Dodaj zdjęcie pokoju</button>
+        {/* Po wizualizacji: gdzie kupić te meble (wjeżdża raz pod przyciskiem). Kod pocztowy → strona salonów z kolekcją
+            z wizualizacji (/gdzie-kupic/?kod=&kolekcja=); po zgodzie w cookies kod podpowiada lib/postcode-guess.ts */}
+        <form class="advisor-studio__buy" action="/gdzie-kupic/" method="get" novalidate data-studio-buy hidden aria-labelledby="studio-kupic">
+          <div class="advisor-studio__buy-text">
+            <p class="advisor-studio__buy-title" id="studio-kupic">{tool.visual.buyTitle}</p>
+            <p class="advisor-studio__buy-lead">{tool.visual.buyText}</p>
+          </div>
+          <div class="advisor-studio__buy-row">
+            <label class="visually-hidden" for="studio-kod">{tool.visual.buyLabel}</label>
+            <input class="advisor-studio__buy-input" id="studio-kod" name="kod" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder={tool.visual.buyHint} aria-describedby="studio-kod-info" data-studio-buy-code />
+            <input type="hidden" name="kolekcja" value="" disabled data-studio-buy-collection />
+            <button class="btn btn--primary advisor-studio__buy-go" type="submit">{tool.visual.buyGo}</button>
+          </div>
+          <p class="advisor-studio__buy-info" id="studio-kod-info" data-studio-buy-info aria-live="polite" hidden></p>
+        </form>
       </div>
     </div>
+    <div class="advisor-results adv-results container" data-results aria-live="polite"></div>
+  </div>
 
-    <!-- Krok 4: gdzie kupić -->
-    <div class="advisor-panel" data-panel="3" aria-labelledby="krok-4" hidden>
-      <header class="advisor-panel__head">
-        <h2 class="advisor-panel__title" id="krok-4" tabindex="-1">{steps[3].title}</h2>
-        <p class="advisor-panel__text">{steps[3].text}</p>
-        <button class="advisor-panel__restart link-button" type="button" data-restart>Zacznij od nowa</button>
-      </header>
-      <div class="advisor-shops">
-        <div class="advisor-chosen" data-chosen></div>
-        <StoreFinder id="doradca-sklepy" headingLevel={3} limit={4} more={{ label: 'Wszystkie sklepy i mapa', href: '/gdzie-kupic/' }} />
+  {/* Krok 4: gdzie kupić. Wybrany komplet na ścianie, salony na pulpicie */}
+  <div class="advisor-panel adv-step" data-panel="3" aria-labelledby="krok-4" hidden>
+    <div class="adv-app">
+      <div class="adv-stage">
+        <div class="adv-wall">
+          <div class="adv-fit">
+            <div class="adv-frame adv-canvas adv-chosen">
+              <div class="adv-canvas__aura" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="advisor-chosen" data-chosen></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="adv-side">
+        <section class="adv-sec">
+          <div class="adv-sec__head">
+            <h2 class="adv-sec__title advisor-panel__title" id="krok-4" tabindex="-1"><span class="adv-sec__n" aria-hidden="true">{n2(3)}</span>{steps[3].label}</h2>
+            <button class="adv-link adv-link--muted" type="button" data-restart>Zacznij od nowa</button>
+          </div>
+          <p class="adv-sec__text">{steps[3].text}</p>
+          <div class="advisor-shops">
+            <StoreFinder id="doradca-sklepy" headingLevel={3} limit={4} more={{ label: 'Wszystkie sklepy i mapa', href: '/gdzie-kupic/' }} />
+          </div>
+        </section>
+      </div>
+      <div class="adv-foot">
+        <button class="adv-go adv-go--line" type="button" data-go="2">Wróć do kompletów</button>
       </div>
     </div>
   </div>

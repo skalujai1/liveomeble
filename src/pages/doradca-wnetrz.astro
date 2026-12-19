@@ -6,7 +6,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AdvisorTool from '../components/AdvisorTool.astro';
 import CollectionRail from '../components/CollectionRail.astro';
 import Faq from '../components/Faq.astro';
-import Rich from '../components/Rich.astro';
 import { faqPage, webPage } from '../lib/jsonld';
 import { collections, pages, section, url } from '../lib/site';
 
@@ -25,19 +24,8 @@ const more = section(page, 'dalej');
   breadcrumbs={[{ name: page.h1, url: path }]}
   jsonLd={[webPage('WebPage', { path, title: page.seo.title, description: page.seo.description, hasBreadcrumb: true }), faqPage(path, page.faq.items)]}
 >
-  <header class="advisor-head container">
-    <div class="advisor-head__text">
-      <h1 class="advisor-head__title">{page.h1}</h1>
-      <p class="advisor-head__lead"><Rich text={hero.lead} /></p>
-    </div>
-    <p class="advisor-head__notes">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
-      <span>{hero.privacy} {hero.aiNote} <a href={hero.privacyLink.href}>{hero.privacyLink.label}</a></span>
-    </p>
-    <noscript><p class="advisor-head__noscript">Doradca wnętrz działa w przeglądarce i wymaga włączonego JavaScriptu. Bez niego przejrzyj <a href="/kolekcje/">kolekcje</a> albo wybierz pomieszczenie poniżej.</p></noscript>
-  </header>
-
-  <AdvisorTool {tool} />
+  {/* Tytuł strony (h1), wstęp i uwaga o prywatności są w narzędziu: h1 w pasku nad ścianą, reszta na pulpicie kroku 1 */}
+  <AdvisorTool {tool} h1={page.h1} {hero} />
 
   <Faq title={page.faq.title} items={page.faq.items} />
 

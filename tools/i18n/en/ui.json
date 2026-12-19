@@ -28,7 +28,15 @@
   "Najpierw tańsze komplety": "Cheaper sets first",
   "Ustawienia propozycji": "Suggestion settings",
   "Twoje zdjęcie pokoju": "Photo of your room",
-  "Meble na wizualizacji": "Furniture in the visualisation"
+  "Meble na wizualizacji": "Furniture in the visualisation",
+  "Nowa wizualizacja": "New visualisation",
+  "Zdjęcie pokoju": "Room photo",
+  "Zobacz meble u siebie": "See the furniture in your room",
+  "Dodaj zdjęcie pokoju, a wstawimy do niego wybrane meble z kompletów poniżej.": "Add a photo of your room and we will place the furniture you choose from the sets below into it.",
+  "Dodaj zdjęcie pokoju": "Add a room photo",
+  "Wróć do kompletów": "Back to sets",
+  "Doradca wnętrz działa w przeglądarce i wymaga włączonego JavaScriptu. Bez niego przejrzyj": "The interior adviser runs in your browser and needs JavaScript enabled. Without it, browse our",
+  "albo wybierz pomieszczenie poniżej.": "or choose a room below."
  },
  "src/components/ArticleCard.astro": {
   "Czytaj artykuł": "Read article"
@@ -453,7 +461,9 @@
   "Twój komplet: kolekcja ${set.collection}": "Your set: ${set.collection} collection",
   "Wróć do kompletów": "Back to sets",
   "Pokaż wszystkie kolekcje (${alts.length - shown.length})": "Show all collections (${alts.length - shown.length})",
-  "Zwiń listę kolekcji": "Show fewer collections"
+  "Zwiń listę kolekcji": "Show fewer collections",
+  "Twoje zdjęcie": "Your photo",
+  "Postęp wizualizacji": "Visualisation progress"
  },
  "src/scripts/analytics.ts": {
   "kod pocztowy": "kod pocztowy"

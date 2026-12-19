@@ -99,9 +99,6 @@ export function initAdvisor() {
   const askForm = $<HTMLFormElement>('[data-ask]');
   const askReply = $('[data-ask-reply]');
   const isTouch = matchMedia('(pointer: coarse)').matches;
-  // Na telefonie ustawienia zwinięte, żeby komplety były od razu pod polem polecenia.
-  const settings = root.querySelector<HTMLDetailsElement>('[data-settings]');
-  if (settings) settings.open = matchMedia('(min-width: 64rem)').matches;
 
   const S = {
     step: 0, reached: 0, busy: false,
@@ -181,11 +178,14 @@ export function initAdvisor() {
   });
 
   // ----- krok 1: zdjęcie albo pomieszczenie ---------------------------------------------
+  // Przyciski zdjęcia są w pustym kadrze i na dole pulpitu (styles/advisor-app.css); na dotyku aparat i galeria
   if (isTouch) {
-    $<HTMLButtonElement>('[data-pick="camera"]').hidden = false;
-    const gallery = $<HTMLButtonElement>('[data-pick="file"]');
-    gallery.textContent = gallery.dataset.labelTouch || gallery.textContent;
-    gallery.classList.replace('btn--primary', 'btn--secondary');
+    $$<HTMLButtonElement>('[data-pick="camera"]').forEach(b => { b.hidden = false; });
+    $$<HTMLButtonElement>('[data-pick="file"]').forEach(b => {
+      const text = b.querySelector('[data-pick-text]') ?? b;
+      text.textContent = b.dataset.labelTouch || text.textContent;
+      b.classList.add('is-touch');
+    });
     $$('[data-desktop-only]').forEach(el => { el.hidden = true; });
   }
   // Zgoda na przetwarzanie zdjęcia jest w polu zdjęcia; bez niej nie otwieramy wyboru pliku (polityka: #wizualizacja-ai)
@@ -197,8 +197,8 @@ export function initAdvisor() {
     return true;
   };
   consentBox.addEventListener('change', () => { if (consentBox.checked) { dropError.hidden = true; clearTimeout(dropErrorTimer); } });
-  $('[data-pick="camera"]').addEventListener('click', () => { if (!needConsent()) cameraInput.click(); });
-  $('[data-pick="file"]').addEventListener('click', () => { if (!needConsent()) fileInput.click(); });
+  $$('[data-pick="camera"]').forEach(b => b.addEventListener('click', () => { if (!needConsent()) cameraInput.click(); }));
+  $$('[data-pick="file"]').forEach(b => b.addEventListener('click', () => { if (!needConsent()) fileInput.click(); }));
   for (const input of [fileInput, cameraInput]) {
     input.addEventListener('change', () => {
       const file = input.files?.[0];
@@ -319,7 +319,14 @@ export function initAdvisor() {
     const frame = $('[data-photo-frame]');
     frame.querySelector('img')?.remove();
     $('[data-photo-empty]').hidden = !!S.photo;
-    if (S.photo) frame.prepend(h('img', { class: 'advisor-photo__img', src: S.photo, alt: 'Twoje zdjęcie pokoju' }));
+    frame.classList.toggle('is-empty', !S.photo);
+    if (!S.photo) { frame.style.removeProperty('--ar'); return; }
+    // kadr w proporcjach zdjęcia (na ścianie jak odbitka, bez pasów)
+    const img = h('img', { class: 'advisor-photo__img', src: S.photo, alt: 'Twoje zdjęcie pokoju' }) as HTMLImageElement;
+    const fit = () => { if (img.naturalWidth) frame.style.setProperty('--ar', String(img.naturalWidth / img.naturalHeight)); };
+    img.addEventListener('load', fit);
+    frame.prepend(img);
+    fit();
   }
 
   function renderPalette(el: HTMLElement, pal: any) {
@@ -450,7 +457,7 @@ export function initAdvisor() {
     thumb.hidden = !S.photo;
     thumb.style.backgroundImage = S.photo ? `url("${S.photo}")` : '';
     const room = S.room ? boot.rooms[S.room]?.name ?? ROOMS[S.room]?.label : '';
-    $('[data-summary-room]').replaceChildren(h('b', null, room), h('span', null, S.analysis ? 'kolory z Twojego zdjęcia' : 'bez zdjęcia'));
+    $('[data-summary-room]').replaceChildren(h('b', null, room), h('span', null, S.analysis ? 'kolory z Twojego zdjęcia' : S.photo ? 'Twoje zdjęcie' : 'bez zdjęcia'));
     renderPalette($('[data-summary-palette]'), S.analysis?.palette);
   }
 
@@ -737,6 +744,8 @@ export function initAdvisor() {
     const c = contentRect(), f = stFrame.getBoundingClientRect();
     if (!c.width || !c.height) return;
     const s = stFrame.style;
+    // kadr w proporcjach obrazu (styles/advisor-app.css): na ścianie bez pasów; warstwy i tak liczą się od samego obrazu
+    if (stImg.naturalWidth && stImg.naturalHeight) s.setProperty('--ar', String(stImg.naturalWidth / stImg.naturalHeight));
     s.setProperty('--cx', `${c.left - f.left}px`);
     s.setProperty('--cy', `${c.top - f.top}px`);
     s.setProperty('--cw', `${c.width}px`);
