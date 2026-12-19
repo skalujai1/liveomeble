@@ -259,21 +259,6 @@ const tip = (t: string) => t.charAt(0).toLocaleUpperCase('pl') + t.slice(1);
               </p>
               <p class="advisor-studio__status" data-studio-status role="status" hidden></p>
             </div>
-            {/* Zaraz pod wizualizacją: gdzie kupić te meble. Kod pocztowy → strona salonów z kolekcją z wizualizacji
-                (/gdzie-kupic/?kod=&kolekcja=); po zgodzie w cookies kod podpowiada lib/postcode-guess.ts */}
-            <form class="advisor-studio__buy" action="/gdzie-kupic/" method="get" novalidate data-studio-buy hidden aria-labelledby="studio-kupic">
-              <div class="advisor-studio__buy-text">
-                <p class="advisor-studio__buy-title" id="studio-kupic">{tool.visual.buyTitle}</p>
-                <p class="advisor-studio__buy-lead">{tool.visual.buyText}</p>
-              </div>
-              <div class="advisor-studio__buy-row">
-                <label class="visually-hidden" for="studio-kod">{tool.visual.buyLabel}</label>
-                <input class="advisor-studio__buy-input" id="studio-kod" name="kod" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder={tool.visual.buyHint} aria-describedby="studio-kod-info" data-studio-buy-code />
-                <input type="hidden" name="kolekcja" value="" disabled data-studio-buy-collection />
-                <button class="btn btn--dark advisor-studio__buy-go" type="submit">{tool.visual.buyGo}</button>
-              </div>
-              <p class="advisor-studio__buy-info" id="studio-kod-info" data-studio-buy-info aria-live="polite" hidden></p>
-            </form>
             {/* Podpowiedź pod zdjęciem (nie zasłania mebli): przeciąganie jest opcjonalne; znika po pierwszym przesunięciu albo po zamknięciu */}
             <div class="advisor-studio__coach" data-studio-coach hidden>
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3 9 6M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" /></svg>
@@ -322,6 +307,21 @@ const tip = (t: string) => t.charAt(0).toLocaleUpperCase('pl') + t.slice(1);
               <span>{tool.consent.label} <a href={tool.consent.href} target="_blank" rel="noopener">{tool.consent.link}</a></span>
             </label>
             <p class="advisor-studio__go"><button class="btn btn--primary" type="button" data-studio-go disabled>{tool.visual.go}</button></p>
+            {/* Po wizualizacji: gdzie kupić te meble (CTA w panelu obok, wjeżdża raz po wygenerowaniu). Kod pocztowy → strona salonów z kolekcją z wizualizacji
+                (/gdzie-kupic/?kod=&kolekcja=); po zgodzie w cookies kod podpowiada lib/postcode-guess.ts */}
+            <form class="advisor-studio__buy" action="/gdzie-kupic/" method="get" novalidate data-studio-buy hidden aria-labelledby="studio-kupic">
+              <div class="advisor-studio__buy-text">
+                <p class="advisor-studio__buy-title" id="studio-kupic">{tool.visual.buyTitle}</p>
+                <p class="advisor-studio__buy-lead">{tool.visual.buyText}</p>
+              </div>
+              <div class="advisor-studio__buy-row">
+                <label class="visually-hidden" for="studio-kod">{tool.visual.buyLabel}</label>
+                <input class="advisor-studio__buy-input" id="studio-kod" name="kod" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder={tool.visual.buyHint} aria-describedby="studio-kod-info" data-studio-buy-code />
+                <input type="hidden" name="kolekcja" value="" disabled data-studio-buy-collection />
+                <button class="btn btn--primary advisor-studio__buy-go" type="submit">{tool.visual.buyGo}</button>
+              </div>
+              <p class="advisor-studio__buy-info" id="studio-kod-info" data-studio-buy-info aria-live="polite" hidden></p>
+            </form>
             <p class="advisor-studio__links">
               <button class="link-button" type="button" data-studio-toggle hidden>{tool.visual.showOriginal}</button>
               <a class="link" data-studio-download download="liveo-wizualizacja.jpg" href="#" hidden>{tool.visual.download}</a>
