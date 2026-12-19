@@ -3,6 +3,8 @@
 # liveo-assistant/worker/test/visual-cases.json. Każdy przypadek to jedna generacja obrazu (koszt jak na stronie).
 # Wyniki: artefakt „wizualizacje” (zdjęcie, kopia z kółkami albo bryłami, obraz, wyniki.json) i podsumowanie w logu.
 # Porównanie modeli: pole „modele” (np. openai/gpt-image-2.6-sunburst@high,google/gemini-nano-banana-3).
+# Generator aranżacji (POST /generator): pole „generator” uruchamia test/generator-cases.mjs zamiast wizualizacji
+# (przypadki w skrypcie, modele z pola „modele” bez jakości po @, puste = pierwszy z GENERATOR_MODEL).
 name: Doradca wnętrz – testy wizualizacji
 
 on:
@@ -34,6 +36,11 @@ on:
         description: 'Przy samej kamerze: modele z widzeniem do porównania sposobów szacowania (po przecinku)'
         required: false
         default: ''
+      generator:
+        description: 'Test generatora aranżacji (sceny od zera z packshotów) zamiast wizualizacji na zdjęciu'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -54,6 +61,7 @@ jobs:
         run: npm install --no-save --no-package-lock --no-audit --no-fund sharp@0.35.5
 
       - name: Wizualizacje
+        if: ${{ !inputs.generator }}
         working-directory: liveo-assistant/worker
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -64,6 +72,15 @@ jobs:
           KAMERA_TYLKO: ${{ inputs.kamera_tylko && '1' || '' }}
           KAMERA_MODELE: ${{ inputs.kamera_modele }}
         run: node --import ./test/register.mjs test/visual-cases.mjs wyniki-wizualizacji "$PRZYPADKI"
+
+      - name: Generator aranżacji
+        if: ${{ inputs.generator }}
+        working-directory: liveo-assistant/worker
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PRZYPADKI: ${{ inputs.przypadki }}
+          MODELE: ${{ inputs.modele }}
+        run: node --import ./test/register.mjs test/generator-cases.mjs wyniki-wizualizacji "$PRZYPADKI"
 
       - name: Obrazy z testów
         if: always()
