@@ -71,7 +71,7 @@ function extras(room, style, has) {
   const dining = has.stol ? 'chairs at the dining table' : 'a dining table with chairs';
   return {
     salon: [STYLES[style][1], !has.lawa && STYLES[style][2]],
-    sypialnia: [!has.lozko && 'a bed with linen bedding'],
+    sypialnia: [!has.lozko && `a bed with linen bedding${has.szafka_nocna ? '' : ' and rattan side tables'}`],
     jadalnia: [dining],
     kuchnia: [dining, !has.kuchnia && 'plain built-in kitchen units in the background'],
     biuro: [!has.biurko && 'a simple desk', 'an office chair'],

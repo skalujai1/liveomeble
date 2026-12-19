@@ -165,7 +165,7 @@ test('generator: dokładne ciało zapytania do OpenRouter (domyślne 4:5, high, 
   assert.match(b2.prompt, /Scene: a bedroom, industrial loft style/);
   assert.match(b2.prompt, /Light: cosy evening, warm lamps on, soft realistic shadows, dark windows, no glow under furniture/);
   assert.match(b2.prompt, /Frame: tall 9:16 story/);
-  assert.match(b2.prompt, /only what fits the room: a bed with linen bedding, unlike the products' materials\./);
+  assert.match(b2.prompt, /only what fits the room: a bed with linen bedding and rattan side tables, unlike the products' materials\./);
 });
 
 test('generatorModels i generatorBody: kolejność modeli bez powtórzeń, parametry zależne od dostawcy', () => {
