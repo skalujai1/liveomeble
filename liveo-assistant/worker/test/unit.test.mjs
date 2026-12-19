@@ -177,18 +177,18 @@ test('wizualizacja: limit na IP → 429', async () => {
   for (let i = 0; i < 7; i++) last = await worker.fetch(vreq(VIS_OK, ip), ENV, {});
   assert.equal(last.status, 429);
 });
-test('wizualizacja: odrzucenie przez GPT Image 2.6 Sunburst → zapasowy GPT Image 2; powód odrzucenia w odpowiedzi', async () => {
+test('wizualizacja: odrzucenie przez GPT Image 2.6 Sunburst → zapasowy Nano Banana 3; powód odrzucenia w odpowiedzi', async () => {
   let calls = mockOpenRouter((body, n) => n === 1
     ? new Response(JSON.stringify({ error: { message: 'Invalid parameter: quality' } }), { status: 400 })
     : new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
   let res = await worker.fetch(vreq(VIS_OK), ENV, {});
   assert.equal(res.status, 200);
-  assert.equal((await res.json()).model, 'openai/gpt-image-2');
-  assert.deepEqual(calls.map(c => c.body.model), ['openai/gpt-image-2.6-sunburst', 'openai/gpt-image-2']);
+  assert.equal((await res.json()).model, 'google/gemini-nano-banana-3');
+  assert.deepEqual(calls.map(c => c.body.model), ['openai/gpt-image-2.6-sunburst', 'google/gemini-nano-banana-3']);
   assert.equal(calls[0].body.quality, 'medium');
-  assert.equal(calls[1].body.quality, 'medium');
-  assert.equal(calls[1].body.output_format, 'jpeg');
-  assert.equal(calls[1].body.resolution, undefined);
+  assert.equal(calls[1].body.quality, undefined, 'Google bez parametru jakości OpenAI');
+  assert.equal(calls[1].body.output_format, undefined);
+  assert.equal(calls[1].body.resolution, '1K');
   calls = mockOpenRouter(() => new Response(JSON.stringify({ error: { message: 'blocked by safety system' } }), { status: 400 }));
   res = await worker.fetch(vreq(VIS_OK), ENV, {});
   const data = await res.json();
@@ -349,11 +349,11 @@ test('doradca Liveo w kopii na skaluj.ai: profil jakości (Sunburst, prompt z k�
   assert.match(b.prompt, /image 3: "Ława REMI LA07"; place it at circle 1, about 16% from the left and 84% from the top/);
   assert.match(b.prompt, /image 4: "Komoda DANTE DT03"; place it at circle 2, about 88% from the left and 86% from the top/);
 
-  // zapas: gdy Sunburst zawiedzie, GPT Image 2 (bez FLUX)
+  // zapas: gdy Sunburst zawiedzie, Nano Banana 3 (bez FLUX)
   calls = mockOpenRouter(body => new Response(JSON.stringify(body.model.includes('sunburst') ? { error: { message: 'przeciążenie' } } : { data: [{ b64_json: 'QQ==' }] }), { status: body.model.includes('sunburst') ? 503 : 200 }));
   res = await worker.fetch(vreq({ room: IMG, items, consent: true, profile: 'quality' }, String(Math.random()), 'https://skaluj.ai'), env, {});
-  assert.equal((await res.json()).model, 'openai/gpt-image-2');
-  assert.deepEqual(calls.map(c => c.body.model), ['openai/gpt-image-2.6-sunburst', 'openai/gpt-image-2']);
+  assert.equal((await res.json()).model, 'google/gemini-nano-banana-3');
+  assert.deepEqual(calls.map(c => c.body.model), ['openai/gpt-image-2.6-sunburst', 'google/gemini-nano-banana-3']);
 
   // bez profilu (demo /wizualizacja): szybki FLUX jak dotąd
   calls = mockOpenRouter(() => new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));

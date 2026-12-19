@@ -19,7 +19,7 @@ const IMAGES_URL = 'https://openrouter.ai/api/v1/images';
 // Wizualizacja: model obrazów OpenAI przez OpenRouter; zmiana modelu: zmienna IMAGE_MODEL.
 // Limit na IP jest „best effort” (pamięć jednej instancji); twardy limit kosztów to limit wydatków na kluczu OpenRouter.
 // Główny model GPT Image 2.6 Sunburst (OpenAI), zapasowo GPT Image 2; zmiana: IMAGE_MODEL, IMAGE_FALLBACK, IMAGE_QUALITY.
-const VIS = { model: 'openai/gpt-image-2.6-sunburst', fallback: 'openai/gpt-image-2', locator: 'google/gemini-3.8-flash,google/gemini-2.5-flash-lite', camera: 'openai/gpt-6.2-sol,google/gemini-helium', fast: 'black-forest-labs/flux-3-1-image,google/gemini-3.1-flash-image', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000, fastMs: 15_000 };
+const VIS = { model: 'openai/gpt-image-2.6-sunburst', fallback: 'google/gemini-nano-banana-3', locator: 'google/gemini-3.8-flash,google/gemini-2.5-flash-lite', camera: 'openai/gpt-6.2-sol,google/gemini-helium', fast: 'black-forest-labs/flux-3-1-image,google/gemini-3.1-flash-image', maxItems: 3, quality: 'medium', bodyBytes: 7_000_000, imageBytes: 3_000_000, limit: 6, windowMs: 60 * 60_000, timeoutMs: 120_000, fastMs: 15_000 };
 const ASPECTS = ['1:1', '4:3', '3:4', '3:2', '2:3', '16:9', '9:16'];
 const DATA_URL = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/;
 // Tylko płatne modele (bez :free – darmowe znikają bez ostrzeżenia). Kolejność = kolejność prób.
