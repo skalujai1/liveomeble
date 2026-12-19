@@ -4,7 +4,7 @@
 # PL.txt pochodzi z https://download.geonames.org/export/zip/PL.zip (kolumny: kraj, kod, miejscowość, województwo,
 # kod województwa, powiat, kod powiatu, gmina, kod gminy, szerokość, długość, dokładność). Plik pobiera i przelicza
 # ręczny workflow .github/workflows/kody-pocztowe.yml. Jeden kod może obejmować kilka miejscowości: położenie to
-# mediana ich współrzędnych, nazwa to miejscowość, która występuje przy kodzie najczęściej (przy remisie pierwsza).
+# mediana ich współrzędnych, nazwa to miejscowość najbliższa tej medianie (sama częstość dawała przypadkowe wsie).
 import collections, csv, datetime, json, statistics, sys
 
 src, out = sys.argv[1], sys.argv[2]
@@ -30,8 +30,11 @@ with open(src, encoding='utf-8') as f:
 codes = {}
 for code in sorted(acc):
     e = acc[code]
-    name = collections.Counter(e['names']).most_common(1)[0][0]
-    codes[code] = [round(statistics.median(e['lat']), 3), round(statistics.median(e['lng']), 3), name]
+    lat, lng = statistics.median(e['lat']), statistics.median(e['lng'])
+    # nazwa: miejscowość najbliższa środkowi kodu (zwykle siedziba gminy albo miasto), przy remisie częstsza
+    freq = collections.Counter(e['names'])
+    name = min(range(len(e['names'])), key=lambda i: ((e['lat'][i] - lat) ** 2 + ((e['lng'][i] - lng) * 0.64) ** 2, -freq[e['names'][i]], i))
+    codes[code] = [round(lat, 3), round(lng, 3), e['names'][name]]
 
 data = {
     'source': 'GeoNames (geonames.org), licencja CC BY 4.0',
