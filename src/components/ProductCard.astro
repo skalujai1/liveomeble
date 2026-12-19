@@ -6,7 +6,7 @@
 import Media from './Media.astro';
 import PriceBlock from './PriceBlock.astro';
 import { packshotFor, srcOf, type PublicImage } from '../lib/images';
-import { collectionOf, colorCount, defaultVariant, dimsLong, discountPercent, finishById, pages, priceAt, site, typeOf, url, variantBoardColors, type Product } from '../lib/site';
+import { collectionOf, colorCount, defaultVariant, dimsLong, discountPercent, finishById, pages, priceAt, site, typeOf, url, type Product } from '../lib/site';
 import { fill } from '../lib/text';
 
 interface Props {
@@ -28,7 +28,8 @@ const col = collectionOf(p);
 const alt = img?.approximate
   ? `${p.name}, aranżacja kolekcji ${col.name}`
   : fill(card.imageAlt, { name: p.name, colorLabel: v.colorLabel.toLocaleLowerCase('pl') });
-const colors = [...new Set(p.variants.flatMap(variantBoardColors))];
+// filtry koloru frontu i korpusu (scripts/listing.ts): pary „front|korpus” każdego wariantu, oba warunki w jednym wariancie
+const finishPairs = [...new Set(p.variants.map(x => `${x.finish.front}|${x.finish.body ?? x.finish.front}`))].join(' ');
 const H = `h${headingLevel}` as 'h3' | 'h4';
 // Kropki wariantów: kolor frontu (i korpusu) każdego wariantu (maks. 5), nazwy w tekście dla czytników ekranu.
 const hex = (id?: string | null) => (id && finishById.get(id)?.hex) || '#ccc';
@@ -44,7 +45,7 @@ const second = !img?.approximate ? ((v.gallery ?? []) as PublicImage[]).find(g =
   data-rooms={p.rooms.join(' ')}
   data-type={typeOf(p).slug}
   data-collection={p.collection}
-  data-colors={colors.join(' ')}
+  data-finishes={finishPairs}
   data-delivery={p.delivery72 ? '72h' : ''}
   data-width={p.dims.w}
   data-order={order}

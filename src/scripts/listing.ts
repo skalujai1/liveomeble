@@ -1,8 +1,8 @@
 // Filtry i sortowanie listy mebli w przeglądarce (dane w atrybutach data-* kart).
-// Parametry w adresie: pokoj, typ, kolekcja, kolor (wiele wartości po przecinku), dostawa=72h, sort.
+// Parametry w adresie: pokoj, typ, kolekcja, front, korpus (wiele wartości po przecinku), dostawa=72h, sort.
 // Tylko atrybuty i kolejność węzłów — bez czytania układu.
 
-const MULTI = ['pokoj', 'typ', 'kolekcja', 'kolor'] as const;
+const MULTI = ['pokoj', 'typ', 'kolekcja', 'front', 'korpus'] as const;
 const FILTER_KEYS = [...MULTI, 'dostawa', 'sort'];
 
 type Filters = { multi: Record<string, string[]>; dostawa: boolean; sort: string };
@@ -37,8 +37,17 @@ function matches(el: HTMLElement, f: Filters) {
   return any(d.rooms, f.multi.pokoj)
     && any(d.type, f.multi.typ)
     && any(d.collection, f.multi.kolekcja)
-    && any(d.colors, f.multi.kolor)
+    && finishOk(d.finishes, f.multi.front, f.multi.korpus)
     && (!f.dostawa || d.delivery === '72h');
+}
+
+/** Kolor frontu i korpusu w jednym wariancie mebla (pary „front|korpus” z karty). */
+function finishOk(pairs: string | undefined, fronts: string[], bodies: string[]) {
+  if (!fronts.length && !bodies.length) return true;
+  return (pairs ?? '').split(' ').some(pair => {
+    const [front, body] = pair.split('|');
+    return (!fronts.length || fronts.includes(front)) && (!bodies.length || bodies.includes(body));
+  });
 }
 
 const SORTERS: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
@@ -113,13 +122,6 @@ function setupListing(root: HTMLElement) {
       if (count.textContent !== text) count.textContent = text;
     }
     if (empty) empty.hidden = shown > 0;
-    // próbki kolorów nie mają podpisów: nazwy wybranych kolorów pod siatką
-    const picked = form.querySelector<HTMLElement>('[data-filter-picked]');
-    if (picked) {
-      const names = [...form.querySelectorAll<HTMLInputElement>('.check--swatch input:checked')].map(i => i.dataset.label ?? i.value);
-      picked.hidden = !names.length;
-      picked.textContent = names.join(', ');
-    }
     if (updateUrl) {
       const sp = new URLSearchParams(location.search);
       FILTER_KEYS.forEach(k => sp.delete(k));
@@ -149,7 +151,7 @@ function setupListing(root: HTMLElement) {
   const clear = () => {
     form.reset();
     // reset() przywraca stan z HTML — jawnie kolejność „Polecane”
-    writeForm(form, { multi: { pokoj: [], typ: [], kolekcja: [], kolor: [] }, dostawa: false, sort: 'polecane' });
+    writeForm(form, { multi: { pokoj: [], typ: [], kolekcja: [], front: [], korpus: [] }, dostawa: false, sort: 'polecane' });
     apply(readForm(form));
   };
   root.querySelectorAll('[data-listing-clear]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); clear(); }));

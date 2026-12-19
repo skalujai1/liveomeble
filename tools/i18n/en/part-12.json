@@ -56,7 +56,6 @@
  "W promieniu {km} km nie ma salonu z kolekcją {collection}. Pokazujemy najbliższe salony, które ją mają:": "There's no showroom with the {collection} collection within {km} km. Here are the nearest showrooms that have it:",
  "Żaden salon nie ma teraz kolekcji {collection} w ofercie. Zobacz salony z innymi kolekcjami albo napisz do nas.": "No showroom currently offers the {collection} collection. See showrooms with other collections or write to us.",
  "Wyznacz trasę do: {name} (otwiera mapę w nowej karcie)": "Get directions to: {name} (opens map in a new tab)",
- "Odległość liczymy w linii prostej od środka okręgu pocztowego (pierwsze dwie cyfry kodu), więc jest przybliżona.": "We calculate distance in a straight line from the centre of the postal district (the first two digits of the postcode), so it's approximate.",
  "Lista salonów pochodzi z liveomeble.pl. Nie każdy salon ma wszystkie kolekcje na ekspozycji, więc przed wizytą zadzwoń i zapytaj.": "The list of showrooms comes from liveomeble.pl. Not every showroom displays all collections, so call and ask before your visit.",
  "Im większa kropka, tym więcej salonów w okolicy. Kliknij województwo, żeby zobaczyć jego salony. Granice: PRG (GUGiK).": "The bigger the dot, the more showrooms in the area. Click a province to see its showrooms. Boundaries: PRG (GUGiK).",
  "Na przykład „DANTE DT03, dąb cremona torro / zielony mat”. Sprzedawca szybciej znajdzie meble i sprawdzi dostępność.": "For example ‘DANTE DT03, Cremona Torro oak / matt green’. The sales assistant will find the furniture and check availability faster.",
@@ -252,5 +251,6 @@
  "Na jedną osobę przyjmuje się zwykle ok. 60 cm długości blatu. Jeśli czasem przyjmujesz gości, wybierz stół rozkładany.": "As a rule, allow about 60 cm of table length per person. If you sometimes have guests, choose an extending table.",
  "Wokół stołu zostaw co najmniej ok. 80 cm, żeby swobodnie odsunąć krzesło.": "Leave at least about 80 cm around the table so that you can pull out a chair easily.",
  "Kredens najlepiej postawić blisko stołu, żeby nakrywanie nie wymagało chodzenia przez cały pokój.": "It's best to place the sideboard close to the table, so that laying the table doesn't mean walking across the whole room.",
- "Stół dobierz do liczby osób: zwykle przyjmuje się ok. 60 cm długości blatu na osobę. Jeśli czasem przyjmujesz gości, wybierz stół rozkładany.": "Choose a table for the number of people: as a rule, allow about 60 cm of table length per person. If you sometimes have guests, choose an extending table."
+ "Stół dobierz do liczby osób: zwykle przyjmuje się ok. 60 cm długości blatu na osobę. Jeśli czasem przyjmujesz gości, wybierz stół rozkładany.": "Choose a table for the number of people: as a rule, allow about 60 cm of table length per person. If you sometimes have guests, choose an extending table.",
+ "Odległość liczymy w linii prostej od miejscowości z kodu pocztowego (dane GeoNames), więc jest przybliżona.": "We calculate the distance in a straight line from the town of the postcode (GeoNames data), so it is approximate."
 }

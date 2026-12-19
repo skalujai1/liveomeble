@@ -74,7 +74,7 @@
         "offer": "Oferta",
         "approx": "Pinezka jest przybliżona. Dokładny adres sprawdź przed wyjazdem."
       },
-      "accuracyNote": "Odległość liczymy w linii prostej od środka okręgu pocztowego (pierwsze dwie cyfry kodu), więc jest przybliżona.",
+      "accuracyNote": "Odległość liczymy w linii prostej od miejscowości z kodu pocztowego (dane GeoNames), więc jest przybliżona.",
       "demoNote": "Lista salonów pochodzi z liveomeble.pl. Nie każdy salon ma wszystkie kolekcje na ekspozycji, więc przed wizytą zadzwoń i zapytaj.",
       "more": "Pokaż kolejne salony",
       "mapNote": "Im większa kropka, tym więcej salonów w okolicy. Kliknij województwo, żeby zobaczyć jego salony. Granice: PRG (GUGiK).",

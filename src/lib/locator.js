@@ -1,9 +1,10 @@
 // Wyszukiwarka najbliższych sklepów partnerskich Liveo.
 //
 // Czysty moduł ESM bez zależności (Node i przeglądarka).
-// Główna metoda: kod pocztowy wpisany przez klienta → przybliżony środek okręgu
-// pocztowego (2 pierwsze cyfry, src/data/postcodes.json) → sklepy posortowane po
-// odległości w linii prostej. Lokalizacja z IP może co najwyżej podpowiedzieć kod,
+// Główna metoda: kod pocztowy wpisany przez klienta → położenie miejscowości z tego kodu (src/data/kody-pocztowe.json,
+// GeoNames, w przeglądarce plik okręgu /data/kody/NN.json) → sklepy posortowane po odległości w linii prostej.
+// Zapasowo (kodu nie ma w bazie): najbliższy kod z tymi samymi trzema pierwszymi cyframi, potem środek okręgu
+// pocztowego (2 pierwsze cyfry, src/data/postcodes.json). Lokalizacja z IP może co najwyżej podpowiedzieć kod,
 // a geolokalizacja przeglądarki (za zgodą) daje dokładny punkt { lat, lng }.
 
 const EARTH_KM = 6371.0088;
@@ -35,6 +36,29 @@ export function lookupPostcode(code, postcodes) {
   const hit = map[prefix];
   if (!hit || !Number.isFinite(hit.lat) || !Number.isFinite(hit.lng)) return null;
   return { lat: hit.lat, lng: hit.lng, region: hit.region, prefix, precision: postcodes.precision || 'prefix-2' };
+}
+
+/**
+ * Dokładne położenie kodu z pliku okręgu ({ kody: { "130": [lat, lng, "Miejscowość"] } }: klucz to trzy ostatnie
+ * cyfry kodu). Kodu nie ma w bazie: najbliższy numerycznie kod z tymi samymi trzema pierwszymi cyframi (ten sam urząd
+ * pocztowy), a gdy i takiego nie ma: null (wtedy środek okręgu z lookupPostcode).
+ * @returns {{ lat: number, lng: number, place: string, precision: 'code' | 'prefix-3' } | null}
+ */
+export function lookupPostcodeExact(code, shard) {
+  const norm = normalizePostcode(code);
+  const map = shard && typeof shard === 'object' ? shard.kody || shard : null;
+  if (!norm || !map) return null;
+  const rest = norm.slice(3);
+  const ok = v => Array.isArray(v) && Number.isFinite(v[0]) && Number.isFinite(v[1]);
+  if (ok(map[rest])) return { lat: map[rest][0], lng: map[rest][1], place: map[rest][2] || '', precision: 'code' };
+  const n = Number(rest);
+  let best = null;
+  for (const [k, v] of Object.entries(map)) {
+    if (k[0] !== rest[0] || !ok(v)) continue;
+    const d = Math.abs(Number(k) - n);
+    if (!best || d < best.d) best = { d, v };
+  }
+  return best ? { lat: best.v[0], lng: best.v[1], place: best.v[2] || '', precision: 'prefix-3' } : null;
 }
 
 const rad = d => (d * Math.PI) / 180;

@@ -1569,5 +1569,7 @@
  "Wys 147 x szer 49 2 x mm": "H 147 x B 49 2 x mm",
  "Za dużo prób logowania. Spróbuj ponownie za {minutes}.": "Zu viele Anmeldeversuche. Bitte versuchen Sie es in {minutes} erneut.",
  "Zapytaj w salonie o kolekcję {collection}": "Fragen Sie im Studio nach der Kollektion {collection}",
- "Lista salonów pochodzi z liveomeble.pl i nie mówi, które kolekcje są w danym salonie. Przed wizytą zapytaj o kolekcję {collection}.": "Die Liste der Studios stammt von liveomeble.pl und nennt nicht die Kollektionen der einzelnen Studios. Fragen Sie vor dem Besuch nach der Kollektion {collection}."
+ "Lista salonów pochodzi z liveomeble.pl i nie mówi, które kolekcje są w danym salonie. Przed wizytą zapytaj o kolekcję {collection}.": "Die Liste der Studios stammt von liveomeble.pl und nennt nicht die Kollektionen der einzelnen Studios. Fragen Sie vor dem Besuch nach der Kollektion {collection}.",
+ "Kolor frontu": "Frontfarbe",
+ "Kolor korpusu (obudowy)": "Korpusfarbe (Gehäuse)"
 }

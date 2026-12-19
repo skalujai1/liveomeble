@@ -1430,20 +1430,20 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .zoom__count { position: absolute; left: 0; right: 0; bottom: 1.25rem; margin: 0; text-align: center; font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
 @media (max-width: 40rem) { .zoom { padding-inline: 0.5rem; } .zoom__nav { top: auto; bottom: 0.75rem; translate: none; } }
 
-/* --- filtry listy: kolory jako próbki w siatce, długie grupy zwinięte --- */
-.filters__options--swatches { display: flex; flex-wrap: wrap; gap: 0.5rem; grid-template-columns: none; }
-.check--swatch { position: relative; min-height: 0; }
-.check--swatch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.check--swatch .swatch { width: 1.75rem; height: 1.75rem; border: 0; box-shadow: inset 0 0 0 1px rgb(34 31 28 / 0.22); transition: box-shadow var(--dur-fast) var(--ease-out), scale var(--dur-fast) var(--ease-out); }
-.check--swatch:hover .swatch { scale: 1.08; }
-.check--swatch:has(input:checked) .swatch { box-shadow: inset 0 0 0 1px rgb(34 31 28 / 0.22), 0 0 0 2px var(--color-bg), 0 0 0 3.5px var(--color-text); }
-.check--swatch:has(input:focus-visible) .swatch { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+/* --- filtry listy: kolory frontu i korpusu jako próbka z nazwą, długie grupy zwinięte --- */
+.filters__options--colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.125rem 0.75rem; }
+.check--color { position: relative; display: flex; align-items: center; gap: 0.625rem; min-height: 2.5rem; padding: 0.25rem 0; cursor: pointer; line-height: 1.25; }
+.check--color input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.check--color .swatch { width: 1.5rem; height: 1.5rem; border: 0; box-shadow: inset 0 0 0 1px rgb(34 31 28 / 0.22); transition: box-shadow var(--dur-fast) var(--ease-out), scale var(--dur-fast) var(--ease-out); }
+.check--color:hover .swatch { scale: 1.08; }
+.check--color:has(input:checked) .swatch { box-shadow: inset 0 0 0 1px rgb(34 31 28 / 0.22), 0 0 0 2px var(--color-bg), 0 0 0 3.5px var(--color-text); }
+.check--color:has(input:checked) > span:last-child { font-weight: 600; }
+.check--color:has(input:focus-visible) .swatch { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 .filters__more { margin-top: var(--space-3); }
 /* odstęp grupy nad jej nagłówkiem, nie pod nim (w <fieldset> padding-top wypada pod <legend>) */
 .listing .filters__group { padding-top: 0; }
 .listing .filters__group:not(:first-child) > .filters__legend { padding-top: 1rem; }
 .filters__more[open] > summary { margin-bottom: var(--space-3); }
-.filters__picked { margin: var(--space-3) 0 0; font-size: var(--text-sm); line-height: 1.45; color: var(--color-text-muted); }
 
 /* --- strona kolekcji: zakładki pomieszczeń nad siatką mebli --- */
 .room-tabs__list { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin-bottom: var(--space-6); box-shadow: inset 0 -1px 0 var(--color-line); }
