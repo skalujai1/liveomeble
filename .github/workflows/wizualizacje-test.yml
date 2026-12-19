@@ -1,0 +1,47 @@
+# Ręczne testy wizualizacji doradcy na meblach Liveo (Actions → „Doradca wnętrz – testy wizualizacji” → Run workflow).
+# Kod Workera z repo, prawdziwe modele z wrangler.toml i klucz OpenRouter z sekretów; przypadki w
+# liveo-assistant/worker/test/visual-cases.json. Każdy przypadek to jedna generacja obrazu (koszt jak na stronie).
+# Wyniki: artefakt „wizualizacje” (zdjęcie, kopia z kółkami, obraz, wyniki.json) i podsumowanie w logu.
+name: Doradca wnętrz – testy wizualizacji
+
+on:
+  workflow_dispatch:
+    inputs:
+      przypadki:
+        description: 'Id przypadków po przecinku (puste = wszystkie)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sharp do zdjęć (jak w przeglądarce doradcy)
+        working-directory: liveo-assistant/worker
+        run: npm install --no-save --no-package-lock --no-audit --no-fund sharp@0.35.5
+
+      - name: Wizualizacje
+        working-directory: liveo-assistant/worker
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PRZYPADKI: ${{ inputs.przypadki }}
+        run: node --import ./test/register.mjs test/visual-cases.mjs wyniki-wizualizacji "$PRZYPADKI"
+
+      - name: Obrazy z testów
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wizualizacje
+          path: liveo-assistant/worker/wyniki-wizualizacji/
+          retention-days: 14
+          if-no-files-found: ignore
