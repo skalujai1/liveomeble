@@ -275,7 +275,9 @@
   "Wszystkie kolekcje": "All collections",
   "Otwórz doradcę wnętrz": "Open the interior adviser",
   "Nie wiesz, który kolor wybrać?": "Not sure which colour to choose?",
-  "Wszystkie meble do {gr.room.genitive}": "All furniture for the {gr.room.genitive}"
+  "Wszystkie meble do {gr.room.genitive}": "All furniture for the {gr.room.genitive}",
+  "Rodzaj mebla w kolekcji ${c.name}": "Furniture type in the ${c.name} collection",
+  "Wszystkie": "All"
  },
  "src/pages/kolekcje/index.astro": {
   "Pokazane kolekcje: ${n}": "Collections shown: ${n}",
