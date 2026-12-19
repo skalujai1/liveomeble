@@ -10,7 +10,10 @@
 // zdjęcia (ax, ay: punkt podłogi pod środkiem mebla), więc po zmianie ustawień kamery bryła zostaje w tym samym
 // miejscu zdjęcia, a zmienia się tylko jej skala. Moduł bez zależności: działa w przeglądarce i w Node (testy, CI).
 
-/** @typedef {{ horizon: number, height: number, fov: number, vp: number }} Camera */
+/** Ściany ze zdjęcia (od modelu kamery): punkty [x %, y %] na linii, gdzie podłoga styka się ze ścianą na wprost (back),
+ *  oraz narożniki tej ściany z lewą i prawą ścianą (left, right); null, gdy ich nie widać. */
+/** @typedef {{ back: number[] | null, left: number[] | null, right: number[] | null }} Walls */
+/** @typedef {{ horizon: number, height: number, fov: number, vp: number, walls?: Walls }} Camera */
 /** @typedef {{ w: number, h: number, d: number }} Dims */
 /** @typedef {{ ax: number, ay: number, turn: number, w: number, h: number, d: number, e?: number }} Box */
 /** @typedef {{ width: number, height: number, f: number, cx: number, cy: number, pitch: number, yaw: number, ch: number, yh: number, cam: Camera }} View */
@@ -32,12 +35,28 @@ const round1 = v => Math.round(v * 10) / 10;
 
 /** Ustawienia kamery z dowolnego wejścia: brakujące pola z DEFAULT_CAMERA, wartości w CAMERA_LIMITS. */
 export function cleanCamera(c) {
+  /** @type {Camera} */
   const out = { ...DEFAULT_CAMERA };
-  for (const k of /** @type {(keyof Camera)[]} */ (['horizon', 'height', 'fov', 'vp'])) {
+  for (const k of /** @type {('horizon' | 'height' | 'fov' | 'vp')[]} */ (['horizon', 'height', 'fov', 'vp'])) {
     const v = num(c?.[k]);
     if (Number.isFinite(v)) out[k] = clamp(v, CAMERA_LIMITS[k][0], CAMERA_LIMITS[k][1]);
   }
+  const walls = cleanWalls(c?.walls);
+  if (walls) out.walls = walls;
   return out;
+}
+
+/** Punkt [x %, y %] zdjęcia albo null; x może wyjść poza kadr (narożnik tuż za krawędzią zdjęcia). */
+const wallPoint = v => {
+  if (!Array.isArray(v) || v.length !== 2) return null;
+  const x = num(v[0]), y = num(v[1]);
+  return Number.isFinite(x) && Number.isFinite(y) && x >= -60 && x <= 160 && y > 0 && y <= 100 ? [round1(x), round1(y)] : null;
+};
+/** Ściany z odpowiedzi modelu kamery: { back, left, right } (punkty albo null) albo null, gdy nie ma żadnej. */
+export function cleanWalls(w) {
+  if (!w || typeof w !== 'object') return null;
+  const out = { back: wallPoint(w.back), left: wallPoint(w.left), right: wallPoint(w.right) };
+  return out.back || out.left || out.right ? out : null;
 }
 
 /** Suwak „Wielkość mebli na zdjęciu” (%): 100 = kamera bez zmian. */
@@ -221,6 +240,119 @@ export function placeBase(V, box, u, v) {
   return a ? clampAnchor(V, { ...box, ...a }) : placeAt(V, box, u, v);
 }
 
+// ----- meble wiszące (półka, lustro): na ścianie, nie w powietrzu ------------------------------------------------------
+
+/** Kierunek promienia z aparatu przez punkt (u, v) px, w układzie pokoju. */
+function rayDir(V, u, v) {
+  const a = (u - V.cx) / V.f, b = (V.cy - v) / V.f, s = Math.sin(V.pitch), c = Math.cos(V.pitch);
+  const dy = -s + b * c, dz = c + b * s, cw = Math.cos(V.yaw), sw = Math.sin(V.yaw);
+  return [a * cw - dz * sw, dy, a * sw + dz * cw];
+}
+
+/**
+ * Ściany pokoju w cm: zb = odległość ściany na wprost (płaszczyzna z = zb), xl i xr = lewa i prawa ściana (x = xl, x = xr)
+ * albo null. Z punktów od modelu kamery; bez nich ściana na wprost za najdalszym meblem stojącym frontem do zdjęcia,
+ * a bez mebli w 40 % drogi od horyzontu do dołu zdjęcia (typowy pokój na zdjęciu z telefonu).
+ * @param {View} V @param {(Box | null | undefined)[]} [others]
+ * @returns {{ zb: number, xl: number | null, xr: number | null, known: boolean }}
+ */
+export function wallsOf(V, others = []) {
+  const w = V.cam.walls, yh = (V.yh / V.height) * 100;
+  const floor = p => (p && p[1] > yh + 0.5 ? toPlane(V, (p[0] / 100) * V.width, (p[1] / 100) * V.height, 0) : null);
+  const b = floor(w?.back), l = floor(w?.left), r = floor(w?.right);
+  let zb = b ? b.z : l && r ? (l.z + r.z) / 2 : l ? l.z : r ? r.z : NaN;
+  const known = zb > 50;
+  if (!known) {
+    const backs = others.filter(o => o && !(o.e > 0) && o.turn === 0).map(o => { const c = boxWorld(V, /** @type {Box} */ (o)); return c ? c.z + /** @type {Box} */ (o).d / 2 : NaN; }).filter(Number.isFinite);
+    const p = toPlane(V, V.width / 2, ((yh + (100 - yh) * 0.4) / 100) * V.height, 0);
+    zb = backs.length ? Math.max(...backs) : p ? p.z : 400;
+  }
+  // aparat stoi w pokoju, więc lewa ściana jest na lewo od niego, a prawa na prawo
+  return { zb, xl: l && l.x < -20 ? l.x : null, xr: r && r.x > 20 ? r.x : null, known };
+}
+
+/**
+ * Punkt ściany pod palcem (u, v px): najbliższa ściana, w którą trafia promień z aparatu.
+ * @returns {{ x: number, y: number, z: number, wall: 'back' | 'left' | 'right' } | null}
+ */
+export function wallHit(V, walls, u, v) {
+  const D = rayDir(V, u, v);
+  const at = t => ({ x: t * D[0], y: V.ch + t * D[1], z: t * D[2] });
+  /** @type {{ t: number, x: number, y: number, z: number, wall: 'back' | 'left' | 'right' }[]} */
+  const hits = [];
+  if (D[2] > 1e-6) {
+    const t = walls.zb / D[2], p = at(t);
+    if ((walls.xl === null || p.x >= walls.xl - 1) && (walls.xr === null || p.x <= walls.xr + 1)) hits.push({ t, ...p, wall: 'back' });
+  }
+  for (const [wall, x] of /** @type {['left' | 'right', number | null][]} */ ([['left', walls.xl], ['right', walls.xr]])) {
+    if (x === null || Math.abs(D[0]) < 1e-6) continue;
+    const t = x / D[0], p = at(t);
+    if (t > 0 && p.z > 0 && p.z <= walls.zb + 1) hits.push({ t, ...p, wall });
+  }
+  const ok = hits.filter(h => h.t > 0 && h.y > -100 && h.y < 500).sort((a, b) => a.t - b.t);
+  if (!ok.length) return null;
+  const { t, ...hit } = ok[0];
+  return hit;
+}
+
+/** Dolna krawędź mebla wiszącego nad podłogą (cm): od 20 cm do 230 cm minus jego wysokość. */
+export const WALL_E = Object.freeze([20, 230]);
+
+/**
+ * Mebel wiszący przyklejony do ściany pod palcem: tyłem do ściany (na wprost: front do zdjęcia, przy lewej ścianie
+ * front w prawo, przy prawej w lewo), dolną krawędzią na wysokości palca, w granicach ściany. Gdy palec nie trafia
+ * w żadną ścianę, jak dotąd (placeBase).
+ * @param {View} V @param {Box} box @param {number} u @param {number} v @param {(Box | null | undefined)[]} [others]
+ * @returns {Box}
+ */
+export function placeOnWall(V, box, u, v, others = []) {
+  const walls = wallsOf(V, others), hit = wallHit(V, walls, u, v);
+  if (!hit) return placeBase(V, box, u, v);
+  const e = round1(clamp(hit.y, WALL_E[0], Math.max(WALL_E[0], WALL_E[1] - box.h)));
+  let x, z, turn;
+  if (hit.wall === 'back') {
+    turn = 0; z = walls.zb - box.d / 2;
+    const lo = walls.xl === null ? -Infinity : walls.xl + box.w / 2, hi = walls.xr === null ? Infinity : walls.xr - box.w / 2;
+    x = lo <= hi ? clamp(hit.x, lo, hi) : (lo + hi) / 2;
+  } else {
+    turn = hit.wall === 'left' ? 90 : -90;
+    x = hit.wall === 'left' ? /** @type {number} */ (walls.xl) + box.d / 2 : /** @type {number} */ (walls.xr) - box.d / 2;
+    z = Math.min(hit.z, walls.zb - box.w / 2);
+  }
+  const a = anchorOf(V, x, z);
+  return a ? clampAnchor(V, { ...box, ...a, turn, e }) : placeBase(V, box, u, v);
+}
+
+/** Meble stojące bliżej ściany niż tyle cm dosuwają się do niej (jak magnes). */
+export const WALL_SNAP_CM = 25;
+
+/**
+ * Mebel stojący przy ścianie: bliżej niż WALL_SNAP_CM od ściany (albo za nią) dosuwa się do niej, nigdy nie wchodzi
+ * w ścianę. Tylko gdy model kamery podał ściany (bez nich nie wiadomo, gdzie są). Mebli wiszących nie rusza.
+ * @param {View} V @param {Box} box @param {(Box | null | undefined)[]} [others]
+ * @returns {{ box: Box, wall: 'back' | 'left' | 'right' | null }}
+ */
+export function toWall(V, box, others = []) {
+  const W = box.e > 0 ? null : wallsOf(V, others), o = W && W.known ? boxWorld(V, box) : null;
+  if (!W || !o) return { box, wall: null };
+  const m = halfExtents(box);
+  let { x, z } = o;
+  /** @type {'back' | 'left' | 'right' | null} */
+  let wall = null;
+  if (z + m.hz > W.zb - WALL_SNAP_CM) { z = W.zb - m.hz; wall = 'back'; }
+  if (W.xl !== null && x - m.hx < W.xl + WALL_SNAP_CM) { x = W.xl + m.hx; if (box.turn === 90 || !wall) wall = 'left'; }
+  if (W.xr !== null && x + m.hx > W.xr - WALL_SNAP_CM) { x = W.xr - m.hx; if (box.turn === -90 || !wall) wall = 'right'; }
+  if (!wall) return { box, wall: null };
+  const a = anchorOf(V, x, z);
+  return a ? { box: clampAnchor(V, { ...box, ...a }), wall } : { box, wall: null };
+}
+
+/** Punkt chwytu mebla wiszącego na zdjęciu (px): środek dolnej krawędzi jego tyłu, czyli punkt na ścianie. */
+export function wallPointOf(V, box) {
+  const o = boxWorld(V, box);
+  return o ? project(V, corner(o, box, 0, 0, box.d / 2)) : null;
+}
+
 /** Kolejny obrót z TURNS (0 → 90 → -90 → 0). */
 export function nextTurn(turn) {
   const i = TURNS.indexOf(turn);
@@ -239,7 +371,7 @@ export function snap(V, box, others, tol = 12) {
   if (!o) return out;
   let { x, z } = o;
   const m = halfExtents(box);
-  const same = others.filter(b => b !== box && b.turn === box.turn && TURNS.includes(b.turn)).map(b => ({ b, w: boxWorld(V, b), e: halfExtents(b) })).filter(r => r.w);
+  const same = others.filter(b => b !== box && b.turn === box.turn && TURNS.includes(b.turn) && overlapsInHeight(box, b)).map(b => ({ b, w: boxWorld(V, b), e: halfExtents(b) })).filter(r => r.w);
   if (!same.length || !TURNS.includes(box.turn)) return out;
   const side = Math.abs(box.turn) === 90;
   // oś „w głąb ściany” (tył mebla) i oś boczna (wzdłuż ściany)
@@ -270,9 +402,15 @@ export function snap(V, box, others, tol = 12) {
   return out;
 }
 
+/** Bryły na tej samej wysokości (półka nad szafką RTV nie „zachodzi” na nią i nie dosuwa się do jej boku). */
+function overlapsInHeight(a, b) {
+  const a0 = a.e || 0, b0 = b.e || 0;
+  return a0 < b0 + b.h && b0 < a0 + a.h;
+}
+
 /** Odstęp (cm) między bryłami stojącymi w jednej linii, np. do podpisu „odstęp 20 cm”; null, gdy nie stoją obok siebie. */
 export function gapBetween(V, a, b) {
-  if (a.turn !== b.turn || !TURNS.includes(a.turn)) return null;
+  if (a.turn !== b.turn || !TURNS.includes(a.turn) || !overlapsInHeight(a, b)) return null;
   const wa = boxWorld(V, a), wb = boxWorld(V, b);
   if (!wa || !wb) return null;
   const ea = halfExtents(a), eb = halfExtents(b), side = Math.abs(a.turn) === 90;
@@ -327,6 +465,7 @@ export function keepTouching(before, after, boxes) {
  * @returns {Box}
  */
 export function freeSpot(V, box, others) {
+  if (box.e > 0) return freeWallSpot(V, box, others);
   const rects = others.map(o => ({ o, r: shapes(V, o)?.bbox })).filter(x => x.r);
   const area = r => Math.max(1, (r.x1 - r.x0) * (r.y1 - r.y0));
   const overlap = (r, o) => Math.max(0, Math.min(r.x1, o.x1) - Math.max(r.x0, o.x0)) * Math.max(0, Math.min(r.y1, o.y1) - Math.max(r.y0, o.y0));
@@ -365,6 +504,31 @@ export function freeSpot(V, box, others) {
     if (!best || c < best.c) best = { b, c };
   }
   return best && Number.isFinite(best.c) ? best.b : spot(50, 0.6);
+}
+
+/**
+ * Mebel wiszący stawiany kliknięciem: na ścianie na wprost, na swojej typowej wysokości, na środku zdjęcia, a gdy tam
+ * wisi już coś na tej wysokości, obok (co szerokość mebla i 20 cm w lewo i w prawo), w całości w kadrze.
+ * @param {View} V @param {Box} box @param {Box[]} others
+ * @returns {Box}
+ */
+function freeWallSpot(V, box, others) {
+  const walls = wallsOf(V, others), mid = wallHit(V, walls, V.width / 2, V.cy);
+  const x0 = mid && mid.wall === 'back' ? mid.x : 0, z = walls.zb - box.d / 2;
+  const lo = walls.xl === null ? -Infinity : walls.xl + box.w / 2, hi = walls.xr === null ? Infinity : walls.xr - box.w / 2;
+  const e = round1(clamp(box.e || 0, WALL_E[0], Math.max(WALL_E[0], WALL_E[1] - box.h))), step = box.w + 20;
+  /** @type {Box | null} */
+  let first = null;
+  for (const dx of [0, -step, step, -2 * step, 2 * step, -3 * step, 3 * step]) {
+    const a = anchorOf(V, lo <= hi ? clamp(x0 + dx, lo, hi) : x0 + dx, z);
+    if (!a) continue;
+    const b = clampAnchor(V, { ...box, ...a, turn: 0, e });
+    first ??= b;
+    const r = shapes(V, b)?.bbox;
+    if (!r || r.x0 < -0.02 * V.width || r.x1 > 1.02 * V.width) continue;
+    if (others.every(o => { const g = o ? gapBetween(V, b, o) : null; return g === null || g >= 0; })) return b;
+  }
+  return first ?? placeBase(V, box, V.width / 2, V.cy);
 }
 
 // Kolory ścian bryły na wskazówce i w interfejsie: front najjaśniejszy, boki ciemniejsze (czytelna bryła na każdym tle)

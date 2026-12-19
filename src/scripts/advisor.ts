@@ -13,7 +13,7 @@ import { track } from './analytics';
 import { discountPercent } from '../lib/pricing.js';
 import {
   DEFAULT_CAMERA, SCALE_LIMITS, TOUCH_CM, basePoint, clampAnchor, cleanCamera, cropBack, describeBox, dimsFor, elevationFor, frameFor, freeSpot,
-  guideSvg, keepTouching, moveBy, nearestInLine, nextTurn, placeAt, placeBase, scaledCamera, shapes, snap, toFrame, view,
+  guideSvg, keepTouching, moveBy, nearestInLine, nextTurn, placeAt, placeBase, placeOnWall, scaledCamera, shapes, snap, toFrame, toWall, view, wallPointOf,
 } from '../lib/room-box.js';
 
 type Boot = {
@@ -29,7 +29,7 @@ type Catalog = { products: Product[]; collections: Record<string, string> };
 type Set_ = { collection: string; color: { label: string } | null; items: Product[]; total: number };
 // bryła mebla na zdjęciu (src/lib/room-box.js): kotwica w % zdjęcia, obrót, wymiary w cm, wysokość nad podłogą
 type Box = { ax: number; ay: number; turn: number; w: number; h: number; d: number; e?: number };
-type Cam = { horizon: number; height: number; fov: number; vp: number };
+type Cam = { horizon: number; height: number; fov: number; vp: number; walls?: { back: number[] | null; left: number[] | null; right: number[] | null } };
 type View = ReturnType<typeof view>;
 type Frame = ReturnType<typeof frameFor>;
 
@@ -633,7 +633,13 @@ export function initAdvisor() {
       return p ? h('li', { class: `advisor-studio__spot${sp.x > 55 ? ' is-left' : ''}`, style: `--x:${sp.x}%;--y:${sp.y}%` },
         h('a', { href: p.url, 'aria-label': `${sp.n}. ${nameOf(p)}` },
           h('span', { class: 'advisor-studio__dot', 'aria-hidden': 'true' }, String(sp.n)),
-          h('span', { class: 'advisor-studio__label', 'aria-hidden': 'true' }, nameOf(p), h('small', null, 'Zobacz mebel →')))) : null;
+          // karta jak przy kropkach na stronie głównej: zdjęcie mebla, nazwa, wymiary, link
+          h('span', { class: 'advisor-studio__label', 'aria-hidden': 'true' },
+            p.img ? h('img', { class: 'advisor-studio__label-img', src: p.img, alt: '', width: 72, height: 72, loading: 'lazy', decoding: 'async' }) : null,
+            h('span', { class: 'advisor-studio__label-text' },
+              h('span', { class: 'advisor-studio__label-name' }, nameOf(p)),
+              p.dims ? h('span', { class: 'advisor-studio__label-spec' }, p.dims) : null,
+              h('small', null, 'Zobacz mebel →'))))) : null;
     }).filter(Boolean) as HTMLElement[]);
     renderBoxes();
   }
@@ -735,6 +741,12 @@ export function initAdvisor() {
     const old = urls.map(u => ST.boxes[u]);
     const kept = before ? keepTouching(before, after, old) : old;
     urls.forEach((u, i) => { ST.boxes[u] = clampAnchor(after, kept[i] || old[i]); });
+    // meble wiszące na ścianach nowego widoku (np. gdy model kamery podał, gdzie są ściany), w tym samym miejscu zdjęcia
+    urls.forEach(u => {
+      const b = ST.boxes[u];
+      const wp = onWall(b) ? wallPointOf(after, b) : null;
+      if (wp) ST.boxes[u] = placeOnWall(after, b, wp[0], wp[1], urls.filter(x => x !== u).map(x => ST.boxes[x]));
+    });
   }
   function setScale(v: number) {
     const next = clampN(Math.round(v / 5) * 5, SCALE_LIMITS[0], SCALE_LIMITS[1]);
@@ -772,6 +784,14 @@ export function initAdvisor() {
     return el;
   };
   const othersOf = (p: Product) => ST.picked.filter(q => q.url !== p.url && ST.boxes[q.url]).map(q => ST.boxes[q.url]);
+  // półka i lustro wiszą na ścianie: jeżdżą po ścianach pokoju, obrót wynika ze ściany, dosuwają się tylko do innych wiszących
+  const onWall = (b: Box | null | undefined) => !!b && (b.e || 0) > 0;
+  const snapTargets = (p: Product, b: Box) => (onWall(b) ? othersOf(p).filter(onWall) : othersOf(p));
+  /** Dosunięcie do sąsiadów, a mebla stojącego także do ściany, gdy stoi przy niej (toWall: tylko ze ścianami z kamery). */
+  const settle = (vw: View, p: Product, b: Box) => {
+    const s1 = snap(vw, b, snapTargets(p, b), SNAP_CM).box;
+    return onWall(s1) ? s1 : toWall(vw, s1, othersOf(p)).box;
+  };
   function makeBox(p: Product): BoxEl {
     // ściany rysują się od nowa przy każdym ruchu; palec trzyma stały, przezroczysty obrys bryły (hit), bo zdjęty z DOM
     // element pod palcem przerywa przeciąganie dotykiem (pointercancel)
@@ -798,7 +818,7 @@ export function initAdvisor() {
     const num = h('b', { class: 'advisor-studio__chip-n' });
     const name = h('span', { class: 'advisor-studio__chip-name' });
     const size = h('span', { class: 'advisor-studio__chip-size' });
-    const rot = h('button', { class: 'advisor-studio__chip-btn', type: 'button', onclick: () => rotate(p) }, icon(ROTATE_ICON)) as HTMLButtonElement;
+    const rot = h('button', { class: 'advisor-studio__chip-btn', type: 'button', onclick: () => rotate(p), hidden: onWall(baseBox(p)) }, icon(ROTATE_ICON)) as HTMLButtonElement;
     const del = h('button', { class: 'advisor-studio__chip-btn', type: 'button', onclick: () => unplace(p) }, icon(CLOSE_ICON)) as HTMLButtonElement;
     const hint = h('span', { class: 'advisor-studio__chip-hint', 'aria-hidden': 'true', hidden: true });
     const chip = h('div', { class: 'advisor-studio__chip', 'data-chip': p.url },
@@ -959,7 +979,7 @@ export function initAdvisor() {
     moveDrag();
   }
   /** Bryła pod palcem: z listy spodem w punkcie palca, po zdjęciu o tyle, o ile przesunął się palec; przy sąsiedzie dosuwa się.
-   *  Spód półki i lustra to ich dolna krawędź na ścianie (placeBase), nie punkt podłogi pod nimi. */
+   *  Półka i lustro jeżdżą po ścianie (placeOnWall): palec trzyma środek ich dolnej krawędzi na ścianie. */
   function moveDrag() {
     const d = drag;
     if (!d || (d.kind === 'box' && !d.start)) return;
@@ -967,10 +987,12 @@ export function initAdvisor() {
     const inside = d.x >= c.left && d.x <= c.left + c.width && d.y >= c.top && d.y <= c.top + c.height;
     if (dim && c.width) {
       const vw = view(dim.w, dim.h, effCam()), k = dim.w / c.width;
-      const b0 = d.kind === 'box' ? basePoint(vw, d.start!) : null;
-      const raw = d.kind === 'box' ? (b0 ? placeBase(vw, d.start!, b0[0] + (d.x - d.x0) * k, b0[1] + (d.y - d.y0) * k) : moveBy(vw, d.start!, (d.x - d.x0) * k, (d.y - d.y0) * k))
-        : inside ? placeBase(vw, d.start ?? baseBox(d.p), (d.x - c.left) * k, (d.y - c.top) * k) : null;
-      if (raw) ST.boxes[d.p.url] = snap(vw, raw, othersOf(d.p), SNAP_CM).box;
+      const from = d.start ?? baseBox(d.p), wall = onWall(from), others = othersOf(d.p);
+      const put = (u: number, v: number) => (wall ? placeOnWall(vw, from, u, v, others) : placeBase(vw, from, u, v));
+      const b0 = d.kind === 'box' ? (wall ? wallPointOf(vw, from) : basePoint(vw, from)) : null;
+      const raw = d.kind === 'box' ? (b0 ? put(b0[0] + (d.x - d.x0) * k, b0[1] + (d.y - d.y0) * k) : moveBy(vw, from, (d.x - d.x0) * k, (d.y - d.y0) * k))
+        : inside ? put((d.x - c.left) * k, (d.y - c.top) * k) : null;
+      if (raw) ST.boxes[d.p.url] = settle(vw, d.p, raw);
       else if (d.start) ST.boxes[d.p.url] = d.start; // miniatura poza zdjęciem: bryła wraca na swoje miejsce
       else delete ST.boxes[d.p.url];
       d.over = !!raw;
@@ -1038,13 +1060,14 @@ export function initAdvisor() {
     const box = ST.boxes[p.url], vw = viewNow();
     if (!box || !vw || ST.busy || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); unplace(p); return; }
-    if (e.key === 'r' || e.key === 'R') { e.preventDefault(); rotate(p); return; }
+    if ((e.key === 'r' || e.key === 'R') && !onWall(box)) { e.preventDefault(); rotate(p); return; }
     const step = e.shiftKey ? 5 : 1;
     const mv = ({ ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] } as Record<string, number[]>)[e.key];
     if (!mv) return;
     e.preventDefault();
-    const raw = moveBy(vw, box, (mv[0] / 100) * vw.width, (mv[1] / 100) * vw.height);
-    const snapped = snap(vw, raw, othersOf(p), SNAP_CM).box;
+    const du = (mv[0] / 100) * vw.width, dv = (mv[1] / 100) * vw.height, wp = onWall(box) ? wallPointOf(vw, box) : null;
+    const raw = wp ? placeOnWall(vw, box, wp[0] + du, wp[1] + dv, othersOf(p)) : moveBy(vw, box, du, dv);
+    const snapped = settle(vw, p, raw);
     // przyciąganie nie cofa ruchu z klawiatury: dosuniętą bryłę da się odsunąć o 1 %
     const along = (b: Box) => (b.ax - box.ax) * mv[0] + (b.ay - box.ay) * mv[1];
     ST.boxes[p.url] = along(snapped) >= along(raw) / 2 ? snapped : raw;
@@ -1058,8 +1081,8 @@ export function initAdvisor() {
   /** Obrót bryły: frontem do zdjęcia → przy lewej ścianie → przy prawej ścianie; w nowym ustawieniu też się dosuwa. */
   function rotate(p: Product) {
     const box = ST.boxes[p.url], vw = viewNow();
-    if (!box || !vw || ST.busy) return;
-    ST.boxes[p.url] = snap(vw, { ...box, turn: nextTurn(box.turn) }, othersOf(p), SNAP_CM).box;
+    if (!box || !vw || ST.busy || onWall(box)) return; // mebel wiszący: obrót wynika ze ściany, na której wisi
+    ST.boxes[p.url] = settle(vw, p, { ...box, turn: nextTurn(box.turn) });
     const rel = relation(vw, p);
     hint(p, rel);
     paintBoxes();

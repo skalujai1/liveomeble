@@ -133,7 +133,7 @@ const FRAME = 'Keep the exact camera viewpoint, lens and framing of the first im
 const PROPORTIONS = 'Draw every new piece with its true proportions from its real size (width : height : depth) and in the same perspective as the room: vertical edges stay vertical, horizontal edges follow the floor and wall lines of the room towards the same vanishing points, and the visible top matches the camera height. Never stretch, squash, enlarge or shrink a piece to fill space.';
 
 const VIS_PROMPT = items => `Edit the FIRST image: it is a photo of the customer's room. Insert the furniture shown in the next ${items.length === 1 ? 'image' : `${items.length} images`} into this room so the result looks like a real photograph:
-${items.map((it, i) => `- image ${i + 2}: "${it.name}"${it.dims ? `, real size ${it.dims}` : ''}`).join('\n')}
+${items.map((it, i) => `- image ${i + 2}: "${it.name}"${it.dims ? `, real size ${dimsEn(it.dims)}` : ''}`).join('\n')}
 Keep everything else exactly as it is: walls, floor, windows, lighting, camera angle and all existing objects. ${FRAME} ${KEEP}
 Place each piece in its own natural, free spot (for example against a free wall, standing on the floor), at a realistic scale for its real size, with correct perspective, contact shadows and lighting that matches the room. Pieces must not overlap. ${NO_ROOM} ${PROPORTIONS}
 Keep each piece's design, colours, materials, handles, legs, number of doors and drawers and proportions exactly as in its product photo.
@@ -148,15 +148,25 @@ const FACING = {
   left: 'standing along the right wall with its front facing left',
 };
 const BOX_GUIDE = 'Image 2 is the same photo with numbered grey 3D boxes placed by the customer: box N marks exactly where piece N stands and how big it is (its real size drawn in this room\'s perspective; the lighter face is the front). The boxes are only a guide: never draw grey boxes, outlines, circles or digits in the result.';
+/** Wymiary z katalogu po angielsku dla modelu: „szer. 102 × wys. 49 × gł. 67 cm” → „102 cm wide × 49 cm high × 67 cm deep”
+ *  (skróty „szer., wys., gł.” model obrazów często bierze za coś innego i spłaszcza głębokość mebla). */
+export function dimsEn(t) {
+  const s = String(t || '').replace(/(\d),(\d)/g, '$1.$2');
+  const pick = re => s.match(re)?.[1];
+  const w = pick(/szer\.?\s*([\d.]+)/i), h = pick(/wys\.?\s*([\d.]+)/i), d = pick(/gł\.?\s*([\d.]+)/i), l = pick(/dł\.?\s*([\d.]+)/i);
+  const parts = [w && `${w} cm wide`, h && `${h} cm high`, d && `${d} cm deep`, l && `${l} cm long`].filter(Boolean);
+  return parts.length ? parts.join(' × ') : s;
+}
+
 export const VIS_PROMPT_BOXES = items => `Edit the FIRST image: it is a photo of the customer's room. ${BOX_GUIDE} Insert the furniture shown in ${items.length === 1 ? 'image 3' : `images 3–${items.length + 2}`} into the room from the first image so the result looks like a real photograph:
 ${items.map((it, i) => {
-    const head = `- image ${i + 3}: "${it.name}"${it.dims ? `, real size ${it.dims}` : ''}`;
+    const head = `- image ${i + 3}: "${it.name}"${it.dims ? `, real size ${dimsEn(it.dims)}` : ''}`;
     const b = it.box;
     if (!b) return `${head}: no box, place it in a natural free spot`;
     const front = b.front ? `; its front fills exactly the lighter front face of the box (about ${b.front.x0}–${b.front.x1}% of the width and ${b.front.y0}–${b.front.y1}% of the height), the darker faces are its sides and top` : '';
     return `${head}: fills box ${i + 1} exactly (the whole box spans about ${b.x0}–${b.x1}% of the width and ${b.y0}–${b.y1}% of the height of the photo), ${FACING[b.facing]}${front}`;
   }).join('\n')}
-Each piece takes the place of its box: the same position, the same outline in the photo, standing on the floor where the box stands (a wall shelf or mirror hangs where its box is). The front of a piece covers only the box's lighter front face, never the whole box: a box seen at an angle shows the piece's side as well, so do not stretch the front over the side. Pieces whose boxes touch must touch each other; keep the gaps between boxes. ${PROPORTIONS}
+Each piece takes the place of its box: the same position, the same outline in the photo, standing on the floor where the box stands (a wall shelf or mirror hangs on the wall where its box is). Keep each piece's real width, height and depth: it is exactly as deep as its box (a 67 cm deep coffee table stays that deep, never a narrow bench). The front of a piece covers only the box's lighter front face, never the whole box: a box seen at an angle shows the piece's side as well, so do not stretch the front over the side. Pieces whose boxes touch must touch each other; keep the gaps between boxes. ${PROPORTIONS}
 Keep everything else exactly as it is: walls, floor, windows, lighting and all existing objects. ${FRAME} ${KEEP} If a box overlaps existing furniture, keep that furniture and stand the new piece right next to it.
 Keep each piece's design, colours, materials, handles, legs, number of doors and drawers exactly as in its product photo.
 Add realistic contact shadows and light that matches the room. Do not add any other furniture, decorations, people, text, watermarks, logos, boxes, circles or numbers.`;
@@ -197,7 +207,7 @@ const PLACED_SPOT = 'A chosen position is the centre of the piece: on the floor 
 export const VIS_PROMPT_PLACED = (items, guide) => {
   const first = guide ? 3 : 2;
   return `Edit the FIRST image: it is a photo of the customer's room.${guide ? ` ${GUIDE}` : ''} Insert the furniture shown in the next ${items.length === 1 ? 'image' : `${items.length} images`} into the room from the first image so the result looks like a real photograph:
-${items.map((it, i) => `- image ${i + first}: "${it.name}"${it.dims ? `, real size ${it.dims}` : ''}; ${it.place ? `place it ${guide ? `at circle ${i + 1}, ` : ''}${AT(it)}` : 'place it in a natural, free spot'}`).join('\n')}
+${items.map((it, i) => `- image ${i + first}: "${it.name}"${it.dims ? `, real size ${dimsEn(it.dims)}` : ''}; ${it.place ? `place it ${guide ? `at circle ${i + 1}, ` : ''}${AT(it)}` : 'place it in a natural, free spot'}`).join('\n')}
 Keep everything else exactly as it is: walls, floor, windows, lighting, camera angle and all existing objects. ${FRAME} ${KEEP}
 ${PLACED_SPOT} ${ON_TOP} Use a realistic scale for each piece's real size, correct perspective, contact shadows and lighting that matches the room. Pieces must not overlap. ${NO_ROOM} ${PROPORTIONS}
 Keep each piece's design, colours, materials, handles, legs, number of doors and drawers and proportions exactly as in its product photo.
@@ -394,8 +404,9 @@ async function spotsEndpoint(req, env, cors) {
 // o 15–20 punktów i nie widział pokoju po skosie; GPT 6.2 Sol trafiał w 2–4 punkty w 2 s, Gemini Helium podobnie w 6–7 s
 // (zapas). Próba z liczeniem kamery z krawędzi i przedmiotów nie dała lepszych wyników (kanapa zawyżała wysokość aparatu).
 const CAMERA_LIMITS = { horizon: [15, 85], vp: [-150, 250], height: [60, 220], fov: [40, 110] };
-const CAMERA_PROMPT = 'Estimate the camera of this interior photo, to draw furniture boxes in its perspective. Reply only with JSON: {"horizon": <y of the horizon (eye-level line) in percent of the image height from the top: where floor and ceiling lines running into the depth of the room converge>, "vp": <x in percent of the image width from the left where lines running straight into the depth of the room converge (for example the floor line of a side wall or floor boards running away from the camera); 50 when the back wall is parallel to the photo; can be below 0 or above 100 when the room is shot at an angle>, "height": <camera height above the floor in cm>, "fov": <field of view in degrees across the longer side of the image: about 65-75 for a phone main camera, 80-110 for a wide-angle shot>}. Judge the camera height from real sizes you can see: doors about 205 cm high, ceilings 250-270 cm, sockets about 30 cm and windowsills about 85-90 cm above the floor.';
-/** Odpowiedź modelu → { horizon, vp, height, fov } (przycięte) albo null. */
+const CAMERA_PROMPT = 'Estimate the camera of this interior photo, to draw furniture boxes in its perspective. Reply only with JSON: {"horizon": <y of the horizon (eye-level line) in percent of the image height from the top: where floor and ceiling lines running into the depth of the room converge>, "vp": <x in percent of the image width from the left where lines running straight into the depth of the room converge (for example the floor line of a side wall or floor boards running away from the camera); 50 when the back wall is parallel to the photo; can be below 0 or above 100 when the room is shot at an angle>, "height": <camera height above the floor in cm>, "fov": <field of view in degrees across the longer side of the image: about 65-75 for a phone main camera, 80-110 for a wide-angle shot>, "walls": {"back": <[x, y]: a point on the line where the floor meets the wall the camera faces (the back wall), preferably in its middle, or null if that line is hidden>, "left": <[x, y]: the corner where the floor, the back wall and the left wall meet, or null if there is no left wall in the photo>, "right": <[x, y]: the same corner for the right wall, or null>}}, with every x and y in percent of the image width and height from the top left (a corner just outside the photo can be below 0 or above 100). Judge the camera height from real sizes you can see: doors about 205 cm high, ceilings 250-270 cm, sockets about 30 cm and windowsills about 85-90 cm above the floor.';
+/** Odpowiedź modelu → { horizon, vp, height, fov, walls? } (przycięte) albo null. Ściany: punkty [x, y] w % zdjęcia
+ *  na linii podłogi przy ścianie na wprost (back) i narożniki z lewą i prawą ścianą; punkt nad horyzontem odpada. */
 export function parseCamera(text) {
   const m = String(text || '').match(/\{[\s\S]*\}/);
   if (!m) return null;
@@ -407,6 +418,13 @@ export function parseCamera(text) {
     if (!Number.isFinite(v)) return null;
     out[k] = Math.round(Math.min(hi, Math.max(lo, v)) * 10) / 10;
   }
+  const point = v => {
+    if (!Array.isArray(v) || v.length !== 2) return null;
+    const [x, y] = v.map(Number);
+    return Number.isFinite(x) && Number.isFinite(y) && x >= -60 && x <= 160 && y > out.horizon && y <= 100 ? [Math.round(x * 10) / 10, Math.round(y * 10) / 10] : null;
+  };
+  const w = data?.walls, walls = w && typeof w === 'object' ? { back: point(w.back), left: point(w.left), right: point(w.right) } : null;
+  if (walls && (walls.back || walls.left || walls.right)) out.walls = walls;
   return out;
 }
 async function estimateCamera(env, image) {

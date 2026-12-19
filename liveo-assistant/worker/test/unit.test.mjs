@@ -362,6 +362,14 @@ test('doradca Liveo w kopii na skaluj.ai: profil jakości (Sunburst, prompt z k�
 });
 
 // --- bryły (od 19.12): meble jako szare bryły w perspektywie zdjęcia -----------------------
+test('dimsEn: wymiary z katalogu po angielsku (szerokość, wysokość, głębokość, długość)', async () => {
+  const { dimsEn } = await import('../worker.js');
+  assert.equal(dimsEn('szer. 102 × wys. 49 × gł. 67 cm'), '102 cm wide × 49 cm high × 67 cm deep');
+  assert.equal(dimsEn('szer. 54,5 × wys. 197,5 × gł. 39 cm'), '54.5 cm wide × 197.5 cm high × 39 cm deep');
+  assert.equal(dimsEn('szer. 165 × wys. 100 × dł. 210 cm'), '165 cm wide × 100 cm high × 210 cm long');
+  assert.equal(dimsEn('ok. metr'), 'ok. metr');
+});
+
 test('wizualizacja: bryły: kopia z bryłami jako obraz 2, obrys i kierunek frontu w prompcie, kadr i proporcje', async () => {
   const items = [
     { image: IMG, name: 'Szafka RTV REMI RM01', dims: 'szer. 160 × wys. 50 × gł. 40 cm', box: { x0: 22.4, y0: 61, x1: 48.7, y1: 74.2, facing: 'camera', front: { x0: 24, y0: 63, x1: 47, y1: 74 } } },
@@ -374,8 +382,9 @@ test('wizualizacja: bryły: kopia z bryłami jako obraz 2, obrys i kierunek fron
   const b = calls[0].body;
   assert.equal(b.input_references.length, 5, 'pokój, kopia z bryłami, 3 meble');
   assert.match(b.prompt, /Image 2 is the same photo with numbered grey 3D boxes/);
-  assert.match(b.prompt, /image 3: "Szafka RTV REMI RM01", real size szer\. 160 × wys\. 50 × gł\. 40 cm: fills box 1 exactly \(the whole box spans about 22–49% of the width and 61–74% of the height of the photo\), its front facing the camera; its front fills exactly the lighter front face of the box \(about 24–47% of the width and 63–74% of the height\)/);
+  assert.match(b.prompt, /image 3: "Szafka RTV REMI RM01", real size 160 cm wide × 50 cm high × 40 cm deep: fills box 1 exactly \(the whole box spans about 22–49% of the width and 61–74% of the height of the photo\), its front facing the camera; its front fills exactly the lighter front face of the box \(about 24–47% of the width and 63–74% of the height\)/);
   assert.match(b.prompt, /do not stretch the front over the side/);
+  assert.match(b.prompt, /it is exactly as deep as its box/);
   assert.match(b.prompt, /image 4: "Witryna REMI RM07": fills box 2 exactly .* standing along the left wall with its front facing right\n/);
   assert.match(b.prompt, /image 5: "Ława REMI LA07": no box, place it in a natural free spot/);
   assert.match(b.prompt, /Pieces whose boxes touch must touch each other/);
@@ -405,6 +414,10 @@ test('kamera: odpowiedź modelu przycięta do zakresów, zły JSON → null', as
   assert.deepEqual(parseCamera('{"horizon": 3, "vp": 900, "height": 1000, "fov": 10}'), { horizon: 15, vp: 250, height: 220, fov: 40 });
   assert.equal(parseCamera('{"horizon": 40, "vp": 50, "height": "wysoko"}'), null);
   assert.equal(parseCamera('brak'), null);
+  // ściany: punkty podłogi przy ścianach; punkt nad horyzontem i śmieci odpadają, bez ścian brak pola
+  assert.deepEqual(parseCamera('{"horizon": 46, "vp": 50, "height": 130, "fov": 75, "walls": {"back": [50.04, 66.06], "left": [-8, 64], "right": null}}'),
+    { horizon: 46, vp: 50, height: 130, fov: 75, walls: { back: [50, 66.1], left: [-8, 64], right: null } });
+  assert.deepEqual(parseCamera('{"horizon": 46, "vp": 50, "height": 130, "fov": 75, "walls": {"back": [50, 30], "left": "tu", "right": [300, 70]}}'), { horizon: 46, vp: 50, height: 130, fov: 75 });
 });
 test('kamera: /wizualizacja/kamera pyta model z widzeniem (CAMERA_MODEL), kolejny gdy pierwszy zawiedzie, bez zgody 400', async () => {
   const env = { ...ENV, CAMERA_MODEL: 'g/a,g/b' };

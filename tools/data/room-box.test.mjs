@@ -6,6 +6,7 @@ import {
   guideSvg, keepTouching, moveBy, nearestInLine, nextTurn, parseDims, placeAt, placeBase, project, scaledCamera, shapes, snap, toFrame,
   toPlane, view,
 } from '../../src/lib/room-box.js';
+import * as rb from '../../src/lib/room-box.js';
 
 const near = (a, b, eps, msg) => assert.ok(Math.abs(a - b) <= eps, `${msg ?? ''} ${a} ≉ ${b}`);
 const V = view(1280, 853, { horizon: 46, height: 100, fov: 80, vp: 50 });
@@ -216,3 +217,85 @@ test('mebel wiszący pod palcem: spód lustra (100 cm nad podłogą) tam, gdzie 
   const up = placeBase(V, shelf, 500, 300);
   near(basePoint(V, up)[1], 300, 1, 'półka nad horyzontem pod palcem');
 });
+
+test('meble wiszące: półka jeździ po ścianach (na wprost, lewa, prawa), nie wisi w powietrzu', () => {
+  const cam = { horizon: 46, height: 130, fov: 75, vp: 50, walls: { back: [50, 66], left: [12, 64], right: [88, 64] } };
+  const V = rb.view(1024, 682, cam);
+  const W = rb.wallsOf(V);
+  assert.ok(W.known && W.zb > 400 && W.zb < 900, `ściana na wprost ${W.zb}`);
+  assert.ok(W.xl < 0 && W.xr > 0, 'lewa ściana z lewej, prawa z prawej strony aparatu');
+  const shelf = { ax: 50, ay: 78, turn: 0, w: 134, h: 22, d: 23, e: 135 };
+  // środek zdjęcia, nad podłogą: półka tyłem do ściany na wprost
+  const back = rb.placeOnWall(V, shelf, 512, 300);
+  const ob = rb.boxWorld(V, back);
+  assert.equal(back.turn, 0);
+  assert.ok(Math.abs(ob.z + shelf.d / 2 - W.zb) < 3, `tył półki na ścianie (${(ob.z + shelf.d / 2).toFixed(1)} ≈ ${W.zb.toFixed(1)})`);
+  assert.ok(back.e >= rb.WALL_E[0] && back.e + shelf.h <= rb.WALL_E[1], `wysokość z palca w granicach (${back.e})`);
+  // wyżej na zdjęciu = wyżej na ścianie
+  assert.ok(rb.placeOnWall(V, shelf, 512, 250).e > back.e, 'palec wyżej, półka wyżej');
+  // przy lewej krawędzi zdjęcia: lewa ściana, front w prawo; przy prawej: prawa ściana, front w lewo
+  const left = rb.placeOnWall(V, shelf, 60, 330), right = rb.placeOnWall(V, shelf, 1000, 330);
+  assert.deepEqual([left.turn, right.turn], [90, -90]);
+  assert.ok(Math.abs(rb.boxWorld(V, left).x - shelf.d / 2 - W.xl) < 3, 'tył półki na lewej ścianie');
+  assert.ok(Math.abs(rb.boxWorld(V, right).x + shelf.d / 2 - W.xr) < 3, 'tył półki na prawej ścianie');
+  // na ścianie na wprost półka nie wychodzi poza narożniki
+  const edge = rb.placeOnWall(V, shelf, rb.project(V, [W.xl + 5, 140, W.zb])[0], rb.project(V, [W.xl + 5, 140, W.zb])[1]);
+  assert.ok(rb.boxWorld(V, edge).x - shelf.w / 2 >= W.xl - 1, 'półka mieści się na ścianie');
+  // punkt chwytu: palec na tym punkcie zostawia półkę w miejscu
+  const wp = rb.wallPointOf(V, back), again = rb.placeOnWall(V, back, wp[0], wp[1]);
+  assert.ok(Math.abs(again.ax - back.ax) < 0.3 && Math.abs(again.ay - back.ay) < 0.3 && Math.abs(again.e - back.e) < 1, 'chwyt bez skoku');
+});
+
+test('meble wiszące: bez ścian z kamery ściana za najdalszym meblem; klik stawia półkę na ścianie na wprost', () => {
+  const V = rb.view(1024, 682, { horizon: 46, height: 130, fov: 75, vp: 50 });
+  const rtv = { ax: 50, ay: 72, turn: 0, w: 160, h: 50, d: 40 };
+  const W = rb.wallsOf(V, [rtv]);
+  assert.equal(W.known, false);
+  assert.ok(Math.abs(W.zb - (rb.boxWorld(V, rtv).z + 20)) < 1, 'ściana za szafką RTV');
+  const shelf = { ax: 50, ay: 78, turn: 0, w: 120, h: 22, d: 23, e: 135 };
+  const free = rb.freeSpot(V, shelf, [rtv]);
+  assert.equal(free.turn, 0);
+  assert.equal(free.e, 135);
+  assert.ok(Math.abs(rb.boxWorld(V, free).z + shelf.d / 2 - W.zb) < 3, 'półka z kliknięcia na ścianie');
+  // druga półka na tej samej wysokości obok pierwszej, nie na niej
+  const second = rb.freeSpot(V, shelf, [rtv, free]);
+  const g = rb.gapBetween(V, second, free);
+  assert.ok(g !== null && g >= 0, `druga półka obok (${g} cm)`);
+});
+
+test('półka nad szafką RTV nie „zachodzi” na nią i nie dosuwa się do jej boku', () => {
+  const V = rb.view(1024, 682, { horizon: 46, height: 130, fov: 75, vp: 50 });
+  const rtv = { ax: 50, ay: 72, turn: 0, w: 160, h: 50, d: 40 };
+  const o = rb.boxWorld(V, rtv);
+  const a = rb.anchorOf(V, o.x + 30, o.z + 20 - 11.5);
+  const shelf = { ...a, turn: 0, w: 134, h: 22, d: 23, e: 135 };
+  assert.equal(rb.gapBetween(V, shelf, rtv), null);
+  assert.deepEqual(rb.snap(V, shelf, [rtv], 12).box, shelf);
+});
+
+test('meble stojące: przy ścianie dosuwają się do niej (ława też), nie wchodzą w ścianę; daleko od ścian bez zmian', () => {
+  const V = rb.view(1024, 682, { horizon: 46, height: 130, fov: 75, vp: 50, walls: { back: [50, 66], left: [12, 64], right: [88, 64] } });
+  const W = rb.wallsOf(V);
+  const lawa = { turn: 0, w: 102, h: 49, d: 67 };
+  const at = (x, z) => ({ ...lawa, ...rb.anchorOf(V, x, z) });
+  // 15 cm od ściany na wprost: tył ławy na ścianie
+  const near = rb.toWall(V, at(0, W.zb - 33.5 - 15));
+  assert.equal(near.wall, 'back');
+  assert.ok(Math.abs(rb.boxWorld(V, near.box).z + 33.5 - W.zb) < 2, 'ława dosunięta do ściany');
+  // „za ścianą”: cofnięta do ściany
+  const through = rb.toWall(V, at(0, W.zb + 40));
+  assert.ok(Math.abs(rb.boxWorld(V, through.box).z + 33.5 - W.zb) < 2, 'ława nie wchodzi w ścianę');
+  // na środku pokoju: bez zmian
+  const mid = at(0, W.zb - 200);
+  assert.deepEqual(rb.toWall(V, mid), { box: mid, wall: null });
+  // przy lewej ścianie (obrócona bokiem): bok przy ścianie
+  const side = { turn: 90, w: 160, h: 50, d: 40 };
+  const left = rb.toWall(V, { ...side, ...rb.anchorOf(V, W.xl + 20 + 10, W.zb - 150) });
+  assert.equal(left.wall, 'left');
+  assert.ok(Math.abs(rb.boxWorld(V, left.box).x - 20 - W.xl) < 2, 'tył przy lewej ścianie');
+  // bez ścian z kamery: nic nie dosuwa
+  const V0 = rb.view(1024, 682, { horizon: 46, height: 130, fov: 75, vp: 50 });
+  const b0 = { ...lawa, ...rb.anchorOf(V0, 0, 400) };
+  assert.deepEqual(rb.toWall(V0, b0), { box: b0, wall: null });
+});
+
