@@ -73,9 +73,11 @@ const call = (path, body, e = env, extra = {}) => worker.fetch(new Request(`http
 const correctionPrompt = (text, n) => `Image 1 is a photo of a room with new furniture already placed in it. ${n === 1 ? 'Image 2 is the catalogue photo' : `Images 2–${n + 1} are the catalogue photos`} of that furniture, for reference only. Apply ONLY this change requested by the customer: "${text}". Keep everything else exactly as in image 1: the camera viewpoint and framing, the room, walls, floor, windows, existing objects, and every furniture piece's design, colours, proportions, size and position unless the change explicitly says otherwise. The result must look like a real photograph. Do not add text, logos or anything else.`;
 /** Parametry trybu testowego jak w visBody (tryb testowy nie dokłada ich sam). */
 const benchParams = cfg => (cfg.model.startsWith('openai/') ? { quality: cfg.quality || env.IMAGE_QUALITY || 'medium', output_format: 'jpeg' } : cfg.model.startsWith('google/') ? { resolution: '1K' } : {});
-/** Obraz do logu: pomniejszony JPEG w liniach po 4000 znaków base64. */
-async function toLog(id, buf) {
-  const small = await sharp(buf).resize({ width: 900, withoutEnlargement: true }).jpeg({ quality: 74 }).toBuffer();
+/** Obraz do logu: pomniejszony JPEG w liniach po 4000 znaków base64; PELNE=1 (pole „pelne_obrazy”): wyniki w pełnym rozmiarze. */
+async function toLog(id, buf, full = false) {
+  const small = full && process.env.PELNE === '1'
+    ? await sharp(buf).jpeg({ quality: 92 }).toBuffer()
+    : await sharp(buf).resize({ width: 900, withoutEnlargement: true }).jpeg({ quality: 74 }).toBuffer();
   const b64 = small.toString('base64');
   const parts = Math.ceil(b64.length / 4000);
   for (let i = 0; i < parts; i++) console.log(`@@IMG ${id} ${i + 1}/${parts} ${b64.slice(i * 4000, (i + 1) * 4000)}`);
@@ -169,7 +171,7 @@ async function run(prep, cfg, rep = 1) {
     return { n: i + 1, mebel: it.name, cel: target, kropka: sp ? { x: sp.x, y: sp.y } : null, odleglosc: dist };
   });
   console.log(lines.join('\n'));
-  await toLog(id, image);
+  await toLog(id, image, true);
   const out1 = { id, model: data.model, jakosc: cfg.quality || env.IMAGE_QUALITY, sekundy: seconds, koszt: data.cost ?? null, rozmiar: `${meta.width}x${meta.height}`, kamera: prep.cam, meble: report };
   if (corrections && rep === 1 && c.poprawka) {
     const items = prep.items.map(({ image: im, name, dims }) => ({ image: im, name, dims }));
@@ -179,7 +181,7 @@ async function run(prep, cfg, rep = 1) {
     const r2 = await call('/wizualizacja', { room, items, aspect: c.aspect, consent: true, bench: { model: cfg.model, prompt: correctionPrompt(c.poprawka, items.length), params: benchParams(cfg) } }, env, { 'X-Bench': BENCH_KEY });
     const d2 = await r2.json().catch(() => ({}));
     console.log(`--- ${id} poprawka „${c.poprawka}”: HTTP ${r2.status} · ${((Date.now() - t) / 1000).toFixed(1)} s · koszt ${d2.cost ?? '-'} · obraz wejściowy ${meta.format} ${meta.width}x${meta.height} ${Math.round(image.length / 1024)} KB${d2.error ? ` · błąd ${d2.error} ${d2.detail || d2.message || ''}` : ''}`);
-    if (typeof d2.image === 'string') await toLog(`${id}-poprawka`, Buffer.from(d2.image.split(',')[1], 'base64'));
+    if (typeof d2.image === 'string') await toLog(`${id}-poprawka`, Buffer.from(d2.image.split(',')[1], 'base64'), true);
     out1.poprawka = { http: r2.status, sekundy: Math.round((Date.now() - t) / 100) / 10, koszt: d2.cost ?? null };
   }
   return out1;

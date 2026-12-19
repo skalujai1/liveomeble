@@ -5,6 +5,8 @@
 # Porównanie modeli: pole „modele” (np. openai/gpt-image-2.6-sunburst@high,google/gemini-nano-banana-3).
 # Generator aranżacji (POST /generator): pole „generator” uruchamia test/generator-cases.mjs zamiast wizualizacji
 # (przypadki w skrypcie, modele z pola „modele” bez jakości po @, puste = pierwszy z GENERATOR_MODEL).
+# Zdjęcia aranżacji w wyższej rozdzielczości: pole „zdjecia_hd” uruchamia test/zdjecia-hd.mjs (lista kolekcji albo zdjęć,
+# „wszystkie” = każde małe zdjęcie); wyniki w pełnym rozmiarze w logu (linie @@IMG), do przejrzenia przed dodaniem do repo.
 name: Doradca wnętrz – testy wizualizacji
 
 on:
@@ -41,6 +43,15 @@ on:
         type: boolean
         required: false
         default: false
+      zdjecia_hd:
+        description: 'Zdjęcia aranżacji w wyższej rozdzielczości zamiast testów: kolekcje albo zdjęcia po przecinku (naomi, irma-0), „wszystkie”'
+        required: false
+        default: ''
+      pelne_obrazy:
+        description: 'Wyniki wizualizacji w logu w pełnym rozmiarze (zamiast podglądu 900 px)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -61,7 +72,7 @@ jobs:
         run: npm install --no-save --no-package-lock --no-audit --no-fund sharp@0.35.5
 
       - name: Wizualizacje
-        if: ${{ !inputs.generator }}
+        if: ${{ !inputs.generator && inputs.zdjecia_hd == '' }}
         working-directory: liveo-assistant/worker
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -71,16 +82,26 @@ jobs:
           POPRAWKI: ${{ inputs.poprawki && '1' || '' }}
           KAMERA_TYLKO: ${{ inputs.kamera_tylko && '1' || '' }}
           KAMERA_MODELE: ${{ inputs.kamera_modele }}
+          PELNE: ${{ inputs.pelne_obrazy && '1' || '' }}
         run: node --import ./test/register.mjs test/visual-cases.mjs wyniki-wizualizacji "$PRZYPADKI"
 
       - name: Generator aranżacji
-        if: ${{ inputs.generator }}
+        if: ${{ inputs.generator && inputs.zdjecia_hd == '' }}
         working-directory: liveo-assistant/worker
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PRZYPADKI: ${{ inputs.przypadki }}
           MODELE: ${{ inputs.modele }}
         run: node --import ./test/register.mjs test/generator-cases.mjs wyniki-wizualizacji "$PRZYPADKI"
+
+      - name: Zdjęcia aranżacji w wyższej rozdzielczości
+        if: ${{ inputs.zdjecia_hd != '' }}
+        working-directory: liveo-assistant/worker
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ZDJECIA: ${{ inputs.zdjecia_hd }}
+          MODELE: ${{ inputs.modele }}
+        run: node test/zdjecia-hd.mjs wyniki-wizualizacji "$([ "$ZDJECIA" = wszystkie ] || printf %s "$ZDJECIA")"
 
       - name: Obrazy z testów
         if: always()
