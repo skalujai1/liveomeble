@@ -7,6 +7,7 @@
 # (przypadki w skrypcie, modele z pola „modele” bez jakości po @, puste = pierwszy z GENERATOR_MODEL).
 # Zdjęcia aranżacji w wyższej rozdzielczości: pole „zdjecia_hd” uruchamia test/zdjecia-hd.mjs (lista kolekcji albo zdjęć,
 # „wszystkie” = każde małe zdjęcie); wyniki w pełnym rozmiarze w logu (linie @@IMG), do przejrzenia przed dodaniem do repo.
+# Pole „pokoje_testowe”: zdjęcia pokoi bez nowych mebli z modelu obrazów (test/pokoje-testowe.mjs), do nowych przypadków.
 name: Doradca wnętrz – testy wizualizacji
 
 on:
@@ -52,6 +53,10 @@ on:
         type: boolean
         required: false
         default: false
+      pokoje_testowe:
+        description: 'Zamiast testów: zdjęcia pokoi do testów doradcy z modelu obrazów (id z test/pokoje-testowe.mjs po przecinku, „wszystkie”)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -72,7 +77,7 @@ jobs:
         run: npm install --no-save --no-package-lock --no-audit --no-fund sharp@0.35.5
 
       - name: Wizualizacje
-        if: ${{ !inputs.generator && inputs.zdjecia_hd == '' }}
+        if: ${{ !inputs.generator && inputs.zdjecia_hd == '' && inputs.pokoje_testowe == '' }}
         working-directory: liveo-assistant/worker
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -86,7 +91,7 @@ jobs:
         run: node --import ./test/register.mjs test/visual-cases.mjs wyniki-wizualizacji "$PRZYPADKI"
 
       - name: Generator aranżacji
-        if: ${{ inputs.generator && inputs.zdjecia_hd == '' }}
+        if: ${{ inputs.generator && inputs.zdjecia_hd == '' && inputs.pokoje_testowe == '' }}
         working-directory: liveo-assistant/worker
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -102,6 +107,15 @@ jobs:
           ZDJECIA: ${{ inputs.zdjecia_hd }}
           MODELE: ${{ inputs.modele }}
         run: node test/zdjecia-hd.mjs wyniki-wizualizacji "$([ "$ZDJECIA" = wszystkie ] || printf %s "$ZDJECIA")"
+
+      - name: Pokoje do testów doradcy
+        if: ${{ inputs.pokoje_testowe != '' }}
+        working-directory: liveo-assistant/worker
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          POKOJE: ${{ inputs.pokoje_testowe }}
+          MODELE: ${{ inputs.modele }}
+        run: node test/pokoje-testowe.mjs wyniki-wizualizacji "$([ "$POKOJE" = wszystkie ] || printf %s "$POKOJE")"
 
       - name: Obrazy z testów
         if: always()

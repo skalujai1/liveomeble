@@ -46,8 +46,9 @@ const get = async url => {
 };
 const dataUrl = (buf, type) => `data:${type};base64,${buf.toString('base64')}`;
 /** Zdjęcie pokoju jak w przeglądarce (advisor.ts): dłuższy bok najwyżej 1024 px, JPEG 0,82. */
-async function roomPhoto(url) {
-  const img = sharp(await get(url)).rotate();
+/** Zdjęcie pokoju: ze strony (adres) albo z repo (ścieżka względem test/, np. ./fixtures/pokoj.jpg); dłuższy bok do 1024 px. */
+async function roomPhoto(src) {
+  const img = sharp(/^https?:/.test(src) ? await get(src) : readFileSync(new URL(src, import.meta.url))).rotate();
   const m = await img.metadata();
   const k = Math.min(1, 1024 / Math.max(m.width, m.height));
   return img.resize(Math.round(m.width * k), Math.round(m.height * k)).jpeg({ quality: 82 }).toBuffer({ resolveWithObject: true });
@@ -85,7 +86,7 @@ async function toLog(id, buf, full = false) {
 
 /** Przygotowanie przypadku (raz dla wszystkich modeli): zdjęcie, kamera, bryły albo kółka, packshoty. */
 async function prepare(c) {
-  const { data: room, info } = await roomPhoto(SITE + c.room);
+  const { data: room, info } = await roomPhoto(c.room.startsWith('/') ? SITE + c.room : c.room);
   writeFileSync(`${out}/${c.id}-pokoj.jpg`, room);
   const items = await Promise.all(c.items.map(async it => ({ image: dataUrl(await get(`${SITE}/liveomeble${it.img}`), 'image/webp'), name: it.name, dims: it.dims })));
   const prep = { c, room, info, items, guide: null, cam: null, camSource: '' };
