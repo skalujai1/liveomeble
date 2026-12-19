@@ -33,5 +33,9 @@
  "Jeśli bryły wydają się za duże albo za małe, popraw suwakiem.": "If the boxes look too big or too small, adjust them with the slider.",
  "Mniejsze bryły": "Smaller boxes",
  "Większe bryły": "Larger boxes",
- "teraz {turn}.": "now {turn}."
+ "teraz {turn}.": "now {turn}.",
+ "Szukaj kolekcji": "Search collections",
+ "Wpisz nazwę, np. DANTE": "Type a name, e.g. DANTE",
+ "Wyczyść wyszukiwanie": "Clear search",
+ "Nie ma kolekcji o tej nazwie. Sprawdź pisownię albo wyczyść pole, żeby zobaczyć wszystkie.": "No collection has that name. Check the spelling or clear the field to see them all."
 }
