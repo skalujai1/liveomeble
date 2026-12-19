@@ -1,7 +1,8 @@
 /*
  * Doradca wnętrz w układzie generatora aranżacji (components/AdvisorTool.astro, klasy adv-*; generator: generator.css).
- * Po lewej ciemna ściana (espresso) z punktowym światłem i ziarnem, na niej kadr jak podświetlona odbitka: puste pole
- * zdjęcia z zarysem mebli, zdjęcie klienta, studio z bryłami albo wybrany komplet. Po prawej jasny pulpit: numer
+ * Po lewej jasna, ciepła ściana z miękkim światłem (w generatorze ciemna; tu bez czarnej ramki wokół zdjęcia), na niej
+ * kadr jak odbitka z cieniem: puste pole zdjęcia z zarysem mebli, zdjęcie klienta, studio z bryłami albo wybrany
+ * komplet. Po prawej jasny pulpit: numer
  * i nazwa kroku, ustawienia (małe wersaliki, kafle), na dole duży ciemny przycisk kroku ze strzałką w mosiądzu.
  * Od 64rem ściana i pulpit na wysokość okna pod nagłówkiem strony; niżej ściana nad pulpitem, a przycisk kroku
  * przyklejony do dołu ekranu, dopóki narzędzie jest na ekranie. Komplety (krok 3) są pod spodem, na jasnym tle.
@@ -13,10 +14,11 @@
   --adv-paper: color-mix(in srgb, var(--color-brass) 5%, var(--color-bg));
   --adv-bar-h: 3.75rem;
   --adv-panel-w: 25.5rem;
-  --adv-wall: #191411;
-  --adv-on: rgb(255 255 255 / 0.94);
-  --adv-on-muted: rgb(255 255 255 / 0.62);
-  --adv-on-rule: rgb(255 255 255 / 0.1);
+  /* jasna, ciepła ściana pod kadrem (bez ciemnej ramki wokół zdjęcia, jak prosił klient) */
+  --adv-wall: color-mix(in srgb, var(--color-brass) 11%, var(--color-surface));
+  --adv-on: var(--color-text);
+  --adv-on-muted: var(--color-text-muted);
+  --adv-on-rule: var(--color-line);
   --adv-sheet: color-mix(in srgb, #fff 58%, var(--color-bg));
   --adv-cream: color-mix(in srgb, var(--color-brass) 9%, var(--color-surface));
   --adv-rule: var(--color-line);
@@ -29,13 +31,12 @@
 /* okruszki zostają w HTML (BreadcrumbList i kontrola), ale nie rozbijają ekranu narzędzia */
 .page-advisor .breadcrumbs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .adv :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.adv-stage :focus-visible, .adv-bar :focus-visible { outline-color: var(--color-brass); }
 .adv-noscript { padding: 1rem var(--gutter); background: var(--adv-cream); }
 
 /* ---------- Pasek: nazwa narzędzia i kroki (jasne napisy na ścianie) ---------- */
 .adv-bar { position: relative; z-index: 5; display: flex; align-items: center; gap: 1rem; min-height: var(--adv-bar-h); padding: 0 clamp(1rem, 2.4vw, 2rem); background: var(--adv-wall); color: var(--adv-on); }
-.adv-bar__title { flex: none; margin: 0; font: var(--weight-display) 1.25rem/1 var(--font-display); letter-spacing: 0; white-space: nowrap; color: #fff; }
-.adv-bar__rule { flex: none; width: 1px; height: 1.375rem; background: rgb(255 255 255 / 0.22); }
+.adv-bar__title { flex: none; margin: 0; font: var(--weight-display) 1.25rem/1 var(--font-display); letter-spacing: 0; white-space: nowrap; color: var(--color-text); }
+.adv-bar__rule { flex: none; width: 1px; height: 1.375rem; background: var(--color-line-strong); }
 .adv .advisor-steps { --h: auto; position: static; flex: 1; min-width: 0; margin: 0; }
 .adv .advisor-steps__list { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
 .adv .advisor-steps__item::before { content: none; }
@@ -44,14 +45,14 @@
   color: var(--adv-on-muted); font: var(--weight-medium) 0.6875rem/1.2 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase;
   cursor: pointer; transition: color var(--dur-fast) var(--ease-out);
 }
-.adv .advisor-steps__btn:disabled { color: rgb(255 255 255 / 0.36); cursor: default; }
-.adv .advisor-steps__btn:not(:disabled):not([aria-current]):hover { color: #fff; }
+.adv .advisor-steps__btn:disabled { color: color-mix(in srgb, var(--color-text) 40%, transparent); cursor: default; }
+.adv .advisor-steps__btn:not(:disabled):not([aria-current]):hover { color: var(--color-text); }
 .adv .advisor-steps__btn:not(:disabled):not([aria-current]):hover .advisor-steps__label { text-decoration: none; }
-.adv .advisor-steps__btn[aria-current="step"] { color: #fff; }
-.adv .advisor-steps__btn[aria-current="step"] .advisor-steps__label { box-shadow: 0 1px 0 var(--color-brass); }
-.adv .advisor-steps__n { display: inline-flex; width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; color: var(--color-brass); font: inherit; letter-spacing: 0.1em; }
+.adv .advisor-steps__btn[aria-current="step"] { color: var(--color-text); }
+.adv .advisor-steps__btn[aria-current="step"] .advisor-steps__label { box-shadow: 0 1px 0 var(--color-brass-ink); }
+.adv .advisor-steps__n { display: inline-flex; width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; color: var(--color-brass-ink); font: inherit; letter-spacing: 0.1em; }
 .adv .advisor-steps__btn:disabled .advisor-steps__n { color: inherit; }
-.adv .advisor-steps__btn[aria-current="step"] .advisor-steps__n, .adv .advisor-steps__item.is-done .advisor-steps__n { background: none; color: var(--color-brass); box-shadow: none; }
+.adv .advisor-steps__btn[aria-current="step"] .advisor-steps__n, .adv .advisor-steps__item.is-done .advisor-steps__n { background: none; color: var(--color-brass-ink); box-shadow: none; }
 .adv .advisor-steps__check { width: 0.875rem; height: 0.875rem; stroke-width: 2.2; }
 .adv .advisor-steps__label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; padding-block: 0.25rem; }
 .adv .advisor-steps__now { display: none; }
@@ -71,14 +72,14 @@
 }
 @media (min-width: 64rem) and (max-width: 76rem) { .adv { --adv-panel-w: 23rem; } }
 
-/* ---------- Ściana: punktowe światło z góry i lekkie ziarno (jak w generatorze) ---------- */
+/* ---------- Ściana: jasna, z miękkim światłem za kadrem (w generatorze ciemna, tu bez czarnej ramki wokół) ---------- */
 .adv-stage::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(58% 52% at 50% 42%, rgb(210 173 120 / 0.13), transparent 72%),
-    radial-gradient(120% 80% at 50% -10%, rgb(74 52 39 / 0.55), transparent 62%);
+    radial-gradient(58% 52% at 50% 44%, rgb(255 255 255 / 0.62), transparent 74%),
+    radial-gradient(120% 80% at 50% -10%, rgb(210 173 120 / 0.16), transparent 62%);
 }
-.adv-stage::after {
+.adv-stage::after { display: none;
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.07;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -86,7 +87,7 @@
 .adv-fit { display: grid; place-items: center; min-width: 0; min-height: 0; container-type: inline-size; }
 .adv-frame {
   position: relative; width: min(100cqw, 62svh * var(--ar, 1.3333)); aspect-ratio: var(--ar, 1.3333);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.05), 0 2px 4px rgb(0 0 0 / 0.3), 0 28px 60px -18px rgb(0 0 0 / 0.65);
+  box-shadow: 0 0 0 1px rgb(31 25 21 / 0.06), 0 2px 4px rgb(31 25 21 / 0.08), 0 28px 60px -22px rgb(31 25 21 / 0.34);
 }
 @media (min-width: 64rem) {
   .adv-fit { height: 100%; container-type: size; }
@@ -140,16 +141,16 @@
 .advisor-start.is-pick .adv-canvas__title { font-size: clamp(1.5rem, 6.5cqw, 2.75rem); }
 
 /* Zdjęcie klienta (krok 2) i studio (krok 3): kadr w proporcjach zdjęcia (--ar ze skryptu), bez pasów */
-.adv-shot { background: #0f0c0a; }
+.adv-shot { background: var(--adv-cream); }
 .adv .advisor-photo { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 0.875rem; min-height: 0; margin: 0; }
-.adv .advisor-photo__frame { aspect-ratio: var(--ar, 1.3333); overflow: hidden; border-radius: 0; background: #0f0c0a; }
+.adv .advisor-photo__frame { aspect-ratio: var(--ar, 1.3333); overflow: hidden; border-radius: 0; background: var(--adv-cream); }
 .adv .advisor-photo__frame.is-empty { background: var(--adv-sheet); }
 .adv .advisor-photo__img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .adv .advisor-photo__empty { color: var(--color-text-muted); }
 .adv .advisor-photo__empty p { margin: 0; font: var(--weight-display) 1.5rem/1.2 var(--font-display); color: var(--color-text); }
 .adv-photo__foot { display: flex; align-items: center; justify-content: center; gap: 0.875rem; min-height: 1.25rem; }
 .adv .advisor-photo__caption { font: var(--weight-medium) 0.625rem/1.2 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--adv-on-muted); white-space: nowrap; }
-.adv .adv-photo__foot .advisor-palette { width: min(18rem, 50%); height: 0.625rem; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12); }
+.adv .adv-photo__foot .advisor-palette { width: min(18rem, 50%); height: 0.625rem; box-shadow: 0 0 0 1px rgb(31 25 21 / 0.1); }
 /* analiza zdjęcia: lista etapów jako karta na zdjęciu */
 .adv .advisor-progress {
   position: absolute; left: 50%; top: 50%; z-index: 3; translate: -50% -50%; width: min(21rem, calc(100% - 2rem)); margin: 0;
@@ -166,41 +167,44 @@
 /* Studio: kadr, pod nim narzędzia brył i pasek wyniku z meblami kompletu */
 .adv .advisor-studio { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; align-items: stretch; min-width: 0; min-height: 0; margin: 0; padding: 0; gap: 0; background: none; }
 .adv .advisor-studio[hidden] { display: none; }
-.adv .advisor-studio__frame { overflow: hidden; background: #0f0c0a; }
+.adv .advisor-studio__frame { overflow: hidden; background: var(--adv-cream); }
 .adv .advisor-studio__img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
 .adv-tools { display: grid; justify-items: center; gap: 0.625rem; padding: 0 clamp(1rem, 4vw, 4.5rem); }
 .adv-tools:not(:has(> :not([hidden]):not(.visually-hidden))) { display: none; }
 .adv-tools > * { width: min(100%, 36rem); }
-.adv .advisor-studio__coach { background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
-.adv .advisor-studio__scale { padding-top: 0; color: var(--adv-on); }
-.adv .advisor-studio__scale-label { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--adv-on-muted); }
-.adv .advisor-studio__scale-btn { border-color: rgb(255 255 255 / 0.22); background: transparent; color: #fff; }
-.adv .advisor-studio__scale-btn:hover:not(:disabled) { border-color: #fff; }
-.adv .advisor-studio__scale-input { accent-color: var(--color-brass); }
-.adv .advisor-studio__scale-value { color: #fff; }
-.adv .advisor-studio__scale-hint { color: var(--adv-on-muted); }
+/* podpowiedź jako jasna karta na jasnej ścianie (nie czarny blok pod zdjęciem) */
+.adv .advisor-studio__coach { background: var(--adv-sheet); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--adv-rule), 0 10px 24px -16px rgb(31 25 21 / 0.25); }
+.adv .advisor-studio__coach > .ico { color: var(--color-brass-ink); }
+.adv .advisor-studio__coach-text { color: var(--color-text-muted); }
+.adv .advisor-studio__coach-text b { color: var(--color-text); }
+.adv .advisor-studio__coach-x { color: var(--color-text-muted); }
+.adv .advisor-studio__coach-x:is(:hover, :focus-visible) { color: var(--color-text); }
+.adv .advisor-studio__coach-x:focus-visible { outline-color: var(--color-focus); }
+.adv .advisor-studio__scale { padding-top: 0; }
+.adv .advisor-studio__scale-label { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); }
+.adv .advisor-studio__scale-btn { background: transparent; }
 .adv-dock { display: grid; gap: 0.75rem; padding: 0.875rem clamp(1rem, 2.4vw, 2rem) 1rem; }
 .adv-dock:not(:has(> :not([hidden]):not(:empty))) { display: none; }
 .adv .adv-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.375rem; margin: 0; font-size: 0.8125rem; }
 .adv-act {
   display: inline-flex; align-items: center; gap: 0.4375rem; min-height: 2.5rem; padding: 0 0.875rem; border: 0;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); background: transparent; color: var(--adv-on);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong); background: transparent; color: var(--color-text);
   font-size: 0.8125rem; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer;
   transition: box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
-.adv-act:hover { background: rgb(255 255 255 / 0.07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4); color: #fff; }
+.adv-act:hover { background: var(--adv-sheet); box-shadow: inset 0 0 0 1px var(--color-text); color: var(--color-text); }
 .adv-act[hidden] { display: none; }
 /* meble z bieżącego kompletu: rząd kafli na ścianie, jak „Ostatnie” w generatorze */
 .adv .advisor-studio__offer { gap: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--adv-on-rule); }
 .adv .advisor-studio__offer[hidden] { display: none; }
 .adv .advisor-studio__offer-title { margin: 0; font-size: 0.625rem; letter-spacing: 0.16em; color: var(--adv-on-muted); }
-.adv .advisor-studio__offer-list { grid-auto-columns: 7rem; scrollbar-color: rgb(255 255 255 / 0.2) transparent; }
-.adv .advisor-offer { background: rgb(255 255 255 / 0.94); }
+.adv .advisor-studio__offer-list { grid-auto-columns: 7rem; scrollbar-color: var(--color-line-strong) transparent; }
+.adv .advisor-offer { background: #fff; box-shadow: inset 0 0 0 1px var(--adv-rule); }
 .adv .advisor-offer__pic { background: var(--adv-cream); }
 .adv .advisor-offer[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--color-brass); }
 .adv .advisor-offer[aria-pressed="true"] .advisor-offer__state { background: var(--color-brass); color: var(--color-dark); }
-.adv .advisor-offer--more { min-height: 7rem; background: transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); color: var(--adv-on); }
-.adv .advisor-offer--more:hover:not(:disabled) { box-shadow: inset 0 0 0 1px #fff; }
+.adv .advisor-offer--more { min-height: 7rem; background: transparent; box-shadow: inset 0 0 0 1px var(--color-line-strong); color: var(--color-text); }
+.adv .advisor-offer--more:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--color-text); }
 /* wizualizacja w toku: napis i duża liczba procent na dole kadru, cienki pasek przy krawędzi (jak w generatorze) */
 .adv .advisor-studio__status { box-shadow: 0 20px 50px rgb(0 0 0 / 0.35); }
 .adv .advisor-studio__status.is-loading {
@@ -463,8 +467,8 @@
   .adv .advisor-steps__list { display: flex; flex-wrap: nowrap; gap: 0.25rem; }
   .adv .advisor-steps__item { flex: 0 0 2.75rem; min-width: 0; }
   .adv .advisor-steps__item:has([aria-current="step"]) { flex: 1 1 auto; }
-  .adv .advisor-steps__btn { width: 100%; justify-content: flex-start; min-height: 2.75rem; padding-top: 0.25rem; box-shadow: inset 0 -2px 0 rgb(255 255 255 / 0.14); }
-  .adv .advisor-steps__btn[aria-current="step"], .adv .advisor-steps__item.is-done .advisor-steps__btn { box-shadow: inset 0 -2px 0 var(--color-brass); }
+  .adv .advisor-steps__btn { width: 100%; justify-content: flex-start; min-height: 2.75rem; padding-top: 0.25rem; box-shadow: inset 0 -2px 0 rgb(31 25 21 / 0.12); }
+  .adv .advisor-steps__btn[aria-current="step"], .adv .advisor-steps__item.is-done .advisor-steps__btn { box-shadow: inset 0 -2px 0 var(--color-brass-ink); }
   .adv .advisor-steps__btn[aria-current="step"] .advisor-steps__label { box-shadow: none; }
   .adv .advisor-steps__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .adv .advisor-steps__btn[aria-current="step"] .advisor-steps__label { position: static; width: auto; height: auto; overflow: hidden; clip-path: none; text-overflow: ellipsis; }
