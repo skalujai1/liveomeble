@@ -47,6 +47,23 @@ const CASES = [
       { name: 'Witryna MILTON ML05', type: 'witryna', dims: 'szer. 54,5 × wys. 193,5 × gł. 40,5 cm', color: 'antracyt', img: '/katalog/f62dadbe4a-ml05_antracyt_a-775.webp' },
     ],
   },
+  // Stoły prosto do ścian: packshoty stołu i ławy są zdjęte pod kątem (19.12 model wkleił stół ST10 skośnie)
+  {
+    id: 'milton-sypialnia-stol', room: 'sypialnia', style: 'minimalistyczny', light: 'dzien', aspect: '16:9',
+    items: [
+      { name: 'Komoda MILTON ML03', type: 'komoda', dims: 'szer. 163,5 × wys. 88 × gł. 40,5 cm', color: 'Dąb cremona torro / biały mat', img: '/katalog/5afe3e19db-ml03_bialy_a-1000.webp' },
+      { name: 'Stół MILTON ST10', type: 'stol', dims: 'szer. 160 × wys. 76 × gł. 90 cm', color: 'Dąb cremona torro', img: '/katalog/5a92ca71b6-st10_torro_a-1000.webp' },
+      { name: 'Szafka MILTON ML07', type: 'szafka', dims: 'szer. 54,5 × wys. 193,5 × gł. 40,5 cm', color: 'Dąb cremona torro / biały mat', img: '/katalog/4b266b1990-ml07_bialy_a-775.webp' },
+      { name: 'Witryna MILTON ML05', type: 'witryna', dims: 'szer. 54,5 × wys. 193,5 × gł. 40,5 cm', color: 'Dąb cremona torro / biały mat', img: '/katalog/994c453207-ml05_bialy_a-775.webp' },
+    ],
+  },
+  {
+    id: 'milton-salon-lawa', room: 'salon', style: 'skandynawski', light: 'dzien', aspect: '4:5',
+    items: [
+      { name: 'Szafka RTV MILTON ML01', type: 'rtv', dims: 'szer. 163,5 × wys. 58,5 × gł. 40,5 cm', color: 'Dąb cremona torro / biały mat', img: '/katalog/2295a91c3e-ml01_bialy_a-1000.webp' },
+      { name: 'Ława MILTON LA11', type: 'lawa', dims: 'szer. 101,5 × wys. 48 × gł. 67,5 cm', color: 'Dąb cremona torro', img: '/katalog/6683d992ab-la11_torro_a-1000.webp' },
+    ],
+  },
 ];
 const ids = only.split(',').map(s => s.trim()).filter(Boolean);
 const cases = CASES.filter(c => !ids.length || ids.includes(c.id));

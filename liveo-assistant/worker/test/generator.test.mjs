@@ -282,7 +282,8 @@ test('prompt: nazwy, typy po angielsku, wymiary, kolory i oczyszczona notatka; o
   assert.ok(p.includes('- Image 2: "Witryna wisząca FORREST FR17", wall-mounted glass display cabinet, real size W 120 × H 40 × D 30 cm\n'));
   assert.ok(p.includes('- Image 3: "Półka ARIS b AS12 /b", colour Dąb evoke\n'));
   for (const rule of ['same number and layout of doors, drawers, shelves and glass panels', 'Never redesign, recolour, mirror, merge, duplicate or omit a piece', 'doors (about 200 cm high)',
-    'Nothing floats or overlaps', 'front unobstructed', 'eye level (120–150 cm)', 'vertical lines vertical', '24–35 mm lens look', 'no fisheye or extreme wide angle',
+    'Nothing floats or overlaps', 'front unobstructed', 'often shot at an angle; take only the product\'s design, not that camera angle',
+    'All pieces are square to the walls in the scene\'s own perspective, never turned at an angle', 'eye level (120–150 cm)', 'vertical lines vertical', '24–35 mm lens look', 'no fisheye or extreme wide angle',
     'No text, letters, logos, watermarks, price tags, people or animals', 'Nothing else may look like an extra storage cabinet']) {
     assert.ok(p.includes(rule), rule);
   }
@@ -293,7 +294,20 @@ test('prompt: nazwy, typy po angielsku, wymiary, kolory i oczyszczona notatka; o
   assert.ok(!generatorPrompt(readGenerator({ items: [ITEM] }, {})).includes('Additional wishes'));
 });
 
-test('prompt: meble uzupełniające pasują do pokoju i nie dublują produktów; długość do ~3500 znaków', () => {
+test('prompt: stoły i ławy stoją prosto, z numerami zdjęć; bez reguły, gdy w scenie nie ma stołu', () => {
+  const p = (room, types) => generatorPrompt(readGenerator({ room, items: types.map((type, i) => ({ ...ITEM, image: IMG(i), type })) }, {}));
+  const rule = 'stand free and straight: edges parallel or at right angles to the walls, along the floorboards and the rug, all legs on the floor, never at the packshot angle.';
+  // sypialnia MILTON ze stołem ST10 (19.12): model wkleił stół pod kątem packshotu
+  assert.ok(p('sypialnia', ['komoda', 'stol', 'witryna']).includes(`\n- Tables (Image 2) ${rule}\n`));
+  assert.ok(p('salon', ['lawa', 'rtv', 'stol']).includes(`- Tables (Image 1, Image 3) ${rule}`));
+  assert.ok(p('salon', ['rtv']).includes(`- Tables ${rule}`), 'stolik kawowy dodany do salonu też stoi prosto');
+  assert.ok(p('jadalnia', ['kredens']).includes(`- Tables ${rule}`), 'stół z krzesłami dodany do jadalni też');
+  for (const [room, types] of [['sypialnia', ['lozko', 'szafka_nocna']], ['przedpokoj', ['szafa']], ['biuro', ['biurko', 'regal']]]) {
+    assert.ok(!p(room, types).includes('Tables'), room);
+  }
+});
+
+test('prompt: meble uzupełniające pasują do pokoju i nie dublują produktów; długość do ~3800 znaków', () => {
   const p = (room, types, style = 'japandi') => generatorPrompt(readGenerator({ room, style, items: types.map((type, i) => ({ ...ITEM, image: IMG(i), type })) }, {}));
   assert.ok(p('salon', ['rtv']).includes('only what fits the room: a linen sofa, a glass coffee table with a thin black frame.'));
   assert.ok(p('salon', ['rtv'], 'glamour').includes('only what fits the room: an emerald velvet sofa, a marble coffee table with a gold base.'));
@@ -316,7 +330,7 @@ test('prompt: meble uzupełniające pasują do pokoju i nie dublują produktów;
       }
     }
   }
-  assert.ok(max < 3500, `najdłuższy prompt: ${max} znaków`);
+  assert.ok(max < 3800, `najdłuższy prompt: ${max} znaków`);
 });
 
 test('logi: bez klucza, obrazów, nazw mebli i notatki; jedna linia na próbę modelu', async () => {
