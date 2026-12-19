@@ -4,7 +4,7 @@
 // Dane: /data/resellers.json i /data/postcodes.json (pobierane dopiero przy pierwszym użyciu).
 import PolandMap from './PolandMap.astro';
 import { DEMO } from '../config';
-import { collections, pages, resellers, site } from '../lib/site';
+import { collectionsAZ, pages, resellers, site } from '../lib/site';
 import { fill, plural } from '../lib/text';
 
 interface Props {
@@ -36,7 +36,7 @@ const texts = {
   resultsAnnounce: results.resultsAnnounce,
   stores: site.plural.stores,
   myLocation: 'Twojej lokalizacji',
-  collectionNames: Object.fromEntries(collections.map(c => [c.slug, c.name])),
+  collectionNames: Object.fromEntries(collectionsAZ.map(c => [c.slug, c.name])),
   headingLevel: headingLevel + 1,
 };
 // Szybki wybór (tylko pełna wyszukiwarka z mapą): miasta z największą liczbą sklepów, link z kodem pocztowym
@@ -74,7 +74,7 @@ const quickCities = [...byCity.values()].sort((a, b) => b.n - a.n || a.city.loca
       <label class="field__label" for={`${id}-kolekcja`}>{form.collectionLabel}</label>
       <select class="field__control" id={`${id}-kolekcja`} name="kolekcja" data-sf-collection>
         <option value="">{form.collectionAll}</option>
-        {collections.map(c => <option value={c.slug} selected={c.slug === presetCollection}>{c.name}</option>)}
+        {collectionsAZ.map(c => <option value={c.slug} selected={c.slug === presetCollection}>{c.name}</option>)}
       </select>
     </div>
     <button class="btn btn--primary store-finder__submit" type="submit">{form.submit}</button>

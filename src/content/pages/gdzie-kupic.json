@@ -69,7 +69,8 @@
         "routeAria": "Wyznacz trasę do: {name} (otwiera mapę w nowej karcie)",
         "phone": "Zadzwoń",
         "email": "Napisz",
-        "highlight": "Ma kolekcję {collection}",
+        "highlight": "Zapytaj w salonie o kolekcję {collection}",
+        "collectionNote": "Lista salonów pochodzi z liveomeble.pl i nie mówi, które kolekcje są w danym salonie. Przed wizytą zapytaj o kolekcję {collection}.",
         "offer": "Oferta",
         "approx": "Pinezka jest przybliżona. Dokładny adres sprawdź przed wyjazdem."
       },

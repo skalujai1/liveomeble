@@ -4,7 +4,7 @@
 // Wysyłka tylko, gdy FORM_ENDPOINT w src/config.ts jest ustawiony — inaczej komunikat wersji demonstracyjnej.
 import Rich from './Rich.astro';
 import { DEMO, FORM_ENDPOINT } from '../config';
-import { collections, resolveRef, site } from '../lib/site';
+import { collectionsAZ, resolveRef, site } from '../lib/site';
 
 interface Field {
   name: string; label: string; type: string; required?: boolean; autocomplete?: string; inputmode?: string;
@@ -49,7 +49,7 @@ const consentText = resolveRef(consent) ?? '';
       <>{fl.label}{!required && <span class="field__optional"> {f.optional}</span>}</>
     );
     if (fl.type === 'radio' || fl.type === 'checkbox-group') {
-      const opts = fl.source === 'collections.json' ? collections.map(c => ({ value: c.slug, label: c.name })) : (fl.options ?? []).map(o => ({ value: o, label: o }));
+      const opts = fl.source === 'collections.json' ? collectionsAZ.map(c => ({ value: c.slug, label: c.name })) : (fl.options ?? []).map(o => ({ value: o, label: o }));
       return (
         <fieldset class="field" data-field={fl.name} data-required={required ? '1' : undefined} aria-describedby={described}>
           <legend class="field__label">{label}</legend>

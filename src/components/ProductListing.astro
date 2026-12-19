@@ -3,7 +3,7 @@
 // Bez JS: zwykły formularz GET i pełna lista w HTML. Z JS (scripts/listing.ts): filtrowanie bez przeładowania,
 // adres aktualizowany przez history.replaceState (canonical zostaje bez parametrów).
 import ProductCard from './ProductCard.astro';
-import { boardFinishes, collections, pages, productCount, rooms, site, types, type Product } from '../lib/site';
+import { boardFinishes, collectionsAZ, pages, productCount, rooms, site, types, type Product } from '../lib/site';
 import { fill } from '../lib/text';
 
 interface Props {
@@ -29,7 +29,7 @@ const has = {
 const options: Record<string, { value: string; label: string }[]> = {
   pokoj: rooms.filter(r => has.pokoj.has(r.slug)).map(r => ({ value: r.slug, label: r.name })),
   typ: types.filter(t => has.typ.has(t.slug)).map(t => ({ value: t.slug, label: t.plural })),
-  kolekcja: collections.filter(c => has.kolekcja.has(c.slug)).map(c => ({ value: c.slug, label: c.name })),
+  kolekcja: collectionsAZ.filter(c => has.kolekcja.has(c.slug)).map(c => ({ value: c.slug, label: c.name })),
   kolor: boardFinishes.map(b => ({ value: b.id, label: b.label })),
 };
 const swatch = Object.fromEntries(boardFinishes.map(b => [b.id, b.hex]));

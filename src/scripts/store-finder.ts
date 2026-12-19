@@ -83,7 +83,8 @@ function setupFinder(root: HTMLElement) {
     const addr = `${s.address}, ${s.postcode} ${s.city}${s.country === 'SI' ? ', Słowenia' : ''}`;
     const services = Object.entries(s.services).filter(([, on]) => on).map(([k]) => it.services[k]).filter(Boolean);
     const collLinks = el('span', { class: 'store__collections-list' });
-    s.collections.forEach((c, i) => {
+    // kolekcje salonu alfabetycznie, jak na całej stronie
+    [...s.collections].sort((a, b) => (t.collectionNames[a] ?? a).localeCompare(t.collectionNames[b] ?? b, 'pl')).forEach((c, i) => {
       if (i) collLinks.append(', ');
       collLinks.append(el('a', { href: `/kolekcje/${c}/` }, t.collectionNames[c] ?? c.toUpperCase()));
     });
@@ -148,6 +149,11 @@ function setupFinder(root: HTMLElement) {
         note.textContent = fill(t.errors.noneNearby, { km: NEARBY_KM, collection: t.collectionNames[collection] ?? collection });
         note.hidden = false;
       }
+    }
+    // Baza salonów (liveomeble.pl) nie podaje kolekcji salonu: przy wybranej kolekcji jasno, że trzeba zapytać w salonie
+    if (collection && note.hidden && t.item.collectionNote) {
+      note.textContent = fill(t.item.collectionNote, { collection: t.collectionNames[collection] ?? collection });
+      note.hidden = false;
     }
     list.replaceChildren();
     shown = 0;

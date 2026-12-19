@@ -7,7 +7,7 @@
 import Thumb from './Thumb.astro';
 import LangSwitch from './LangSwitch.astro';
 import { typeImage, collectionImage } from '../lib/images';
-import { collections, productCount, products, productsByCollection, promoProducts, rooms, site, types, url } from '../lib/site';
+import { byCollectionName, collections, collectionsAZ, productCount, products, productsByCollection, promoProducts, rooms, site, types, url } from '../lib/site';
 
 interface Props { path: string }
 const { path } = Astro.props;
@@ -18,9 +18,10 @@ const inSection = (href: string) => href !== '/' && path.startsWith(href);
 const withProducts = types.filter(t => products.some(p => p.type === t.id));
 const megaTypes = withProducts.slice(0, 8).map(t => ({ t, img: typeImage(t.id, products) }));
 const restTypes = withProducts.slice(8);
-// mega-menu: 12 kolekcji z aranżacjami (kolejność z danych); pełna lista na /kolekcje/ i w menu mobilnym
-const megaCollections = collections.filter(c => c.arrangements.length).slice(0, 12).map(c => ({ c, img: collectionImage(c), count: productCount(productsByCollection(c.slug).length) }));
-const allCollections = collections.map(c => ({ c, count: productCount(productsByCollection(c.slug).length) }));
+// mega-menu: 12 kolekcji z aranżacjami (wybór według kolejności z danych), pokazane alfabetycznie; pełna lista
+// alfabetycznie na /kolekcje/ i w menu mobilnym
+const megaCollections = collections.filter(c => c.arrangements.length).slice(0, 12).sort(byCollectionName).map(c => ({ c, img: collectionImage(c), count: productCount(productsByCollection(c.slug).length) }));
+const allCollections = collectionsAZ.map(c => ({ c, count: productCount(productsByCollection(c.slug).length) }));
 const more = [
   { label: 'Dla sklepów', href: url.partners },
   { label: 'Blog', href: url.guides },

@@ -2,7 +2,7 @@
 // Stopka (kierunek C), zwarta: na komputerze jeden rząd (marka z kontaktem i cztery kolumny linków), pod nim
 // indeks kolekcji, na dole prawo i notka DEMO. Na telefonie kolumny i kolekcje są zwinięte (details). Treść: src/content/pages/site.json → footer.
 import { CONSENT_SCRIPTS, DEMO } from '../config';
-import { collections, products, rooms, site, types, url, year } from '../lib/site';
+import { collectionsAZ, products, rooms, site, types, url, year } from '../lib/site';
 import { fill, sierotki } from '../lib/text';
 
 const f = site.footer;
@@ -65,9 +65,9 @@ const c = f.contact;
 
     <nav class="site-footer__collections" aria-labelledby="stopka-kolekcje">
       <details class="site-footer__fold" open data-fold>
-        <summary><h2 class="site-footer__title" id="stopka-kolekcje">{f.collectionsTitle} <span>{collections.length}</span></h2></summary>
+        <summary><h2 class="site-footer__title" id="stopka-kolekcje">{f.collectionsTitle} <span>{collectionsAZ.length}</span></h2></summary>
         <ul>
-          {collections.map(col => <li><a href={url.collection(col.slug)}>{col.name}</a></li>)}
+          {collectionsAZ.map(col => <li><a href={url.collection(col.slug)}>{col.name}</a></li>)}
         </ul>
       </details>
     </nav>

@@ -613,7 +613,7 @@
  "Ława YORK Y14",
  "Ławostół MATI LA13",
  "Łóżko KUBO KB10",
- "Ma kolekcję {collection}",
+ "Zapytaj w salonie o kolekcję {collection}",
  "małe okrągłe gałki",
  "Masz salon meblowy?",
  "Materiały do sprzedaży",
@@ -1568,5 +1568,6 @@
  "Współpraca dla sklepów meblowych | Zostań partnerem Liveo",
  "Wymagania dotyczące ekspozycji omawiamy w rozmowie z handlowcem.",
  "Wys 147 x szer 49 2 x mm",
- "Za dużo prób logowania. Spróbuj ponownie za {minutes}."
+ "Za dużo prób logowania. Spróbuj ponownie za {minutes}.",
+ "Lista salonów pochodzi z liveomeble.pl i nie mówi, które kolekcje są w danym salonie. Przed wizytą zapytaj o kolekcję {collection}."
 ]
