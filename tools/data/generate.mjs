@@ -436,11 +436,13 @@ collections.sort((a, b) => (b.arrangements.length > 0) - (a.arrangements.length 
   || products.filter(p => p.collection === b.slug).reduce((s, p) => s + p.variants.length, 0) - products.filter(p => p.collection === a.slug).reduce((s, p) => s + p.variants.length, 0)
   || a.name.localeCompare(b.name, 'pl'));
 collections.forEach((c, i) => { c.order = i + 1; });
-// nowe kolekcje z kart dodatkowych: oznaczenie „Nowość” na kolekcji i jej meblach
+// nowe kolekcje z kart dodatkowych: oznaczenie „Nowość” na kolekcji i jej meblach, własny opis (zamiast złożonego z kart)
 for (const [name, extra] of Object.entries(DODATKOWE.kolekcje ?? {})) {
   const c = collections.find(x => x.name === name);
   if (!c) continue;
   if (extra.isNew) { c.isNew = true; for (const p of products) if (p.collection === c.slug) p.isNew = true; }
+  if (extra.tagline) c.tagline = extra.tagline;
+  if (extra.description) c.description = extra.description;
 }
 
 const types = TYPES.filter(t => products.some(p => p.type === t.id)).map(t => ({

@@ -465,7 +465,7 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 .collection-hero--line .collection-hero__dots i { box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.14); }
 .collection-hero--line .collection-hero__cta { margin-top: 1.5rem; }
 .collection-hero--line .collection-hero__cta .link { color: var(--color-text); }
-.collection-hero__line { --gap: 3%; display: flex; align-items: flex-end; justify-content: center; gap: var(--gap); margin-top: clamp(2rem, 6vh, 3.5rem); padding: 0; list-style: none; }
+.collection-hero__line { --gap: 3%; display: flex; align-items: flex-end; justify-content: center; gap: var(--gap); margin-top: clamp(2rem, 6vh, 3.5rem); padding-block: 0; list-style: none; }
 .collection-hero__piece { flex: none; width: calc((100% - (var(--n) - 1) * var(--gap)) * var(--f)); }
 .collection-hero__piece a { display: block; border-radius: var(--radius-sm); }
 .collection-hero__piece img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; transition: transform 600ms var(--ease-out); }

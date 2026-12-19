@@ -2,7 +2,8 @@
  "opis": "Karty mebli spoza eksportu Navireo (tools/data/karty-liveo.json), dołączane przez tools/data/generate.mjs: kolekcje, których karty produktu Liveo jeszcze nie przysłało. FLY (dąb mavuella, 12 mebli) z renderów Liveo (archiwum „Kolekcja FLY Dąb Mavuella”, 19.12.2026): nazwy i podział robocze, bez wymiarów, wag i cen. Zdjęcia w public/media/generator/fly (zdjęcie jako { base, widths, w, h }, jak z manifestu). Gdy karta FLY przyjdzie od Liveo, usunąć FLY z tego pliku.",
  "kolekcje": {
   "FLY": {
-   "isNew": true
+   "isNew": true,
+   "description": "Kolekcja FLY to 12 mebli w dębie mavuella do salonu, jadalni i sypialni: szafka RTV, cztery komody, trzy witryny, dwie wysokie szafki, szafa i wisząca półka."
   }
  },
  "products": [
