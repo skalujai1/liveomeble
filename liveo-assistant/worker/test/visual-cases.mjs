@@ -173,10 +173,12 @@ async function run(prep, cfg, rep = 1) {
   const out1 = { id, model: data.model, jakosc: cfg.quality || env.IMAGE_QUALITY, sekundy: seconds, koszt: data.cost ?? null, rozmiar: `${meta.width}x${meta.height}`, kamera: prep.cam, meble: report };
   if (corrections && rep === 1 && c.poprawka) {
     const items = prep.items.map(({ image: im, name, dims }) => ({ image: im, name, dims }));
+    // Jak na stronie: gotowy obraz wraca jako JPEG do 2048 px (PNG z Seedream ma ponad 3 MB, limit zdjęcia w Workerze).
+    const room = `data:image/jpeg;base64,${(await sharp(image).resize({ width: 2048, height: 2048, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 88 }).toBuffer()).toString('base64')}`;
     const t = Date.now();
-    const r2 = await call('/wizualizacja', { room: data.image, items, aspect: c.aspect, consent: true, bench: { model: cfg.model, prompt: correctionPrompt(c.poprawka, items.length), params: benchParams(cfg) } }, env, { 'X-Bench': BENCH_KEY });
+    const r2 = await call('/wizualizacja', { room, items, aspect: c.aspect, consent: true, bench: { model: cfg.model, prompt: correctionPrompt(c.poprawka, items.length), params: benchParams(cfg) } }, env, { 'X-Bench': BENCH_KEY });
     const d2 = await r2.json().catch(() => ({}));
-    console.log(`--- ${id} poprawka „${c.poprawka}”: HTTP ${r2.status} · ${((Date.now() - t) / 1000).toFixed(1)} s · koszt ${d2.cost ?? '-'}${d2.error ? ` · błąd ${d2.error} ${d2.detail || ''}` : ''}`);
+    console.log(`--- ${id} poprawka „${c.poprawka}”: HTTP ${r2.status} · ${((Date.now() - t) / 1000).toFixed(1)} s · koszt ${d2.cost ?? '-'} · obraz wejściowy ${meta.format} ${meta.width}x${meta.height} ${Math.round(image.length / 1024)} KB${d2.error ? ` · błąd ${d2.error} ${d2.detail || d2.message || ''}` : ''}`);
     if (typeof d2.image === 'string') await toLog(`${id}-poprawka`, Buffer.from(d2.image.split(',')[1], 'base64'));
     out1.poprawka = { http: r2.status, sekundy: Math.round((Date.now() - t) / 100) / 10, koszt: d2.cost ?? null };
   }
