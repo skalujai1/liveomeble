@@ -275,7 +275,9 @@
   "Wszystkie kolekcje": "Alle Kollektionen",
   "Otwórz doradcę wnętrz": "Einrichtungsberater öffnen",
   "Nie wiesz, który kolor wybrać?": "Unsicher, welche Farbe passt?",
-  "Wszystkie meble do {gr.room.genitive}": "Alle Möbel für {gr.room.genitive}"
+  "Wszystkie meble do {gr.room.genitive}": "Alle Möbel für {gr.room.genitive}",
+  "Rodzaj mebla w kolekcji ${c.name}": "Möbelart in der Kollektion ${c.name}",
+  "Wszystkie": "Alle"
  },
  "src/pages/kolekcje/index.astro": {
   "Pokazane kolekcje: ${n}": "Angezeigte Kollektionen: ${n}",

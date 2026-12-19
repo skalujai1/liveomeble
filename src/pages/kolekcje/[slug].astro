@@ -45,16 +45,13 @@ if (title.length > 60) title = fill(tpl.seo.titleFallback, vars);
 const description = truncateSentence(fill(tpl.seo.description, vars), 155);
 const h1 = fill(tpl.h1, vars);
 
-// Meble pogrupowane po pomieszczeniach (każdy mebel raz — w pierwszym swoim pomieszczeniu z kolekcji).
-const groups = rooms
-  .filter(r => c.rooms.includes(r.slug))
-  .map(r => ({ room: r, items: [] as Product[] }));
-for (const p of list) {
-  const g = groups.find(x => p.rooms.includes(x.room.slug)) ?? groups[0];
-  g.items.push(p);
-}
-const shown = groups.filter(gr => gr.items.length);
-const typeLinks = types.filter(t => list.some(p => p.type === t.id));
+// Meble pogrupowane po rodzaju (szafki RTV, komody…; kolejność jak w menu), 18.12.2026: wcześniej po pomieszczeniach,
+// ale klient szuka konkretnego mebla, a ten sam mebel pasuje do kilku pomieszczeń.
+const shown = types
+  .map(t => ({ type: t, items: list.filter(p => p.type === t.id) }))
+  .filter(gr => gr.items.length);
+const byType = shown.flatMap(gr => gr.items); // jedna siatka: „Wszystkie” bez dziur po rodzajach z jednym meblem
+const typeLinks = shown.map(gr => gr.type);
 
 // Pozostałe kolekcje: najpierw podobne (wspólne pomieszczenia +1, ten sam styl +2), potem reszta; przy remisie alfabetycznie.
 const others = collections
@@ -140,25 +137,18 @@ const gMore = [...bigMore, ...rest.filter(i => !big.includes(i))];
   </section>
 
   <Section id="meble" title={fill(sec('meble').title, vars)} lead={`W kolekcji: ${productCount(list.length)}.`}>
-    {/* Zakładki pomieszczeń (2.12.2026): widać jedną grupę naraz zamiast długiej ściany kart. Bez JS wszystkie grupy
-        stoją jedna pod drugą z nagłówkami, jak wcześniej. */}
-    <div class="room-tabs" data-room-tabs>
+    {/* Przyciski rodzajów mebli (18.12.2026): „Wszystkie” albo jeden rodzaj; karty mają data-type (ProductCard).
+        Bez JS widać całą siatkę ułożoną według rodzajów. */}
+    <div class="type-tabs" data-type-tabs>
       {shown.length > 1 && (
-        <div class="room-tabs__list" role="tablist" aria-label={`Meble kolekcji ${c.name} według pomieszczeń`} hidden>
-          {shown.map((gr, i) => (
-            <button class="room-tabs__tab" type="button" role="tab" id={`tab-${gr.room.slug}`} aria-controls={`meble-${gr.room.slug}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-              {gr.room.name}<span class="room-tabs__n">{gr.items.length}</span>
-            </button>
+        <div class="type-tabs__bar" role="group" aria-label={`Rodzaj mebla w kolekcji ${c.name}`} hidden>
+          <button class="type-tabs__chip" type="button" aria-pressed="true" data-type-filter="">Wszystkie<span class="type-tabs__n">{list.length}</span></button>
+          {shown.map(gr => (
+            <button class="type-tabs__chip" type="button" aria-pressed="false" data-type-filter={gr.type.slug}>{gr.type.plural}<span class="type-tabs__n">{gr.items.length}</span></button>
           ))}
         </div>
       )}
-      {shown.map(gr => (
-        <div class="room-group" id={`meble-${gr.room.slug}`} data-room-panel>
-          <h3 class="room-group__title">{gr.room.name}</h3>
-          <ProductGrid products={gr.items} headingLevel={4} />
-          <p class="section__more"><a href={url.room(gr.room.slug)}>Wszystkie meble do {gr.room.genitive}</a></p>
-        </div>
-      ))}
+      <ProductGrid products={byType} />
     </div>
     <p class="section__note">Rodzaje mebli w kolekcji {c.name}:</p>
     <ul class="link-list">{typeLinks.map(t => <li><a href={url.category(t.slug)}>{t.plural}</a></li>)}</ul>
@@ -200,30 +190,22 @@ const gMore = [...bigMore, ...rest.filter(i => !big.includes(i))];
 </BaseLayout>
 
 <script>
-  // Zakładki pomieszczeń w sekcji „Meble”: jedna grupa naraz; strzałki ←/→ przechodzą po zakładkach.
-  document.querySelectorAll<HTMLElement>('[data-room-tabs]').forEach(root => {
-    const list = root.querySelector<HTMLElement>('[role="tablist"]');
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const panels = [...root.querySelectorAll<HTMLElement>('[data-room-panel]')];
-    if (!list || tabs.length < 2) return;
-    list.hidden = false;
-    root.classList.add('is-tabs');
-    panels.forEach((p, i) => { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); });
-    const pick = (i: number, focus = false) => {
-      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
-      panels.forEach((p, k) => { p.hidden = k !== i; });
-      if (focus) tabs[i].focus();
+  // Przyciski rodzajów w sekcji „Meble”: „Wszystkie” albo jeden rodzaj; adres z #meble-<rodzaj> otwiera ten rodzaj.
+  document.querySelectorAll<HTMLElement>('[data-type-tabs]').forEach(root => {
+    const bar = root.querySelector<HTMLElement>('.type-tabs__bar');
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-type-filter]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('.product-card[data-type]')];
+    if (!bar || chips.length < 3) return;
+    bar.hidden = false;
+    const pick = (slug: string) => {
+      chips.forEach(ch => ch.setAttribute('aria-pressed', String((ch.dataset.typeFilter ?? '') === slug)));
+      cards.forEach(card => { card.hidden = slug !== '' && card.dataset.type !== slug; });
     };
-    tabs.forEach((t, i) => t.addEventListener('click', () => pick(i)));
-    list.addEventListener('keydown', e => {
-      const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
-      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (i < 0 || !step) return;
-      e.preventDefault();
-      pick((i + step + tabs.length) % tabs.length, true);
-    });
-    // link z kotwicą do grupy (np. #meble-sypialnia) otwiera jej zakładkę
-    const fromHash = panels.findIndex(p => `#${p.id}` === location.hash);
-    pick(fromHash >= 0 ? fromHash : 0);
+    chips.forEach(ch => ch.addEventListener('click', () => {
+      pick(ch.dataset.typeFilter ?? '');
+      ch.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }));
+    const fromHash = location.hash.startsWith('#meble-') ? location.hash.slice(7) : '';
+    pick(chips.some(ch => ch.dataset.typeFilter === fromHash) ? fromHash : '');
   });
 </script>

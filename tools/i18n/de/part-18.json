@@ -33,5 +33,9 @@
  "Jeśli bryły wydają się za duże albo za małe, popraw suwakiem.": "Wenn die Quader zu groß oder zu klein wirken, korrigieren Sie sie mit dem Schieberegler.",
  "Mniejsze bryły": "Kleinere Quader",
  "Większe bryły": "Größere Quader",
- "teraz {turn}.": "jetzt {turn}."
+ "teraz {turn}.": "jetzt {turn}.",
+ "Szukaj kolekcji": "Kollektion suchen",
+ "Wpisz nazwę, np. DANTE": "Namen eingeben, z. B. DANTE",
+ "Wyczyść wyszukiwanie": "Suche löschen",
+ "Nie ma kolekcji o tej nazwie. Sprawdź pisownię albo wyczyść pole, żeby zobaczyć wszystkie.": "Keine Kollektion mit diesem Namen. Prüfen Sie die Schreibweise oder leeren Sie das Feld, um alle zu sehen."
 }

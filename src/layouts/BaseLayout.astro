@@ -98,7 +98,8 @@ const ld: Node[] = [website(), organization(), ...jsonLd, ...(crumbs ? [breadcru
           return e.viewTransition.finished.then(done, done);
         }
         // wejście na stronę kolekcji bez lecącego zdjęcia: odsłona kadru; wszystkie inne strony tylko się przenikają
-        if (hero && e.viewTransition.types) e.viewTransition.types.add('odslona');
+        // (powrót ze strony mebla bez odsłony: wraca tylko zdjęcie mebla, strona przechodzi przez tło)
+        if (hero && e.viewTransition.types && !(from && from.indexOf('/produkt/') === 0)) e.viewTransition.types.add('odslona');
         // strona mebla otwarta niżej (np. powrót do kompletu): zdjęcie główne poza ekranem nie bierze udziału w przejściu
         var main = document.querySelector('.gallery__item.is-active .media');
         if (main) {
