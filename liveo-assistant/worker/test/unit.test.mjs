@@ -177,18 +177,18 @@ test('wizualizacja: limit na IP → 429', async () => {
   for (let i = 0; i < 7; i++) last = await worker.fetch(vreq(VIS_OK, ip), ENV, {});
   assert.equal(last.status, 429);
 });
-test('wizualizacja: odrzucenie przez GPT Image 2.6 Sunburst → zapasowy GPT Image 2; powód odrzucenia w odpowiedzi', async () => {
+test('wizualizacja: odrzucenie przez GPT Image 2.6 Sunburst → zapasowy Nano Banana 3; powód odrzucenia w odpowiedzi', async () => {
   let calls = mockOpenRouter((body, n) => n === 1
     ? new Response(JSON.stringify({ error: { message: 'Invalid parameter: quality' } }), { status: 400 })
     : new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
   let res = await worker.fetch(vreq(VIS_OK), ENV, {});
   assert.equal(res.status, 200);
-  assert.equal((await res.json()).model, 'openai/gpt-image-2');
-  assert.deepEqual(calls.map(c => c.body.model), ['openai/gpt-image-2.6-sunburst', 'openai/gpt-image-2']);
+  assert.equal((await res.json()).model, 'google/gemini-nano-banana-3');
+  assert.deepEqual(calls.map(c => c.body.model), ['openai/gpt-image-2.6-sunburst', 'google/gemini-nano-banana-3']);
   assert.equal(calls[0].body.quality, 'medium');
-  assert.equal(calls[1].body.quality, 'medium');
-  assert.equal(calls[1].body.output_format, 'jpeg');
-  assert.equal(calls[1].body.resolution, undefined);
+  assert.equal(calls[1].body.quality, undefined, 'Google bez parametru jakości OpenAI');
+  assert.equal(calls[1].body.output_format, undefined);
+  assert.equal(calls[1].body.resolution, '1K');
   calls = mockOpenRouter(() => new Response(JSON.stringify({ error: { message: 'blocked by safety system' } }), { status: 400 }));
   res = await worker.fetch(vreq(VIS_OK), ENV, {});
   const data = await res.json();
@@ -349,14 +349,94 @@ test('doradca Liveo w kopii na skaluj.ai: profil jakości (Sunburst, prompt z k�
   assert.match(b.prompt, /image 3: "Ława REMI LA07"; place it at circle 1, about 16% from the left and 84% from the top/);
   assert.match(b.prompt, /image 4: "Komoda DANTE DT03"; place it at circle 2, about 88% from the left and 86% from the top/);
 
-  // zapas: gdy Sunburst zawiedzie, GPT Image 2 (bez FLUX)
+  // zapas: gdy Sunburst zawiedzie, Nano Banana 3 (bez FLUX)
   calls = mockOpenRouter(body => new Response(JSON.stringify(body.model.includes('sunburst') ? { error: { message: 'przeciążenie' } } : { data: [{ b64_json: 'QQ==' }] }), { status: body.model.includes('sunburst') ? 503 : 200 }));
   res = await worker.fetch(vreq({ room: IMG, items, consent: true, profile: 'quality' }, String(Math.random()), 'https://skaluj.ai'), env, {});
-  assert.equal((await res.json()).model, 'openai/gpt-image-2');
-  assert.deepEqual(calls.map(c => c.body.model), ['openai/gpt-image-2.6-sunburst', 'openai/gpt-image-2']);
+  assert.equal((await res.json()).model, 'google/gemini-nano-banana-3');
+  assert.deepEqual(calls.map(c => c.body.model), ['openai/gpt-image-2.6-sunburst', 'google/gemini-nano-banana-3']);
 
   // bez profilu (demo /wizualizacja): szybki FLUX jak dotąd
   calls = mockOpenRouter(() => new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
   res = await worker.fetch(vreq({ room: IMG, items: items.map(({ place, ...it }) => it), consent: true }, String(Math.random()), 'https://skaluj.ai'), env, {});
   assert.equal(calls[0].body.model, 'black-forest-labs/flux-3-1-image');
+});
+
+// --- bryły (od 19.12): meble jako szare bryły w perspektywie zdjęcia -----------------------
+test('wizualizacja: bryły: kopia z bryłami jako obraz 2, obrys i kierunek frontu w prompcie, kadr i proporcje', async () => {
+  const items = [
+    { image: IMG, name: 'Szafka RTV REMI RM01', dims: 'szer. 160 × wys. 50 × gł. 40 cm', box: { x0: 22.4, y0: 61, x1: 48.7, y1: 74.2, facing: 'camera', front: { x0: 24, y0: 63, x1: 47, y1: 74 } } },
+    { image: IMG, name: 'Witryna REMI RM07', dims: '', box: { x0: 5, y0: 20, x1: 14, y1: 80, facing: 'right' }, place: { x: 9, y: 50 } },
+    { image: IMG, name: 'Ława REMI LA07', dims: '' },
+  ];
+  const calls = mockOpenRouter(() => new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 }));
+  const res = await worker.fetch(vreq({ room: IMG, guide: IMG, items, aspect: '3:2', consent: true, profile: 'quality' }), ENV, {});
+  assert.equal(res.status, 200);
+  const b = calls[0].body;
+  assert.equal(b.input_references.length, 5, 'pokój, kopia z bryłami, 3 meble');
+  assert.match(b.prompt, /Image 2 is the same photo with numbered grey 3D boxes/);
+  assert.match(b.prompt, /image 3: "Szafka RTV REMI RM01", real size szer\. 160 × wys\. 50 × gł\. 40 cm: fills box 1 exactly \(the whole box spans about 22–49% of the width and 61–74% of the height of the photo\), its front facing the camera; its front fills exactly the lighter front face of the box \(about 24–47% of the width and 63–74% of the height\)/);
+  assert.match(b.prompt, /do not stretch the front over the side/);
+  assert.match(b.prompt, /image 4: "Witryna REMI RM07": fills box 2 exactly .* standing along the left wall with its front facing right\n/);
+  assert.match(b.prompt, /image 5: "Ława REMI LA07": no box, place it in a natural free spot/);
+  assert.match(b.prompt, /Pieces whose boxes touch must touch each other/);
+  assert.match(b.prompt, /Keep the exact camera viewpoint, lens and framing of the first image/);
+  assert.match(b.prompt, /true proportions from its real size \(width : height : depth\)/);
+  assert.match(b.prompt, /Existing furniture and objects are fixed in place/);
+  assert.ok(!/circle \d/.test(b.prompt), 'bez kółek, gdy są bryły');
+});
+test('readVisual: bryła poza zakresem przycięta, pusta odrzucona, bez wskazówki zostaje miejsce ze środka bryły', async () => {
+  const { readVisual } = await import('../worker.js');
+  const base = { room: IMG, consent: true };
+  let r = readVisual({ ...base, guide: IMG, items: [{ image: IMG, name: 'A', box: { x0: -10, y0: 5, x1: 140, y1: 90, facing: 'gora', front: { x0: 30, y0: 10, x1: 20, y1: 80 } } }] });
+  assert.deepEqual(r.items[0].box, { x0: 0, y0: 5, x1: 100, y1: 90, facing: 'camera' }, 'zły front pominięty');
+  r = readVisual({ ...base, guide: IMG, items: [{ image: IMG, name: 'A', box: { x0: 10, y0: 5, x1: 40, y1: 90, front: { x0: 12.4, y0: 9.6, x1: 33, y1: 90 } } }] });
+  assert.deepEqual(r.items[0].box.front, { x0: 12, y0: 10, x1: 33, y1: 90 });
+  r = readVisual({ ...base, guide: IMG, items: [{ image: IMG, name: 'A', box: { x0: 50, y0: 5, x1: 40, y1: 90 } }, { image: IMG, name: 'B', box: { x0: 'a' } }] });
+  assert.equal(r.items[0].box, undefined);
+  assert.equal(r.items[1].box, undefined);
+  assert.equal(r.guide, undefined, 'bez brył i kółek wskazówka niepotrzebna');
+  r = readVisual({ ...base, items: [{ image: IMG, name: 'A', box: { x0: 20, y0: 40, x1: 60, y1: 80 } }] });
+  assert.equal(r.items[0].box, undefined);
+  assert.deepEqual(r.items[0].place, { x: 40, y: 80 });
+});
+test('kamera: odpowiedź modelu przycięta do zakresów, zły JSON → null', async () => {
+  const { parseCamera } = await import('../worker.js');
+  assert.deepEqual(parseCamera('```json\n{"horizon": 46.24, "vp": 89, "height": 100, "fov": 80}\n```'), { horizon: 46.2, vp: 89, height: 100, fov: 80 });
+  assert.deepEqual(parseCamera('{"horizon": 3, "vp": 900, "height": 1000, "fov": 10}'), { horizon: 15, vp: 250, height: 220, fov: 40 });
+  assert.equal(parseCamera('{"horizon": 40, "vp": 50, "height": "wysoko"}'), null);
+  assert.equal(parseCamera('brak'), null);
+});
+test('kamera: /wizualizacja/kamera pyta model z widzeniem (CAMERA_MODEL), kolejny gdy pierwszy zawiedzie, bez zgody 400', async () => {
+  const env = { ...ENV, CAMERA_MODEL: 'g/a,g/b' };
+  const kreq = (body, method = 'POST') => new Request('https://w.test/wizualizacja/kamera', {
+    method, headers: { 'Content-Type': 'application/json', Origin: 'https://liveomeble.pl', 'CF-Connecting-IP': String(Math.random()) }, body: method === 'POST' ? JSON.stringify(body) : undefined,
+  });
+  let calls = mockOpenRouter(b => (b.model === 'g/a' ? new Response('{}', { status: 503 }) : ok('{"horizon": 44, "vp": 61, "height": 135, "fov": 72}')));
+  let res = await worker.fetch(kreq({ image: IMG, consent: true }), env, {});
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { camera: { horizon: 44, vp: 61, height: 135, fov: 72 } });
+  assert.deepEqual(calls.map(c => c.body.model), ['g/a', 'g/b']);
+  assert.equal(calls[1].url, 'https://openrouter.ai/api/v1/chat/completions');
+  assert.equal(calls[1].body.messages[0].content[1].image_url.url, IMG);
+  assert.match(calls[1].body.messages[0].content[0].text, /horizon/);
+
+  calls = mockOpenRouter(() => ok('nie wiem'));
+  res = await worker.fetch(kreq({ image: IMG, consent: true }), env, {});
+  const data = await res.json();
+  assert.equal(data.camera, null);
+  assert.match(data.detail, /g\/b: brak ustawień kamery/);
+
+  calls = mockOpenRouter(() => ok('{}'));
+  assert.equal((await worker.fetch(kreq({ image: IMG }), env, {})).status, 400);
+  assert.equal((await worker.fetch(kreq({ image: 'https://x.pl/a.jpg', consent: true }), env, {})).status, 400);
+  assert.equal((await worker.fetch(kreq(null, 'GET'), env, {})).status, 405);
+  assert.equal(calls.length, 0);
+});
+test('kamera: domyślnie GPT 6.2 Sol, zapasowo Gemini Helium', async () => {
+  const calls = mockOpenRouter(() => new Response('{}', { status: 503 }));
+  const res = await worker.fetch(new Request('https://w.test/wizualizacja/kamera', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://liveomeble.pl', 'CF-Connecting-IP': String(Math.random()) }, body: JSON.stringify({ image: IMG, consent: true }),
+  }), ENV, {});
+  assert.equal((await res.json()).camera, null);
+  assert.deepEqual(calls.map(c => c.body.model), ['openai/gpt-6.2-sol', 'google/gemini-helium']);
 });

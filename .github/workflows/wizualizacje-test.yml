@@ -1,7 +1,8 @@
 # Ręczne testy wizualizacji doradcy na meblach Liveo (Actions → „Doradca wnętrz – testy wizualizacji” → Run workflow).
 # Kod Workera z repo, prawdziwe modele z wrangler.toml i klucz OpenRouter z sekretów; przypadki w
 # liveo-assistant/worker/test/visual-cases.json. Każdy przypadek to jedna generacja obrazu (koszt jak na stronie).
-# Wyniki: artefakt „wizualizacje” (zdjęcie, kopia z kółkami, obraz, wyniki.json) i podsumowanie w logu.
+# Wyniki: artefakt „wizualizacje” (zdjęcie, kopia z kółkami albo bryłami, obraz, wyniki.json) i podsumowanie w logu.
+# Porównanie modeli: pole „modele” (np. openai/gpt-image-2.6-sunburst@high,google/gemini-nano-banana-3).
 name: Doradca wnętrz – testy wizualizacji
 
 on:
@@ -11,6 +12,28 @@ on:
         description: 'Id przypadków po przecinku (puste = wszystkie)'
         required: false
         default: ''
+      modele:
+        description: 'Modele obrazów do porównania, po przecinku, jakość po @ (puste = IMAGE_MODEL z wrangler.toml)'
+        required: false
+        default: ''
+      powtorzenia:
+        description: 'Ile razy wygenerować każdy przypadek każdym modelem (powtarzalność)'
+        required: false
+        default: '1'
+      poprawki:
+        description: 'Po pierwszym obrazie poprawka z przypadku na gotowym obrazie (ten sam model)'
+        type: boolean
+        required: false
+        default: false
+      kamera_tylko:
+        description: 'Tylko ustawienia kamery ze zdjęć (bez generowania obrazów)'
+        type: boolean
+        required: false
+        default: false
+      kamera_modele:
+        description: 'Przy samej kamerze: modele z widzeniem do porównania sposobów szacowania (po przecinku)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -18,7 +41,7 @@ permissions:
 jobs:
   testy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -35,6 +58,11 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PRZYPADKI: ${{ inputs.przypadki }}
+          MODELE: ${{ inputs.modele }}
+          POWTORZENIA: ${{ inputs.powtorzenia }}
+          POPRAWKI: ${{ inputs.poprawki && '1' || '' }}
+          KAMERA_TYLKO: ${{ inputs.kamera_tylko && '1' || '' }}
+          KAMERA_MODELE: ${{ inputs.kamera_modele }}
         run: node --import ./test/register.mjs test/visual-cases.mjs wyniki-wizualizacji "$PRZYPADKI"
 
       - name: Obrazy z testów

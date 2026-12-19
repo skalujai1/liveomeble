@@ -13,10 +13,14 @@ SITE_URL = "https://liveomeble.pl"
 # Modele obrazów do wizualizacji (OpenRouter /api/v1/images): GPT Image 2.6 Sunburst (OpenAI, edycja zdjęć z zachowaniem
 # szczegółów, ok. 20 s), zapasowo GPT Image 2. Od 18.12 (po prezentacji Liveo, gdzie FLUX zbijał meble w jedno miejsce).
 IMAGE_MODEL = "openai/gpt-image-2.6-sunburst"
-IMAGE_FALLBACK = "openai/gpt-image-2"
+# Zapasowy od 19.12: Nano Banana 3 (test z bryłami na 3 pokojach: 9–11 s, meble najbliżej brył, jakość jak Sunburst);
+# GPT Image 2 OpenRouter wyłącza 10.02.2027. Riverflow 2.6 Pro za wolny (85 s), MAI 2.7 nie przyjmuje WEBP.
+IMAGE_FALLBACK = "google/gemini-nano-banana-3"
 IMAGE_QUALITY = "medium"
 # Kropki na gotowej wizualizacji: model z widzeniem (kolejne zapasowe). gemini-2.5-flash nie ma już dostawców (18.12).
 LOCATE_MODEL = "google/gemini-3.8-flash,google/gemini-2.5-flash-lite"
+# Kamera zdjęcia dla brył w doradcy (horyzont, punkt zbiegu, wysokość aparatu, kąt widzenia): test 19.12 na dwóch salonach.
+CAMERA_MODEL = "openai/gpt-6.2-sol,google/gemini-helium"
 # Demo na skaluj.ai/wizualizacja: szybki model (pierwszy główny, kolejne zapasowe). Doradca Liveo zostaje na IMAGE_MODEL,
 # także w kopii na skaluj.ai/liveomeble: wysyła profile "quality" i omija szybki profil tej domeny.
 # FLUX 3.1 wygrał testy 08.12 (5–9 s, wierne meble, realna skala); Gemini tylko gdy FLUX zawiedzie.
