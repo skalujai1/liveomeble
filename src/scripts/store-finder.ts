@@ -4,6 +4,7 @@
 
 import { REGION_API } from '../config';
 import { lookupPostcode, lookupPostcodeExact, nearestResellers, normalizePostcode } from '../lib/locator.js';
+import { rememberPostcode } from '../lib/postcode-guess';
 
 type Store = {
   id: string; name: string; address: string; city: string; district?: string; postcode: string; country: string; voivodeship: string;
@@ -199,6 +200,7 @@ function setupFinder(root: HTMLElement) {
 
   const runPostcode = async () => {
     const code = normalizePostcode(input.value);
+    if (code) rememberPostcode(code); // po zgodzie w cookies: ten sam kod w polu pod wizualizacją doradcy
     if (!code) {
       showError(t.errors.invalid);
       input.focus();

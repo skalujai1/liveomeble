@@ -12,9 +12,11 @@ type Room = { slug: string; name: string; accusative: string; genitive: string }
 import { track } from './analytics';
 import { discountPercent } from '../lib/pricing.js';
 import { estimateProgress, loadBar, rememberMs, setLoadBar, typicalMs } from '../lib/load-progress';
+import { normalizePostcode } from '../lib/locator.js';
+import { guessPostcode, postcodeConsent, rememberPostcode } from '../lib/postcode-guess';
 import {
-  DEFAULT_CAMERA, SCALE_LIMITS, TOUCH_CM, basePoint, clampAnchor, cleanCamera, cropBack, describeBox, dimsFor, elevationFor, frameFor, freeSpot,
-  guideSvg, keepTouching, moveBy, nearestInLine, normTurn, placeAt, placeBase, placeOnWall, scaledCamera, shapes, snap, toFrame, toWall, view, wallPointOf,
+  DEFAULT_CAMERA, SCALE_LIMITS, TOUCH_CM, WALL_HOLD_CM, basePoint, clampAnchor, cleanCamera, cropBack, describeBox, dimsFor, elevationFor, frameFor, freeSpot,
+  freeStanding, guideSvg, keepTouching, moveBy, nearestInLine, normTurn, placeAt, placeBase, placeOnWall, scaledCamera, shapes, snap, toFrame, toWall, view, wallPointOf,
 } from '../lib/room-box.js';
 
 type Boot = {
@@ -510,6 +512,10 @@ export function initAdvisor() {
   const stTurnOut = $('[data-studio-turn-value]');
   const stTurnLabel = $('[data-studio-turn-label]');
   const stTurnSteps = $$<HTMLButtonElement>('[data-studio-turn-step]');
+  const stBuy = $<HTMLFormElement>('[data-studio-buy]');
+  const stBuyCode = $<HTMLInputElement>('[data-studio-buy-code]');
+  const stBuyCol = $<HTMLInputElement>('[data-studio-buy-collection]');
+  const stBuyInfo = $('[data-studio-buy-info]');
   const ST = {
     picked: [] as Product[], result: null as string | null, spots: [] as { n: number; x: number; y: number }[], forPhoto: '', busy: false, showOriginal: false, made: [] as Product[],
     boxes: {} as Record<string, Box>, // bryły mebli na zdjęciu klienta (adres mebla → bryła), wysyłane z wizualizacją
@@ -633,7 +639,53 @@ export function initAdvisor() {
     saveState();
   }
   /** Kadr studia: zdjęcie albo wizualizacja, kropki na wizualizacji, bryły wybranych mebli na zdjęciu klienta. */
+  // ----- gdzie kupić te meble: zaraz pod wizualizacją kod pocztowy → strona salonów z kolekcją z wizualizacji ------
+  const locUrl = boot.chatUrl ? boot.chatUrl.replace(/\/chat\/?$/, '/lokalizacja') : '';
+  let buyGuess: 'idle' | 'busy' | 'done' = 'idle', buyTyped = false;
+  function paintBuy() {
+    const show = !!ST.result && !ST.showOriginal && !ST.busy;
+    stBuy.hidden = !show;
+    if (!show) return;
+    // jedna kolekcja na wizualizacji: salony z tą kolekcją; kilka kolekcji: wszystkie salony
+    const slugs = [...new Set(ST.made.map(p => (collectionsCache[p.collection] || '').split('/').filter(Boolean).pop() || ''))];
+    stBuyCol.value = slugs.length === 1 ? slugs[0] : '';
+    stBuyCol.disabled = !stBuyCol.value;
+    void fillBuy();
+  }
+  /** Kod w polu po zgodzie w cookies (lib/postcode-guess.ts): zapamiętany wpisany wcześniej albo z przybliżonej lokalizacji. */
+  async function fillBuy() {
+    if (buyGuess !== 'idle' || buyTyped || stBuyCode.value) return;
+    buyGuess = 'busy';
+    const asked = postcodeConsent();
+    const g = await guessPostcode(locUrl).catch(() => null);
+    buyGuess = asked ? 'done' : 'idle'; // bez zgody spróbujemy jeszcze raz po decyzji w banerze
+    if (!g || buyTyped || stBuyCode.value) return;
+    stBuyCode.value = g.code;
+    stBuyInfo.textContent = g.source === 'ip' ? V.buyGuessed || '' : '';
+    stBuyInfo.hidden = !stBuyInfo.textContent;
+  }
+  document.addEventListener('liveo:consent', () => { if (!stBuy.hidden) void fillBuy(); });
+  stBuyCode.addEventListener('input', () => {
+    buyTyped = true;
+    stBuyCode.removeAttribute('aria-invalid');
+    stBuyInfo.hidden = true;
+  });
+  stBuy.addEventListener('submit', e => {
+    const code = normalizePostcode(stBuyCode.value);
+    if (!code) {
+      e.preventDefault();
+      stBuyInfo.textContent = V.buyInvalid || '';
+      stBuyInfo.hidden = false;
+      stBuyCode.setAttribute('aria-invalid', 'true');
+      stBuyCode.focus();
+      return;
+    }
+    stBuyCode.value = code;
+    rememberPostcode(code);
+    track('doradca_gdzie_kupic', { kolekcja: stBuyCol.value || 'wszystkie' });
+  });
   function paintStage() {
+    paintBuy();
     const showing = ST.result && !ST.showOriginal ? ST.result : S.photo!;
     if (stImg.src !== showing) stImg.src = showing;
     stImg.alt = ST.result && !ST.showOriginal ? `Wizualizacja: ${ST.made.map(nameOf).join(', ')} we wnętrzu z Twojego zdjęcia` : 'Twoje zdjęcie pokoju';
@@ -796,11 +848,16 @@ export function initAdvisor() {
   const othersOf = (p: Product) => ST.picked.filter(q => q.url !== p.url && ST.boxes[q.url]).map(q => ST.boxes[q.url]);
   // półka i lustro wiszą na ścianie: jeżdżą po ścianach pokoju, obrót wynika ze ściany, dosuwają się tylko do innych wiszących
   const onWall = (b: Box | null | undefined) => !!b && (b.e || 0) > 0;
-  const snapTargets = (p: Product, b: Box) => (onWall(b) ? othersOf(p).filter(onWall) : othersOf(p));
-  /** Dosunięcie do sąsiadów, a mebla stojącego także do ściany, gdy stoi przy niej (toWall: tylko ze ścianami z kamery). */
-  const settle = (vw: View, p: Product, b: Box) => {
+  // ława i stół stoją swobodnie: nie dosuwają się do ścian ani do sąsiadów i inne meble nie dosuwają się do nich
+  const isFree = (p: Product) => freeStanding(p.type);
+  const snapTargets = (p: Product, b: Box) => (onWall(b) ? othersOf(p).filter(onWall)
+    : ST.picked.filter(q => q.url !== p.url && ST.boxes[q.url] && !isFree(q)).map(q => ST.boxes[q.url]));
+  /** Dosunięcie do sąsiadów, a mebla stojącego także do ściany, gdy stoi przy niej (toWall: tylko ze ścianami z kamery).
+   *  `hold`: bryła była dosunięta do ściany w poprzednim kroku przeciągania, więc odkleja się dopiero dalej (bez skakania). */
+  const settle = (vw: View, p: Product, b: Box, hold = false): { box: Box; wall: string | null } => {
+    if (isFree(p) && !onWall(b)) return { box: b, wall: null };
     const s1 = snap(vw, b, snapTargets(p, b), SNAP_CM).box;
-    return onWall(s1) ? s1 : toWall(vw, s1, othersOf(p)).box;
+    return onWall(s1) ? { box: s1, wall: null } : toWall(vw, s1, othersOf(p), hold ? WALL_HOLD_CM : undefined);
   };
   function makeBox(p: Product): BoxEl {
     // ściany rysują się od nowa przy każdym ruchu; palec trzyma stały, przezroczysty obrys bryły (hit), bo zdjęty z DOM
@@ -973,7 +1030,7 @@ export function initAdvisor() {
   }
 
   // ----- przeciąganie: miniatura z listy na zdjęcie albo bryła po zdjęciu (mysz, dotyk, rysik) --------------------
-  type Drag = { p: Product; kind: 'token' | 'box'; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; start: Box | null; over: boolean };
+  type Drag = { p: Product; kind: 'token' | 'box'; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; start: Box | null; over: boolean; held?: boolean };
   let drag: Drag | null = null;
   let dragEnd = { url: '', t: 0 }, scrollV = 0, scrollRaf = 0;
   function startDrag(e: PointerEvent, p: Product, kind: Drag['kind']) {
@@ -1019,7 +1076,7 @@ export function initAdvisor() {
       const b0 = d.kind === 'box' ? (wall ? wallPointOf(vw, from) : basePoint(vw, from)) : null;
       const raw = d.kind === 'box' ? (b0 ? put(b0[0] + (d.x - d.x0) * k, b0[1] + (d.y - d.y0) * k) : moveBy(vw, from, (d.x - d.x0) * k, (d.y - d.y0) * k))
         : inside ? put((d.x - c.left) * k, (d.y - c.top) * k) : null;
-      if (raw) ST.boxes[d.p.url] = settle(vw, d.p, raw);
+      if (raw) { const s = settle(vw, d.p, raw, d.held); ST.boxes[d.p.url] = s.box; d.held = !!s.wall; }
       else if (d.start) ST.boxes[d.p.url] = d.start; // miniatura poza zdjęciem: bryła wraca na swoje miejsce
       else delete ST.boxes[d.p.url];
       d.over = !!raw;
@@ -1097,7 +1154,7 @@ export function initAdvisor() {
     e.preventDefault();
     const du = (mv[0] / 100) * vw.width, dv = (mv[1] / 100) * vw.height, wp = onWall(box) ? wallPointOf(vw, box) : null;
     const raw = wp ? placeOnWall(vw, box, wp[0] + du, wp[1] + dv, othersOf(p)) : moveBy(vw, box, du, dv);
-    const snapped = settle(vw, p, raw);
+    const snapped = settle(vw, p, raw).box;
     // przyciąganie nie cofa ruchu z klawiatury: dosuniętą bryłę da się odsunąć o 1 %
     const along = (b: Box) => (b.ax - box.ax) * mv[0] + (b.ay - box.ay) * mv[1];
     ST.boxes[p.url] = along(snapped) >= along(raw) / 2 ? snapped : raw;
@@ -1125,7 +1182,7 @@ export function initAdvisor() {
     if (right !== undefined) t = right;
     if (t !== box.turn) {
       const next = { ...box, turn: t };
-      ST.boxes[p.url] = right !== undefined ? settle(vw, p, next) : next;
+      ST.boxes[p.url] = right !== undefined ? settle(vw, p, next).box : next;
       coachDone();
     }
     turnFor = p.url;

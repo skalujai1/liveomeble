@@ -37,6 +37,21 @@ export function normTurn(t) {
   return a;
 }
 const isRight = t => RIGHT_TURNS.includes(normTurn(t));
+/** Bryła obrócona najwyżej o tyle stopni od kąta prostego dosuwa się do ściany i do sąsiadów i wtedy prostuje się do
+ *  tego kąta (19.12: bryła obrócona suwakiem o kilka stopni w ogóle się nie dosuwała). Przy większym kącie stoi swobodnie. */
+export const TURN_SNAP_DEG = 30;
+/** Najbliższy kąt prosty (0, 90, -90, 180) i odchyłka od niego w stopniach. */
+export function nearestRight(turn) {
+  const t = normTurn(turn);
+  let best = 0;
+  for (const r of RIGHT_TURNS) if (Math.abs(normTurn(t - r)) < Math.abs(normTurn(t - best))) best = r;
+  return { turn: best, off: Math.abs(normTurn(t - best)) };
+}
+/** Bryły równoległe: ten sam kąt prosty albo odwrócone o 180° (np. komoda tyłem do zdjęcia obok biurka przodem). */
+const parallel = (a, b) => isRight(a) && isRight(b) && [0, 180].includes(Math.abs(normTurn(a - b)));
+/** Meble wolnostojące (ława, stół): nie dosuwają się do ścian ani do sąsiadów i inne meble nie dosuwają się do nich. */
+export const FREE_STANDING = Object.freeze(['lawa', 'stol']);
+export const freeStanding = type => FREE_STANDING.includes(type);
 
 const rad = d => (d * Math.PI) / 180;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -335,27 +350,34 @@ export function placeOnWall(V, box, u, v, others = []) {
 
 /** Meble stojące bliżej ściany niż tyle cm dosuwają się do niej (jak magnes). */
 export const WALL_SNAP_CM = 25;
+/** Dosunięta bryła odkleja się od ściany dopiero dalej niż tyle cm (przy przeciąganiu: bez skakania tam i z powrotem,
+ *  gdy palec drży na granicy przyciągania). */
+export const WALL_HOLD_CM = 45;
 
 /**
- * Mebel stojący przy ścianie: bliżej niż WALL_SNAP_CM od ściany (albo za nią) dosuwa się do niej, nigdy nie wchodzi
- * w ścianę. Tylko gdy model kamery podał ściany (bez nich nie wiadomo, gdzie są). Mebli wiszących nie rusza.
- * @param {View} V @param {Box} box @param {(Box | null | undefined)[]} [others]
+ * Mebel stojący przy ścianie: bliżej niż `reach` cm od ściany (albo za nią) dosuwa się do niej, nigdy nie wchodzi
+ * w ścianę; obrócony o kilka stopni (do TURN_SNAP_DEG) prostuje się przy tym do kąta prostego. Tylko gdy model kamery
+ * podał ściany (bez nich nie wiadomo, gdzie są). Mebli wiszących nie rusza.
+ * @param {View} V @param {Box} box @param {(Box | null | undefined)[]} [others] @param {number} [reach]
  * @returns {{ box: Box, wall: 'back' | 'left' | 'right' | null }}
  */
-export function toWall(V, box, others = []) {
-  // mebel obrócony o kąt inny niż prosty stoi swobodnie (nie dosuwa się do ściany)
-  const W = box.e > 0 || !isRight(box.turn) ? null : wallsOf(V, others), o = W && W.known ? boxWorld(V, box) : null;
-  if (!W || !o) return { box, wall: null };
-  const m = halfExtents(box);
+export function toWall(V, box, others = [], reach = WALL_SNAP_CM) {
+  // mebel obrócony mocno ukośnie stoi swobodnie (nie dosuwa się do ściany)
+  const r = nearestRight(box.turn);
+  if (box.e > 0 || r.off > TURN_SNAP_DEG) return { box, wall: null };
+  const b = r.off ? { ...box, turn: r.turn } : box;
+  const W = wallsOf(V, others), o = W.known ? boxWorld(V, b) : null;
+  if (!o) return { box, wall: null };
+  const m = halfExtents(b);
   let { x, z } = o;
   /** @type {'back' | 'left' | 'right' | null} */
   let wall = null;
-  if (z + m.hz > W.zb - WALL_SNAP_CM) { z = W.zb - m.hz; wall = 'back'; }
-  if (W.xl !== null && x - m.hx < W.xl + WALL_SNAP_CM) { x = W.xl + m.hx; if (box.turn === 90 || !wall) wall = 'left'; }
-  if (W.xr !== null && x + m.hx > W.xr - WALL_SNAP_CM) { x = W.xr - m.hx; if (box.turn === -90 || !wall) wall = 'right'; }
+  if (z + m.hz > W.zb - reach) { z = W.zb - m.hz; wall = 'back'; }
+  if (W.xl !== null && x - m.hx < W.xl + reach) { x = W.xl + m.hx; if (b.turn === 90 || !wall) wall = 'left'; }
+  if (W.xr !== null && x + m.hx > W.xr - reach) { x = W.xr - m.hx; if (b.turn === -90 || !wall) wall = 'right'; }
   if (!wall) return { box, wall: null };
   const a = anchorOf(V, x, z);
-  return a ? { box: clampAnchor(V, { ...box, ...a }), wall } : { box, wall: null };
+  return a ? { box: clampAnchor(V, { ...b, ...a }), wall } : { box, wall: null };
 }
 
 /** Punkt chwytu mebla wiszącego na zdjęciu (px): środek dolnej krawędzi jego tyłu, czyli punkt na ścianie. */
@@ -371,27 +393,32 @@ export function nextTurn(turn) {
 }
 
 /**
- * Przyciąganie do innych brył o tym samym obrocie: tyły w jednej linii (pod jedną ścianą), boki stykają się,
- * gdy szczelina albo zachodzenie jest mniejsze niż `tol` cm. Zwraca nową bryłę i to, do czego ją przyciągnięto.
+ * Przyciąganie do innych brył równoległych (ten sam kąt prosty albo odwrócone o 180°): krawędzie od strony tyłu tej
+ * bryły w jednej linii (pod jedną ścianą), boki stykają się, gdy szczelina albo zachodzenie jest mniejsze niż `tol` cm.
+ * Bryła obrócona o kilka stopni (do TURN_SNAP_DEG) prostuje się przy tym do kąta prostego. Zwraca nową bryłę i to,
+ * do czego ją przyciągnięto.
  * @param {View} V @param {Box} box @param {Box[]} others @param {number} [tol]
  * @returns {{ box: Box, back: boolean, side: 'left' | 'right' | null }}
  */
 export function snap(V, box, others, tol = 12) {
-  const o = boxWorld(V, box);
   const out = { box, back: false, side: /** @type {'left' | 'right' | null} */ (null) };
+  const rt = nearestRight(box.turn);
+  if (rt.off > TURN_SNAP_DEG) return out;
+  const bx = rt.off ? { ...box, turn: rt.turn } : box;
+  const o = boxWorld(V, bx);
   if (!o) return out;
   let { x, z } = o;
-  const m = halfExtents(box);
-  const same = others.filter(b => b !== box && b.turn === box.turn && isRight(b.turn) && overlapsInHeight(box, b)).map(b => ({ b, w: boxWorld(V, b), e: halfExtents(b) })).filter(r => r.w);
-  if (!same.length || !isRight(box.turn)) return out;
-  const side = Math.abs(box.turn) === 90;
-  // oś „w głąb ściany” (tył mebla) i oś boczna (wzdłuż ściany)
+  const m = halfExtents(bx);
+  const same = others.filter(b => b && b !== box && parallel(b.turn, bx.turn) && overlapsInHeight(bx, b)).map(b => ({ b, w: boxWorld(V, b), e: halfExtents(b) })).filter(r => r.w);
+  if (!same.length) return out;
+  const side = Math.abs(bx.turn) === 90;
+  // oś „w głąb ściany” (tył tej bryły; u sąsiada odwróconego o 180° to jego front) i oś boczna (wzdłuż ściany)
   const backOf = (c, e, turn) => (turn === 0 ? c.z + e.hz : turn === 180 ? c.z - e.hz : turn === 90 ? c.x - e.hx : c.x + e.hx);
-  const myBack = backOf({ x, z }, m, box.turn);
+  const myBack = backOf({ x, z }, m, bx.turn);
   let best = null;
   for (const r of same) {
-    const diff = backOf(r.w, r.e, box.turn) - myBack;
-    if (Math.abs(diff) < tol * 1.5 && (!best || Math.abs(diff) < Math.abs(best))) best = diff;
+    const diff = backOf(r.w, r.e, bx.turn) - myBack;
+    if (Math.abs(diff) < tol * 1.5 && (best === null || Math.abs(diff) < Math.abs(best))) best = diff;
   }
   if (best !== null) { if (side) x += best; else z += best; out.back = true; }
   // boki: odstęp wzdłuż ściany
@@ -409,7 +436,7 @@ export function snap(V, box, others, tol = 12) {
   if (shift) { if (side) z += shift.v; else x += shift.v; out.side = /** @type {'left' | 'right'} */ (shift.side); }
   if (!out.back && !out.side) return out;
   const a = anchorOf(V, x, z);
-  if (a) out.box = clampAnchor(V, { ...box, ...a });
+  if (a) out.box = clampAnchor(V, { ...bx, ...a });
   return out;
 }
 
@@ -421,7 +448,7 @@ function overlapsInHeight(a, b) {
 
 /** Odstęp (cm) między bryłami stojącymi w jednej linii, np. do podpisu „odstęp 20 cm”; null, gdy nie stoją obok siebie. */
 export function gapBetween(V, a, b) {
-  if (a.turn !== b.turn || !isRight(a.turn) || !overlapsInHeight(a, b)) return null;
+  if (!parallel(a.turn, b.turn) || !overlapsInHeight(a, b)) return null;
   const wa = boxWorld(V, a), wb = boxWorld(V, b);
   if (!wa || !wb) return null;
   const ea = halfExtents(a), eb = halfExtents(b), side = Math.abs(a.turn) === 90;

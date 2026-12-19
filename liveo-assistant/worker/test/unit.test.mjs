@@ -234,6 +234,9 @@ test('parseSpots: zły JSON → brak kropek; skala 0–1000 i ułamki 0–1 prze
   assert.deepEqual(parseSpots('{"items":[{"n":1,"x":450,"y":680},{"n":2,"x":660,"y":480},{"n":3,"x":550,"y":880}]}', 3), [{ n: 1, x: 45, y: 68 }, { n: 2, x: 66, y: 48 }, { n: 3, x: 55, y: 88 }]);
   assert.deepEqual(parseSpots('{"items":[{"n":1,"x":0.45,"y":0.68}]}', 1), [{ n: 1, x: 45, y: 68 }]);
   assert.deepEqual(parseSpots('{"items":[{"n":1,"x":45,"y":68}]}', 1), [{ n: 1, x: 45, y: 68 }]);
+  // mieszanka w jednej odpowiedzi (19.12): regał w procentach, biurko i komoda jako ułamki; zera = mebel niewidoczny
+  assert.deepEqual(parseSpots('{"items":[{"n":1,"x":0.78,"y":0.66},{"n":2,"x":4,"y":47},{"n":3,"x":0.6,"y":0.58}]}', 3), [{ n: 1, x: 78, y: 66 }, { n: 2, x: 4, y: 47 }, { n: 3, x: 60, y: 58 }]);
+  assert.deepEqual(parseSpots('{"items":[{"n":1,"x":0,"y":0},{"n":2,"x":40,"y":55}]}', 2), [{ n: 2, x: 40, y: 55 }]);
   assert.deepEqual(parseSpots('{"items":[{"n":1,"x":4500,"y":6800}]}', 1), []);
   assert.deepEqual(parseSpots('nie wiem', 2), []);
   assert.deepEqual(parseSpots('```json\n{"items":[{"n":2,"x":"40","y":70}]}\n```', 2), [{ n: 2, x: 40, y: 70 }]);
@@ -465,4 +468,22 @@ test('kamera: domyślnie GPT 6.2 Sol, zapasowo Gemini Helium', async () => {
   }), ENV, {});
   assert.equal((await res.json()).camera, null);
   assert.deepEqual(calls.map(c => c.body.model), ['openai/gpt-6.2-sol', 'google/gemini-helium']);
+});
+
+test('lokalizacja: przybliżony kod z Cloudflare tylko dla dozwolonej strony, bez zapisywania', async () => {
+  const req = (origin, cf) => {
+    const r = new Request('https://w.test/lokalizacja', { headers: origin ? { Origin: origin } : {} });
+    Object.defineProperty(r, 'cf', { value: cf });
+    return r;
+  };
+  const res = await worker.fetch(req('https://liveomeble.pl', { country: 'PL', postalCode: '35-001', city: 'Rzeszów', latitude: '50.0412', longitude: '21.9991' }), ENV, {});
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('Cache-Control'), 'private, no-store');
+  assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://liveomeble.pl');
+  assert.deepEqual(await res.json(), { country: 'PL', postcode: '35-001', city: 'Rzeszów', lat: 50.041, lng: 21.999 });
+  // kod w innym formacie (np. z zagranicy) i brak współrzędnych: puste pola
+  const other = await (await worker.fetch(req('https://liveomeble.pl', { country: 'DE', postalCode: '10115' }), ENV, {})).json();
+  assert.deepEqual(other, { country: 'DE', postcode: null, city: null, lat: null, lng: null });
+  // obca strona: odmowa
+  assert.equal((await worker.fetch(req('https://example.com', { country: 'PL' }), ENV, {})).status, 403);
 });

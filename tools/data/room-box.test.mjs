@@ -299,7 +299,7 @@ test('meble stojące: przy ścianie dosuwają się do niej (ława też), nie wch
   assert.deepEqual(rb.toWall(V0, b0), { box: b0, wall: null });
 });
 
-test('obrót o dowolny kąt: kąt i kierunek frontu dla modelu, dosuwanie tylko przy kątach prostych', () => {
+test('obrót o dowolny kąt: kąt i kierunek frontu dla modelu, mocno ukośnie bez dosuwania', () => {
   assert.deepEqual([rb.normTurn(370), rb.normTurn(-190), rb.normTurn(180), rb.normTurn(-180), rb.normTurn(29.6)], [10, 170, 180, 180, 30]);
   const V = rb.view(1024, 682, { horizon: 46, height: 130, fov: 75, vp: 50, walls: { back: [50, 66], left: [12, 64], right: [88, 64] } });
   const lawa = { ax: 50, ay: 75, turn: 30, w: 102, h: 49, d: 67 };
@@ -309,10 +309,10 @@ test('obrót o dowolny kąt: kąt i kierunek frontu dla modelu, dosuwanie tylko 
   // obrys z góry obróconej bryły jest szerszy niż sam front (narożniki wystają)
   const flat = rb.shapes(V, { ...lawa, turn: 0 }).bbox, rot = rb.shapes(V, lawa).bbox;
   assert.ok(rot.x1 - rot.x0 > (flat.x1 - flat.x0) * 0.9, 'obrócona ława ma sensowny obrys');
-  // przy 30° nie dosuwa się do sąsiada ani do ściany; przy 180° dosuwa się do ściany tyłem do zdjęcia
+  // przy 40° nie dosuwa się do sąsiada ani do ściany; przy 180° dosuwa się do ściany tyłem do zdjęcia
   const W = rb.wallsOf(V);
-  const nearWall = { ...lawa, ...rb.anchorOf(V, 0, W.zb - 60) };
-  assert.equal(rb.toWall(V, nearWall).wall, null, '30°: stoi swobodnie');
+  const nearWall = { ...lawa, turn: 40, ...rb.anchorOf(V, 0, W.zb - 45) };
+  assert.equal(rb.toWall(V, nearWall).wall, null, '40°: stoi swobodnie');
   const other = { ...lawa, turn: 30, ...rb.anchorOf(V, 120, W.zb - 200) };
   assert.deepEqual(rb.snap(V, { ...lawa, ...rb.anchorOf(V, 10, W.zb - 200) }, [other], 12).back, false);
   assert.equal(rb.gapBetween(V, other, { ...other, ...rb.anchorOf(V, 0, W.zb - 200) }), null);
@@ -321,3 +321,36 @@ test('obrót o dowolny kąt: kąt i kierunek frontu dla modelu, dosuwanie tylko 
   assert.ok(Math.abs(rb.boxWorld(V, away.box).z + 33.5 - W.zb) < 2, '180°: dosunięta do ściany');
 });
 
+
+test('dosuwanie z marginesem 30°: bryła obrócona o kilka stopni prostuje się przy ścianie i przy sąsiedzie', () => {
+  const V = rb.view(1024, 682, { horizon: 46, height: 130, fov: 75, vp: 50, walls: { back: [50, 66], left: [12, 64], right: [88, 64] } });
+  const W = rb.wallsOf(V);
+  assert.deepEqual([rb.nearestRight(20), rb.nearestRight(-160), rb.nearestRight(75)], [{ turn: 0, off: 20 }, { turn: 180, off: 20 }, { turn: 90, off: 15 }]);
+  // regał obrócony o 20°, 15 cm od ściany: dosunięty i wyprostowany
+  const regal = { turn: 20, w: 55, h: 197, d: 35 };
+  const r = rb.toWall(V, { ...regal, ...rb.anchorOf(V, 0, W.zb - 17.5 - 15) });
+  assert.equal(r.wall, 'back');
+  assert.equal(r.box.turn, 0);
+  assert.ok(Math.abs(rb.boxWorld(V, r.box).z + 17.5 - W.zb) < 2, 'tył regału na ścianie');
+  // daleko od ściany obrót zostaje taki, jaki był
+  const free = { ...regal, ...rb.anchorOf(V, 0, W.zb - 200) };
+  assert.deepEqual(rb.toWall(V, free), { box: free, wall: null });
+  // odklejanie: 35 cm od ściany zwykle bez dosuwania, ale bryła dosunięta chwilę wcześniej (WALL_HOLD_CM) zostaje przy ścianie
+  const at35 = { ...regal, turn: 0, ...rb.anchorOf(V, 0, W.zb - 17.5 - 35) };
+  assert.equal(rb.toWall(V, at35).wall, null);
+  assert.equal(rb.toWall(V, at35, [], rb.WALL_HOLD_CM).wall, 'back');
+});
+
+test('sąsiedzi równolegli: biurko przodem do zdjęcia dosuwa się bokiem do komody odwróconej o 180°', () => {
+  const komoda = { ax: 40, ay: 70, turn: 180, w: 157, h: 88, d: 40 };
+  const wk = boxWorld(V, komoda);
+  // biurko 8 cm obok komody i 6 cm bliżej aparatu, obrócone o 12° (prostuje się)
+  const biurko = { ...anchorOf(V, wk.x + 78.5 + 8 + 64, wk.z - 6), turn: 12, w: 128, h: 77, d: 40 };
+  const r = snap(V, biurko, [komoda]);
+  assert.equal(r.side, 'left');
+  assert.equal(r.box.turn, 0);
+  near(boxWorld(V, r.box).x - 64, wk.x + 78.5, 1.5, 'styk boków');
+  near(gapBetween(V, komoda, r.box), 0, 1.5);
+  // ława i stół stoją swobodnie, komoda nie
+  assert.deepEqual([rb.freeStanding('lawa'), rb.freeStanding('stol'), rb.freeStanding('komoda')], [true, true, false]);
+});

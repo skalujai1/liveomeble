@@ -105,6 +105,13 @@
         "progressLabel": "Postęp wizualizacji",
         "caption": "Wizualizacja poglądowa wygenerowana przez sztuczną inteligencję. Kolory, proporcje, rozmiar i ustawienie mebla mogą różnić się od rzeczywistości. Przed zakupem sprawdź wymiary na stronie mebla i obejrzyj go w salonie partnerskim.",
         "download": "Pobierz obraz",
+        "buyTitle": "Gdzie kupić te meble?",
+        "buyText": "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie Liveo.",
+        "buyLabel": "Kod pocztowy",
+        "buyHint": "np. 35-060",
+        "buyGo": "Pokaż salony",
+        "buyGuessed": "Kod podpowiedziany z przybliżonej lokalizacji. Możesz go zmienić.",
+        "buyInvalid": "Wpisz kod pocztowy w formacie 00-000, np. 35-060.",
         "errors": {
           "rate_limited": "Wykorzystano limit wizualizacji na teraz. Spróbuj ponownie za jakiś czas.",
           "rejected": "Model AI nie przygotował tej wizualizacji. Spróbuj z innym zdjęciem pokoju.",

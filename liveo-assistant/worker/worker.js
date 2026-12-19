@@ -82,6 +82,7 @@ export default {
     if (url.pathname === '/health' && req.method === 'GET') {
       return json({ ok: true, configured: Boolean(env.OPENROUTER_API_KEY), image: env.IMAGE_MODEL || VIS.model, locate: env.LOCATE_MODEL || VIS.locator }, 200, cors.headers);
     }
+    if (url.pathname === '/lokalizacja') return locationEndpoint(req, cors);
     if (url.pathname === '/wizualizacja') return visualize(req, env, cors);
     if (url.pathname === '/wizualizacja/kropki') return spotsEndpoint(req, env, cors);
     if (url.pathname === '/wizualizacja/kamera') return cameraEndpoint(req, env, cors);
@@ -335,11 +336,16 @@ export function parseSpots(text, count) {
     .map(it => ({ n: Math.round(Number(it?.n)), x: Number(it?.x), y: Number(it?.y) }))
     .filter(it => it.n >= 1 && it.n <= count && !seen.has(it.n) && seen.add(it.n) && Number.isFinite(it.x) && Number.isFinite(it.y) && it.x >= 0 && it.y >= 0);
   // Gemini potrafi podać pozycje w swojej skali 0–1000 albo jako ułamki 0–1 zamiast procentów (test 19.12: wszystkie
-  // kropki wylądowały w rogu): skalę rozpoznajemy po największej wartości w odpowiedzi
-  const max = Math.max(0, ...list.flatMap(it => [it.x, it.y]));
-  const k = max > 100 ? (max <= 1000 ? 0.1 : 0) : max > 0 && max <= 1 ? 100 : 1;
-  if (!k) return [];
-  return list.map(it => ({ n: it.n, x: Math.min(97, Math.max(3, it.x * k)), y: Math.min(97, Math.max(3, it.y * k)) }));
+  // kropki wylądowały w rogu): skalę rozpoznajemy po największej wartości w odpowiedzi. Bywa też mieszanka w jednej
+  // odpowiedzi (19.12 wieczorem: regał w procentach, biurko i komoda jako ułamki, dwie kropki w lewym górnym rogu),
+  // więc mebel z obiema wartościami do 1 to zawsze ułamki, a 0,0 to brak mebla (model wpisał zera zamiast go pominąć).
+  const frac = it => it.x <= 1 && it.y <= 1;
+  const rest = list.filter(it => !frac(it));
+  const max = Math.max(0, ...rest.flatMap(it => [it.x, it.y]));
+  const k = max > 100 ? (max <= 1000 ? 0.1 : 0) : 1;
+  return list
+    .filter(it => (frac(it) ? it.x > 0 || it.y > 0 : k > 0))
+    .map(it => { const f = frac(it) ? 100 : k, at = v => Math.round(Math.min(97, Math.max(3, v * f)) * 10) / 10; return { n: it.n, x: at(it.x), y: at(it.y) }; });
 }
 
 // Kropki: model z widzeniem mówi, gdzie na gotowym obrazie stoją meble. Kolejno LOCATE_MODEL (lista po przecinku),
@@ -404,13 +410,33 @@ async function spotsEndpoint(req, env, cors) {
   return json(found.spots.length ? { spots: found.spots } : { spots: [], detail: found.detail }, 200, cors.headers);
 }
 
+/**
+ * GET /lokalizacja → { country, postcode, city, lat, lng }: przybliżone położenie z adresu IP według Cloudflare
+ * (request.cf, poziom miasta), żeby podpowiedzieć kod pocztowy w polu „Gdzie kupić te meble” pod wizualizacją.
+ * Strona pyta dopiero po zgodzie w banerze cookies; niczego nie zapisujemy ani nie logujemy.
+ */
+export function locationEndpoint(req, cors) {
+  if (req.method !== 'GET') return json({ error: 'method_not_allowed' }, 405, cors.headers);
+  if (!cors.allowed) return json({ error: 'origin_not_allowed' }, 403, cors.headers);
+  const cf = req.cf || {};
+  const num = v => (v === undefined || v === null || v === '' || !Number.isFinite(Number(v)) ? null : Math.round(Number(v) * 1000) / 1000);
+  const code = String(cf.postalCode || '').trim();
+  return json({
+    country: typeof cf.country === 'string' ? cf.country : null,
+    postcode: cf.country === 'PL' && /^\d{2}-?\d{3}$/.test(code) ? code : null, // polski format; 10115 z Niemiec to nie kod 10-115
+    city: typeof cf.city === 'string' ? cf.city.slice(0, 80) : null,
+    lat: num(cf.latitude),
+    lng: num(cf.longitude),
+  }, 200, { ...cors.headers, 'Cache-Control': 'private, no-store' });
+}
+
 // Kamera zdjęcia dla brył w doradcy (src/lib/room-box.js): linia horyzontu, punkt zbiegu linii w głąb pokoju, wysokość
 // aparatu i kąt widzenia; wartości przycinane do zakresów jak w room-box.js. Bez odpowiedzi strona zostaje przy typowych
 // ustawieniach i suwaku wielkości. Test 19.12 (dwa salony z pomiarem z linii zdjęcia): Gemini 3.8 Flash mylił horyzont
 // o 15–20 punktów i nie widział pokoju po skosie; GPT 6.2 Sol trafiał w 2–4 punkty w 2 s, Gemini Helium podobnie w 6–7 s
 // (zapas). Próba z liczeniem kamery z krawędzi i przedmiotów nie dała lepszych wyników (kanapa zawyżała wysokość aparatu).
 const CAMERA_LIMITS = { horizon: [15, 85], vp: [-150, 250], height: [60, 220], fov: [40, 110] };
-const CAMERA_PROMPT = 'Estimate the camera of this interior photo, to draw furniture boxes in its perspective. Reply only with JSON: {"horizon": <y of the horizon (eye-level line) in percent of the image height from the top: where floor and ceiling lines running into the depth of the room converge>, "vp": <x in percent of the image width from the left where lines running straight into the depth of the room converge (for example the floor line of a side wall or floor boards running away from the camera); 50 when the back wall is parallel to the photo; can be below 0 or above 100 when the room is shot at an angle>, "height": <camera height above the floor in cm>, "fov": <field of view in degrees across the longer side of the image: about 65-75 for a phone main camera, 80-110 for a wide-angle shot>, "walls": {"back": <[x, y]: a point on the line where the floor meets the wall the camera faces (the back wall), preferably in its middle, or null if that line is hidden>, "left": <[x, y]: the corner where the floor, the back wall and the left wall meet, or null if there is no left wall in the photo>, "right": <[x, y]: the same corner for the right wall, or null>}}, with every x and y in percent of the image width and height from the top left (a corner just outside the photo can be below 0 or above 100). Judge the camera height from real sizes you can see: doors about 205 cm high, ceilings 250-270 cm, sockets about 30 cm and windowsills about 85-90 cm above the floor.';
+const CAMERA_PROMPT = 'Estimate the camera of this interior photo, to draw furniture boxes in its perspective. Reply only with JSON: {"horizon": <y of the horizon (eye-level line) in percent of the image height from the top: where floor and ceiling lines running into the depth of the room converge>, "vp": <x in percent of the image width from the left where lines running straight into the depth of the room converge (for example the floor line of a side wall or floor boards running away from the camera); 50 when the back wall is parallel to the photo; can be below 0 or above 100 when the room is shot at an angle>, "height": <camera height above the floor in cm>, "fov": <field of view in degrees across the longer side of the image: about 65-75 for a phone main camera, 80-110 for a wide-angle shot>, "walls": {"back": <[x, y]: a point on the line where the floor meets the wall the camera faces (the back wall), preferably in its middle; this is the wall itself, at its skirting board: where furniture stands against the wall, continue the skirting line behind the furniture (never the bottom edge or front of a cabinet, sofa or bed); null only if the whole line is hidden>, "left": <[x, y]: the corner where the floor, the back wall and the left wall meet (behind furniture if it stands there), or null if there is no left wall in the photo>, "right": <[x, y]: the same corner for the right wall, or null>}}, with every x and y in percent of the image width and height from the top left (a corner just outside the photo can be below 0 or above 100). Judge the camera height from real sizes you can see: doors about 205 cm high, ceilings 250-270 cm, sockets about 30 cm and windowsills about 85-90 cm above the floor.';
 /** Odpowiedź modelu → { horizon, vp, height, fov, walls? } (przycięte) albo null. Ściany: punkty [x, y] w % zdjęcia
  *  na linii podłogi przy ścianie na wprost (back) i narożniki z lewą i prawą ścianą; punkt nad horyzontem odpada. */
 export function parseCamera(text) {
@@ -760,7 +786,7 @@ function corsHeaders(req, env) {
   if (allowed) {
     Object.assign(headers, {
       'Access-Control-Allow-Origin': origin,
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
       'Access-Control-Max-Age': '86400',
     });
