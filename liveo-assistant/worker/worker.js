@@ -267,10 +267,15 @@ export function parseSpots(text, count) {
   let data;
   try { data = JSON.parse(m[0]); } catch { return []; }
   const seen = new Set();
-  return (Array.isArray(data.items) ? data.items : [])
+  const list = (Array.isArray(data.items) ? data.items : [])
     .map(it => ({ n: Math.round(Number(it?.n)), x: Number(it?.x), y: Number(it?.y) }))
-    .filter(it => it.n >= 1 && it.n <= count && !seen.has(it.n) && seen.add(it.n) && Number.isFinite(it.x) && Number.isFinite(it.y))
-    .map(it => ({ n: it.n, x: Math.min(97, Math.max(3, it.x)), y: Math.min(97, Math.max(3, it.y)) }));
+    .filter(it => it.n >= 1 && it.n <= count && !seen.has(it.n) && seen.add(it.n) && Number.isFinite(it.x) && Number.isFinite(it.y) && it.x >= 0 && it.y >= 0);
+  // Gemini potrafi podać pozycje w swojej skali 0–1000 albo jako ułamki 0–1 zamiast procentów (test 19.12: wszystkie
+  // kropki wylądowały w rogu): skalę rozpoznajemy po największej wartości w odpowiedzi
+  const max = Math.max(0, ...list.flatMap(it => [it.x, it.y]));
+  const k = max > 100 ? (max <= 1000 ? 0.1 : 0) : max > 0 && max <= 1 ? 100 : 1;
+  if (!k) return [];
+  return list.map(it => ({ n: it.n, x: Math.min(97, Math.max(3, it.x * k)), y: Math.min(97, Math.max(3, it.y * k)) }));
 }
 
 // Kropki: model z widzeniem mówi, gdzie na gotowym obrazie stoją meble. Kolejno LOCATE_MODEL (lista po przecinku),
@@ -290,7 +295,7 @@ async function locate(env, image, items) {
           max_tokens: 1500,
           reasoning: { effort: 'low' },
           messages: [{ role: 'user', content: [
-            { type: 'text', text: `This photo of a room contains these furniture pieces:\n${items.map((it, i) => `${i + 1}. ${it.name}`).join('\n')}\nFor each piece you can see, give the centre of the piece in percent of the image width (x, from the left) and height (y, from the top). Reply only with JSON: {"items":[{"n":1,"x":50,"y":60}]}. Skip pieces you cannot see.` },
+            { type: 'text', text: `This photo of a room contains these furniture pieces:\n${items.map((it, i) => `${i + 1}. ${it.name}`).join('\n')}\nFor each piece you can see, give the centre of the piece in percent of the image size: x from 0 (left edge) to 100 (right edge), y from 0 (top edge) to 100 (bottom edge). Percent, not pixels and not a 0-1000 scale. Reply only with JSON: {"items":[{"n":1,"x":50,"y":60}]}. Skip pieces you cannot see.` },
             { type: 'image_url', image_url: { url: image } },
           ] }],
         }),

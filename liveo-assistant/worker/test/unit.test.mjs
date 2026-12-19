@@ -208,7 +208,7 @@ test('wizualizacja: do 3 mebli naraz; obraz bez czekania na kropki, kropki osobn
   assert.equal(data.spots, undefined);
   assert.equal((await worker.fetch(vreq({ room: IMG, items: [...items, items[0]], consent: true }), ENV, {})).status, 400);
 
-  calls = mockOpenRouter(() => ok('{"items":[{"n":1,"x":20,"y":60},{"n":3,"x":150,"y":55},{"n":9,"x":5,"y":5}]}'));
+  calls = mockOpenRouter(() => ok('{"items":[{"n":1,"x":20,"y":60},{"n":3,"x":99.5,"y":55},{"n":9,"x":5,"y":5}]}'));
   const kreq = body => new Request('https://w.test/wizualizacja/kropki', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://liveomeble.pl', 'CF-Connecting-IP': String(Math.random()) }, body: JSON.stringify(body) });
   res = await worker.fetch(kreq({ image: IMG, names: ['Mebel 1', 'Mebel 2', 'Mebel 3'], consent: true }), ENV, {});
   data = await res.json();
@@ -230,7 +230,11 @@ test('wizualizacja: do 3 mebli naraz; obraz bez czekania na kropki, kropki osobn
   assert.equal((await worker.fetch(kreq({ image: IMG, names: ['A'], consent: false }), ENV, {})).status, 400);
   assert.equal((await worker.fetch(kreq({ image: 'https://x.pl/a.jpg', names: ['A'], consent: true }), ENV, {})).status, 400);
 });
-test('parseSpots: zły JSON → brak kropek', () => {
+test('parseSpots: zły JSON → brak kropek; skala 0–1000 i ułamki 0–1 przeliczone na procenty', () => {
+  assert.deepEqual(parseSpots('{"items":[{"n":1,"x":450,"y":680},{"n":2,"x":660,"y":480},{"n":3,"x":550,"y":880}]}', 3), [{ n: 1, x: 45, y: 68 }, { n: 2, x: 66, y: 48 }, { n: 3, x: 55, y: 88 }]);
+  assert.deepEqual(parseSpots('{"items":[{"n":1,"x":0.45,"y":0.68}]}', 1), [{ n: 1, x: 45, y: 68 }]);
+  assert.deepEqual(parseSpots('{"items":[{"n":1,"x":45,"y":68}]}', 1), [{ n: 1, x: 45, y: 68 }]);
+  assert.deepEqual(parseSpots('{"items":[{"n":1,"x":4500,"y":6800}]}', 1), []);
   assert.deepEqual(parseSpots('nie wiem', 2), []);
   assert.deepEqual(parseSpots('```json\n{"items":[{"n":2,"x":"40","y":70}]}\n```', 2), [{ n: 2, x: 40, y: 70 }]);
 });
