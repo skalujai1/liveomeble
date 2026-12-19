@@ -88,6 +88,17 @@ function itemLine(it, i) {
   return `- Image ${i + 1}${i ? '' : ' (hero piece)'}: "${it.name}"${kind ? `, ${kind}` : ''}${dims ? `, real size ${dims}` : ''}${it.color ? `, colour ${it.color}` : ''}`;
 }
 
+// Stoły i ławy stoją wolno w pokoju, a packshoty mają pod kątem (widok 3/4): bez osobnej reguły model wkleja stół pod
+// kątem zdjęcia, skośnie do ścian (sypialnia MILTON ze stołem ST10, 19.12). Szafki prostuje ściana, przy której stoją.
+const FREE_TABLES = new Set(['lawa', 'stol']);
+
+/** Reguła prostych stołów: z numerami zdjęć stołów spośród produktów; bez niej, gdy w scenie nie ma żadnego stołu. */
+function tablesRule(items, add) {
+  const ids = items.flatMap((it, i) => (FREE_TABLES.has(it.type) ? [`Image ${i + 1}`] : []));
+  if (!ids.length && !add.some(a => /table/.test(a))) return '';
+  return `\n- Tables${ids.length ? ` (${ids.join(', ')})` : ''} stand free and straight: edges parallel or at right angles to the walls, along the floorboards and the rug, all legs on the floor, never at the packshot angle.`;
+}
+
 /** Prompt sceny dla modelu obrazów (po angielsku): pokój, styl, światło i kadr z presetów, meble wierne packshotom. */
 export function generatorPrompt(input) {
   const { items, room, style, light, aspect, note } = input;
@@ -95,13 +106,13 @@ export function generatorPrompt(input) {
   return `Photorealistic interior photograph for a furniture brand's Facebook/Instagram post, magazine and catalogue quality, real materials and textures, no CGI look.
 Scene: a ${ROOMS[room]}, ${STYLES[style][0]}. Light: ${LIGHTS[light]}. Frame: ${FRAMES[aspect]}.
 
-Reference images: packshots on white, one product each; take only the product, not the white background or studio light:
+Reference images: packshots on white, one product each, often shot at an angle; take only the product's design, not that camera angle, the white background or studio light:
 ${items.map(itemLine).join('\n')}
 
 Product rules:
 - Every piece looks exactly like its reference: same shape and proportions, the same number and layout of doors, drawers, shelves and glass panels, the same handles or grooves, legs, LED strips, materials and colours. Never redesign, recolour, mirror, merge, duplicate or omit a piece; each appears exactly once.
 - True scale from the real sizes, relative to each other, to doors (about 200 cm high) and to seating (seat about 45 cm high).
-- Pieces stand on the floor against a wall, parallel to it, with soft contact shadows (a bed headboard to the wall); coffee and dining tables stand free, square to the walls; shelves, mirrors and wall-mounted pieces hang on the wall. Nothing floats or overlaps.
+- All pieces are square to the walls in the scene's own perspective, never turned at an angle. They stand on the floor, backs flat against a wall, with soft contact shadows (a bed headboard to the wall); shelves, mirrors and wall-mounted pieces hang on the wall. Nothing floats or overlaps.${tablesRule(items, add)}
 - Every piece is fully visible and in focus, its front unobstructed. The hero piece is placed prominently, e.g. centred on the main wall, the others grouped around it as an interior designer would.
 
 Styling: tasteful decor in this style (plants, books, vases, lamps, a rug, textiles, artwork without text), never hiding the products' fronts. ${add.length ? `Complementary furniture not in the references, only what fits the room: ${add.join(', ')}.` : 'Add no other furniture.'} Nothing else may look like an extra storage cabinet or shelving unit.
