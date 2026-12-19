@@ -403,8 +403,8 @@ test('kamera: odpowiedź modelu przycięta do zakresów, zły JSON → null', as
   assert.equal(parseCamera('{"horizon": 40, "vp": 50, "height": "wysoko"}'), null);
   assert.equal(parseCamera('brak'), null);
 });
-test('kamera: /wizualizacja/kamera pyta model z widzeniem, kolejny model gdy pierwszy zawiedzie, bez zgody 400', async () => {
-  const env = { ...ENV, LOCATE_MODEL: 'g/a,g/b' };
+test('kamera: /wizualizacja/kamera pyta model z widzeniem (CAMERA_MODEL), kolejny gdy pierwszy zawiedzie, bez zgody 400', async () => {
+  const env = { ...ENV, CAMERA_MODEL: 'g/a,g/b' };
   const kreq = (body, method = 'POST') => new Request('https://w.test/wizualizacja/kamera', {
     method, headers: { 'Content-Type': 'application/json', Origin: 'https://liveomeble.pl', 'CF-Connecting-IP': String(Math.random()) }, body: method === 'POST' ? JSON.stringify(body) : undefined,
   });
@@ -428,4 +428,12 @@ test('kamera: /wizualizacja/kamera pyta model z widzeniem, kolejny model gdy pie
   assert.equal((await worker.fetch(kreq({ image: 'https://x.pl/a.jpg', consent: true }), env, {})).status, 400);
   assert.equal((await worker.fetch(kreq(null, 'GET'), env, {})).status, 405);
   assert.equal(calls.length, 0);
+});
+test('kamera: domyślnie GPT 6.2 Sol, zapasowo Gemini Helium', async () => {
+  const calls = mockOpenRouter(() => new Response('{}', { status: 503 }));
+  const res = await worker.fetch(new Request('https://w.test/wizualizacja/kamera', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://liveomeble.pl', 'CF-Connecting-IP': String(Math.random()) }, body: JSON.stringify({ image: IMG, consent: true }),
+  }), ENV, {});
+  assert.equal((await res.json()).camera, null);
+  assert.deepEqual(calls.map(c => c.body.model), ['openai/gpt-6.2-sol', 'google/gemini-helium']);
 });

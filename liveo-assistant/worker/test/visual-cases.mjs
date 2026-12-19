@@ -8,11 +8,11 @@
 // Zmienne: MODELE = modele obrazów po przecinku do porównania, opcjonalnie z jakością po „@” (np.
 // „openai/gpt-image-2.6-sunburst@high,google/gemini-nano-banana-3”); puste = IMAGE_MODEL z wrangler.toml.
 // KAMERA_TYLKO=1: tylko ustawienia kamery (/wizualizacja/kamera) dla zdjęć przypadków, bez generowania obrazów.
-// KAMERA_MODELE = modele z widzeniem po przecinku: przy KAMERA_TYLKO=1 porównanie dwóch sposobów szacowania kamery
-// (ocena wprost i linie + przedmioty liczone u nas) na każdym zdjęciu, z bryłami przypadku narysowanymi dla wyniku.
+// KAMERA_MODELE = modele z widzeniem po przecinku: przy KAMERA_TYLKO=1 porównanie modeli szacujących kamerę (przez
+// /wizualizacja/kamera z CAMERA_MODEL = model) na każdym zdjęciu, z bryłami przypadku narysowanymi dla wyniku.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
-import worker, { CAMERA_PROMPT, CAMERA_PROMPT_GEO, cameraFromGeometry, parseCamera } from '../worker.js';
+import worker from '../worker.js';
 import { describeBox, dimsFor, elevationFor, guideSvg, snap, view } from '../../../src/lib/room-box.js';
 
 const [out = 'wyniki-wizualizacji', only = ''] = process.argv.slice(2);
@@ -109,44 +109,22 @@ async function prepare(c) {
   return prep;
 }
 
-/** Porównanie sposobów szacowania kamery: zapytanie wprost do OpenRouter (bez Workera), ten sam obraz co w doradcy. */
+/** Porównanie modeli szacujących kamerę: ten sam endpoint co na stronie, za każdym razem z jednym modelem. */
 async function cameraBench(preps, models) {
-  const ask = async (model, prompt, image) => {
-    const t = Date.now();
-    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json', 'X-Title': 'Liveo test kamery' },
-      body: JSON.stringify({ model, temperature: 0, max_tokens: 4000, reasoning: { effort: 'low' }, messages: [{ role: 'user', content: [{ type: 'text', text: prompt }, { type: 'image_url', image_url: { url: image } }] }] }),
-      signal: AbortSignal.timeout(90_000),
-    }).catch(err => ({ ok: false, status: String(err?.name || err) }));
-    const data = res.ok ? await res.json() : null;
-    return { text: data?.choices?.[0]?.message?.content || '', s: ((Date.now() - t) / 1000).toFixed(1), status: res.status, cost: data?.usage?.cost };
-  };
   const seen = new Set();
   for (const p of preps) {
     if (seen.has(p.c.room)) continue;
     seen.add(p.c.room);
-    const image = dataUrl(p.room, 'image/jpeg'), aspect = p.info.width / p.info.height;
     for (const model of models) {
-      const [a, b] = await Promise.all([ask(model, CAMERA_PROMPT, image), ask(model, CAMERA_PROMPT_GEO, image)]);
-      const camA = parseCamera(a.text);
-      let geo = null;
-      try { geo = JSON.parse((b.text.match(/\{[\s\S]*\}/) || ['null'])[0]); } catch { geo = null; }
-      const camB = cameraFromGeometry(geo, aspect);
-      console.log(`\n### ${p.c.room} · ${model}\nwzór: ${JSON.stringify(p.c.kameraWzor || null)}\nA wprost (${a.s} s, ${a.status}, $${a.cost ?? '?'}): ${JSON.stringify(camA)}${camA ? '' : ` · ${a.text.slice(0, 200)}`}\nB linie+przedmioty (${b.s} s, ${b.status}, $${b.cost ?? '?'}): ${JSON.stringify(camB)} · linii ${geo?.lines?.length ?? 0}, przedmioty ${(geo?.objects || []).map(o => o.label).join(', ') || '-'}`);
-      for (const [tag, cam] of [['A', camA], ['B', camB]]) {
-        if (!cam) continue;
-        const boxes = p.c.items.filter(it => it.bryla).map(it => ({ ax: it.bryla.ax, ay: it.bryla.ay, turn: it.bryla.turn || 0, ...dimsFor(it.type, it.dims), e: elevationFor(it.type) }));
-        let svg = guideSvg(p.info.width, p.info.height, cam, boxes);
-        const marks = [`<line x1="0" y1="${(cam.horizon / 100) * p.info.height}" x2="${p.info.width}" y2="${(cam.horizon / 100) * p.info.height}" stroke="#ff2d55" stroke-width="2" stroke-dasharray="8 6"/>`];
-        if (tag === 'B' && Array.isArray(geo?.lines)) { // zaznaczone krawędzie (zielone)
-          const kk = Math.max(0, ...geo.lines.flat().map(Number).filter(Number.isFinite)) > 100 ? 0.1 : 1;
-          for (const l of geo.lines) if (Array.isArray(l) && l.length === 4) marks.push(`<line x1="${(l[1] * kk / 100) * p.info.width}" y1="${(l[0] * kk / 100) * p.info.height}" x2="${(l[3] * kk / 100) * p.info.width}" y2="${(l[2] * kk / 100) * p.info.height}" stroke="#18c964" stroke-width="3"/>`);
-        }
-        svg = svg.replace('</svg>', `${marks.join('')}</svg>`);
-        const img = await sharp(p.room).composite([{ input: Buffer.from(svg) }]).jpeg({ quality: 80 }).toBuffer();
-        await toLog(`kamera-${p.c.id}-${model.split('/').pop()}-${tag}`, img);
-      }
+      const t = Date.now();
+      const r = await call('/wizualizacja/kamera', { image: dataUrl(p.room, 'image/jpeg'), consent: true }, { ...env, CAMERA_MODEL: model });
+      const d = await r.json().catch(() => ({}));
+      console.log(`\n### ${p.c.room} · ${model} (${((Date.now() - t) / 1000).toFixed(1)} s)\nwzór: ${JSON.stringify(p.c.kameraWzor || null)}\nkamera: ${JSON.stringify(d.camera)}${d.detail ? ` · ${d.detail}` : ''}`);
+      if (!d.camera) continue;
+      const boxes = p.c.items.filter(it => it.bryla).map(it => ({ ax: it.bryla.ax, ay: it.bryla.ay, turn: it.bryla.turn || 0, ...dimsFor(it.type, it.dims), e: elevationFor(it.type) }));
+      const hy = (d.camera.horizon / 100) * p.info.height;
+      const svg = guideSvg(p.info.width, p.info.height, d.camera, boxes).replace('</svg>', `<line x1="0" y1="${hy}" x2="${p.info.width}" y2="${hy}" stroke="#ff2d55" stroke-width="2" stroke-dasharray="8 6"/></svg>`);
+      await toLog(`kamera-${p.c.id}-${model.split('/').pop()}`, await sharp(p.room).composite([{ input: Buffer.from(svg) }]).jpeg({ quality: 80 }).toBuffer());
     }
   }
 }
