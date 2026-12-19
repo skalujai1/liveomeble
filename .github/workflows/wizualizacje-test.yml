@@ -21,6 +21,10 @@ on:
         type: boolean
         required: false
         default: false
+      kamera_modele:
+        description: 'Przy samej kamerze: modele z widzeniem do porównania sposobów szacowania (po przecinku)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -47,6 +51,7 @@ jobs:
           PRZYPADKI: ${{ inputs.przypadki }}
           MODELE: ${{ inputs.modele }}
           KAMERA_TYLKO: ${{ inputs.kamera_tylko && '1' || '' }}
+          KAMERA_MODELE: ${{ inputs.kamera_modele }}
         run: node --import ./test/register.mjs test/visual-cases.mjs wyniki-wizualizacji "$PRZYPADKI"
 
       - name: Obrazy z testów

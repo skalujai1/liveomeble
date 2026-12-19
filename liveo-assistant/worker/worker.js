@@ -380,7 +380,62 @@ async function spotsEndpoint(req, env, cors) {
 // aparatu i kąt widzenia. Ten sam model z widzeniem co kropki (LOCATE_MODEL, kolejne zapasowe); wartości przycinane do
 // zakresów jak w room-box.js. Bez odpowiedzi strona zostaje przy typowych ustawieniach i suwaku wielkości.
 const CAMERA_LIMITS = { horizon: [15, 85], vp: [-150, 250], height: [60, 220], fov: [40, 110] };
-const CAMERA_PROMPT = 'Estimate the camera of this interior photo, to draw furniture boxes in its perspective. Reply only with JSON: {"horizon": <y of the horizon (eye-level line) in percent of the image height from the top: where floor and ceiling lines running into the depth of the room converge>, "vp": <x in percent of the image width from the left where lines running straight into the depth of the room converge (for example the floor line of a side wall or floor boards running away from the camera); 50 when the back wall is parallel to the photo; can be below 0 or above 100 when the room is shot at an angle>, "height": <camera height above the floor in cm>, "fov": <field of view in degrees across the longer side of the image: about 65-75 for a phone main camera, 80-110 for a wide-angle shot>}. Judge the camera height from real sizes you can see: doors about 205 cm high, ceilings 250-270 cm, sockets about 30 cm and windowsills about 85-90 cm above the floor.';
+export const CAMERA_PROMPT = 'Estimate the camera of this interior photo, to draw furniture boxes in its perspective. Reply only with JSON: {"horizon": <y of the horizon (eye-level line) in percent of the image height from the top: where floor and ceiling lines running into the depth of the room converge>, "vp": <x in percent of the image width from the left where lines running straight into the depth of the room converge (for example the floor line of a side wall or floor boards running away from the camera); 50 when the back wall is parallel to the photo; can be below 0 or above 100 when the room is shot at an angle>, "height": <camera height above the floor in cm>, "fov": <field of view in degrees across the longer side of the image: about 65-75 for a phone main camera, 80-110 for a wide-angle shot>}. Judge the camera height from real sizes you can see: doors about 205 cm high, ceilings 250-270 cm, sockets about 30 cm and windowsills about 85-90 cm above the floor.';
+// Drugi sposób: model zaznacza to, co widać (krawędzie biegnące w głąb pokoju i przedmioty o znanej wysokości), a kamerę
+// liczymy sami: punkt zbiegu krawędzi = horyzont i vp; wysokość aparatu z przedmiotów stojących na podłodze
+// (h = H · (dół − horyzont) / (dół − góra)); kąt widzenia z odpowiedzi albo typowy.
+export const CAMERA_PROMPT_GEO = 'Mark geometry in this interior photo. Reply only with JSON: {"lines": [[y1, x1, y2, x2], ...], "objects": [{"label": "...", "box": [ymin, xmin, ymax, xmax]}], "fov": <horizontal field of view of the lens in degrees across the longer side, about 65-75 for a phone main camera, 80-110 for a wide-angle shot>}. Coordinates are integers 0-1000 relative to the image height (y) and width (x). "lines": 3-8 long straight edges that run horizontally away from the camera into the depth of the room: where the floor meets a side wall, where the ceiling meets a side wall, skirting boards and long floor-board seams running away from the camera, edges of rugs, tables or window sills pointing into the room. Never vertical edges and never edges parallel to the wall facing the camera. "objects": up to 8 visible objects that stand on the floor, labelled exactly as one of: door, sofa, armchair, chair, dining table, coffee table, bed, wardrobe, kitchen cabinet, tv cabinet, sideboard, bookcase; the box must include the whole object from the floor to its top.';
+const OBJECT_CM = { door: 205, sofa: 84, armchair: 84, chair: 88, 'dining table': 76, 'coffee table': 45, bed: 95, wardrobe: 205, 'kitchen cabinet': 90, 'tv cabinet': 52, sideboard: 85, bookcase: 190 };
+/**
+ * Kamera z zaznaczonych krawędzi i przedmiotów. `aspect` = szerokość / wysokość zdjęcia.
+ * @returns {{ horizon: number, vp: number, height: number, fov: number } | null}
+ */
+export function cameraFromGeometry(data, aspect) {
+  if (!data || !Array.isArray(data.lines) || !(aspect > 0)) return null;
+  const k = (() => { // skala: 0–1000 (Gemini) albo procenty
+    const all = data.lines.flat().concat((data.objects || []).flatMap(o => o?.box || [])).map(Number).filter(Number.isFinite);
+    return Math.max(0, ...all) > 100 ? 0.1 : 1;
+  })();
+  // jednostki: procent wysokości zdjęcia w obu osiach (x mnożone przez proporcje), żeby kąty były prawdziwe
+  const lines = data.lines.map(l => (Array.isArray(l) && l.length === 4 && l.every(v => Number.isFinite(Number(v)))
+    ? { y1: l[0] * k, x1: l[1] * k * aspect, y2: l[2] * k, x2: l[3] * k * aspect } : null)).filter(Boolean)
+    .map(l => ({ ...l, len: Math.hypot(l.x2 - l.x1, l.y2 - l.y1) }))
+    .filter(l => l.len > 4 && Math.abs(l.y2 - l.y1) < 3 * Math.abs(l.x2 - l.x1) && Math.abs(l.y2 - l.y1) > 0.04 * Math.abs(l.x2 - l.x1));
+  if (lines.length < 2) return null;
+  // linia jako a·x + b·y + c = 0 (a² + b² = 1); punkt zbiegu: najmniejsze kwadraty odległości, RANSAC po parach
+  const homog = l => { const a = l.y2 - l.y1, b = l.x1 - l.x2, n = Math.hypot(a, b); return { a: a / n, b: b / n, c: -(a * l.x1 + b * l.y1) / n, w: l.len }; };
+  const H = lines.map(homog);
+  const meet = (p, q) => { const d = p.a * q.b - q.a * p.b; return Math.abs(d) < 1e-9 ? null : { x: (p.b * q.c - q.b * p.c) / d, y: (q.a * p.c - p.a * q.c) / d }; };
+  let best = null;
+  for (let i = 0; i < H.length; i++) for (let j = i + 1; j < H.length; j++) {
+    const v = meet(H[i], H[j]);
+    if (!v || Math.abs(v.y - 50) > 60) continue;
+    const inl = H.filter(h => Math.abs(h.a * v.x + h.b * v.y + h.c) < 3);
+    const score = inl.reduce((a, h) => a + h.w, 0);
+    if (!best || score > best.score) best = { v, inl, score };
+  }
+  if (!best || best.inl.length < 2) return null;
+  // dopracowanie na liniach zgodnych z najlepszym punktem
+  let sxx = 0, sxy = 0, syy = 0, sxc = 0, syc = 0;
+  for (const h of best.inl) { sxx += h.w * h.a * h.a; sxy += h.w * h.a * h.b; syy += h.w * h.b * h.b; sxc += h.w * h.a * h.c; syc += h.w * h.b * h.c; }
+  const det = sxx * syy - sxy * sxy;
+  const v = Math.abs(det) > 1e-9 ? { x: (-sxc * syy + syc * sxy) / det, y: (-syc * sxx + sxc * sxy) / det } : best.v;
+  const horizon = v.y, vpx = (v.x / aspect);
+  // wysokość aparatu z przedmiotów (mediana), bez przedmiotów: typowa
+  const heights = (Array.isArray(data.objects) ? data.objects : []).map(o => {
+    const cm = OBJECT_CM[String(o?.label || '').toLowerCase().trim()];
+    const b = Array.isArray(o?.box) && o.box.length === 4 ? o.box.map(Number) : null;
+    if (!cm || !b || !b.every(Number.isFinite)) return null;
+    const top = b[0] * k, bottom = b[2] * k;
+    if (!(bottom - top > 3) || bottom <= horizon + 2) return null;
+    return cm * (bottom - horizon) / (bottom - top);
+  }).filter(h => h && h > 40 && h < 260).sort((a, b) => a - b);
+  const height = heights.length ? heights[heights.length >> 1] : 130;
+  const fov = Number(data.fov);
+  const clampK = (val, key) => Math.round(Math.min(CAMERA_LIMITS[key][1], Math.max(CAMERA_LIMITS[key][0], val)) * 10) / 10;
+  return { horizon: clampK(horizon, 'horizon'), vp: clampK(vpx, 'vp'), height: clampK(height, 'height'), fov: clampK(Number.isFinite(fov) ? fov : 70, 'fov') };
+}
+
 /** Odpowiedź modelu → { horizon, vp, height, fov } (przycięte) albo null. */
 export function parseCamera(text) {
   const m = String(text || '').match(/\{[\s\S]*\}/);
