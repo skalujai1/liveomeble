@@ -13,7 +13,7 @@ import ProductGrid from '../../components/ProductGrid.astro';
 import StoreFinder from '../../components/StoreFinder.astro';
 import Faq from '../../components/Faq.astro';
 import Rich from '../../components/Rich.astro';
-import { collectionImage, collectionImages, isSharp } from '../../lib/images';
+import { collectionImage, collectionImages, collectionShot, isSharp } from '../../lib/images';
 import { faqPage, itemList, webPage } from '../../lib/jsonld';
 import {
   collections, colorsCount, finishById, finishLabels, finishLabelsSentence, pages, productCount,
@@ -72,15 +72,19 @@ const rest = all.length > 1 ? all.slice(1) : all;
 const big = rest.filter(i => isSharp(i.pub));
 const [gWide, gDetail, gAngle, ...bigMore] = big;
 const gMore = [...bigMore, ...rest.filter(i => !big.includes(i))];
+// Bez zdjęć aranżacji (FLY): nagłówek z rzędem mebli na lnie pod zwykłym paskiem nawigacji, bez galerii,
+// a podgląd linku to packshot mebla na lnie (og/[...slug].jpg.ts).
+const hasScene = !!collectionImage(c, 'cinema');
+const ogShot = collectionShot(c, 'wide');
 ---
 <BaseLayout
   {title}
   {description}
   {path}
   pageClass="page-collection"
-  overlay
-  ogImage={collectionImage(c, 'wide') ? `/og/kolekcje/${c.slug}.jpg` : undefined}
-  ogImageAlt={`Kolekcja ${c.name}, aranżacja`}
+  overlay={hasScene}
+  ogImage={ogShot ? `/og/kolekcje/${c.slug}.jpg` : undefined}
+  ogImageAlt={ogShot?.packshot ? `Kolekcja ${c.name}: ${ogShot.title}` : `Kolekcja ${c.name}, aranżacja`}
   breadcrumbs={[{ name: 'Kolekcje', url: url.collections }, { name: c.name, url: path }]}
   jsonLd={[
     webPage('CollectionPage', { path, title, description, hasBreadcrumb: true }),
@@ -110,31 +114,33 @@ const gMore = [...bigMore, ...rest.filter(i => !big.includes(i))];
     </div>
   </section>
 
-  <section class="collection-gallery" aria-label={`Kolekcja ${c.name} w aranżacji`}>
-    <div class="container collection-gallery__grid">
-      {gWide && (
-        <figure class="collection-gallery__item collection-gallery__item--wide" data-reveal>
-          <Media image={gWide} alt={`Kolekcja ${c.name} w aranżacji`} widths={[1280, 2400]} sizes="(min-width: 80rem) 76rem, 100vw" ratio="16 / 9" placeholderLabel={`Kolekcja ${c.name}`} />
-        </figure>
-      )}
-      {gDetail && (
-        <figure class="collection-gallery__item collection-gallery__item--detail" data-reveal>
-          <Media image={gDetail} alt={`Kolekcja ${c.name}, kolejna aranżacja`} widths={[1280]} sizes="(min-width: 64rem) 31vw, 50vw" ratio="4 / 5" placeholderLabel={`Kolekcja ${c.name}`} />
-        </figure>
-      )}
-      {gAngle && (
-        <figure class="collection-gallery__item collection-gallery__item--angle" data-reveal style="--d: 120ms">
-          <Media image={gAngle} alt={`Kolekcja ${c.name}, kolejna aranżacja`} widths={[1280, 2400]} sizes="(min-width: 64rem) 52vw, 100vw" ratio="3 / 2" placeholderLabel={`Kolekcja ${c.name}`} />
-        </figure>
-      )}
-      {gMore.map(g => (
-        <figure class="collection-gallery__item collection-gallery__item--more" data-reveal>
-          <Media image={g} alt={`Kolekcja ${c.name}, aranżacja`} widths={[1280]} sizes="(min-width: 64rem) 38vw, 100vw" ratio="3 / 2" placeholderLabel={`Kolekcja ${c.name}`} />
-        </figure>
-      ))}
-      <p class="collection-gallery__caption">Aranżacje z materiałów Liveo. Kolory na ekranie mogą nieco różnić się od rzeczywistych.</p>
-    </div>
-  </section>
+  {all.length > 0 && (
+    <section class="collection-gallery" aria-label={`Kolekcja ${c.name} w aranżacji`}>
+      <div class="container collection-gallery__grid">
+        {gWide && (
+          <figure class="collection-gallery__item collection-gallery__item--wide" data-reveal>
+            <Media image={gWide} alt={`Kolekcja ${c.name} w aranżacji`} widths={[1280, 2400]} sizes="(min-width: 80rem) 76rem, 100vw" ratio="16 / 9" placeholderLabel={`Kolekcja ${c.name}`} />
+          </figure>
+        )}
+        {gDetail && (
+          <figure class="collection-gallery__item collection-gallery__item--detail" data-reveal>
+            <Media image={gDetail} alt={`Kolekcja ${c.name}, kolejna aranżacja`} widths={[1280]} sizes="(min-width: 64rem) 31vw, 50vw" ratio="4 / 5" placeholderLabel={`Kolekcja ${c.name}`} />
+          </figure>
+        )}
+        {gAngle && (
+          <figure class="collection-gallery__item collection-gallery__item--angle" data-reveal style="--d: 120ms">
+            <Media image={gAngle} alt={`Kolekcja ${c.name}, kolejna aranżacja`} widths={[1280, 2400]} sizes="(min-width: 64rem) 52vw, 100vw" ratio="3 / 2" placeholderLabel={`Kolekcja ${c.name}`} />
+          </figure>
+        )}
+        {gMore.map(g => (
+          <figure class="collection-gallery__item collection-gallery__item--more" data-reveal>
+            <Media image={g} alt={`Kolekcja ${c.name}, aranżacja`} widths={[1280]} sizes="(min-width: 64rem) 38vw, 100vw" ratio="3 / 2" placeholderLabel={`Kolekcja ${c.name}`} />
+          </figure>
+        ))}
+        <p class="collection-gallery__caption">Aranżacje z materiałów Liveo. Kolory na ekranie mogą nieco różnić się od rzeczywistych.</p>
+      </div>
+    </section>
+  )}
 
   <Section id="meble" title={fill(sec('meble').title, vars)} lead={`W kolekcji: ${productCount(list.length)}.`}>
     {/* Przyciski rodzajów mebli (18.12.2026): „Wszystkie” albo jeden rodzaj; karty mają data-type (ProductCard).

@@ -2,8 +2,9 @@
 // Rozkładówka kolekcji (jak w drukowanym katalogu): ujęcie pod kątem, pion i zbliżenie detalu, obok nazwa
 // w skali plakatu, charakter, kolory, liczba mebli i dwa działania. Obrazy wchodzą „odsłoną” (data-reveal, motion.ts).
 // Po kliknięciu ujęcie główne płynnie zamienia się w hero kolekcji (initMorph w motion.ts).
+// Kolekcja bez zdjęć aranżacji (FLY): packshoty jej mebli w całości na lnie (collectionShot, fit contain).
 import Media from './Media.astro';
-import { collectionImage } from '../lib/images';
+import { collectionShot } from '../lib/images';
 import { colorsCount, finishById, finishLabels, productsByCollection, roomsList, url, type Collection } from '../lib/site';
 
 interface Props {
@@ -16,19 +17,20 @@ const { collection: c, flip = false, headingLevel = 2 } = Astro.props;
 const H = `h${headingLevel}` as 'h2' | 'h3';
 const items = productsByCollection(c.slug);
 const pieces = (n: number) => `${n} ${n === 1 ? 'mebel' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'meble' : 'mebli'}`;
-const altOf = (img: ReturnType<typeof collectionImage>, what: string) =>
-  img?.approximate ? `Aranżacja poglądowa: ${img.title}` : `Kolekcja ${c.name}, ${what.toLocaleLowerCase('pl')}`;
-const angle = collectionImage(c, 'angle');
-const tall = collectionImage(c, 'tall');
-const detail = collectionImage(c, 'detail');
+const altOf = (img: ReturnType<typeof collectionShot>, what: string) =>
+  img?.packshot ? img.title ?? `Kolekcja ${c.name}` : img?.approximate ? `Aranżacja poglądowa: ${img.title}` : `Kolekcja ${c.name}, ${what.toLocaleLowerCase('pl')}`;
+const angle = collectionShot(c, 'angle');
+const tall = collectionShot(c, 'tall');
+const detail = collectionShot(c, 'detail');
+const fitOf = (img: ReturnType<typeof collectionShot>) => (img?.packshot ? 'contain' : 'cover');
 const dots = c.finishes.map(f => ({ label: f.label, a: finishById.get(f.front)?.hex ?? '#ccc', b: finishById.get(f.body ?? f.front)?.hex ?? '#ccc' }));
 ---
 <article class:list={['spread', { 'spread--flip': flip }]} aria-labelledby={`rozkladowka-${c.slug}`}>
   <a class="spread__fig spread__fig--angle" href={url.collection(c.slug)} tabindex="-1" data-reveal>
-    <Media image={angle} alt={altOf(angle, 'Aranżacja')} widths={[1280, 2400]} sizes="(min-width: 64rem) 62vw, 100vw" ratio="3 / 2" placeholderLabel={`Kolekcja ${c.name}`} />
+    <Media image={angle} alt={altOf(angle, 'Aranżacja')} fit={fitOf(angle)} widths={[1280, 2400]} sizes="(min-width: 64rem) 62vw, 100vw" ratio="3 / 2" placeholderLabel={`Kolekcja ${c.name}`} />
   </a>
   <figure class="spread__fig spread__fig--tall" data-reveal style="--d: 120ms">
-    <Media image={tall} alt={altOf(tall, 'Aranżacja')} widths={[1280]} sizes="(min-width: 64rem) 30vw, 50vw" ratio="4 / 5" placeholderLabel={`Kolekcja ${c.name}`} />
+    <Media image={tall} alt={altOf(tall, 'Aranżacja')} fit={fitOf(tall)} widths={[1280]} sizes="(min-width: 64rem) 30vw, 50vw" ratio="4 / 5" placeholderLabel={`Kolekcja ${c.name}`} />
   </figure>
   <div class="spread__text" data-reveal style="--d: 60ms">
     <H class="spread__name" id={`rozkladowka-${c.slug}`}><span class="visually-hidden">Kolekcja </span>{c.name}</H>
@@ -51,6 +53,6 @@ const dots = c.finishes.map(f => ({ label: f.label, a: finishById.get(f.front)?.
     </p>
   </div>
   <figure class="spread__fig spread__fig--detail" data-reveal style="--d: 200ms">
-    <Media image={detail} alt={altOf(detail, 'Zbliżenie')} widths={[1280]} sizes="(min-width: 64rem) 20vw, 50vw" ratio="4 / 5" placeholderLabel={`Detal ${c.name}`} />
+    <Media image={detail} alt={altOf(detail, 'Zbliżenie')} fit={fitOf(detail)} widths={[1280]} sizes="(min-width: 64rem) 20vw, 50vw" ratio="4 / 5" placeholderLabel={`Detal ${c.name}`} />
   </figure>
 </article>

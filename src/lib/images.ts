@@ -4,7 +4,7 @@
 // Brak zdjęcia nigdy nie przerywa budowy — komponent Media.astro pokaże wtedy placeholder.
 
 import type { ImageMetadata } from 'astro';
-import { collections, productsSorted, type Collection, type Product, type Variant } from './site';
+import { collections, defaultVariant, productsSorted, type Collection, type Product, type Variant } from './site';
 import hotspots from '../content/hotspots.json';
 
 /** Gotowe pliki WebP w public/: `${base}-${w}.webp` dla każdej szerokości z `widths`; w × h = oryginał. */
@@ -23,6 +23,8 @@ export type ImageRef = {
   approximate?: boolean;
   /** Punkt zdjęcia (% szerokości i wysokości), który ma zostać w kadrze po przycięciu (object-position). */
   focus?: [number, number];
+  /** true = packshot mebla w miejscu aranżacji (kolekcja bez zdjęć wnętrz): pokazać w całości na lnie, bez przycinania. */
+  packshot?: boolean;
 };
 
 export const srcsetOf = (img: PublicImage) => img.widths.map(w => `${img.base}-${w}.webp ${w}w`).join(', ');
@@ -54,6 +56,64 @@ export function collectionImage(c: Collection, frame: Frame = 'wide', offset = 0
   if (!list.length) return null;
   const a = list[(FRAME_INDEX[frame] + offset) % list.length];
   return ref(a, `Kolekcja ${c.name} w aranżacji`);
+}
+
+/** Typowa wysokość rodzaju mebla w cm, gdy karta nie podaje wymiarów (rząd mebli w nagłówku, okładki generatora). */
+export const TYPICAL_H: Record<string, number> = {
+  szafa: 205, regal: 190, witryna: 195, komoda: 90, rtv: 52, szafka: 195, polka: 22, lawa: 45, stol: 76, biurko: 76,
+  lozko: 95, szafka_nocna: 55, toaletka: 78, lustro: 70, szafka_na_buty: 100, wieszak: 190, kuchnia: 90, kredens: 140,
+};
+const TALL_TYPES = ['witryna', 'regal', 'szafa', 'szafka', 'wieszak'];
+const ratioOf = (img: ImageRef) => img.pub!.w / img.pub!.h;
+/** Packshoty mebli kolekcji (wariant domyślny), bez zdjęć poglądowych. */
+const collectionShots = (c: Collection) => productsSorted
+  .filter(p => p.collection === c.slug)
+  .map(p => ({ p, img: packshotFor(p, defaultVariant(p)) }))
+  .filter((x): x is { p: Product; img: ImageRef } => !!x.img?.pub && !x.img.approximate);
+
+/**
+ * Kolekcja bez zdjęć aranżacji (FLY, zanim Liveo przyśle zdjęcia wnętrz): packshot jej mebla w miejscu aranżacji.
+ * Do pionowego kadru wysoka witryna albo szafa, do poziomego szafka RTV albo komoda, do zbliżenia komoda;
+ * w obrębie rodzaju mebel o proporcjach najbliższych kadrowi. Pokazywany w całości na lnie (`packshot: true`).
+ */
+const FRAME_PICK: Record<Frame, { types: string[]; ratio: number }> = {
+  cinema: { types: ['rtv', 'komoda'], ratio: 2 }, wide: { types: ['rtv', 'komoda'], ratio: 16 / 9 },
+  angle: { types: ['komoda', 'rtv'], ratio: 3 / 2 }, tall: { types: TALL_TYPES, ratio: 0.45 }, detail: { types: ['komoda'], ratio: 0.8 },
+};
+export function collectionPackshot(c: Collection, frame: Frame = 'wide'): ImageRef | null {
+  const { types, ratio } = FRAME_PICK[frame];
+  const score = (x: { p: Product; img: ImageRef }) =>
+    (types.includes(x.p.type) ? types.indexOf(x.p.type) : 10) + Math.abs(Math.log(ratioOf(x.img) / ratio));
+  const best = collectionShots(c).sort((a, b) => score(a) - score(b))[0];
+  return best ? { ...best.img, packshot: true } : null;
+}
+/** Zdjęcie kolekcji do kadru: aranżacja, a bez aranżacji packshot jej mebla (`packshot: true`). */
+export const collectionShot = (c: Collection, frame: Frame = 'wide'): ImageRef | null =>
+  collectionImage(c, frame) ?? collectionPackshot(c, frame);
+
+/**
+ * Rząd mebli w nagłówku kolekcji bez aranżacji: po jednym meblu z rodzaju (wysokie i niskie na przemian, jak w katalogu),
+ * w proporcjach wysokości (wymiar z karty, bez niego typowa wysokość rodzaju). `f` to część szerokości rzędu,
+ * `f3` to samo w rzędzie na telefonie (trzy środkowe meble; 0 = mebel ukryty na telefonie).
+ */
+const LINE_TYPES = ['szafka', 'witryna', 'komoda', 'rtv', 'szafa', 'regal', 'stol', 'lawa'];
+export function collectionLine(c: Collection, max = 5) {
+  const shots = collectionShots(c);
+  const pickOf = (t: string) => shots.filter(x => x.p.type === t)
+    .sort((a, b) => (TALL_TYPES.includes(t) ? ratioOf(a.img) - ratioOf(b.img) : Math.abs(Math.log(ratioOf(a.img) / 1.5)) - Math.abs(Math.log(ratioOf(b.img) / 1.5))))[0];
+  const picks = LINE_TYPES.map(pickOf).filter((x): x is { p: Product; img: ImageRef } => !!x).slice(0, max);
+  if (!picks.length) return [];
+  const h = (x: { p: Product }) => (x.p.dims as { h?: number | null } | undefined)?.h || TYPICAL_H[x.p.type] || 90;
+  const top = Math.max(...picks.map(h));
+  const units = picks.map(x => (h(x) / top) * ratioOf(x.img));
+  const phone = picks.length > 3 ? [1, 2, 3] : picks.map((_, i) => i);
+  const sum = units.reduce((a, b) => a + b, 0);
+  const sum3 = phone.reduce((a, i) => a + units[i], 0);
+  return picks.map((x, i) => ({
+    product: x.p, img: x.img,
+    f: Math.round((units[i] / sum) * 1e4) / 1e4,
+    f3: phone.includes(i) ? Math.round((units[i] / sum3) * 1e4) / 1e4 : 0,
+  }));
 }
 
 /** Aranżacja z kart po nazwie pliku (np. „d1c8d91c6a-aris_02_2160px”) — zdjęcia nagłówków poradnika. */

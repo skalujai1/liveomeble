@@ -2,22 +2,26 @@
 // Hero kolekcji na cały ekran (kadr cinema 2:1, na telefonie pion 4:5) pod przezroczystym nagłówkiem.
 // H1 w skali plakatu, charakter, liczba mebli i kolorów, dwa działania. Kliknięte zdjęcie kolekcji
 // (rozkładówka, pas kolekcji) płynnie powiększa się do hero: nazwa przejścia „kolekcja” w editorial.css i initMorph.
+// Kolekcja bez zdjęć aranżacji (FLY, zanim Liveo przyśle zdjęcia wnętrz): jasny nagłówek z rzędem mebli na lnie,
+// w proporcjach wysokości (lib/images collectionLine); strona kolekcji ma wtedy zwykły, nieprzezroczysty nagłówek.
 import HeroPicture from './HeroPicture.astro';
 import Rich from './Rich.astro';
-import { collectionImage, isSharp } from '../lib/images';
-import { colorsCount, finishById, productCount, productsByCollection, type Collection } from '../lib/site';
+import { collectionImage, collectionLine, isSharp, srcOf, srcsetOf } from '../lib/images';
+import { colorsCount, finishById, productCount, productsByCollection, url, type Collection } from '../lib/site';
 
 interface Props { collection: Collection; h1: string; alt: string }
 const { collection: c, h1, alt } = Astro.props;
-const wide = collectionImage(c, 'cinema')!;
+const wide = collectionImage(c, 'cinema');
 // Aranżacje, które Liveo udostępnia tylko w 720 px wysokości: zdjęcie w ramce nie większej niż plik, obok tekstu.
-const nat = wide.pub && !isSharp(wide.pub) ? wide.pub : null;
+const nat = wide?.pub && !isSharp(wide.pub) ? wide.pub : null;
+const line = wide ? [] : collectionLine(c);
 // Telefon dostaje to samo zdjęcie co desktop: środek kadru to meble (osobny pionowy kadr bywał wycinkiem bez mebli).
 const items = productsByCollection(c.slug);
 // "Kolekcja DANTE" → małe "Kolekcja" nad nazwą w skali plakatu (jedno H1)
 const [, prefix, name] = h1.match(/^(Kolekcja)\s+(.+)$/) ?? [null, null, h1];
 const dots = c.finishes.map(f => ({ label: f.label, a: finishById.get(f.front)?.hex ?? '#ccc', b: finishById.get(f.body ?? f.front)?.hex ?? '#ccc' }));
 ---
+{wide ? (
 <section class:list={['collection-hero on-dark', { 'collection-hero--framed': nat }]} style={nat ? `--nat-w: ${nat.w}px; --nat-ar: ${nat.w} / ${nat.h}` : undefined} aria-labelledby="h1" data-overlay-hero>
   <div class="collection-hero__media">
     <HeroPicture wide={wide} {alt} class="collection-hero__pic" sizes={nat ? `(min-width: 60rem) min(42vw, ${nat.w}px), 100vw` : '100vw'} />
@@ -36,3 +40,35 @@ const dots = c.finishes.map(f => ({ label: f.label, a: finishById.get(f.front)?.
     </p>
   </div>
 </section>
+) : (
+<section class="collection-hero collection-hero--line" aria-labelledby="h1">
+  <div class="container collection-hero__copy">
+    <h1 class="collection-hero__title" id="h1">{prefix && <span class="visually-hidden">{prefix} </span>}<Rich text={name} /></h1>
+    <div class="collection-hero__side">
+      {c.isNew && <span class="badge collection-hero__badge">Nowość</span>}
+      <p class="collection-hero__lead">{c.tagline}</p>
+      <p class="collection-hero__meta">
+        <span class="collection-hero__dots" aria-hidden="true">{dots.map(d => <i style={`--c: ${d.a}; --c2: ${d.b}`}></i>)}</span>
+        <span>{dots.length === 1 ? dots[0].label : colorsCount(dots.length)}</span>
+        <span aria-hidden="true">·</span><span>{productCount(items.length)}</span>
+      </p>
+      <p class="collection-hero__cta">
+        <a class="btn btn--dark" href="#meble">Meble w kolekcji</a>
+        <a class="link" href="#gdzie-kupic">Gdzie kupić</a>
+      </p>
+    </div>
+  </div>
+  {line.length > 0 && (
+    <ul class="container collection-hero__line" style={`--n: ${line.length}`}>
+      {line.map(({ product: p, img, f, f3 }) => (
+        <li class:list={['collection-hero__piece', { 'collection-hero__piece--wide-only': !f3 }]} style={`--f: ${f}; --f3: ${f3 || f}`}>
+          <a href={url.product(p.slug)}>
+            <img src={srcOf(img.pub!, 1000)} srcset={srcsetOf(img.pub!)} sizes={`(min-width: 80rem) ${Math.round(1216 * f)}px, (min-width: 40rem) ${Math.ceil(96 * f)}vw, ${Math.ceil(92 * (f3 || f))}vw`}
+              width={img.pub!.w} height={img.pub!.h} alt={img.title ?? p.name} loading="eager" decoding="async" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>
+)}

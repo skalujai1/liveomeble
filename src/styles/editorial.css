@@ -256,6 +256,9 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 .spread__fig .media { border-radius: 0; }
 .spread__fig .media__img { filter: var(--photo-grade); }
 .spread__fig--angle { grid-area: angle; }
+/* kolekcja bez zdjęć aranżacji (FLY): packshoty w całości na lnie, biel tła znika (multiply), bez korekty barw zdjęć */
+:is(.spread__fig, .rail__pic) .media--contain { background: var(--color-surface); box-shadow: none; }
+:is(.spread__fig, .rail__pic) .media--contain .media__img { padding: 12%; mix-blend-mode: multiply; filter: none; }
 .spread__fig--tall { grid-area: tall; }
 .spread__fig--detail { grid-area: detail; }
 .spread__text { grid-area: text; position: relative; }
@@ -450,6 +453,29 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
   .collection-hero__lead { animation-delay: 100ms !important; }
   .collection-hero__meta { animation-delay: 180ms !important; }
   .collection-hero__cta { animation-delay: 260ms !important; }
+}
+/* Kolekcja bez zdjęć aranżacji (FLY): jasny nagłówek w kolorze jej drewna, nazwa w skali plakatu, obok opis;
+   niżej rząd mebli stojących na jednej linii (packshoty z białym tłem: multiply, biel znika na lnie).
+   Szerokość mebla to jego część rzędu (--f z lib/images collectionLine); na telefonie trzy środkowe meble (--f3). */
+.collection-hero--line { height: auto; min-height: 0; max-height: none; overflow: visible; color: var(--color-text); background: var(--c-ground, var(--color-surface)); padding-block: clamp(2rem, 5vh, 4rem) clamp(2.5rem, 6vh, 4.5rem); }
+.collection-hero--line .collection-hero__copy { position: relative; bottom: auto; display: grid; gap: 1.25rem 3rem; align-items: end; }
+.collection-hero--line .collection-hero__title { color: var(--color-text); }
+.collection-hero--line .collection-hero__lead { margin-top: 0.75rem; color: var(--color-text); }
+.collection-hero--line .collection-hero__meta { color: var(--color-text-muted); }
+.collection-hero--line .collection-hero__dots i { box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.14); }
+.collection-hero--line .collection-hero__cta { margin-top: 1.5rem; }
+.collection-hero--line .collection-hero__cta .link { color: var(--color-text); }
+.collection-hero__line { --gap: 3%; display: flex; align-items: flex-end; justify-content: center; gap: var(--gap); margin-top: clamp(2rem, 6vh, 3.5rem); padding: 0; list-style: none; }
+.collection-hero__piece { flex: none; width: calc((100% - (var(--n) - 1) * var(--gap)) * var(--f)); }
+.collection-hero__piece a { display: block; border-radius: var(--radius-sm); }
+.collection-hero__piece img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; transition: transform 600ms var(--ease-out); }
+.collection-hero__piece a:hover img { transform: translateY(-0.25rem); }
+@media (min-width: 60rem) {
+  .collection-hero--line .collection-hero__copy { grid-template-columns: auto minmax(0, 30rem); justify-content: space-between; }
+}
+@media (max-width: 39.99rem) {
+  .collection-hero__piece--wide-only { display: none; }
+  .collection-hero__piece { width: calc((100% - (min(var(--n), 3) - 1) * var(--gap)) * var(--f3)); }
 }
 .page-collection .breadcrumbs, .page-home .breadcrumbs { padding-top: var(--space-5); }
 

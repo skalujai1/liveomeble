@@ -10,7 +10,7 @@
 //                line = szerszy rząd do nagłówka kolekcji, która nie ma zdjęcia aranżacji (FLY)
 //   products:    [{ id, c, code, name, kind, type, rooms, dims, size, info?, url, v: [{ label, hex, img, w, h, big }] }]
 import type { APIRoute } from 'astro';
-import { srcOf, type PublicImage } from '../../lib/images';
+import { srcOf, TYPICAL_H, type PublicImage } from '../../lib/images';
 import { collections, finishById, num, products, rooms, types, type Product } from '../../lib/site';
 import { FLY, flyCode, flyImage } from '../../lib/generator-fly';
 
@@ -19,11 +19,7 @@ const TYPE_ORDER = ['szafa', 'regal', 'witryna', 'komoda', 'rtv', 'szafka', 'pol
 const typeRank = (t: string) => { const i = TYPE_ORDER.indexOf(t); return i < 0 ? TYPE_ORDER.length : i; };
 /** Pokoje strony (pokoj-mlodziezowy) → wartości generatora (mlodziezowy), jak w doradcy. */
 const ROOM_KEY = new Map(rooms.map(r => [r.slug, r.assistantKey]));
-/** Typowa wysokość (cm), gdy mebel nie ma wymiarów: tylko do proporcji okładki, nigdy do opisu. */
-const TYPICAL_H: Record<string, number> = {
-  szafa: 205, regal: 190, witryna: 195, komoda: 90, rtv: 52, szafka: 195, polka: 22, lawa: 45, stol: 76, biurko: 76,
-  lozko: 95, szafka_nocna: 55, toaletka: 78, lustro: 70, szafka_na_buty: 100, wieszak: 190, kuchnia: 90, kredens: 140,
-};
+// Typowa wysokość (cm), gdy mebel nie ma wymiarów (TYPICAL_H z lib/images): tylko do proporcji okładki, nigdy do opisu.
 
 const dimsText = (d?: { w?: number | null; h?: number | null; d?: number | null } | null) =>
   d?.w && d?.h ? `szer. ${num(d.w)} × wys. ${num(d.h)}${d.d ? ` × gł. ${num(d.d)}` : ''} cm` : '';

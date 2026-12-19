@@ -2,7 +2,7 @@
 // Przeciągany pas wszystkich kolekcji (pionowe kadry 4:5): przewijanie natywne ze snap, strzałki i pasek postępu.
 // Zachowanie: [data-rail] w src/scripts/motion.ts. Bez JS to zwykła lista przewijana w poziomie.
 import Media from './Media.astro';
-import { collectionImage } from '../lib/images';
+import { collectionShot } from '../lib/images';
 import { url, type Collection } from '../lib/site';
 
 interface Props {
@@ -14,12 +14,12 @@ const { collections, label } = Astro.props;
 <div class="rail" data-rail>
   <ul class="rail__track" data-rail-track aria-label={label}>
     {collections.map(c => {
-      const img = collectionImage(c, 'tall');
+      const img = collectionShot(c, 'tall'); // bez aranżacji (FLY): packshot wysokiego mebla w całości na lnie
       return (
         <li class="rail__item">
           <a class="rail__link" href={url.collection(c.slug)}>
             <span class="rail__pic">
-              <Media image={img} alt="" widths={[1280]} sizes="(min-width: 64rem) 26vw, (min-width: 40rem) 42vw, 76vw" ratio="4 / 5" placeholderLabel={`Kolekcja ${c.name}`} />
+              <Media image={img} alt="" fit={img?.packshot ? 'contain' : 'cover'} widths={[1280]} sizes="(min-width: 64rem) 26vw, (min-width: 40rem) 42vw, 76vw" ratio="4 / 5" placeholderLabel={`Kolekcja ${c.name}`} />
               {c.isNew && <span class="badge rail__badge">Nowość</span>}
             </span>
             <span class="rail__name">{c.name}</span>

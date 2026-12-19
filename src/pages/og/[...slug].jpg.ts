@@ -10,7 +10,7 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { collectionImage, packshotFor, roomImage, type ImageRef } from '../../lib/images';
+import { collectionImage, collectionPackshot, packshotFor, roomImage, type ImageRef } from '../../lib/images';
 import { collections, defaultVariant, products, rooms } from '../../lib/site';
 
 const W = 1200;
@@ -28,7 +28,13 @@ export const getStaticPaths = (() => {
   const paths: { params: { slug: string }; props: Props }[] = [];
   const room = (slug: string, img: ImageRef | null) => img && paths.push({ params: { slug }, props: { kind: 'room', file: fileOf(img) } });
   room('liveo', collectionImage(collections[0], 'wide'));
-  for (const c of collections) room(`kolekcje/${c.slug}`, collectionImage(c, 'wide'));
+  for (const c of collections) {
+    const scene = collectionImage(c, 'wide');
+    // kolekcja bez zdjęć aranżacji (FLY): packshot szerokiego mebla na lnie, jak przy meblu
+    const shot = scene ? null : collectionPackshot(c, 'cinema');
+    if (scene) room(`kolekcje/${c.slug}`, scene);
+    else if (shot) paths.push({ params: { slug: `kolekcje/${c.slug}` }, props: { kind: 'packshot', file: fileOf(shot) } });
+  }
   for (const r of rooms) room(`pomieszczenia/${r.slug}`, roomImage(r.slug, 'wide'));
   for (const p of products) {
     const img = packshotFor(p, defaultVariant(p));
