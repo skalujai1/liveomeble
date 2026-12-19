@@ -151,7 +151,7 @@ test('generator: dokładne ciało zapytania do OpenRouter (domyślne 4:5, high, 
     'ceramic vases with dried branches', 'wooden ceiling beams', 'herringbone oak floor', 'Light: soft natural daylight', 'Frame: vertical 4:5 feed post']) {
     assert.ok(body.prompt.includes(part), part);
   }
-  assert.ok(body.prompt.includes('only what fits the room: a linen sofa.'), 'ława jest wśród produktów: bez szklanego stolika');
+  assert.ok(body.prompt.includes('only what fits the room: a linen sofa, unlike the products\' materials.'), 'ława jest wśród produktów: bez szklanego stolika');
   assert.ok(!body.prompt.includes('glass coffee table'));
   assert.ok(!JSON.stringify(calls).includes(KEY));
   assert.ok(!JSON.stringify(data).includes(KEY));
@@ -165,7 +165,7 @@ test('generator: dokładne ciało zapytania do OpenRouter (domyślne 4:5, high, 
   assert.match(b2.prompt, /Scene: a bedroom, industrial loft style/);
   assert.match(b2.prompt, /Light: cosy evening, warm lamps on, soft realistic shadows, dark windows, no glow under furniture/);
   assert.match(b2.prompt, /Frame: tall 9:16 story/);
-  assert.match(b2.prompt, /only what fits the room: a bed with linen bedding\./);
+  assert.match(b2.prompt, /only what fits the room: a bed with linen bedding, unlike the products' materials\./);
 });
 
 test('generatorModels i generatorBody: kolejność modeli bez powtórzeń, parametry zależne od dostawcy', () => {
@@ -281,8 +281,8 @@ test('prompt: nazwy, typy po angielsku, wymiary, kolory i oczyszczona notatka; o
   assert.ok(p.includes('- Image 1 (hero piece): "Szafka RTV DANTE DT01", low TV cabinet, real size W 162.4 × H 50.6 × D 39.6 cm, colour Dąb artisan / czarny\n'));
   assert.ok(p.includes('- Image 2: "Witryna wisząca FORREST FR17", wall-mounted glass display cabinet, real size W 120 × H 40 × D 30 cm\n'));
   assert.ok(p.includes('- Image 3: "Półka ARIS b AS12 /b", colour Dąb evoke\n'));
-  for (const rule of ['same number and layout of doors, drawers, shelves and glass panels', 'Never redesign, recolour, mirror, merge, duplicate or omit a piece', 'doors (about 200 cm high)',
-    'Nothing floats or overlaps', 'front unobstructed', 'not lined up side by side', 'one-point perspective', 'LED only where the reference has it', 'never plastic-looking', 'often shot at an angle; take only the product\'s design, not that camera angle',
+  for (const rule of ['same number and layout of doors, drawers, shelves and glass panels', 'Never redesign, recolour, mirror, merge, widen, duplicate or omit a piece', 'doors (about 200 cm high)',
+    'Nothing floats or overlaps', 'front unobstructed', 'not lined up side by side', 'merge, widen, duplicate', 'others near its ends or on a side wall', 'one-point perspective', 'LED only where the reference has it', 'never plastic-looking', 'often shot at an angle; take only the product\'s design, not that camera angle',
     'All pieces are square to the walls in the scene\'s own perspective, never turned at an angle', 'eye level (120–150 cm)', 'vertical lines vertical', '24–35 mm lens look', 'no fisheye or extreme wide angle',
     'No text, letters, logos, watermarks, price tags, people or animals', 'Nothing else may look like an extra storage cabinet']) {
     assert.ok(p.includes(rule), rule);
@@ -309,12 +309,12 @@ test('prompt: stoły i ławy stoją prosto, z numerami zdjęć; bez reguły, gdy
 
 test('prompt: meble uzupełniające pasują do pokoju i nie dublują produktów; długość do ~3800 znaków', () => {
   const p = (room, types, style = 'japandi') => generatorPrompt(readGenerator({ room, style, items: types.map((type, i) => ({ ...ITEM, image: IMG(i), type })) }, {}));
-  assert.ok(p('salon', ['rtv']).includes('only what fits the room: a linen sofa, a glass coffee table with a thin black frame.'));
-  assert.ok(p('salon', ['rtv'], 'glamour').includes('only what fits the room: an emerald velvet sofa, a marble coffee table with a gold base.'));
+  assert.ok(p('salon', ['rtv']).includes('only what fits the room: a linen sofa, a glass coffee table with a thin black frame, unlike the products\' materials.'));
+  assert.ok(p('salon', ['rtv'], 'glamour').includes('only what fits the room: an emerald velvet sofa, a marble coffee table with a gold base, unlike'));
   assert.ok(p('sypialnia', ['lozko', 'szafka_nocna']).includes('Add no other furniture.'));
-  assert.ok(p('jadalnia', ['stol', 'kredens']).includes('only what fits the room: chairs at the dining table.'));
-  assert.ok(p('kuchnia', ['kuchnia']).includes('only what fits the room: a dining table with chairs.'));
-  assert.ok(p('biuro', ['biurko', 'regal']).includes('only what fits the room: an office chair.'));
+  assert.ok(p('jadalnia', ['stol', 'kredens']).includes('only what fits the room: chairs at the dining table, unlike'));
+  assert.ok(p('kuchnia', ['kuchnia']).includes('only what fits the room: a dining table with chairs, unlike'));
+  assert.ok(p('biuro', ['biurko', 'regal']).includes('only what fits the room: an office chair, unlike'));
   assert.ok(p('przedpokoj', ['szafa', 'szafka_na_buty']).includes('Add no other furniture.'));
   // najdłuższe realne dane z katalogu: 6 mebli i notatka 300 znaków w każdym presecie
   const long = { name: 'Łóżko 180 z pojemnikiem DORIAN DN14', type: 'lozko', dims: 'szer. 162,4 × wys. 193,6 × gł. 39,6 cm', color: 'Dąb april / czarny / listwa drewno sosnowe' };

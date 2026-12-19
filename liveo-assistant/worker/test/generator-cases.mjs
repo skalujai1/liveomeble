@@ -24,6 +24,15 @@ const models = (process.env.MODELE || String(env.GENERATOR_MODEL).split(',')[0])
 
 const FLY = n => new URL(`../../../public/media/generator/fly/fly-${n}-1000.webp`, import.meta.url);
 const CASES = [
+  // 19.12 wieczorem: w sypialni komoda stała skośnie, dołożone łóżko i szafa wyglądały jak meble Liveo, a witryna wyszła szersza
+  {
+    id: 'dante-sypialnia-boho', room: 'sypialnia', style: 'boho', light: 'zlota', aspect: '4:5',
+    items: [
+      { name: 'Szafa DANTE DT17', type: 'szafa', dims: 'szer. 185 × wys. 207 × gł. 56,5 cm', color: 'Dąb cremona torro / antracyt mat', img: '/katalog/4a32594a61-dt17_az_a-1000.webp' },
+      { name: 'Komoda DANTE DT06', type: 'komoda', dims: 'szer. 164,5 × wys. 88 × gł. 40 cm', color: 'Dąb cremona torro / antracyt mat', img: '/katalog/5cd33cb440-dt06_az_a-1000.webp' },
+      { name: 'Witryna wysoka DANTE DT14', type: 'witryna', dims: 'szer. 93 × wys. 197 × gł. 40 cm', color: 'Dąb cremona torro / antracyt mat', img: '/katalog/09b659cdf6-dt14_az_a-1000.webp' },
+    ],
+  },
   {
     id: 'dante-salon-japandi', room: 'salon', style: 'japandi', light: 'dzien', aspect: '4:5',
     items: [
