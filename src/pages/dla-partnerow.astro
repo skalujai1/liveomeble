@@ -6,6 +6,7 @@ import Section from '../components/Section.astro';
 import ContentSection from '../components/ContentSection.astro';
 import Form from '../components/Form.astro';
 import Faq from '../components/Faq.astro';
+import CatalogDownload from '../components/CatalogDownload.astro';
 import Media from '../components/Media.astro';
 import Rich from '../components/Rich.astro';
 import { collectionImage, isSharp, type PublicImage } from '../lib/images';
@@ -93,6 +94,8 @@ const tel = site.brand.telephone;
       </Section>
     ) : <ContentSection s={s} />,
   )}
+
+  <CatalogDownload />
 
   <Faq title={page.faq.title} items={page.faq.items} />
 </BaseLayout>

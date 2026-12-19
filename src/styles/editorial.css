@@ -387,6 +387,51 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 }
 
 /* ---------- Pas „Dla sklepów” (B2B) na stronie głównej: sam tekst na espresso, bez zdjęcia ---------- */
+/* ---------- Katalog PDF do pobrania (CatalogDownload.astro, 19.12.2026) ----------
+   Ciepłe tło z jaśniejszą plamą za okładką; okładka i dwie strony ze środka leżą w wachlarzu, który otwiera się przy
+   wejściu w kadr (data-reveal → .is-in) i szerzej po najechaniu. Ruch tylko na transform. */
+.catalog-band { position: relative; overflow: clip; padding-block: var(--space-9); background: radial-gradient(44rem 28rem at 76% 46%, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0) 70%), #e8e1d5; }
+.section + .catalog-band { margin-top: var(--space-8); }
+.catalog-band__inner { display: grid; gap: var(--space-7); align-items: center; }
+.catalog-band__kicker { margin: 0 0 0.875rem; font-size: 0.75rem; font-weight: var(--weight-medium); letter-spacing: 0.14em; text-transform: uppercase; color: #6a4e25; }
+.catalog-band__title { max-width: 13ch; font-size: var(--text-4xl); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+.catalog-band__lead { margin-top: var(--space-4); max-width: 30rem; font-size: var(--text-lg); line-height: 1.6; color: var(--color-text-muted); }
+.catalog-band__stats { display: flex; gap: clamp(1.5rem, 5vw, 3rem); max-width: 30rem; margin-top: var(--space-6); border-top: 1px solid rgb(34 31 28 / 0.16); }
+.catalog-band__stats li { display: grid; gap: 0.5rem; padding-top: var(--space-5); }
+.catalog-band__stats strong { font: var(--weight-display) clamp(2rem, 1.5rem + 1.6vw, 2.75rem)/1 var(--font-display); }
+.catalog-band__stats span { font-size: 0.6875rem; font-weight: var(--weight-medium); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); }
+.catalog-band__cta { align-items: center; gap: 1rem 1.75rem; margin-top: var(--space-6); }
+.catalog-band__btn { gap: 0.75rem; min-height: 3.5rem; padding-inline: 1.375rem 1.25rem; }
+.catalog-band__btn .ico { width: 1.25rem; height: 1.25rem; }
+.catalog-band__meta { padding-left: 0.875rem; border-left: 1px solid rgb(255 255 255 / 0.32); font-weight: var(--weight-regular); letter-spacing: 0.04em; text-transform: none; }
+.catalog-band__note { margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); }
+.catalog-band__stack { position: relative; display: block; order: -1; width: min(100%, 34rem); margin-inline: auto; aspect-ratio: 100 / 76; }
+.catalog-band__stack:focus-visible { outline-offset: 6px; }
+.catalog-band__stack::before { content: ''; position: absolute; left: 5%; right: 3%; bottom: 4%; height: 15%; background: radial-gradient(closest-side, rgb(31 25 21 / 0.3), rgb(31 25 21 / 0)); }
+.catalog-band__page { position: absolute; left: 3%; top: 9%; width: 78%; aspect-ratio: 297 / 210; background: #fff; transform-origin: 12% 96%; }
+.catalog-band__page img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.catalog-band__page--3 { transform: translate(13%, -9%) rotate(9deg); box-shadow: 0 10px 24px -12px rgb(31 25 21 / 0.35); }
+.catalog-band__page--2 { transform: translate(8%, -5%) rotate(3.5deg); box-shadow: 0 12px 28px -12px rgb(31 25 21 / 0.4); }
+.catalog-band__page--1 { transform: rotate(-3deg); box-shadow: 0 1px 2px rgb(31 25 21 / 0.25), 0 18px 32px -14px rgb(31 25 21 / 0.5), 0 44px 70px -30px rgb(31 25 21 / 0.55); }
+/* okładka: grzbiet przy lewej krawędzi i lekki połysk papieru */
+.catalog-band__page--1::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(255 255 255 / 0.16) 0, rgb(255 255 255 / 0) 1.6%, rgb(0 0 0 / 0.1) 2.4%, rgb(0 0 0 / 0) 4.5%), linear-gradient(112deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 34%); pointer-events: none; }
+@media (min-width: 60rem) {
+  .catalog-band__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 4vw, 4.5rem); }
+  .catalog-band__stack { order: 0; width: 100%; max-width: 40rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-band__page { transition: transform 1100ms var(--ease-expo); }
+  .catalog-band__page--2 { transition-delay: 90ms; }
+  .catalog-band__page--3 { transition-delay: 180ms; }
+  /* przed wejściem w kadr strony leżą złożone pod okładką */
+  .js .catalog-band__stack[data-reveal]:not(.is-in) .catalog-band__page { transform: rotate(-1deg) scale(0.97); }
+  /* najechanie (i fokus z klawiatury): wachlarz rozkłada się szerzej */
+  .catalog-band__stack:is(:hover, :focus-visible) .catalog-band__page { transition-duration: 600ms; transition-delay: 0ms; }
+  .catalog-band__stack:is(:hover, :focus-visible) .catalog-band__page--1 { transform: translate(-2%, 1%) rotate(-5deg); }
+  .catalog-band__stack:is(:hover, :focus-visible) .catalog-band__page--2 { transform: translate(10%, -7%) rotate(5.5deg); }
+  .catalog-band__stack:is(:hover, :focus-visible) .catalog-band__page--3 { transform: translate(16%, -11%) rotate(12deg); }
+}
+
 .b2b-band { background: var(--color-dark); color: #fff; padding-block: var(--space-8); }
 .b2b-band__inner { display: grid; gap: var(--space-7); }
 .b2b-band__kicker { margin: 0 0 0.75rem; font-size: 0.75rem; font-weight: var(--weight-medium); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-brass); }

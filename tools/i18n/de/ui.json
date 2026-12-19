@@ -495,5 +495,8 @@
  },
  "src/content/pages/kolekcje.json": {
   "Aranżacja z meblami kolekcji {name} {heroRoomLocative}": "Möbel der Kollektion {name} {heroRoomLocative}"
+ },
+ "src/components/CatalogDownload.astro": {
+  "Katalog jest po polsku, ceny w złotych.": "Der Katalog ist auf Polnisch, die Preise in Złoty."
  }
 }

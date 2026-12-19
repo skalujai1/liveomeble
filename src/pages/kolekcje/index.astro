@@ -6,6 +6,7 @@ import Section from '../../components/Section.astro';
 import ContentSection from '../../components/ContentSection.astro';
 import CollectionSpread from '../../components/CollectionSpread.astro';
 import Faq from '../../components/Faq.astro';
+import CatalogDownload from '../../components/CatalogDownload.astro';
 import { faqPage, itemList, webPage } from '../../lib/jsonld';
 import { collectionsAZ as collections, pages, section, url } from '../../lib/site';
 
@@ -51,6 +52,8 @@ const lista = section(page, 'lista');
       </Section>
     ) : <ContentSection s={s} />,
   )}
+
+  <CatalogDownload />
 
   <Faq title={page.faq.title} items={page.faq.items} />
 </BaseLayout>

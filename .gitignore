@@ -7,6 +7,8 @@ dist/
 public/liveo-assistant/
 public/media/produkty/
 public/katalog/
+# Katalog PDF do pobrania i obrazy jego stron (tools/katalog-pdf.mjs --site)
+public/pobierz/
 
 # Kopie projektu do budowy wersji językowych (tools/i18n/build-locales.mjs)
 .i18n/

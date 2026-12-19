@@ -46,5 +46,15 @@
  "tyłem do zdjęcia": "back facing the camera",
  "przód": "front",
  "tył": "back",
- "bok": "side"
+ "bok": "side",
+ "Katalog mebli · {edition}": "Furniture catalogue · {edition}",
+ "Cała oferta Liveo w jednym katalogu": "The whole Liveo range in one catalogue",
+ "Aranżacje, wymiary, kolory i ceny wszystkich mebli. Do przejrzenia na kanapie, także bez internetu.": "Room settings, dimensions, colours and prices for every piece. Browse it on the sofa, even offline.",
+ "Pobierz katalog": "Download the catalogue",
+ "Otwórz w przeglądarce": "Open in the browser",
+ "Katalog PDF": "PDF catalogue",
+ "{n} strona": "{n} page",
+ "{n} strony": "{n} pages",
+ "{n} stron": "{n} pages",
+ "Okładka katalogu mebli Liveo, wydanie {edition}. Otwórz katalog w przeglądarce": "Cover of the Liveo furniture catalogue, {edition} edition. Open the catalogue in the browser"
 }
