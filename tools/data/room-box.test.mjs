@@ -2,8 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEFAULT_CAMERA, anchorOf, boxWorld, cleanCamera, describeBox, dimsFor, elevationFor, gapBetween, guideSvg, moveBy,
-  nextTurn, parseDims, placeAt, project, shapes, snap, toPlane, view,
+  DEFAULT_CAMERA, anchorOf, boxWorld, cleanCamera, cropBack, describeBox, dimsFor, elevationFor, frameFor, freeSpot, gapBetween,
+  guideSvg, keepTouching, moveBy, nearestInLine, nextTurn, parseDims, placeAt, project, scaledCamera, shapes, snap, toFrame,
+  toPlane, view,
 } from '../../src/lib/room-box.js';
 
 const near = (a, b, eps, msg) => assert.ok(Math.abs(a - b) <= eps, `${msg ?? ''} ${a} ≉ ${b}`);
@@ -104,4 +105,95 @@ test('wskazówka SVG: bryły od najdalszej, numery jak w zapytaniu', () => {
   const d = describeBox(V, boxes[1]);
   assert.equal(d.facing, 'right');
   assert.ok(d.x0 < d.x1 && d.y0 < d.y1);
+});
+
+test('wskazówka SVG: mebel bez bryły (null) nie przesuwa numerów pozostałych', () => {
+  const svg = guideSvg(1280, 853, { horizon: 46, height: 100, fov: 80 }, [null, { ax: 50, ay: 80, turn: 0, w: 100, h: 80, d: 40 }]);
+  assert.equal((svg.match(/<g>/g) || []).length, 1);
+  assert.match(svg, />2<\/text>/);
+  assert.doesNotMatch(svg, />1<\/text>/);
+});
+
+test('suwak wielkości: niższa kamera, bryła większa o tyle samo procent, w tym samym miejscu zdjęcia', () => {
+  const cam = { horizon: 46, height: 100, fov: 80, vp: 50 };
+  assert.deepEqual(scaledCamera(cam, 100), cam);
+  assert.equal(scaledCamera(cam, 125).height, 80);
+  assert.equal(scaledCamera(cam, 500).height, scaledCamera(cam, 140).height, 'suwak przycięty do zakresu');
+  // poza zakresem kamery z modelu (60–220 cm), a widok i tak go używa
+  assert.equal(view(1280, 853, scaledCamera({ ...cam, height: 60 }, 140)).ch, 42.9);
+  const box = { ax: 50, ay: 75, turn: 0, w: 120, h: 80, d: 40 };
+  const a = shapes(view(1280, 853, cam), box), b = shapes(view(1280, 853, scaledCamera(cam, 130)), box);
+  // o tyle procent co suwak (trochę więcej, bo przód bryły też podchodzi bliżej aparatu)
+  near((b.bbox.x1 - b.bbox.x0) / (a.bbox.x1 - a.bbox.x0), 1.32, 0.03, 'szerokość');
+  near((a.bbox.x0 + a.bbox.x1) / 2, (b.bbox.x0 + b.bbox.x1) / 2, 0.5, 'środek w poziomie');
+});
+
+test('kadr dla modelu: proporcje 3:2 bez marginesów, 5:4 i 4:5 z marginesami do 4:3 i 3:4', () => {
+  assert.deepEqual(frameFor(1280, 853), { aspect: '3:2', width: 1280, height: 853, x: 0, y: 0, w: 1280, h: 853 });
+  assert.deepEqual(frameFor(1024, 682), { aspect: '3:2', width: 1024, height: 682, x: 0, y: 0, w: 1024, h: 682 });
+  assert.equal(frameFor(1024, 768).x, 0);
+  const wide = frameFor(1280, 1024);
+  assert.deepEqual(wide, { aspect: '4:3', width: 1365, height: 1024, x: 43, y: 0, w: 1280, h: 1024 });
+  const tall = frameFor(1024, 1280);
+  assert.deepEqual(tall, { aspect: '3:4', width: 1024, height: 1365, x: 0, y: 43, w: 1024, h: 1280 });
+  // bryła w procentach zdjęcia → procenty kadru; prostokąt zdjęcia w obrazie z modelu (inna rozdzielczość, te same proporcje)
+  const d = toFrame({ x0: 0, y0: 50, x1: 100, y1: 100, floor: 90, front: { x0: 0, y0: 60, x1: 50, y1: 100 }, facing: 'camera' }, wide);
+  assert.deepEqual(d, { x0: 3, y0: 50, x1: 97, y1: 100, floor: 90, front: { x0: 3, y0: 60, x1: 50, y1: 100 }, facing: 'camera' });
+  assert.equal(toFrame({ x0: 10, y0: 10, x1: 20, y1: 20, floor: 20, front: null, facing: 'left' }, tall).front, null);
+  const r = cropBack(wide, 1365 * 0.75, 1024 * 0.75);
+  near(r.x, 32.25, 0.01); near(r.w, 960, 0.01); assert.equal(r.y, 0); near(r.h, 768, 0.01);
+  assert.equal(toFrame(null, wide), null);
+});
+
+test('klik w miniaturę: bryła na środku podłogi, kolejne obok poprzednich (stykają się, tyły w jednej linii)', () => {
+  const rtv = { ax: 50, ay: 50, turn: 0, w: 160, h: 50, d: 40 };
+  const a = freeSpot(V, { ...rtv }, []);
+  near(a.ax, 50, 0.1);
+  assert.ok(a.ay > 46 && a.ay < 100);
+  const b = freeSpot(V, { ...rtv, w: 60, h: 190 }, [a]);
+  near(gapBetween(V, a, b), 0, 1.5, 'druga przy pierwszej');
+  near(boxWorld(V, b).z + 20, boxWorld(V, a).z + 20, 1.5, 'tyły w jednej linii');
+  const c = freeSpot(V, { ...rtv, w: 60, h: 190 }, [a, b]);
+  near(gapBetween(V, a, c), 0, 1.5, 'trzecia z drugiej strony pierwszej');
+  assert.ok((c.ax - a.ax) * (b.ax - a.ax) < 0);
+  // bryła przy bocznej ścianie: kolejna z tym samym obrotem staje wzdłuż tej ściany
+  const side = { ...a, turn: 90, ax: 20, ay: 75 };
+  const d = freeSpot(V, { ...rtv, w: 80, turn: 90 }, [{ ...rtv, ax: 50, ay: 62 }, side]);
+  near(gapBetween(V, side, d), 0, 1.5, 'obok bryły przy ścianie');
+  near(boxWorld(V, d).x, boxWorld(V, side).x, 1.5, 'tył przy tej samej ścianie');
+});
+
+test('sąsiad w jednej linii i stykające się bryły po zmianie kamery albo suwaka', () => {
+  const a = { ax: 40, ay: 70, turn: 0, w: 160, h: 50, d: 40 };
+  const wa = boxWorld(V, a);
+  const b = snap(V, { ...anchorOf(V, wa.x + 80 + 5 + 50, wa.z), turn: 0, w: 100, h: 90, d: 40 }, [a], 12).box;
+  const far = { ...anchorOf(V, wa.x - 300, wa.z - 200), turn: 0, w: 60, h: 60, d: 40 };
+  assert.deepEqual(nearestInLine(V, b, [a, b, far]), { i: 0, gap: 0 });
+  assert.equal(nearestInLine(V, far, [a, b]), null);
+  // większe bryły: bez poprawki zachodzą na siebie, po poprawce dalej się stykają, a pierwsza stoi w tym samym miejscu
+  const V2 = view(1280, 853, scaledCamera(V.cam, 130));
+  assert.ok(gapBetween(V2, a, b) < -10);
+  const [a2, b2, far2] = keepTouching(V, V2, [a, b, far]);
+  assert.equal(a2, a);
+  assert.equal(far2, far);
+  near(gapBetween(V2, a2, b2), 0, 1.5);
+});
+
+test('opis bryły: obrys samego frontu (jaśniejsza ściana) w obrysie całej bryły, bez frontu, gdy go nie widać', () => {
+  // komoda 108 × 88 × 45 cm po lewej stronie zdjęcia: widać front, wierzch i prawy bok
+  const chest = { ax: 30, ay: 75, turn: 0, w: 108, h: 88, d: 45 };
+  const d = describeBox(V, chest);
+  assert.ok(d.front, 'front widoczny');
+  assert.equal(d.front.x0, d.x0, 'lewa krawędź frontu = lewa krawędź bryły');
+  assert.ok(d.front.x1 < d.x1, 'prawy bok poza frontem');
+  assert.ok(d.front.y0 > d.y0, 'wierzch nad frontem');
+  assert.equal(d.front.y1, d.y1, 'dół frontu = dół bryły');
+  // proporcje frontu na zdjęciu bliskie 108 : 88 (a nie szerokości całego obrysu z bokiem)
+  const fw = (d.front.x1 - d.front.x0) * 12.8, fh = (d.front.y1 - d.front.y0) * 8.53;
+  near(fw / fh, 108 / 88, 0.12, 'proporcje frontu');
+  // bryła przy lewej ścianie po prawej stronie zdjęcia: front patrzy w prawo, od aparatu go nie widać
+  assert.equal(describeBox(V, { ...chest, ax: 75, turn: 90 }).front, null);
+  // ta sama bryła po lewej stronie: front zwrócony do środka pokoju, a obok niego długi bok bryły
+  const s = describeBox(V, { ...chest, ax: 20, turn: 90 });
+  assert.ok(s.front && s.front.x0 > s.x0 + 5 && s.front.x1 === s.x1, JSON.stringify(s));
 });

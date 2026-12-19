@@ -40,6 +40,22 @@ export function cleanCamera(c) {
   return out;
 }
 
+/** Suwak „Wielkość mebli na zdjęciu” (%): 100 = kamera bez zmian. */
+export const SCALE_LIMITS = Object.freeze([70, 140]);
+// Wysokość aparatu po suwaku (scaledCamera) może wyjść poza CAMERA_LIMITS, np. 60 cm przy 140 % to 43 cm.
+const VIEW_HEIGHT = [30, 450];
+
+/**
+ * Kamera po suwaku wielkości mebli: niższy aparat = ten sam punkt zdjęcia bliżej aparatu = większa bryła.
+ * Bryła o wymiarach z katalogu rośnie o tyle procent, o ile przesunięto suwak; jej miejsce na zdjęciu się nie zmienia.
+ * @param {Partial<Camera> | null | undefined} cam @param {number} [scale] procent (SCALE_LIMITS)
+ * @returns {Camera}
+ */
+export function scaledCamera(cam, scale = 100) {
+  const c = cleanCamera(cam), s = clamp(num(scale) || 100, SCALE_LIMITS[0], SCALE_LIMITS[1]) / 100;
+  return { ...c, height: round1(c.height / s) };
+}
+
 /**
  * Widok: kamera dla zdjęcia o wymiarach width × height px.
  * @param {number} width @param {number} height @param {Partial<Camera>} [cam]
@@ -47,6 +63,8 @@ export function cleanCamera(c) {
  */
 export function view(width, height, cam) {
   const c = cleanCamera(cam);
+  const ch = num(cam?.height);
+  if (Number.isFinite(ch)) c.height = clamp(ch, VIEW_HEIGHT[0], VIEW_HEIGHT[1]);
   const f = Math.max(width, height) / 2 / Math.tan(rad(c.fov) / 2);
   const cx = width / 2, cy = height / 2;
   const yh = (c.horizon / 100) * height;
@@ -249,19 +267,105 @@ export function gapBetween(V, a, b) {
   return Math.round(Math.abs(la - lb) - ha - hb);
 }
 
+/** Bryły o odstępie do tylu cm uznajemy za stykające się (zaokrąglenie kotwicy do 0,1 % zdjęcia to ok. 1 cm). */
+export const TOUCH_CM = 2;
+
+/**
+ * Najbliższa bryła stojąca w jednej linii z `box` (do podpisu „Styka się z 2”, „Odstęp 24 cm”).
+ * @param {View} V @param {Box} box @param {(Box | null | undefined)[]} others
+ * @returns {{ i: number, gap: number } | null} i = indeks w `others`, gap w cm (ujemny = bryły zachodzą na siebie)
+ */
+export function nearestInLine(V, box, others) {
+  /** @type {{ i: number, gap: number } | null} */
+  let best = null;
+  others.forEach((o, i) => {
+    if (!o || o === box) return;
+    const gap = gapBetween(V, box, o);
+    if (gap !== null && (!best || Math.abs(gap) < Math.abs(best.gap))) best = { i, gap };
+  });
+  return best;
+}
+
+/**
+ * Bryły, które stykały się w widoku `before`, stykają się też w `after` (np. po odpowiedzi z kamerą albo po suwaku
+ * wielkości): późniejsza z pary dosuwa się bokiem do wcześniejszej. Pozostałe zostają w tym samym miejscu zdjęcia.
+ * @param {View} before @param {View} after @param {(Box | null)[]} boxes
+ * @returns {(Box | null)[]}
+ */
+export function keepTouching(before, after, boxes) {
+  const out = boxes.slice();
+  for (let j = 1; j < boxes.length; j++) for (let i = 0; i < j; i++) {
+    const a = boxes[i], b = boxes[j];
+    if (!a || !b || !out[i] || !out[j]) continue;
+    const gap = gapBetween(before, a, b);
+    if (gap === null || Math.abs(gap) > TOUCH_CM) continue;
+    out[j] = snap(after, /** @type {Box} */ (out[j]), [/** @type {Box} */ (out[i])], 1e4).box;
+  }
+  return out;
+}
+
+/**
+ * Bryła stawiana kliknięciem (bez przeciągania): środek podłogi, a gdy tam coś stoi, tuż obok innej bryły o tym samym
+ * obrocie (boki się stykają, tyły w jednej linii, jak meble jednego kompletu), potem inne typowe miejsca na podłodze.
+ * Pierwsze miejsce, w którym nie zasłania innych brył; gdy wszędzie coś stoi, to, w którym zasłania najmniej.
+ * @param {View} V @param {Box} box @param {Box[]} others
+ * @returns {Box}
+ */
+export function freeSpot(V, box, others) {
+  const rects = others.map(o => ({ o, r: shapes(V, o)?.bbox })).filter(x => x.r);
+  const area = r => Math.max(1, (r.x1 - r.x0) * (r.y1 - r.y0));
+  const overlap = (r, o) => Math.max(0, Math.min(r.x1, o.x1) - Math.max(r.x0, o.x0)) * Math.max(0, Math.min(r.y1, o.y1) - Math.max(r.y0, o.y0));
+  /** Jaka część obrysu bryły zasłania inne bryły (bez tej, do której jest dosunięta: jej bok i tak widać obok). */
+  const covered = (b, skip) => {
+    const r = shapes(V, b)?.bbox;
+    if (!r || r.x0 < -0.02 * V.width || r.x1 > 1.02 * V.width) return Infinity;
+    return rects.reduce((a, x) => (x.o === skip ? a : a + overlap(r, x.r)), 0) / area(r);
+  };
+  const horizon = V.yh / V.height;
+  // głębokość jako ułamek podłogi między horyzontem a dołem zdjęcia: przy każdej kamerze bryła staje na podłodze
+  const spot = (x, t) => placeAt(V, box, (x / 100) * V.width, (horizon + (1 - horizon) * t) * V.height);
+  /** @type {[Box, Box | null][]} */
+  const tries = [[spot(50, 0.6), null]];
+  const m = halfExtents(box);
+  for (const o of others) {
+    const w = o.turn === box.turn && TURNS.includes(o.turn) ? boxWorld(V, o) : null;
+    if (!w) continue;
+    const e = halfExtents(o);
+    // tył na linii tyłu tamtej bryły (pod tą samą ścianą), bok przy boku: przy ścianie na wprost najpierw w stronę
+    // środka zdjęcia, przy bocznej ścianie najpierw w głąb pokoju
+    const spots = box.turn === 0
+      ? (o.ax < 50 ? [1, -1] : [-1, 1]).map(dir => [w.x + dir * (e.hx + m.hx), w.z + e.hz - m.hz])
+      : [1, -1].map(dir => [box.turn === 90 ? w.x - e.hx + m.hx : w.x + e.hx - m.hx, w.z + dir * (e.hz + m.hz)]);
+    for (const [x, z] of spots) {
+      const a = anchorOf(V, x, z);
+      if (a) tries.push([clampAnchor(V, { ...box, ...a }), o]);
+    }
+  }
+  for (const [x, t] of [[27, 0.6], [73, 0.6], [50, 0.82], [30, 0.36], [70, 0.36], [50, 0.36]]) tries.push([spot(x, t), null]);
+  /** @type {{ b: Box, c: number } | null} */
+  let best = null;
+  for (const [b, skip] of tries) {
+    const c = covered(b, skip);
+    if (c < 0.02) return b;
+    if (!best || c < best.c) best = { b, c };
+  }
+  return best && Number.isFinite(best.c) ? best.b : spot(50, 0.6);
+}
+
 // Kolory ścian bryły na wskazówce i w interfejsie: front najjaśniejszy, boki ciemniejsze (czytelna bryła na każdym tle)
 export const FACE_FILL = Object.freeze({ front: '#b4b4b4', back: '#9a9a9a', left: '#8d8d8d', right: '#8d8d8d', top: '#d2d2d2', bottom: '#7a7a7a' });
 
 /**
  * Wskazówka dla modelu obrazów: same bryły z numerami (przezroczyste tło), w pikselach zdjęcia width × height.
- * Kolejność rysowania od najdalszej bryły. Numer = numer mebla w zapytaniu (1, 2, 3…).
- * @param {number} width @param {number} height @param {Partial<Camera>} cam @param {Box[]} boxes
+ * Kolejność rysowania od najdalszej bryły. Numer = numer mebla w zapytaniu (1, 2, 3…): mebel bez bryły to null
+ * na swoim miejscu listy, a numery pozostałych się nie przesuwają.
+ * @param {number} width @param {number} height @param {Partial<Camera>} cam @param {(Box | null | undefined)[]} boxes
  */
 export function guideSvg(width, height, cam, boxes) {
   const V = view(width, height, cam);
   const stroke = Math.max(2, Math.round(Math.min(width, height) / 300));
   const r = Math.max(14, Math.round(Math.min(width, height) * 0.032));
-  const list = boxes.map((b, i) => ({ n: i + 1, s: shapes(V, b) })).filter(x => x.s).sort((a, b) => b.s.dist - a.s.dist);
+  const list = boxes.map((b, i) => ({ n: i + 1, s: b ? shapes(V, b) : null })).filter(x => x.s).sort((a, b) => b.s.dist - a.s.dist);
   const f = v => Math.round(v * 10) / 10;
   const body = list.map(({ n, s }) => {
     const polys = s.faces.map(fc => `<polygon points="${fc.pts.map(p => `${f(p[0])},${f(p[1])}`).join(' ')}" fill="${FACE_FILL[fc.kind]}" fill-opacity="0.78" stroke="#262626" stroke-width="${stroke}" stroke-linejoin="round"/>`).join('');
@@ -272,14 +376,69 @@ export function guideSvg(width, height, cam, boxes) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${body}</svg>`;
 }
 
+/** @typedef {{ x0: number, y0: number, x1: number, y1: number }} Rect */
+
 /**
- * Opis bryły dla promptu: miejsce i wielkość na zdjęciu w procentach (obrys bryły) oraz kierunek frontu.
- * @returns {{ x0: number, y0: number, x1: number, y1: number, floor: number, facing: 'camera' | 'right' | 'left' } | null}
+ * Opis bryły dla promptu: miejsce i wielkość na zdjęciu w procentach (obrys całej bryły), obrys samego frontu
+ * (jaśniejsza ściana: tylko tę część zajmuje front mebla, ciemniejsze ściany to jego boki i wierzch; null, gdy frontu
+ * nie widać) oraz kierunek frontu.
+ * @returns {Rect & { floor: number, front: Rect | null, facing: 'camera' | 'right' | 'left' } | null}
  */
 export function describeBox(V, box) {
   const s = shapes(V, box);
   if (!s) return null;
   const pc = (v, of) => Math.round(clamp((v / of) * 100, 0, 100));
+  const rect = (x0, y0, x1, y1) => ({ x0: pc(x0, V.width), y0: pc(y0, V.height), x1: pc(x1, V.width), y1: pc(y1, V.height) });
   const facing = box.turn === 90 ? 'right' : box.turn === -90 ? 'left' : 'camera';
-  return { x0: pc(s.bbox.x0, V.width), y0: pc(s.bbox.y0, V.height), x1: pc(s.bbox.x1, V.width), y1: pc(s.bbox.y1, V.height), floor: Math.round(box.ay), facing };
+  const f = s.faces.find(x => x.kind === 'front');
+  const xs = f ? f.pts.map(p => p[0]) : [], ys = f ? f.pts.map(p => p[1]) : [];
+  const front = f ? rect(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)) : null;
+  return { ...rect(s.bbox.x0, s.bbox.y0, s.bbox.x1, s.bbox.y1), floor: Math.round(box.ay), front, facing };
+}
+
+// ---------------------------------------------------------------------------
+// Kadr dla modelu obrazów: model przyjmuje tylko kilka proporcji obrazu. Zdjęcie o innych proporcjach dostaje
+// symetryczne marginesy (z jego własnych krawędzi, nie czarne pasy), a gotowy obraz przycinamy z powrotem do kadru
+// zdjęcia, żeby model nie musiał rozciągać ani przycinać pokoju (to psuło proporcje mebli).
+
+/** Proporcje obrazu, które przyjmuje model obrazów (Worker: ASPECTS). */
+export const ASPECTS = Object.freeze([['1:1', 1], ['4:3', 4 / 3], ['3:4', 3 / 4], ['3:2', 3 / 2], ['2:3', 2 / 3], ['16:9', 16 / 9], ['9:16', 9 / 16]]);
+
+/** @typedef {{ aspect: string, width: number, height: number, x: number, y: number, w: number, h: number }} Frame */
+
+/**
+ * Kadr dla zdjęcia w × h px: najbliższe proporcje z ASPECTS i, gdy zdjęcie różni się od nich o więcej niż `tol`,
+ * powiększony kadr width × height dokładnie w tych proporcjach ze zdjęciem na środku (x, y, w, h px).
+ * Bez marginesów: x = y = 0, width = w, height = h.
+ * @param {number} w @param {number} h @param {number} [tol] dopuszczalna różnica proporcji (0,03 = 3 %)
+ * @returns {Frame}
+ */
+export function frameFor(w, h, tol = 0.03) {
+  const r = w / h;
+  const [aspect, t] = ASPECTS.reduce((a, b) => (Math.abs(Math.log(b[1] / r)) < Math.abs(Math.log(a[1] / r)) ? b : a));
+  if (Math.abs(r / t - 1) <= tol) return { aspect, width: w, height: h, x: 0, y: 0, w, h };
+  const width = r < t ? Math.round(h * t) : w, height = r < t ? h : Math.round(w / t);
+  return { aspect, width, height, x: Math.round((width - w) / 2), y: Math.round((height - h) / 2), w, h };
+}
+
+/**
+ * Opis bryły (describeBox, procenty zdjęcia) przeliczony na kadr z marginesami (frameFor), razem z obrysem frontu.
+ * @template {(Rect & { floor: number, front?: Rect | null }) | null} T
+ * @param {T} desc @param {Frame} fr @returns {T}
+ */
+export function toFrame(desc, fr) {
+  if (!desc) return desc;
+  const X = v => Math.round(((fr.x + (v / 100) * fr.w) / fr.width) * 100), Y = v => Math.round(((fr.y + (v / 100) * fr.h) / fr.height) * 100);
+  /** @param {Rect} r */
+  const rect = r => ({ x0: X(r.x0), y0: Y(r.y0), x1: X(r.x1), y1: Y(r.y1) });
+  return { ...desc, ...rect(desc), floor: Y(desc.floor), ...(desc.front ? { front: rect(desc.front) } : {}) };
+}
+
+/**
+ * Prostokąt zdjęcia w gotowym obrazie z modelu (outW × outH px, proporcje kadru): ten sam względny kadr co w zapytaniu.
+ * @param {Frame} fr @param {number} outW @param {number} outH
+ * @returns {{ x: number, y: number, w: number, h: number }}
+ */
+export function cropBack(fr, outW, outH) {
+  return { x: (fr.x / fr.width) * outW, y: (fr.y / fr.height) * outH, w: (fr.w / fr.width) * outW, h: (fr.h / fr.height) * outH };
 }
