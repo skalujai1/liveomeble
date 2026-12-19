@@ -25,10 +25,11 @@
       "title": "Wszystkie kolekcje",
       "titleVisuallyHidden": true,
       "source": "collections.json (sortowanie: order)",
-      "filter": {
-        "label": "Pokaż kolekcje do:",
-        "all": "Wszystkie pomieszczenia",
-        "source": "rooms.json"
+      "search": {
+        "label": "Szukaj kolekcji",
+        "placeholder": "Wpisz nazwę, np. DANTE",
+        "clear": "Wyczyść wyszukiwanie",
+        "empty": "Nie ma kolekcji o tej nazwie. Sprawdź pisownię albo wyczyść pole, żeby zobaczyć wszystkie."
       },
       "card": {
         "title": "{name}",

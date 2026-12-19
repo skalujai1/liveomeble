@@ -22,5 +22,9 @@
  "Zdejmij ze zdjęcia": "Remove from the photo",
  "miejsce na zdjęciu wybrane. Możesz je przesunąć.": "spot in the photo chosen. You can move it.",
  "miejsce na zdjęciu zmienione.": "spot in the photo changed.",
- "miejsce na zdjęciu usunięte. Dobierzemy je sami.": "spot in the photo removed. We will choose it ourselves."
+ "miejsce na zdjęciu usunięte. Dobierzemy je sami.": "spot in the photo removed. We will choose it ourselves.",
+ "Szukaj kolekcji": "Search collections",
+ "Wpisz nazwę, np. DANTE": "Type a name, e.g. DANTE",
+ "Wyczyść wyszukiwanie": "Clear search",
+ "Nie ma kolekcji o tej nazwie. Sprawdź pisownię albo wyczyść pole, żeby zobaczyć wszystkie.": "No collection has that name. Check the spelling or clear the field to see them all."
 }

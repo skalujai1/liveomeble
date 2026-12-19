@@ -7,7 +7,7 @@ import ContentSection from '../../components/ContentSection.astro';
 import CollectionSpread from '../../components/CollectionSpread.astro';
 import Faq from '../../components/Faq.astro';
 import { faqPage, itemList, webPage } from '../../lib/jsonld';
-import { collectionsAZ as collections, pages, rooms, section, url } from '../../lib/site';
+import { collectionsAZ as collections, pages, section, url } from '../../lib/site';
 
 const page = pages.kolekcje;
 const path = url.collections;
@@ -31,14 +31,22 @@ const lista = section(page, 'lista');
   {page.sections.slice(1).map((s: any) =>
     s.id === 'lista' ? (
       <Section id={s.id} title={s.title} titleHidden={s.titleVisuallyHidden}>
-        <fieldset class="chip-filter" data-collection-filter hidden>
-          <legend class="chip-filter__legend">{lista.filter.label}</legend>
-          <label class="check"><input type="radio" name="kolekcje-pokoj" value="" checked /> <span>{lista.filter.all}</span></label>
-          {rooms.map(r => <label class="check"><input type="radio" name="kolekcje-pokoj" value={r.slug} /> <span>{r.name}</span></label>)}
-        </fieldset>
-        <p class="visually-hidden" role="status" aria-live="polite" data-collection-filter-status></p>
+        {/* Wyszukiwarka kolekcji po nazwie (18.12.2026, zamiast przycisków pomieszczeń): filtruje listę w trakcie pisania,
+            Enter przy jednym wyniku otwiera tę kolekcję. Bez JS pole jest ukryte i widać wszystkie kolekcje. */}
+        <div class="collection-search" data-collection-search hidden>
+          <label class="collection-search__label" for="kolekcje-szukaj">{lista.search.label}</label>
+          <div class="collection-search__field">
+            <svg class="ico collection-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+            <input class="collection-search__input" id="kolekcje-szukaj" type="search" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" placeholder={lista.search.placeholder} aria-describedby="kolekcje-szukaj-wynik" data-collection-q />
+            <button class="collection-search__clear" type="button" aria-label={lista.search.clear} data-collection-clear hidden>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
+          </div>
+          <p class="collection-search__status" id="kolekcje-szukaj-wynik" role="status" aria-live="polite" data-collection-filter-status></p>
+        </div>
+        <p class="collection-search__empty" data-collection-empty hidden>{lista.search.empty}</p>
         <ul class="spreads__list spreads__list--page" data-collection-list>
-          {collections.map((c, i) => <li data-rooms={c.rooms.join(' ')}><CollectionSpread collection={c} flip={i % 2 === 1} headingLevel={s.title ? 3 : 2} /></li>)}
+          {collections.map((c, i) => <li data-name={c.name}><CollectionSpread collection={c} flip={i % 2 === 1} headingLevel={s.title ? 3 : 2} /></li>)}
         </ul>
       </Section>
     ) : <ContentSection s={s} />,
@@ -48,21 +56,40 @@ const lista = section(page, 'lista');
 </BaseLayout>
 
 <script>
-  // Filtr kolekcji po pomieszczeniu — w przeglądarce, bez zmiany adresu (docs/ia.md 3.2).
-  const box = document.querySelector<HTMLElement>('[data-collection-filter]');
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-collection-list] > li')];
+  // Wyszukiwarka kolekcji po nazwie — w przeglądarce, bez zmiany adresu. Wielkość liter i polskie znaki bez znaczenia.
+  const box = document.querySelector<HTMLElement>('[data-collection-search]');
+  const input = document.querySelector<HTMLInputElement>('[data-collection-q]');
+  const clear = document.querySelector<HTMLButtonElement>('[data-collection-clear]');
+  const empty = document.querySelector<HTMLElement>('[data-collection-empty]');
   const status = document.querySelector<HTMLElement>('[data-collection-filter-status]');
-  if (box) {
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-collection-list] > li')];
+  const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/gi, 'l').toLowerCase().replace(/\s+/g, ' ').trim();
+  if (box && input) {
     box.hidden = false;
-    box.addEventListener('change', e => {
-      const room = (e.target as HTMLInputElement).value;
+    let timer = 0;
+    const run = () => {
+      const q = norm(input.value);
       let n = 0;
       for (const c of cards) {
-        const ok = !room || (c.dataset.rooms ?? '').split(' ').includes(room);
+        const ok = !q || norm(c.dataset.name ?? '').includes(q);
         c.hidden = !ok;
         if (ok) n++;
       }
-      if (status) status.textContent = `Pokazane kolekcje: ${n}`;
+      if (clear) clear.hidden = !q;
+      if (empty) empty.hidden = n > 0;
+      clearTimeout(timer); // komunikat dla czytnika ekranu dopiero po chwili bez pisania
+      timer = window.setTimeout(() => { if (status) status.textContent = q ? `Pokazane kolekcje: ${n}` : ''; }, 400);
+    };
+    input.addEventListener('input', run);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const shown = cards.filter(c => !c.hidden);
+        const link = shown.length === 1 ? shown[0].querySelector<HTMLAnchorElement>('a[href]') : null;
+        if (link) link.click();
+        else shown[0]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (e.key === 'Escape' && input.value) { input.value = ''; run(); }
     });
+    clear?.addEventListener('click', () => { input.value = ''; run(); input.focus(); });
+    if (input.value) run(); // wartość przywrócona przez przeglądarkę po powrocie
   }
 </script>
