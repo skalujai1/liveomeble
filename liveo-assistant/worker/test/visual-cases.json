@@ -5,9 +5,33 @@
     "room": "/assets/wizualizacja-pusty-salon.webp",
     "aspect": "3:2",
     "items": [
-      { "name": "Szafka RTV DANTE DT01", "dims": "szer. 164,5 × wys. 61 × gł. 40 cm", "img": "/katalog/c89ab3c81b-dt01_az_a-1000.webp", "place": { "x": 18, "y": 60 } },
-      { "name": "Witryna wysoka DANTE DT14", "dims": "szer. 93 × wys. 197 × gł. 40 cm", "img": "/katalog/09b659cdf6-dt14_az_a-1000.webp", "place": { "x": 33, "y": 45 } },
-      { "name": "Komoda DANTE DT03", "dims": "szer. 108,5 × wys. 88 × gł. 40 cm", "img": "/katalog/51d66208e0-dt03_az_a-1000.webp", "place": { "x": 79, "y": 57 } }
+      {
+        "name": "Szafka RTV DANTE DT01",
+        "dims": "szer. 164,5 × wys. 61 × gł. 40 cm",
+        "img": "/katalog/c89ab3c81b-dt01_az_a-1000.webp",
+        "place": {
+          "x": 18,
+          "y": 60
+        }
+      },
+      {
+        "name": "Witryna wysoka DANTE DT14",
+        "dims": "szer. 93 × wys. 197 × gł. 40 cm",
+        "img": "/katalog/09b659cdf6-dt14_az_a-1000.webp",
+        "place": {
+          "x": 33,
+          "y": 45
+        }
+      },
+      {
+        "name": "Komoda DANTE DT03",
+        "dims": "szer. 108,5 × wys. 88 × gł. 40 cm",
+        "img": "/katalog/51d66208e0-dt03_az_a-1000.webp",
+        "place": {
+          "x": 79,
+          "y": 57
+        }
+      }
     ]
   },
   {
@@ -16,9 +40,33 @@
     "room": "/assets/wizualizacja-salon.webp",
     "aspect": "3:2",
     "items": [
-      { "name": "Szafka RTV REMI RM01", "dims": "szer. 150,5 × wys. 52 × gł. 37 cm", "img": "/katalog/8bd38e9c0b-rm01_bialy-evoke_a-1000.webp", "place": { "x": 45, "y": 68 } },
-      { "name": "Witryna REMI RM07", "dims": "szer. 47,5 × wys. 194 × gł. 37 cm", "img": "/katalog/9d0f05384a-rm07_bialy-evoke_a-684.webp", "place": { "x": 66, "y": 48 } },
-      { "name": "Ława REMI LA07", "dims": "szer. 101,5 × wys. 46,5 × gł. 67,5 cm", "img": "/katalog/2a1328a5cc-la07_bialy-evoke_a-1000.webp", "place": { "x": 55, "y": 88 } }
+      {
+        "name": "Szafka RTV REMI RM01",
+        "dims": "szer. 150,5 × wys. 52 × gł. 37 cm",
+        "img": "/katalog/8bd38e9c0b-rm01_bialy-evoke_a-1000.webp",
+        "place": {
+          "x": 45,
+          "y": 68
+        }
+      },
+      {
+        "name": "Witryna REMI RM07",
+        "dims": "szer. 47,5 × wys. 194 × gł. 37 cm",
+        "img": "/katalog/9d0f05384a-rm07_bialy-evoke_a-684.webp",
+        "place": {
+          "x": 66,
+          "y": 48
+        }
+      },
+      {
+        "name": "Ława REMI LA07",
+        "dims": "szer. 101,5 × wys. 46,5 × gł. 67,5 cm",
+        "img": "/katalog/2a1328a5cc-la07_bialy-evoke_a-1000.webp",
+        "place": {
+          "x": 55,
+          "y": 88
+        }
+      }
     ]
   },
   {
@@ -27,8 +75,142 @@
     "room": "/assets/wizualizacja-salon.webp",
     "aspect": "3:2",
     "items": [
-      { "name": "Szafka RTV MILTON ML01", "dims": "szer. 163,5 × wys. 58,5 × gł. 40,5 cm", "img": "/katalog/7d453df0e7-ml01_antracyt_a-1000.webp" },
-      { "name": "Witryna MILTON ML05", "dims": "szer. 54,5 × wys. 193,5 × gł. 40,5 cm", "img": "/katalog/f62dadbe4a-ml05_antracyt_a-775.webp" }
+      {
+        "name": "Szafka RTV MILTON ML01",
+        "dims": "szer. 163,5 × wys. 58,5 × gł. 40,5 cm",
+        "img": "/katalog/7d453df0e7-ml01_antracyt_a-1000.webp"
+      },
+      {
+        "name": "Witryna MILTON ML05",
+        "dims": "szer. 54,5 × wys. 193,5 × gł. 40,5 cm",
+        "img": "/katalog/f62dadbe4a-ml05_antracyt_a-775.webp"
+      }
+    ]
+  },
+  {
+    "id": "4-remi-bryly",
+    "opis": "Salon z kanapą, bryły: RTV REMI pod ścianą na wprost, witryna dosunięta do niej, ława na dywanie. Kamera z modelu.",
+    "room": "/assets/wizualizacja-salon.webp",
+    "aspect": "3:2",
+    "kamera": "auto",
+    "kameraWzor": {
+      "horizon": 50,
+      "vp": 55,
+      "height": 110,
+      "fov": 70
+    },
+    "items": [
+      {
+        "name": "Szafka RTV REMI RM01",
+        "type": "rtv",
+        "dims": "szer. 150,5 × wys. 52 × gł. 37 cm",
+        "img": "/katalog/8bd38e9c0b-rm01_bialy-evoke_a-1000.webp",
+        "bryla": {
+          "ax": 44,
+          "ay": 76.5
+        }
+      },
+      {
+        "name": "Witryna REMI RM07",
+        "type": "witryna",
+        "dims": "szer. 47,5 × wys. 194 × gł. 37 cm",
+        "img": "/katalog/9d0f05384a-rm07_bialy-evoke_a-684.webp",
+        "bryla": {
+          "ax": 58.5,
+          "ay": 76.5
+        }
+      },
+      {
+        "name": "Ława REMI LA07",
+        "type": "lawa",
+        "dims": "szer. 101,5 × wys. 46,5 × gł. 67,5 cm",
+        "img": "/katalog/2a1328a5cc-la07_bialy-evoke_a-1000.webp",
+        "bryla": {
+          "ax": 46,
+          "ay": 89
+        }
+      }
+    ]
+  },
+  {
+    "id": "5-dante-bryly-skos",
+    "opis": "Pusty salon sfotografowany po skosie, bryły: RTV DANTE wzdłuż lewej ściany, witryna w narożniku, komoda pod prawym oknem. Kamera z modelu.",
+    "room": "/assets/wizualizacja-pusty-salon.webp",
+    "aspect": "3:2",
+    "kamera": "auto",
+    "kameraWzor": {
+      "horizon": 46,
+      "vp": 89,
+      "height": 100,
+      "fov": 80
+    },
+    "items": [
+      {
+        "name": "Szafka RTV DANTE DT01",
+        "type": "rtv",
+        "dims": "szer. 164,5 × wys. 61 × gł. 40 cm",
+        "img": "/katalog/c89ab3c81b-dt01_az_a-1000.webp",
+        "bryla": {
+          "ax": 20,
+          "ay": 67,
+          "turn": 90
+        }
+      },
+      {
+        "name": "Witryna wysoka DANTE DT14",
+        "type": "witryna",
+        "dims": "szer. 93 × wys. 197 × gł. 40 cm",
+        "img": "/katalog/09b659cdf6-dt14_az_a-1000.webp",
+        "bryla": {
+          "ax": 43,
+          "ay": 60
+        }
+      },
+      {
+        "name": "Komoda DANTE DT03",
+        "type": "komoda",
+        "dims": "szer. 108,5 × wys. 88 × gł. 40 cm",
+        "img": "/katalog/51d66208e0-dt03_az_a-1000.webp",
+        "bryla": {
+          "ax": 79,
+          "ay": 65
+        }
+      }
+    ]
+  },
+  {
+    "id": "6-milton-bryly-obok",
+    "opis": "Salon z kanapą, bryły: RTV i witryna MILTON obok siebie pod ścianą na wprost (stykają się). Kamera z modelu.",
+    "room": "/assets/wizualizacja-salon.webp",
+    "aspect": "3:2",
+    "kamera": "auto",
+    "kameraWzor": {
+      "horizon": 50,
+      "vp": 55,
+      "height": 110,
+      "fov": 70
+    },
+    "items": [
+      {
+        "name": "Szafka RTV MILTON ML01",
+        "type": "rtv",
+        "dims": "szer. 163,5 × wys. 58,5 × gł. 40,5 cm",
+        "img": "/katalog/7d453df0e7-ml01_antracyt_a-1000.webp",
+        "bryla": {
+          "ax": 40,
+          "ay": 76.5
+        }
+      },
+      {
+        "name": "Witryna MILTON ML05",
+        "type": "witryna",
+        "dims": "szer. 54,5 × wys. 193,5 × gł. 40,5 cm",
+        "img": "/katalog/f62dadbe4a-ml05_antracyt_a-775.webp",
+        "bryla": {
+          "ax": 55,
+          "ay": 76.5
+        }
+      }
     ]
   }
 ]

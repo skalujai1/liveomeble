@@ -83,6 +83,7 @@ export default {
     }
     if (url.pathname === '/wizualizacja') return visualize(req, env, cors);
     if (url.pathname === '/wizualizacja/kropki') return spotsEndpoint(req, env, cors);
+    if (url.pathname === '/wizualizacja/kamera') return cameraEndpoint(req, env, cors);
     if (url.pathname !== '/chat') return json({ error: 'not_found' }, 404, cors.headers);
     if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, cors.headers);
     if (!cors.allowed) return json({ error: 'origin_not_allowed' }, 403, cors.headers);
@@ -123,13 +124,37 @@ export default {
 const KEEP = 'Existing furniture and objects are fixed in place: do not move, rotate, resize, remove, replace or restyle anything that is already in the room (sofa, armchairs, chairs, tables, bed, cabinets, shelves, rug, lamps, plants, pictures, curtains). Each of them stays at the same position and size in the frame, so the result lines up with the first image.';
 const NO_ROOM = 'If no free spot is ideal, use the best free floor or wall space that is left, even if the piece ends up close to existing furniture; never move existing furniture to make room.';
 const ON_TOP = 'If a chosen position falls on existing furniture, stand the new piece right next to that furniture in the nearest free space and leave the existing furniture where it is.';
+// 19.12 (testy na meblach REMI i MILTON): ława w dziwnej perspektywie, komoda o złych proporcjach. Kadr zdjęcia
+// i proporcje mebli (szer. : wys. : gł. z wymiarów) wprost w każdym prompcie jakości.
+const FRAME = 'Keep the exact camera viewpoint, lens and framing of the first image: do not zoom, crop, rotate, re-frame or change the perspective, so the result lines up with the first image everywhere except where new furniture stands.';
+const PROPORTIONS = 'Draw every new piece with its true proportions from its real size (width : height : depth) and in the same perspective as the room: vertical edges stay vertical, horizontal edges follow the floor and wall lines of the room towards the same vanishing points, and the visible top matches the camera height. Never stretch, squash, enlarge or shrink a piece to fill space.';
 
 const VIS_PROMPT = items => `Edit the FIRST image: it is a photo of the customer's room. Insert the furniture shown in the next ${items.length === 1 ? 'image' : `${items.length} images`} into this room so the result looks like a real photograph:
 ${items.map((it, i) => `- image ${i + 2}: "${it.name}"${it.dims ? `, real size ${it.dims}` : ''}`).join('\n')}
-Keep everything else exactly as it is: walls, floor, windows, lighting, camera angle and all existing objects. ${KEEP}
-Place each piece in its own natural, free spot (for example against a free wall, standing on the floor), at a realistic scale for its real size, with correct perspective, contact shadows and lighting that matches the room. Pieces must not overlap. ${NO_ROOM}
-Keep each piece's design, colours, materials, handles, legs and proportions exactly as in its product photo.
+Keep everything else exactly as it is: walls, floor, windows, lighting, camera angle and all existing objects. ${FRAME} ${KEEP}
+Place each piece in its own natural, free spot (for example against a free wall, standing on the floor), at a realistic scale for its real size, with correct perspective, contact shadows and lighting that matches the room. Pieces must not overlap. ${NO_ROOM} ${PROPORTIONS}
+Keep each piece's design, colours, materials, handles, legs, number of doors and drawers and proportions exactly as in its product photo.
 Do not add any other furniture, decorations, people, text, watermarks or logos.`;
+
+// Bryły (od 19.12): klient ustawia meble jako szare bryły w perspektywie zdjęcia, o prawdziwych wymiarach z katalogu
+// (src/lib/room-box.js w kodzie strony). Obraz 2 to kopia zdjęcia z ponumerowanymi bryłami: bryła wyznacza miejsce,
+// wielkość i kierunek frontu mebla, a w treści jest jej obrys w procentach zdjęcia. Mebel bez bryły model ustawia sam.
+const FACING = {
+  camera: 'its front facing the camera',
+  right: 'standing along the left wall with its front facing right',
+  left: 'standing along the right wall with its front facing left',
+};
+const BOX_GUIDE = 'Image 2 is the same photo with numbered grey 3D boxes placed by the customer: box N marks exactly where piece N stands and how big it is (its real size drawn in this room\'s perspective; the lighter face is the front). The boxes are only a guide: never draw grey boxes, outlines, circles or digits in the result.';
+export const VIS_PROMPT_BOXES = items => `Edit the FIRST image: it is a photo of the customer's room. ${BOX_GUIDE} Insert the furniture shown in ${items.length === 1 ? 'image 3' : `images 3–${items.length + 2}`} into the room from the first image so the result looks like a real photograph:
+${items.map((it, i) => {
+    const head = `- image ${i + 3}: "${it.name}"${it.dims ? `, real size ${it.dims}` : ''}`;
+    const b = it.box;
+    return b ? `${head}: fills box ${i + 1} exactly (about ${b.x0}–${b.x1}% of the width and ${b.y0}–${b.y1}% of the height of the photo), ${FACING[b.facing]}` : `${head}: no box, place it in a natural free spot`;
+  }).join('\n')}
+Each piece takes the place of its box: the same position, the same outline in the photo, standing on the floor where the box stands (a wall shelf or mirror hangs where its box is). Pieces whose boxes touch must touch each other; keep the gaps between boxes. ${PROPORTIONS}
+Keep everything else exactly as it is: walls, floor, windows, lighting and all existing objects. ${FRAME} ${KEEP} If a box overlaps existing furniture, keep that furniture and stand the new piece right next to it.
+Keep each piece's design, colours, materials, handles, legs, number of doors and drawers exactly as in its product photo.
+Add realistic contact shadows and light that matches the room. Do not add any other furniture, decorations, people, text, watermarks, logos, boxes, circles or numbers.`;
 
 // Demo skaluj.ai: prompt z testów porównawczych 08.12 (FLUX 3.1, 4 pokoje × 4 zestawy): typ mebla i miejsce z nazwy,
 // twarde zasady wierności i skali; najpierw wolna ściana na wprost (fronty do aparatu), inaczej najbliższa wolna ściana boczna.
@@ -168,9 +193,9 @@ export const VIS_PROMPT_PLACED = (items, guide) => {
   const first = guide ? 3 : 2;
   return `Edit the FIRST image: it is a photo of the customer's room.${guide ? ` ${GUIDE}` : ''} Insert the furniture shown in the next ${items.length === 1 ? 'image' : `${items.length} images`} into the room from the first image so the result looks like a real photograph:
 ${items.map((it, i) => `- image ${i + first}: "${it.name}"${it.dims ? `, real size ${it.dims}` : ''}; ${it.place ? `place it ${guide ? `at circle ${i + 1}, ` : ''}${AT(it)}` : 'place it in a natural, free spot'}`).join('\n')}
-Keep everything else exactly as it is: walls, floor, windows, lighting, camera angle and all existing objects. ${KEEP}
-${PLACED_SPOT} ${ON_TOP} Use a realistic scale for each piece's real size, correct perspective, contact shadows and lighting that matches the room. Pieces must not overlap. ${NO_ROOM}
-Keep each piece's design, colours, materials, handles, legs and proportions exactly as in its product photo.
+Keep everything else exactly as it is: walls, floor, windows, lighting, camera angle and all existing objects. ${FRAME} ${KEEP}
+${PLACED_SPOT} ${ON_TOP} Use a realistic scale for each piece's real size, correct perspective, contact shadows and lighting that matches the room. Pieces must not overlap. ${NO_ROOM} ${PROPORTIONS}
+Keep each piece's design, colours, materials, handles, legs, number of doors and drawers and proportions exactly as in its product photo.
 Do not add any other furniture, decorations, people, text, watermarks, logos, circles or numbers.`;
 };
 export const FAST_PROMPT_PLACED = (items, guide) => {
@@ -221,17 +246,28 @@ export function readVisual(body) {
   // Miejsce wskazane przez klienta (mebel przeciągnięty na zdjęcie): środek mebla w % szerokości i wysokości zdjęcia pokoju.
   const place = p => (p && typeof p === 'object' && Number.isFinite(p.x) && Number.isFinite(p.y)
     ? { x: Math.round(Math.min(100, Math.max(0, p.x))), y: Math.round(Math.min(100, Math.max(0, p.y))) } : null);
+  // Bryła mebla (od 19.12): obrys bryły na zdjęciu w % (x0, y0, x1, y1) i kierunek frontu; ma pierwszeństwo przed kółkiem.
+  const box = b => {
+    if (!b || typeof b !== 'object' || !['x0', 'y0', 'x1', 'y1'].every(k => Number.isFinite(b[k]))) return null;
+    const r = k => Math.round(Math.min(100, Math.max(0, b[k])));
+    const o = { x0: r('x0'), y0: r('y0'), x1: r('x1'), y1: r('y1'), facing: ['camera', 'right', 'left'].includes(b.facing) ? b.facing : 'camera' };
+    return o.x1 > o.x0 && o.y1 > o.y0 ? o : null;
+  };
   const items = list.map(it => {
     const name = text(it?.name, 120);
     if (!name) throw new Error('brak nazwy mebla');
-    const at = place(it?.place);
-    return at ? { image: image(it.image), name, dims: text(it.dims, 80), place: at } : { image: image(it.image), name, dims: text(it.dims, 80) };
+    const out = { image: image(it.image), name, dims: text(it.dims, 80) };
+    const b = box(it?.box), at = !b && place(it?.place);
+    if (b) out.box = b; else if (at) out.place = at;
+    return out;
   });
   const out = { room: image(body.room), items, aspect: ASPECTS.includes(body.aspect) ? body.aspect : '4:3', model: text(body.model, 80) };
   // doradca Liveo prosi o profil jakości także z domeny szybkiego demo (kopia na skaluj.ai/liveomeble)
   if (body.profile === 'quality') out.quality = true;
-  // kopia zdjęcia z ponumerowanymi kółkami w wybranych miejscach: tylko wskazówka dla modelu, w wyniku kółek nie ma
-  if (items.some(it => it.place) && body.guide) out.guide = image(body.guide);
+  // kopia zdjęcia z ponumerowanymi kółkami albo bryłami: tylko wskazówka dla modelu, w wyniku ich nie ma
+  if (items.some(it => it.place || it.box) && body.guide) out.guide = image(body.guide);
+  // bryły bez obrazu wskazówki: zostaje sam środek bryły jako miejsce (prompt z miejscami)
+  if (!out.guide) for (const it of items) if (it.box) { it.place = { x: Math.round((it.box.x0 + it.box.x1) / 2), y: it.box.y1 }; delete it.box; }
   return out;
 }
 
@@ -340,6 +376,80 @@ async function spotsEndpoint(req, env, cors) {
   return json(found.spots.length ? { spots: found.spots } : { spots: [], detail: found.detail }, 200, cors.headers);
 }
 
+// Kamera zdjęcia dla brył w doradcy (src/lib/room-box.js): linia horyzontu, punkt zbiegu linii w głąb pokoju, wysokość
+// aparatu i kąt widzenia. Ten sam model z widzeniem co kropki (LOCATE_MODEL, kolejne zapasowe); wartości przycinane do
+// zakresów jak w room-box.js. Bez odpowiedzi strona zostaje przy typowych ustawieniach i suwaku wielkości.
+const CAMERA_LIMITS = { horizon: [15, 85], vp: [-150, 250], height: [60, 220], fov: [40, 110] };
+const CAMERA_PROMPT = 'Estimate the camera of this interior photo, to draw furniture boxes in its perspective. Reply only with JSON: {"horizon": <y of the horizon (eye-level line) in percent of the image height from the top: where floor and ceiling lines running into the depth of the room converge>, "vp": <x in percent of the image width from the left where lines running straight into the depth of the room converge (for example the floor line of a side wall or floor boards running away from the camera); 50 when the back wall is parallel to the photo; can be below 0 or above 100 when the room is shot at an angle>, "height": <camera height above the floor in cm>, "fov": <field of view in degrees across the longer side of the image: about 65-75 for a phone main camera, 80-110 for a wide-angle shot>}. Judge the camera height from real sizes you can see: doors about 205 cm high, ceilings 250-270 cm, sockets about 30 cm and windowsills about 85-90 cm above the floor.';
+/** Odpowiedź modelu → { horizon, vp, height, fov } (przycięte) albo null. */
+export function parseCamera(text) {
+  const m = String(text || '').match(/\{[\s\S]*\}/);
+  if (!m) return null;
+  let data;
+  try { data = JSON.parse(m[0]); } catch { return null; }
+  const out = {};
+  for (const [k, [lo, hi]] of Object.entries(CAMERA_LIMITS)) {
+    const v = Number(data?.[k]);
+    if (!Number.isFinite(v)) return null;
+    out[k] = Math.round(Math.min(hi, Math.max(lo, v)) * 10) / 10;
+  }
+  return out;
+}
+async function estimateCamera(env, image) {
+  let detail = '';
+  for (const model of list(env.LOCATE_MODEL || VIS.locator)) {
+    try {
+      const res = await fetch(OPENROUTER_URL, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json', 'HTTP-Referer': env.SITE_URL || 'https://liveomeble.pl', 'X-Title': 'Liveo Doradca wnetrz - kamera' },
+        body: JSON.stringify({
+          model,
+          temperature: 0,
+          max_tokens: 1500,
+          reasoning: { effort: 'low' },
+          messages: [{ role: 'user', content: [{ type: 'text', text: CAMERA_PROMPT }, { type: 'image_url', image_url: { url: image } }] }],
+        }),
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (!res.ok) {
+        detail = `${model}: HTTP ${res.status} ${String((await res.json().catch(() => null))?.error?.message || '').slice(0, 160)}`;
+        console.error(JSON.stringify({ event: 'camera_failed', model, status: res.status, detail }));
+        continue;
+      }
+      const data = await res.json();
+      const camera = parseCamera(data?.choices?.[0]?.message?.content);
+      if (camera) return { camera, model };
+      detail = `${model}: brak ustawień kamery w odpowiedzi (${data?.choices?.[0]?.finish_reason || '-'})`;
+    } catch (err) {
+      detail = `${model}: ${err?.name === 'TimeoutError' ? 'przekroczony czas' : 'błąd połączenia'}`;
+    }
+  }
+  return { camera: null, detail };
+}
+
+/** POST /wizualizacja/kamera { image (zdjęcie pokoju), consent: true } → { camera } albo { camera: null, detail } */
+async function cameraEndpoint(req, env, cors) {
+  if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, cors.headers);
+  if (!cors.allowed) return json({ error: 'origin_not_allowed' }, 403, cors.headers);
+  if (!env.OPENROUTER_API_KEY) return json({ error: 'not_configured' }, 503, cors.headers);
+  if (!rateLimit(req.headers.get('CF-Connecting-IP') || 'local')) return json({ error: 'rate_limited' }, 429, cors.headers);
+  let body;
+  try {
+    if (Number(req.headers.get('Content-Length') || 0) > VIS.bodyBytes) throw new Error('za duże zapytanie');
+    const raw = await req.text();
+    if (raw.length > VIS.bodyBytes) throw new Error('za duże zapytanie');
+    body = JSON.parse(raw);
+  } catch {
+    return json({ error: 'bad_request' }, 400, cors.headers);
+  }
+  if (body?.consent !== true || typeof body.image !== 'string' || !DATA_URL.test(body.image) || Math.floor((body.image.length - body.image.indexOf(',') - 1) * 3 / 4) > VIS.imageBytes) {
+    return json({ error: 'bad_request' }, 400, cors.headers);
+  }
+  const found = await estimateCamera(env, body.image);
+  if (found.camera) console.log(JSON.stringify({ event: 'camera', model: found.model, ...found.camera }));
+  return json(found.camera ? { camera: found.camera } : { camera: null, detail: found.detail }, 200, cors.headers);
+}
+
 async function visualize(req, env, cors) {
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, cors.headers);
   if (!cors.allowed) return json({ error: 'origin_not_allowed' }, 403, cors.headers);
@@ -428,8 +538,8 @@ async function visualize(req, env, cors) {
 export function visBody(model, input, env = {}) {
   const body = {
     model,
-    prompt: input.bench?.prompt || (input.items.some(it => it.place)
-      ? (input.fast ? FAST_PROMPT_PLACED : VIS_PROMPT_PLACED)(input.items, !!input.guide)
+    prompt: input.bench?.prompt || (input.items.some(it => it.box) ? VIS_PROMPT_BOXES(input.items)
+      : input.items.some(it => it.place) ? (input.fast ? FAST_PROMPT_PLACED : VIS_PROMPT_PLACED)(input.items, !!input.guide)
       : (input.fast ? FAST_PROMPT : VIS_PROMPT)(input.items)),
     input_references: [input.room, ...(input.guide ? [input.guide] : []), ...input.items.map(it => it.image)].map(url => ({ type: 'image_url', image_url: { url } })),
     aspect_ratio: input.aspect,
