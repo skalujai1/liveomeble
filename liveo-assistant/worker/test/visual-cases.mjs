@@ -7,9 +7,13 @@
 //   node --import ./test/register.mjs test/visual-cases.mjs <katalog wyjściowy> [id przypadków po przecinku]
 // Zmienne: MODELE = modele obrazów po przecinku do porównania, opcjonalnie z jakością po „@” (np.
 // „openai/gpt-image-2.6-sunburst@high,google/gemini-nano-banana-3”); puste = IMAGE_MODEL z wrangler.toml.
+// POWTORZENIA = ile razy wygenerować każdy przypadek każdym modelem (powtarzalność, domyślnie 1).
+// POPRAWKI=1: po pierwszym obrazie druga generacja z poprawką z przypadku („poprawka”), na gotowym obrazie, tym samym
+// modelem (tryb testowy Workera z własnym promptem): jak model słucha dopisanych poleceń.
 // KAMERA_TYLKO=1: tylko ustawienia kamery (/wizualizacja/kamera) dla zdjęć przypadków, bez generowania obrazów.
 // KAMERA_MODELE = modele z widzeniem po przecinku: przy KAMERA_TYLKO=1 porównanie modeli szacujących kamerę (przez
 // /wizualizacja/kamera z CAMERA_MODEL = model) na każdym zdjęciu, z bryłami przypadku narysowanymi dla wyniku.
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import worker from '../worker.js';
@@ -29,6 +33,11 @@ const configs = (process.env.MODELE || env.IMAGE_MODEL).split(',').map(s => s.tr
   return { model, quality, tag: `${model.split('/').pop()}${quality ? `-${quality}` : ''}` };
 });
 const cameraOnly = process.env.KAMERA_TYLKO === '1';
+const repeats = Math.max(1, Math.min(5, Number(process.env.POWTORZENIA) || 1));
+const corrections = process.env.POPRAWKI === '1';
+// klucz trybu testowego tylko na czas testu (Worker porównuje SHA-256 z BENCH_SHA256 z env)
+const BENCH_KEY = `ci-${Date.now()}`;
+env.BENCH_SHA256 = createHash('sha256').update(BENCH_KEY).digest('hex');
 
 const get = async url => {
   const r = await fetch(url);
@@ -55,11 +64,15 @@ function circlesImage(room, w, h, places) {
   return sharp(room).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${circles}</svg>`) }]).jpeg({ quality: 85 }).toBuffer();
 }
 let ip = 0; // osobny adres na zapytanie: limit na IP Workera nie blokuje serii testów
-const call = (path, body, e = env) => worker.fetch(new Request(`https://w.test${path}`, {
+const call = (path, body, e = env, extra = {}) => worker.fetch(new Request(`https://w.test${path}`, {
   method: 'POST',
-  headers: { 'Content-Type': 'application/json', Origin: SITE, 'CF-Connecting-IP': `10.20.${Math.floor(++ip / 250)}.${ip % 250}` },
+  headers: { 'Content-Type': 'application/json', Origin: SITE, 'CF-Connecting-IP': `10.20.${Math.floor(++ip / 250)}.${ip % 250}`, ...extra },
   body: JSON.stringify(body),
 }), e, { waitUntil() {} });
+/** Prompt poprawki na gotowym obrazie: tylko wskazana zmiana, reszta jak na obrazie 1. */
+const correctionPrompt = (text, n) => `Image 1 is a photo of a room with new furniture already placed in it. ${n === 1 ? 'Image 2 is the catalogue photo' : `Images 2–${n + 1} are the catalogue photos`} of that furniture, for reference only. Apply ONLY this change requested by the customer: "${text}". Keep everything else exactly as in image 1: the camera viewpoint and framing, the room, walls, floor, windows, existing objects, and every furniture piece's design, colours, proportions, size and position unless the change explicitly says otherwise. The result must look like a real photograph. Do not add text, logos or anything else.`;
+/** Parametry trybu testowego jak w visBody (tryb testowy nie dokłada ich sam). */
+const benchParams = cfg => (cfg.model.startsWith('openai/') ? { quality: cfg.quality || env.IMAGE_QUALITY || 'medium', output_format: 'jpeg' } : cfg.model.startsWith('google/') ? { resolution: '1K' } : {});
 /** Obraz do logu: pomniejszony JPEG w liniach po 4000 znaków base64. */
 async function toLog(id, buf) {
   const small = await sharp(buf).resize({ width: 900, withoutEnlargement: true }).jpeg({ quality: 74 }).toBuffer();
@@ -129,9 +142,9 @@ async function cameraBench(preps, models) {
   }
 }
 
-async function run(prep, cfg) {
+async function run(prep, cfg, rep = 1) {
   const { c } = prep;
-  const id = configs.length > 1 ? `${c.id}--${cfg.tag}` : c.id;
+  const id = `${configs.length > 1 ? `${c.id}--${cfg.tag}` : c.id}${repeats > 1 ? `-p${rep}` : ''}`;
   const e = { ...env, IMAGE_MODEL: cfg.model, IMAGE_FALLBACK: cfg.model, ...(cfg.quality ? { IMAGE_QUALITY: cfg.quality } : {}) };
   const body = { room: dataUrl(prep.room, 'image/jpeg'), items: prep.items, aspect: c.aspect, consent: true, profile: 'quality', ...(prep.guide ? { guide: dataUrl(prep.guide, 'image/jpeg') } : {}) };
   const started = Date.now();
@@ -157,7 +170,17 @@ async function run(prep, cfg) {
   });
   console.log(lines.join('\n'));
   await toLog(id, image);
-  return { id, model: data.model, jakosc: cfg.quality || env.IMAGE_QUALITY, sekundy: seconds, rozmiar: `${meta.width}x${meta.height}`, kamera: prep.cam, meble: report };
+  const out1 = { id, model: data.model, jakosc: cfg.quality || env.IMAGE_QUALITY, sekundy: seconds, koszt: data.cost ?? null, rozmiar: `${meta.width}x${meta.height}`, kamera: prep.cam, meble: report };
+  if (corrections && rep === 1 && c.poprawka) {
+    const items = prep.items.map(({ image: im, name, dims }) => ({ image: im, name, dims }));
+    const t = Date.now();
+    const r2 = await call('/wizualizacja', { room: data.image, items, aspect: c.aspect, consent: true, bench: { model: cfg.model, prompt: correctionPrompt(c.poprawka, items.length), params: benchParams(cfg) } }, env, { 'X-Bench': BENCH_KEY });
+    const d2 = await r2.json().catch(() => ({}));
+    console.log(`--- ${id} poprawka „${c.poprawka}”: HTTP ${r2.status} · ${((Date.now() - t) / 1000).toFixed(1)} s · koszt ${d2.cost ?? '-'}${d2.error ? ` · błąd ${d2.error} ${d2.detail || ''}` : ''}`);
+    if (typeof d2.image === 'string') await toLog(`${id}-poprawka`, Buffer.from(d2.image.split(',')[1], 'base64'));
+    out1.poprawka = { http: r2.status, sekundy: Math.round((Date.now() - t) / 100) / 10, koszt: d2.cost ?? null };
+  }
+  return out1;
 }
 
 const results = [];
@@ -168,8 +191,10 @@ if (cameraOnly && process.env.KAMERA_MODELE) await cameraBench(preps, process.en
 if (!cameraOnly) {
   // modele kolejno, przypadki jednego modelu równolegle (każde zapytanie to 15–60 s)
   for (const cfg of configs) {
-    const rs = await Promise.all(preps.map(p => run(p, cfg).catch(err => ({ id: `${p.c.id}--${cfg.tag}`, model: cfg.model, blad: String(err?.message || err) }))));
-    for (const r of rs) { results.push(r); if (r.blad) failed = true; }
+    for (let rep = 1; rep <= repeats; rep++) {
+      const rs = await Promise.all(preps.map(p => run(p, cfg, rep).catch(err => ({ id: `${p.c.id}--${cfg.tag}-p${rep}`, model: cfg.model, blad: String(err?.message || err) }))));
+      for (const r of rs) { results.push(r); if (r.blad) failed = true; }
+    }
   }
 }
 writeFileSync(`${out}/wyniki.json`, JSON.stringify(results, null, 1));
