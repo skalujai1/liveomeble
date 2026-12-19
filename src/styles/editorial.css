@@ -1361,15 +1361,19 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .advisor-studio__buy[hidden] { display: none; }
 .advisor-studio__buy-title { margin: 0; font-family: var(--font-display); font-size: 1.375rem; line-height: 1.2; color: #fff; }
 .advisor-studio__buy-lead { margin: 0.25rem 0 0; font-size: 0.875rem; line-height: 1.45; color: rgb(255 255 255 / 0.74); }
-.advisor-studio__buy-row { display: flex; gap: 0.5rem; }
+/* Pole i przycisk w jednym rzędzie, na wąskim panelu przycisk pod polem na całą szerokość. width: 0 przy polu, bo jego
+   domyślna szerokość (20 znaków) rozpychała cały panel poza tło, a na telefonie stronę w bok */
+.advisor-studio__buy-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .advisor-studio__buy-input {
-  flex: 1 1 6rem; min-width: 0; height: 2.875rem; padding: 0 0.875rem; border: 0; border-radius: 0;
+  flex: 9999 1 7rem; width: 0; min-width: 0; height: 2.875rem; padding: 0 0.875rem; border: 0; border-radius: 0;
   background: #fff; color: var(--color-text); font: inherit; font-size: 1rem; letter-spacing: 0.02em;
 }
 .advisor-studio__buy-input:focus-visible { outline: 2px solid var(--color-focus-on-dark); outline-offset: 2px; }
 .advisor-studio__buy-input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--color-error); }
-.advisor-studio__buy-go { flex: none; min-height: 2.875rem; background: var(--color-brass); color: var(--color-brass-ink); }
-.advisor-studio__buy-go:is(:hover, :focus-visible) { background: var(--color-brass-hover); color: var(--color-brass-ink); }
+/* Napis espresso na mosiądzu (8,3:1); ciemny mosiądz dawał 2,9:1 */
+.advisor-studio__buy-go { flex: 1 0 auto; min-height: 2.875rem; background: var(--color-brass); color: var(--color-dark); }
+.advisor-studio__buy-go:is(:hover, :focus-visible) { background: var(--color-brass-hover); color: var(--color-dark); }
+.advisor-studio__buy :focus-visible { outline-color: var(--color-focus-on-dark); }
 .advisor-studio__buy-info { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: rgb(255 255 255 / 0.74); }
 .advisor-studio__buy:has([aria-invalid="true"]) .advisor-studio__buy-info { color: #fff; font-weight: var(--weight-medium); }
 .advisor-studio__buy-info[hidden] { display: none; }
