@@ -3,7 +3,7 @@
 // pobieramy w całości (/data/*.json), a odległości liczy src/lib/locator.js.
 
 import { REGION_API } from '../config';
-import { lookupPostcode, nearestResellers, normalizePostcode } from '../lib/locator.js';
+import { lookupPostcode, lookupPostcodeExact, nearestResellers, normalizePostcode } from '../lib/locator.js';
 
 type Store = {
   id: string; name: string; address: string; city: string; district?: string; postcode: string; country: string; voivodeship: string;
@@ -23,6 +23,12 @@ type Texts = {
 };
 
 const NEARBY_KM = 60;
+// Położenie kodów pocztowych okręgu (/data/kody/NN.json, ok. 7 kB): pobierane przy pierwszym wyszukaniu w okręgu.
+const codesCache = new Map<string, Promise<unknown>>();
+const loadCodes = (prefix: string) => {
+  if (!codesCache.has(prefix)) codesCache.set(prefix, fetch(`/data/kody/${prefix}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null));
+  return codesCache.get(prefix)!;
+};
 let dataPromise: Promise<{ stores: Store[]; postcodes: any }> | null = null;
 const loadData = () =>
   (dataPromise ??= Promise.all([
@@ -83,7 +89,8 @@ function setupFinder(root: HTMLElement) {
     const addr = `${s.address}, ${s.postcode} ${s.city}${s.country === 'SI' ? ', Słowenia' : ''}`;
     const services = Object.entries(s.services).filter(([, on]) => on).map(([k]) => it.services[k]).filter(Boolean);
     const collLinks = el('span', { class: 'store__collections-list' });
-    s.collections.forEach((c, i) => {
+    // kolekcje salonu alfabetycznie, jak na całej stronie
+    [...s.collections].sort((a, b) => (t.collectionNames[a] ?? a).localeCompare(t.collectionNames[b] ?? b, 'pl')).forEach((c, i) => {
       if (i) collLinks.append(', ');
       collLinks.append(el('a', { href: `/kolekcje/${c}/` }, t.collectionNames[c] ?? c.toUpperCase()));
     });
@@ -149,6 +156,11 @@ function setupFinder(root: HTMLElement) {
         note.hidden = false;
       }
     }
+    // Baza salonów (liveomeble.pl) nie podaje kolekcji salonu: przy wybranej kolekcji jasno, że trzeba zapytać w salonie
+    if (collection && note.hidden && t.item.collectionNote) {
+      note.textContent = fill(t.item.collectionNote, { collection: t.collectionNames[collection] ?? collection });
+      note.hidden = false;
+    }
     list.replaceChildren();
     shown = 0;
     title.textContent = place ? fill(t.titleWithPlace, { place }) : t.title;
@@ -183,13 +195,15 @@ function setupFinder(root: HTMLElement) {
       return;
     }
     showError(null);
+    // dokładne położenie miejscowości z kodu (plik okręgu); bez niego środek okręgu jak dawniej
+    const exact = lookupPostcodeExact(code, await loadCodes(code.slice(0, 2)));
     if (syncUrl) {
       const sp = new URLSearchParams(location.search);
       sp.set('kod', code);
       if (select.value) sp.set('kolekcja', select.value); else sp.delete('kolekcja');
       history.replaceState(history.state, '', `${location.pathname}?${sp}`);
     }
-    await search(hit, `${code} (${hit.region})`, select.value);
+    await search(exact ?? hit, exact?.place ? `${code} (${exact.place})` : `${code} (${hit.region})`, select.value);
   };
 
   form.addEventListener('submit', e => {

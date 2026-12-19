@@ -1,9 +1,9 @@
 ---
-// Lista mebli z filtrami (pomieszczenie, rodzaj, kolekcja, kolor, dostawa w 72 h) i sortowaniem.
+// Lista mebli z filtrami (pomieszczenie, rodzaj, kolekcja, kolor frontu, kolor korpusu, dostawa w 72 h) i sortowaniem.
 // Bez JS: zwykły formularz GET i pełna lista w HTML. Z JS (scripts/listing.ts): filtrowanie bez przeładowania,
 // adres aktualizowany przez history.replaceState (canonical zostaje bez parametrów).
 import ProductCard from './ProductCard.astro';
-import { boardFinishes, collections, pages, productCount, rooms, site, types, type Product } from '../lib/site';
+import { boardFinishes, collectionsAZ, pages, productCount, rooms, site, types, type Product } from '../lib/site';
 import { fill } from '../lib/text';
 
 interface Props {
@@ -21,6 +21,13 @@ const f = cfg.filters!;
 const g = (gid: string) => f.groups.find(x => x.id === gid)!;
 
 // Opcje tylko z wartościami, które występują na tej liście (bez pustych wyników „na start”).
+// Kolory frontu i korpusu osobno (19.12, prośba Liveo), od najczęstszych: próbka i nazwa obok.
+type V = Product['variants'][number];
+function colorOptions(pick: (v: V) => string | null | undefined) {
+  const n = new Map<string, number>();
+  for (const p of products) for (const id of new Set(p.variants.map(pick).filter(Boolean) as string[])) n.set(id, (n.get(id) ?? 0) + 1);
+  return boardFinishes.filter(b => n.has(b.id)).sort((a, b) => n.get(b.id)! - n.get(a.id)! || a.label.localeCompare(b.label, 'pl')).map(b => ({ value: b.id, label: b.label }));
+}
 const has = {
   pokoj: new Set(products.flatMap(p => p.rooms)),
   typ: new Set(products.map(p => types.find(t => t.id === p.type)!.slug)),
@@ -29,16 +36,18 @@ const has = {
 const options: Record<string, { value: string; label: string }[]> = {
   pokoj: rooms.filter(r => has.pokoj.has(r.slug)).map(r => ({ value: r.slug, label: r.name })),
   typ: types.filter(t => has.typ.has(t.slug)).map(t => ({ value: t.slug, label: t.plural })),
-  kolekcja: collections.filter(c => has.kolekcja.has(c.slug)).map(c => ({ value: c.slug, label: c.name })),
-  kolor: boardFinishes.map(b => ({ value: b.id, label: b.label })),
+  kolekcja: collectionsAZ.filter(c => has.kolekcja.has(c.slug)).map(c => ({ value: c.slug, label: c.name })),
+  front: colorOptions(v => v.finish.front),
+  korpus: colorOptions(v => v.finish.body ?? v.finish.front),
 };
 const swatch = Object.fromEntries(boardFinishes.map(b => [b.id, b.hex]));
-const multi = ['pokoj', 'typ', 'kolekcja', 'kolor'].filter(x => !hide.includes(x) && options[x].length > 1);
+const COLOR_KEYS = ['front', 'korpus'];
+const multi = ['pokoj', 'typ', 'kolekcja', 'front', 'korpus'].filter(x => !hide.includes(x) && options[x].length > 1);
 const dostawa = g('dostawa');
 const anyDelivery = products.some(p => p.delivery72);
 const total = productCount(products.length);
-// Zwarte filtry (2.12.2026): kolory jako okrągłe próbki w siatce, długie grupy pokazują początek, reszta pod „Więcej”.
-const VISIBLE: Record<string, number> = { kolor: 15, kolekcja: 8 };
+// Zwarte filtry: długie grupy pokazują początek (kolory: najczęstsze), reszta pod „Więcej”.
+const VISIBLE: Record<string, number> = { front: 8, korpus: 8, kolekcja: 8 };
 const split = (key: string) => {
   const n = VISIBLE[key] ?? 99;
   const all = options[key];
@@ -57,14 +66,14 @@ const split = (key: string) => {
           {'hint' in g(key) && <p class="filters__hint">{(g(key) as { hint?: string }).hint}</p>}
           {[split(key).head, split(key).rest].map((part, i) => {
             const list = (
-              <ul class:list={['filters__options', { 'filters__options--swatches': key === 'kolor' }]}>
+              <ul class:list={['filters__options', { 'filters__options--colors': COLOR_KEYS.includes(key) }]}>
                 {part.map(o => (
                   <li>
-                    {key === 'kolor' ? (
-                      <label class="check check--swatch" title={o.label}>
-                        <input type="checkbox" name={g(key).param} value={o.value} data-label={o.label} />
+                    {COLOR_KEYS.includes(key) ? (
+                      <label class="check check--color">
+                        <input type="checkbox" name={g(key).param} value={o.value} />
                         <span class="swatch" style={`--swatch: ${swatch[o.value]}`} aria-hidden="true"></span>
-                        <span class="visually-hidden">{o.label}</span>
+                        <span>{o.label}</span>
                       </label>
                     ) : (
                       <label class="check">
@@ -79,12 +88,11 @@ const split = (key: string) => {
             if (!part.length) return null;
             return i === 0 ? list : (
               <details class="filters__more">
-                <summary>{key === 'kolor' ? 'Więcej kolorów' : 'Więcej'} ({part.length})</summary>
+                <summary>{COLOR_KEYS.includes(key) ? 'Więcej kolorów' : 'Więcej'} ({part.length})</summary>
                 {list}
               </details>
             );
           })}
-          {key === 'kolor' && <p class="filters__picked" data-filter-picked hidden></p>}
         </fieldset>
       ))}
       {anyDelivery && (

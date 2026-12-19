@@ -9,7 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
 import { PARTNER_DEMO } from '../config';
 import { webPage } from '../lib/jsonld';
-import { BUILD_NOW, collectionOf, collections, pages, productsSorted, resellers, site, typeOf, types, url } from '../lib/site';
+import { BUILD_NOW, collectionOf, collectionsAZ, pages, productsSorted, resellers, site, typeOf, types, url } from '../lib/site';
 import { fill } from '../lib/text';
 
 const page = pages.strefaPartnera;
@@ -145,7 +145,7 @@ const tabs = P.nav.items;
         <form class="partner-filters" data-pricelist-filters>
           <label class="field field--inline"><span class="field__label">{P.pricelist.search}</span><input class="field__control" type="search" name="q" /></label>
           <label class="field field--inline"><span class="field__label">{P.pricelist.filterCollection}</span>
-            <select class="field__control" name="kolekcja"><option value="">Wszystkie</option>{collections.map(c => <option value={c.slug}>{c.name}</option>)}</select>
+            <select class="field__control" name="kolekcja"><option value="">Wszystkie</option>{collectionsAZ.map(c => <option value={c.slug}>{c.name}</option>)}</select>
           </label>
           <label class="field field--inline"><span class="field__label">{P.pricelist.filterType}</span>
             <select class="field__control" name="typ"><option value="">Wszystkie</option>{types.map(t => <option value={t.slug}>{t.plural}</option>)}</select>

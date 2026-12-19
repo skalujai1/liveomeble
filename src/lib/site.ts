@@ -88,6 +88,10 @@ export const meta = metaJson;
 export const finishes = finishesJson;
 export const boardFinishes = finishes.filter(f => f.group === 'board');
 export const collections = [...collectionsJson].sort((a, b) => a.order - b.order);
+/** Kolekcje alfabetycznie (19.12, prośba Liveo): listy, menu, filtry i pola wyboru na całej stronie. Kolejność `order`
+ *  zostaje tylko tam, gdzie wybiera zdjęcia (nagłówek strony głównej, zdjęcia pomieszczeń i rodzajów, obraz OG). */
+export const byCollectionName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, 'pl');
+export const collectionsAZ = [...collections].sort(byCollectionName);
 export const types = [...typesJson].sort((a, b) => a.order - b.order);
 export const rooms = [...roomsJson].sort((a, b) => a.order - b.order);
 export const products = productsJson;

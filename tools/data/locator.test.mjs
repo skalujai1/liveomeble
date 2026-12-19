@@ -2,6 +2,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { normalizePostcode, lookupPostcode, haversineKm, nearestResellers } from '../../src/lib/locator.js';
+import * as locatorExact from '../../src/lib/locator.js';
 
 const load = name => JSON.parse(readFileSync(new URL(`../../src/data/${name}.json`, import.meta.url), 'utf8'));
 const postcodes = load('postcodes');
@@ -129,5 +130,46 @@ describe('nearestResellers', () => {
     const near = nearestResellers(resellers, point, { maxKm: 50, limit: 20 });
     assert.ok(near.length >= 3);
     assert.ok(near.every(s => s.distanceKm <= 50));
+  });
+});
+
+// --- dokładne kody pocztowe (src/data/kody-pocztowe.json, GeoNames): wynik zależy od całego kodu, nie od okręgu ---
+describe('lookupPostcodeExact', () => {
+  const kody = load('kody-pocztowe');
+  const shard = prefix => ({ kody: Object.fromEntries(Object.entries(kody.codes).filter(([k]) => k.startsWith(prefix)).map(([k, v]) => [k.slice(2), v])) });
+  const { lookupPostcodeExact } = locatorExact;
+
+  test('baza: ponad 20 tys. kodów w Polsce, każdy z położeniem i miejscowością', () => {
+    assert.ok(kody.count > 20000);
+    for (const [k, v] of Object.entries(kody.codes).slice(0, 500)) {
+      assert.match(k, /^\d{5}$/);
+      assert.ok(v[0] > 48.9 && v[0] < 55.1 && v[1] > 13.9 && v[1] < 24.3, k);
+      assert.ok(v[2]);
+    }
+  });
+
+  test('różne kody z okręgu 36 dają różne miejsca (dawniej wszystkie: środek okręgu)', () => {
+    const a = lookupPostcodeExact('36-130', shard('36'));
+    const b = lookupPostcodeExact('36-042', shard('36'));
+    assert.equal(a.precision, 'code');
+    assert.ok(haversineKm(a, b) > 20, `${haversineKm(a, b)} km`);
+    const czudec = lookupPostcodeExact('38-120', shard('38'));
+    assert.equal(czudec.place, 'Czudec');
+  });
+
+  test('kod spoza bazy: najbliższy kod z tymi samymi trzema cyframi, potem null', () => {
+    const s = shard('36');
+    const missing = ['36-130', '36-131', '36-139', '36-100'].find(c => !s.kody[c.slice(3)]) ?? '36-139';
+    const hit = lookupPostcodeExact(missing, s);
+    if (!s.kody[missing.slice(3)]) assert.equal(hit.precision, 'prefix-3');
+    assert.equal(lookupPostcodeExact('36-130', { kody: {} }), null);
+    assert.equal(lookupPostcodeExact('zły kod', s), null);
+    assert.equal(lookupPostcodeExact('36-130', null), null);
+  });
+
+  test('najbliższe salony liczone od miejscowości z kodu', () => {
+    const p = lookupPostcodeExact('37-200', shard('37'));
+    const near = nearestResellers(resellers, p, { limit: 3 });
+    assert.ok(near[0].distanceKm < 15, `${near[0].name}: ${near[0].distanceKm} km`);
   });
 });

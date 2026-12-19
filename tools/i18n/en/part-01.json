@@ -613,7 +613,6 @@
   "Ława YORK Y14": "YORK Y14 coffee table",
   "Ławostół MATI LA13": "MATI LA13 convertible coffee table",
   "Łóżko KUBO KB10": "KUBO KB10 bed",
-  "Ma kolekcję {collection}": "Stocks the {collection} collection",
   "małe okrągłe gałki": "small round knobs",
   "Masz salon meblowy?": "Do you run a furniture showroom?",
   "Materiały do sprzedaży": "Sales materials",
@@ -1568,5 +1567,9 @@
   "Współpraca dla sklepów meblowych | Zostań partnerem Liveo": "Partnership for furniture shops | Become a Liveo partner",
   "Wymagania dotyczące ekspozycji omawiamy w rozmowie z handlowcem.": "Display requirements are discussed with our sales representative.",
   "Wys 147 x szer 49 2 x mm": "H 147 x W 49 2 x mm",
-  "Za dużo prób logowania. Spróbuj ponownie za {minutes}.": "Too many login attempts. Please try again in {minutes}."
+  "Za dużo prób logowania. Spróbuj ponownie za {minutes}.": "Too many login attempts. Please try again in {minutes}.",
+  "Zapytaj w salonie o kolekcję {collection}": "Ask the showroom about the {collection} collection",
+  "Lista salonów pochodzi z liveomeble.pl i nie mówi, które kolekcje są w danym salonie. Przed wizytą zapytaj o kolekcję {collection}.": "The list of showrooms comes from liveomeble.pl and does not say which collections each showroom has. Ask about the {collection} collection before your visit.",
+  "Kolor frontu": "Front colour",
+  "Kolor korpusu (obudowy)": "Carcass colour (body)"
 }

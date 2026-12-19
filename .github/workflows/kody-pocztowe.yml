@@ -1,0 +1,32 @@
+# Ręczne odświeżenie bazy kodów pocztowych z położeniem (GeoNames, CC BY 4.0) dla wyszukiwarki salonów.
+# Plik wynikowy idzie też do logu (gzip + base64 w liniach „@@KODY”), bo z niektórych środowisk nie da się pobrać
+# artefaktów ani strony GeoNames; zapisuje się go jako src/data/kody-pocztowe.json (tools/data/kody-pocztowe.py).
+name: Kody pocztowe – baza z GeoNames
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kody:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pobranie i przeliczenie
+        run: |
+          curl -sSfL --retry 3 https://download.geonames.org/export/zip/PL.zip -o PL.zip
+          unzip -o PL.zip PL.txt
+          wc -l PL.txt
+          python3 tools/data/kody-pocztowe.py PL.txt kody-pocztowe.json
+          sha256sum kody-pocztowe.json
+          gzip -9 -n -c kody-pocztowe.json | base64 -w 4000 | awk '{print "@@KODY " NR " " $0}'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kody-pocztowe
+          path: kody-pocztowe.json
+          retention-days: 14

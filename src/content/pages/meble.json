@@ -65,14 +65,8 @@
             "source": "collections.json",
             "multi": true
           },
-          {
-            "id": "kolor",
-            "param": "kolor",
-            "label": "Kolor",
-            "source": "finishes.json (group = board)",
-            "hint": "Kolor frontu albo korpusu mebla.",
-            "multi": true
-          },
+          {"id": "front", "param": "front", "label": "Kolor frontu", "source": "finishes.json (group = board), finish.front wariantów", "multi": true},
+          {"id": "korpus", "param": "korpus", "label": "Kolor korpusu (obudowy)", "source": "finishes.json (group = board), finish.body wariantów", "multi": true},
           {
             "id": "dostawa",
             "param": "dostawa",
@@ -158,7 +152,7 @@
   },
   "urlRules": {
     "_notes": [
-      "Filtry jako parametry zapytania: /meble/?pokoj=salon&typ=komody&kolor=dab-naturalny&dostawa=72h&sort=szerokosc.",
+      "Filtry jako parametry zapytania: /meble/?pokoj=salon&typ=komody&front=czarny&korpus=dab-evoke&dostawa=72h&sort=szerokosc (front i korpus w tym samym wariancie mebla).",
       "Wartości: slugi z rooms.json, types.json (slug), collections.json, finishes.json (id). Kilka wartości: pokoj=salon,jadalnia.",
       "Strona z parametrami: <link rel=canonical> do /meble/ i <meta name=robots content=noindex,follow>.",
       "Indeksowane są tylko /meble/, /meble/{kategoria}/ i /pomieszczenia/{slug}/ — to ich wersje bez parametrów odpowiadają na zapytania typu „komody”, „meble do salonu”.",

@@ -17,7 +17,7 @@ import Media from '../components/Media.astro';
 import Rich from '../components/Rich.astro';
 import { collectionImage } from '../lib/images';
 import { faqPage } from '../lib/jsonld';
-import { collections, pages, productsSorted, promoProducts, section, url, type Product } from '../lib/site';
+import { collections, collectionsAZ, pages, productsSorted, promoProducts, section, url, type Product } from '../lib/site';
 import { fill } from '../lib/text';
 
 const page = pages.home;
@@ -88,7 +88,7 @@ const advisorImg = collectionImage(advisorCol, 'detail');
       <h2 class="rail-section__title" id="wszystkie-tytul">Wszystkie kolekcje</h2>
       <a class="link" href={kol.more.href}>{fill(kol.more.label, { count: collections.length })}</a>
     </header>
-    <CollectionRail {collections} label="Kolekcje Liveo" />
+    <CollectionRail collections={collectionsAZ} label="Kolekcje Liveo" />
   </section>
 
   <section class="section rooms-section" aria-labelledby="pomieszczenia-tytul">

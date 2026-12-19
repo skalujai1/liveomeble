@@ -56,11 +56,11 @@ for (const p of list) {
 const shown = groups.filter(gr => gr.items.length);
 const typeLinks = types.filter(t => list.some(p => p.type === t.id));
 
-// Pozostałe kolekcje: najpierw podobne (wspólne pomieszczenia +1, ten sam styl +2), potem reszta.
+// Pozostałe kolekcje: najpierw podobne (wspólne pomieszczenia +1, ten sam styl +2), potem reszta; przy remisie alfabetycznie.
 const others = collections
   .filter(x => x.slug !== c.slug)
   .map(x => ({ x, score: x.rooms.filter(r => c.rooms.includes(r)).length + (x.style === c.style ? 2 : 0) }))
-  .sort((a, b) => b.score - a.score || a.x.order - b.x.order)
+  .sort((a, b) => b.score - a.score || a.x.name.localeCompare(b.x.name, 'pl'))
   .map(o => o.x);
 
 const faq = tpl.faq.items.map(it => ({ q: fill(it.q, vars), a: fill(it.a, vars) }));
