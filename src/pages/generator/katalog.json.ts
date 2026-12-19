@@ -50,7 +50,8 @@ type Item = {
 const collectionName = new Map(collections.map(c => [c.slug, c.name]));
 const kindOf = (p: Product) => p.name.replace(collectionName.get(p.collection) ?? '', '').replace(p.sku, '').replace(/\s+/g, ' ').trim() || p.name;
 
-const siteItems: Item[] = products.flatMap(p => {
+// FLY jest też w danych strony (tools/data/karty-dodatkowe.json), ale w generatorze ma własny opis (generator-fly.ts)
+const siteItems: Item[] = products.filter(p => p.collection !== FLY.slug).flatMap(p => {
   const v: Variant[] = p.variants.flatMap(x => {
     const pub = x.images?.packshot as PublicImage | null | undefined;
     if (!pub || x.images?.packshotIsScene) return [];
@@ -69,7 +70,8 @@ const siteItems: Item[] = products.flatMap(p => {
 // ----- FLY ---------------------------------------------------------------------------------------------------------
 const flyItems: Item[] = FLY.products.map(f => ({
   id: `fly-${f.n}`, c: FLY.slug, code: flyCode(f.n), name: `${f.kind} ${flyCode(f.n)}`, kind: f.kind, type: f.type,
-  rooms: f.rooms, dims: dimsText(f.dims), size: sizeText(f.dims), info: f.info, url: null,
+  rooms: f.rooms, dims: dimsText(f.dims), size: sizeText(f.dims), info: f.info,
+  url: (s => (s ? `/produkt/${s}/` : null))(products.find(p => p.collection === FLY.slug && p.sku === f.n)?.slug), // karta mebla na stronie
   v: [{ label: FLY.finish.label, hex: FLY.finish.hex, img: flyImage(f.n, 480), w: f.px480[0], h: f.px480[1], big: flyImage(f.n, 1000) }],
   _h: f.dims?.h ?? TYPICAL_H[f.type] ?? 90, _w: f.dims?.w ?? 0,
 }));

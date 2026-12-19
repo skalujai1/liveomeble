@@ -215,8 +215,8 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
       </p>
 
       <dl class="summary__facts">
-        <div><dt>Szerokość</dt><dd>{num(p.dims.w)} cm</dd></div>
-        <div><dt>Wysokość</dt><dd>{num(p.dims.h)} cm</dd></div>
+        {p.dims.w ? <div><dt>Szerokość</dt><dd>{num(p.dims.w)} cm</dd></div> : null}
+        {p.dims.h ? <div><dt>Wysokość</dt><dd>{num(p.dims.h)} cm</dd></div> : null}
         {p.dims.d ? <div><dt>Głębokość</dt><dd>{num(p.dims.d)} cm</dd></div> : null}
         {p.weightKg ? <div><dt>Waga netto</dt><dd>{num(Math.round(p.weightKg * 10) / 10)} kg</dd></div> : null}
         {packages.length > 0 && <div><dt>Paczki</dt><dd>{packages.length}</dd></div>}

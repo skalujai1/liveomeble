@@ -30,8 +30,8 @@ export const FLY = {
   slug: 'fly',
   name: 'FLY',
   isNew: true,
-  /** Kolekcja nie ma jeszcze strony na liveomeble.pl. */
-  url: null as string | null,
+  /** Strona kolekcji (od 19.12.2026, robocze nazwy z karty dodatkowej). */
+  url: '/kolekcje/fly/' as string | null, // strona kolekcji (dane z tools/data/karty-dodatkowe.json)
   finish: { label: 'Dąb Mavuella', hex: ['#c8ae86'] },
   note: 'Nazwy i wymiary robocze: czekamy na dane od Liveo.',
   products: [

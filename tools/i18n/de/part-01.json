@@ -1578,5 +1578,6 @@
  "W sklepie internetowym salonu": "Im Onlineshop des Studios",
  "Sklep internetowy salonu": "Onlineshop des Studios",
  "Kolekcje sprawdziliśmy w sklepach internetowych salonów, które je mają (stan na 19.12.2026). W pozostałych salonach zapytaj o kolekcję {collection} przed wizytą.": "Die Kollektionen haben wir in den Onlineshops der Studios geprüft, die einen haben (Stand 19.12.2026). In den übrigen Studios fragen Sie vor dem Besuch nach der Kollektion {collection}.",
- "Najbliższy salon z kolekcją {collection} w sklepie internetowym: {name}, {km} km.": "Nächstes Studio mit der Kollektion {collection} im Onlineshop: {name}, {km} km."
+ "Najbliższy salon z kolekcją {collection} w sklepie internetowym: {name}, {km} km.": "Nächstes Studio mit der Kollektion {collection} im Onlineshop: {name}, {km} km.",
+ "Wymiary: zapytaj w salonie": "Maße: im Studio erfragen"
 }

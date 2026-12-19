@@ -176,8 +176,11 @@ export const promoCollections = collections
   .map(({ collection, items }) => ({ collection, count: items.length, off: items[0].off, typical: items[items.length >> 1].off }))
   .sort((a, b) => b.typical - a.typical);
 
-export const dims = (p: Product) => fill(site.dims.format, { w: num(p.dims.w), h: num(p.dims.h), d: num(p.dims.d) });
-export const dimsLong = (p: Product) => fill(p.dims.d ? site.dims.formatLong : site.dims.formatLongNoDepth, { w: num(p.dims.w), h: num(p.dims.h), d: num(p.dims.d) });
+// mebel bez wymiarów w karcie (FLY, zanim Liveo przyśle kartę): zamiast liczb prośba o sprawdzenie w salonie
+const pendingDims = (p: Product) => 'dimsPending' in p && !!p.dimsPending;
+export const dims = (p: Product) => (pendingDims(p) ? site.dims.pending : fill(site.dims.format, { w: num(p.dims.w), h: num(p.dims.h), d: num(p.dims.d) }));
+export const dimsLong = (p: Product) => (pendingDims(p) ? site.dims.pending
+  : fill(p.dims.d ? site.dims.formatLong : site.dims.formatLongNoDepth, { w: num(p.dims.w), h: num(p.dims.h), d: num(p.dims.d) }));
 /** 39.5 → „39,5”, 41.480000000000004 → „41,48”; brak → „—”. */
 export const num = (n: number | null | undefined) => (n == null ? '—' : String(Math.round(n * 100) / 100).replace('.', LOCALE === 'en' ? '.' : ','));
 

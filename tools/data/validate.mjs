@@ -28,7 +28,7 @@ export function validateData(data) {
     if (!collSlugs.has(p.collection)) e.push(`${w}: kolekcja ${p.collection}`);
     if (!typeIds.has(p.type)) e.push(`${w}: typ ${p.type}`);
     if (!p.rooms.length || !p.rooms.every(r => roomSlugs.has(r))) e.push(`${w}: pomieszczenia ${p.rooms}`);
-    if (!isNum(p.dims.w) || !isNum(p.dims.h)) e.push(`${w}: wymiary ${JSON.stringify(p.dims)}`);
+    if (!p.dimsPending && (!isNum(p.dims.w) || !isNum(p.dims.h))) e.push(`${w}: wymiary ${JSON.stringify(p.dims)}`);
     if (!p.variants.length) e.push(`${w}: brak wariantów`);
     const codes = new Set();
     for (const v of p.variants) {

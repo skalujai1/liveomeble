@@ -198,6 +198,15 @@
     "gloss": false
   },
   {
+    "id": "dab-mavuella",
+    "label": "Dąb mavuella",
+    "group": "board",
+    "hex": "#c8ae86",
+    "wood": true,
+    "light": 0.72,
+    "gloss": false
+  },
+  {
     "id": "dab-milano",
     "label": "Dąb milano",
     "group": "board",

@@ -1,0 +1,579 @@
+{
+ "opis": "Karty mebli spoza eksportu Navireo (tools/data/karty-liveo.json), dołączane przez tools/data/generate.mjs: kolekcje, których karty produktu Liveo jeszcze nie przysłało. FLY (dąb mavuella, 12 mebli) z renderów Liveo (archiwum „Kolekcja FLY Dąb Mavuella”, 19.12.2026): nazwy i podział robocze, bez wymiarów, wag i cen. Zdjęcia w public/media/generator/fly (zdjęcie jako { base, widths, w, h }, jak z manifestu). Gdy karta FLY przyjdzie od Liveo, usunąć FLY z tego pliku.",
+ "kolekcje": {
+  "FLY": {
+   "isNew": true
+  }
+ },
+ "products": [
+  {
+   "collection": "FLY",
+   "code": "FLY01",
+   "model": "01",
+   "type": "rtv",
+   "kind": "szafka rtv",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {},
+   "netKg": null,
+   "grossKg": null,
+   "delivery72": false,
+   "assembly": null,
+   "equipment": null,
+   "drawing": null,
+   "instruction": null,
+   "animation": null,
+   "packages": [],
+   "materials": {},
+   "variants": [
+    {
+     "symbol": "FLY01",
+     "ean": null,
+     "label": "Dąb mavuella",
+     "bodyColor": "dąb mavuella",
+     "frontColor": "dąb mavuella",
+     "photos": [
+      {
+       "base": "/media/generator/fly/fly-01",
+       "widths": [
+        480,
+        1000
+       ],
+       "w": 1000,
+       "h": 461
+      }
+     ],
+     "arrangements": [],
+     "description": null
+    }
+   ],
+   "dimsPending": true
+  },
+  {
+   "collection": "FLY",
+   "code": "FLY02",
+   "model": "02",
+   "type": "komoda",
+   "kind": "komoda",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia",
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {},
+   "netKg": null,
+   "grossKg": null,
+   "delivery72": false,
+   "assembly": null,
+   "equipment": null,
+   "drawing": null,
+   "instruction": null,
+   "animation": null,
+   "packages": [],
+   "materials": {},
+   "variants": [
+    {
+     "symbol": "FLY02",
+     "ean": null,
+     "label": "Dąb mavuella",
+     "bodyColor": "dąb mavuella",
+     "frontColor": "dąb mavuella",
+     "photos": [
+      {
+       "base": "/media/generator/fly/fly-02",
+       "widths": [
+        480,
+        1000
+       ],
+       "w": 1000,
+       "h": 669
+      }
+     ],
+     "arrangements": [],
+     "description": null
+    }
+   ],
+   "dimsPending": true
+  },
+  {
+   "collection": "FLY",
+   "code": "FLY03",
+   "model": "03",
+   "type": "komoda",
+   "kind": "komoda",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia",
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {},
+   "netKg": null,
+   "grossKg": null,
+   "delivery72": false,
+   "assembly": null,
+   "equipment": null,
+   "drawing": null,
+   "instruction": null,
+   "animation": null,
+   "packages": [],
+   "materials": {},
+   "variants": [
+    {
+     "symbol": "FLY03",
+     "ean": null,
+     "label": "Dąb mavuella",
+     "bodyColor": "dąb mavuella",
+     "frontColor": "dąb mavuella",
+     "photos": [
+      {
+       "base": "/media/generator/fly/fly-03",
+       "widths": [
+        480,
+        1000
+       ],
+       "w": 1000,
+       "h": 669
+      }
+     ],
+     "arrangements": [],
+     "description": null
+    }
+   ],
+   "dimsPending": true
+  },
+  {
+   "collection": "FLY",
+   "code": "FLY04",
+   "model": "04",
+   "type": "komoda",
+   "kind": "komoda",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia",
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {},
+   "netKg": null,
+   "grossKg": null,
+   "delivery72": false,
+   "assembly": null,
+   "equipment": null,
+   "drawing": null,
+   "instruction": null,
+   "animation": null,
+   "packages": [],
+   "materials": {},
+   "variants": [
+    {
+     "symbol": "FLY04",
+     "ean": null,
+     "label": "Dąb mavuella",
+     "bodyColor": "dąb mavuella",
+     "frontColor": "dąb mavuella",
+     "photos": [
+      {
+       "base": "/media/generator/fly/fly-04",
+       "widths": [
+        480,
+        1000
+       ],
+       "w": 1000,
+       "h": 862
+      }
+     ],
+     "arrangements": [],
+     "description": null
+    }
+   ],
+   "dimsPending": true
+  },
+  {
+   "collection": "FLY",
+   "code": "FLY05",
+   "model": "05",
+   "type": "komoda",
+   "kind": "komoda",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia",
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {},
+   "netKg": null,
+   "grossKg": null,
+   "delivery72": false,
+   "assembly": null,
+   "equipment": null,
+   "drawing": null,
+   "instruction": null,
+   "animation": null,
+   "packages": [],
+   "materials": {},
+   "variants": [
+    {
+     "symbol": "FLY05",
+     "ean": null,
+     "label": "Dąb mavuella",
+     "bodyColor": "dąb mavuella",
+     "frontColor": "dąb mavuella",
+     "photos": [
+      {
+       "base": "/media/generator/fly/fly-05",
+       "widths": [
+        480,
+        1000
+       ],
+       "w": 908,
+       "h": 1000
+      }
+     ],
+     "arrangements": [],
+     "description": null
+    }
+   ],
+   "dimsPending": true
+  },
+  {
+   "collection": "FLY",
+   "code": "FLY06",
+   "model": "06",
+   "type": "witryna",
+   "kind": "witryna niska",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {},
+   "netKg": null,
+   "grossKg": null,
+   "delivery72": false,
+   "assembly": null,
+   "equipment": null,
+   "drawing": null,
+   "instruction": null,
+   "animation": null,
+   "packages": [],
+   "materials": {},
+   "variants": [
+    {
+     "symbol": "FLY06",
+     "ean": null,
+     "label": "Dąb mavuella",
+     "bodyColor": "dąb mavuella",
+     "frontColor": "dąb mavuella",
+     "photos": [
+      {
+       "base": "/media/generator/fly/fly-06",
+       "widths": [
+        480,
+        1000
+       ],
+       "w": 744,
+       "h": 1000
+      }
+     ],
+     "arrangements": [],
+     "description": null
+    }
+   ],
+   "dimsPending": true
+  },
+  {
+   "collection": "FLY",
+   "code": "FLY07",
+   "model": "07",
+   "type": "witryna",
+   "kind": "witryna",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {},
+   "netKg": null,
+   "grossKg": null,
+   "delivery72": false,
+   "assembly": null,
+   "equipment": null,
+   "drawing": null,
+   "instruction": null,
+   "animation": null,
+   "packages": [],
+   "materials": {},
+   "variants": [
+    {
+     "symbol": "FLY07",
+     "ean": null,
+     "label": "Dąb mavuella",
+     "bodyColor": "dąb mavuella",
+     "frontColor": "dąb mavuella",
+     "photos": [
+      {
+       "base": "/media/generator/fly/fly-07",
+       "widths": [
+        480,
+        1000
+       ],
+       "w": 410,
+       "h": 1000
+      }
+     ],
+     "arrangements": [],
+     "description": null
+    }
+   ],
+   "dimsPending": true
+  },
+  {
+   "collection": "FLY",
+   "code": "FLY08",
+   "model": "08",
+   "type": "witryna",
+   "kind": "witryna",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {},
+   "netKg": null,
+   "grossKg": null,
+   "delivery72": false,
+   "assembly": null,
+   "equipment": null,
+   "drawing": null,
+   "instruction": null,
+   "animation": null,
+   "packages": [],
+   "materials": {},
+   "variants": [
+    {
+     "symbol": "FLY08",
+     "ean": null,
+     "label": "Dąb mavuella",
+     "bodyColor": "dąb mavuella",
+     "frontColor": "dąb mavuella",
+     "photos": [
+      {
+       "base": "/media/generator/fly/fly-08",
+       "widths": [
+        480,
+        1000
+       ],
+       "w": 410,
+       "h": 1000
+      }
+     ],
+     "arrangements": [],
+     "description": null
+    }
+   ],
+   "dimsPending": true
+  },
+  {
+   "collection": "FLY",
+   "code": "FLY09",
+   "model": "09",
+   "type": "szafka",
+   "kind": "szafka wysoka",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {},
+   "netKg": null,
+   "grossKg": null,
+   "delivery72": false,
+   "assembly": null,
+   "equipment": null,
+   "drawing": null,
+   "instruction": null,
+   "animation": null,
+   "packages": [],
+   "materials": {},
+   "variants": [
+    {
+     "symbol": "FLY09",
+     "ean": null,
+     "label": "Dąb mavuella",
+     "bodyColor": "dąb mavuella",
+     "frontColor": "dąb mavuella",
+     "photos": [
+      {
+       "base": "/media/generator/fly/fly-09",
+       "widths": [
+        480,
+        1000
+       ],
+       "w": 410,
+       "h": 1000
+      }
+     ],
+     "arrangements": [],
+     "description": null
+    }
+   ],
+   "dimsPending": true
+  },
+  {
+   "collection": "FLY",
+   "code": "FLY10",
+   "model": "10",
+   "type": "szafka",
+   "kind": "szafka wysoka",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {},
+   "netKg": null,
+   "grossKg": null,
+   "delivery72": false,
+   "assembly": null,
+   "equipment": null,
+   "drawing": null,
+   "instruction": null,
+   "animation": null,
+   "packages": [],
+   "materials": {},
+   "variants": [
+    {
+     "symbol": "FLY10",
+     "ean": null,
+     "label": "Dąb mavuella",
+     "bodyColor": "dąb mavuella",
+     "frontColor": "dąb mavuella",
+     "photos": [
+      {
+       "base": "/media/generator/fly/fly-10",
+       "widths": [
+        480,
+        1000
+       ],
+       "w": 410,
+       "h": 1000
+      }
+     ],
+     "arrangements": [],
+     "description": null
+    }
+   ],
+   "dimsPending": true
+  },
+  {
+   "collection": "FLY",
+   "code": "FLY11",
+   "model": "11",
+   "type": "szafa",
+   "kind": "szafa",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia",
+    "sypialnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {},
+   "netKg": null,
+   "grossKg": null,
+   "delivery72": false,
+   "assembly": null,
+   "equipment": null,
+   "drawing": null,
+   "instruction": null,
+   "animation": null,
+   "packages": [],
+   "materials": {},
+   "variants": [
+    {
+     "symbol": "FLY11",
+     "ean": null,
+     "label": "Dąb mavuella",
+     "bodyColor": "dąb mavuella",
+     "frontColor": "dąb mavuella",
+     "photos": [
+      {
+       "base": "/media/generator/fly/fly-11",
+       "widths": [
+        480,
+        1000
+       ],
+       "w": 577,
+       "h": 1000
+      }
+     ],
+     "arrangements": [],
+     "description": null
+    }
+   ],
+   "dimsPending": true
+  },
+  {
+   "collection": "FLY",
+   "code": "FLY12",
+   "model": "12",
+   "type": "polka",
+   "kind": "półka wisząca",
+   "layout": null,
+   "rooms": [
+    "salon",
+    "jadalnia"
+   ],
+   "style": "nowoczesny",
+   "dims": {},
+   "netKg": null,
+   "grossKg": null,
+   "delivery72": false,
+   "assembly": null,
+   "equipment": null,
+   "drawing": null,
+   "instruction": null,
+   "animation": null,
+   "packages": [],
+   "materials": {},
+   "variants": [
+    {
+     "symbol": "FLY12",
+     "ean": null,
+     "label": "Dąb mavuella",
+     "bodyColor": "dąb mavuella",
+     "frontColor": "dąb mavuella",
+     "photos": [
+      {
+       "base": "/media/generator/fly/fly-12",
+       "widths": [
+        480,
+        1000
+       ],
+       "w": 1000,
+       "h": 234
+      }
+     ],
+     "arrangements": [],
+     "description": null
+    }
+   ],
+   "dimsPending": true
+  }
+ ]
+}

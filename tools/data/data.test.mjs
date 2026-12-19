@@ -9,6 +9,9 @@ const load = name => JSON.parse(readFileSync(new URL(`../../src/data/${name}.jso
 const names = ['finishes', 'types', 'rooms', 'collections', 'products', 'promotions', 'postcodes', 'resellers', 'meta'];
 const data = Object.fromEntries(names.map(n => [n, load(n)]));
 const karty = JSON.parse(readFileSync(new URL('./karty-liveo.json', import.meta.url), 'utf8'));
+// karty spoza Navireo (kolekcje, których karty Liveo jeszcze nie przysłało: FLY), dołączane w generate.mjs
+const dodatkowe = JSON.parse(readFileSync(new URL('./karty-dodatkowe.json', import.meta.url), 'utf8'));
+const extraSlugs = new Set(dodatkowe.products.map(k => k.collection.toLowerCase()));
 
 test('dane przechodzą kontrolę spójności', () => {
   assert.deepEqual(validateData(data), []);
@@ -26,9 +29,10 @@ test('prawdziwy katalog: 30+ kolekcji z kart, 400+ mebli, 400+ salonów, ceny wa
 });
 
 test('każdy mebel z karty trafił na stronę (bez akcesoriów i modułów kuchennych)', () => {
-  assert.equal(data.products.length, karty.products.length);
+  const all = [...karty.products, ...dodatkowe.products];
+  assert.equal(data.products.length, all.length);
   const variants = data.products.reduce((a, p) => a + p.variants.length, 0);
-  assert.equal(variants, karty.products.reduce((a, p) => a + p.variants.length, 0));
+  assert.equal(variants, all.reduce((a, p) => a + p.variants.length, 0));
   // akcesoria nie są meblami na stronie
   assert.ok(!data.products.some(p => /UCHWYT|PROFIL LED|ZESTAW ZASILAJ/i.test(p.name)));
 });
@@ -52,7 +56,8 @@ test('łóżka: osobny mebel na rozmiar i wersję z pojemnikiem', () => {
 test('zdjęcia: każdy mebel ma zdjęcie (własne albo aranżację z karty)', () => {
   const missing = data.products.filter(p => !p.images.packshot).map(p => p.slug);
   assert.deepEqual(missing, []);
-  for (const c of data.collections) assert.ok(c.arrangements.length > 0, c.slug);
+  // aranżacje mają wszystkie kolekcje z kart Liveo; z kart dodatkowych (FLY) dopiero, gdy Liveo je przyśle
+  for (const c of data.collections) if (!extraSlugs.has(c.slug)) assert.ok(c.arrangements.length > 0, c.slug);
 });
 
 test('eksport katalogu doradcy: format widżetu, jeden rekord na wariant, bez cen', async () => {
@@ -74,7 +79,7 @@ test('eksport katalogu doradcy: format widżetu, jeden rekord na wariant, bez ce
       assert.ok(cat.collections[x.collection], x.collection);
       assert.ok(x.rooms.length && x.rooms.every(r => keys.has(r)), `${x.id}: ${x.rooms}`);
       assert.ok(x.url.startsWith('/produkt/'), x.url);
-      assert.ok(x.img?.startsWith('/katalog/'), `${x.id}: ${x.img}`);
+      assert.ok(x.img?.startsWith('/katalog/') || (extraSlugs.has(x.collection.toLowerCase()) && x.img?.startsWith('/media/')), `${x.id}: ${x.img}`);
       if (x.price == null) assert.equal(x.regular, null, x.id);
       else assert.ok(x.price > 0 && (x.regular == null || x.regular > x.price), `${x.id}: ${x.price}/${x.regular}`);
       for (const k of ['light', 'wood', 'black', 'gloss']) assert.ok(k in x.color, `${x.id}: color.${k}`);

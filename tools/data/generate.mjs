@@ -79,6 +79,7 @@ const live = u => {
 };
 /** Zdjęcie z manifestu (pobrane i przeskalowane) — albo null, gdy go nie ma. */
 const image = u => {
+  if (u && typeof u === 'object' && u.base && Array.isArray(u.widths)) return { base: u.base, widths: u.widths, w: u.w, h: u.h }; // zdjęcie z repo (karty-dodatkowe.json)
   let e = u && IMAGES[fixed(u)];
   while (e?.alias) e = IMAGES[e.alias];
   return e ? { base: `/katalog/${e.key}`, widths: e.widths, w: e.w, h: e.h } : null;
@@ -158,7 +159,7 @@ const DECOR_HEX = {
   'dąb sonoma': '#c8a670', 'dąb sonoma truflowy': '#7c6047', 'dąb castello': '#8d6c4e', 'dąb nagano': '#c49f72',
   'dąb milano': '#b79770', 'dąb magia': '#b99b74', 'dąb': '#b58f62',
   // ALVARO, VENA, PANDORA, MARGO (karty z 15.12.2026; próbki ze zdjęć mebli)
-  'dąb mavelie': '#b7976d', 'dąb artisan': '#b08a5e', 'dąb barokowy': '#a0714e', 'dąb santana': '#a6937c', 'dąb tabacco': '#7b5b43',
+  'dąb mavelie': '#b7976d', 'dąb mavuella': '#c8ae86', 'dąb artisan': '#b08a5e', 'dąb barokowy': '#a0714e', 'dąb santana': '#a6937c', 'dąb tabacco': '#7b5b43',
   'wiąz jasny': '#bdb0a3', 'ribeck jasny': '#a9a6a0',
   'orzech': '#6b4a32', 'orzech ciemny': '#4f3527', 'orzech opera': '#6c4c36', 'orzech opera mat': '#6c4c36', 'wenge': '#3d2b22',
   'listwa drewno sosnowe': '#d3b184',
@@ -271,6 +272,13 @@ function collectionSentences(descs, name) {
 }
 
 const mostCommon = list => [...list.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1])[0]?.[0];
+// Karty spoza eksportu Navireo (tools/data/karty-dodatkowe.json): kolekcje, których karty Liveo jeszcze nie przysłało (FLY).
+const DODATKOWE_PATH = join(ROOT, 'tools/data/karty-dodatkowe.json');
+const DODATKOWE = existsSync(DODATKOWE_PATH) ? JSON.parse(readFileSync(DODATKOWE_PATH, 'utf8')) : { products: [], kolekcje: {} };
+for (const k of DODATKOWE.products) {
+  if (KARTY.products.some(x => x.collection === k.collection && x.code === k.code)) throw new Error(`karty-dodatkowe.json: ${k.collection} ${k.code} jest już w kartach Liveo — usuń wpis`);
+  KARTY.products.push(k);
+}
 const collMap = new Map();
 for (const k of KARTY.products) {
   if (!collMap.has(k.collection)) collMap.set(k.collection, []);
@@ -352,6 +360,8 @@ for (const [collName, list] of collMap) {
       bed: k.bed ?? null, kitchenLength: k.kitchenLength ?? null,
       style: k.style === 'glamour' ? 'glamour' : 'nowoczesny',
       images: { packshot: def.images.packshot },
+      // karta spoza Navireo bez wymiarów (FLY): na stronie „Wymiary sprawdzisz w salonie partnerskim” zamiast liczb
+      ...(k.dimsPending ? { dimsPending: true } : {}),
       isNew: false, bestseller: false, demo: false,
     });
   }
@@ -426,6 +436,12 @@ collections.sort((a, b) => (b.arrangements.length > 0) - (a.arrangements.length 
   || products.filter(p => p.collection === b.slug).reduce((s, p) => s + p.variants.length, 0) - products.filter(p => p.collection === a.slug).reduce((s, p) => s + p.variants.length, 0)
   || a.name.localeCompare(b.name, 'pl'));
 collections.forEach((c, i) => { c.order = i + 1; });
+// nowe kolekcje z kart dodatkowych: oznaczenie „Nowość” na kolekcji i jej meblach
+for (const [name, extra] of Object.entries(DODATKOWE.kolekcje ?? {})) {
+  const c = collections.find(x => x.name === name);
+  if (!c) continue;
+  if (extra.isNew) { c.isNew = true; for (const p of products) if (p.collection === c.slug) p.isNew = true; }
+}
 
 const types = TYPES.filter(t => products.some(p => p.type === t.id)).map(t => ({
   ...t, rooms: ROOMS.map(r => r.slug).filter(r => products.some(p => p.type === t.id && p.rooms.includes(r))),

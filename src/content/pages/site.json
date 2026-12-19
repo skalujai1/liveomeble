@@ -226,6 +226,7 @@
     "format": "{w} × {h} × {d} cm",
     "formatLong": "szer. {w} × wys. {h} × gł. {d} cm",
     "formatLongNoDepth": "szer. {w} × wys. {h} cm",
+    "pending": "Wymiary: zapytaj w salonie",
     "weightFormat": "ok. {kg} kg"
   },
   "plural": {

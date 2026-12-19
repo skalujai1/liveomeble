@@ -206,7 +206,19 @@
       "VG06 K/CZ KPL",
       "VG07 K/CZ KPL",
       "VG08 K/CZ KPL",
-      "VG09 K KPL"
+      "VG09 K KPL",
+      "FLY01",
+      "FLY02",
+      "FLY03",
+      "FLY04",
+      "FLY05",
+      "FLY06",
+      "FLY07",
+      "FLY08",
+      "FLY09",
+      "FLY10",
+      "FLY11",
+      "FLY12"
     ],
     "unresolved": [
       "ST10 DC KPL: 795/959 https://liveomeble.pl/lawy-i-stoly/1509-4206-st10-stol-rozkladany-dab-cremona-torro.html | 959 https://liveomeble.pl/lawy-i-stoly/1625-4215-st10-stol-rozkladany-dab-cremona-torro.html",
@@ -220,15 +232,15 @@
   "source": "Google Drive: „karty produktu dla białegostoku” (Liveo, udostępnione 28.10.2026; ALVARO, VENA, MARGO i PANDORA dodane 15.12.2026), eksport Navireo",
   "generator": "tools/data/generate.mjs",
   "counts": {
-    "finishes": 42,
+    "finishes": 43,
     "types": 18,
     "rooms": 7,
-    "collections": 36,
-    "products": 509,
+    "collections": 37,
+    "products": 521,
     "promotions": 184,
     "postcodes": 99,
     "resellers": 448
   },
-  "variants": 715,
+  "variants": 727,
   "withoutPhoto": []
 }

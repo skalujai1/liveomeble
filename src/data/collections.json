@@ -3580,5 +3580,32 @@
     "isNew": false,
     "demo": false,
     "order": 36
+  },
+  {
+    "slug": "fly",
+    "name": "FLY",
+    "tagline": "Dąb mavuella. 12 mebli do salonu, jadalni i sypialni.",
+    "description": "Kolekcja FLY to 12 mebli do salonu, jadalni i sypialni w kolorach: dąb mavuella.",
+    "style": "nowoczesny",
+    "rooms": [
+      "salon",
+      "jadalnia",
+      "sypialnia"
+    ],
+    "heroRoom": "salon",
+    "finishes": [
+      {
+        "code": "dab-mavuella",
+        "label": "Dąb mavuella",
+        "body": "dab-mavuella",
+        "front": "dab-mavuella",
+        "accent": null
+      }
+    ],
+    "arrangements": [],
+    "productCount": 12,
+    "isNew": true,
+    "demo": false,
+    "order": 37
   }
 ]
