@@ -64,6 +64,26 @@ const CASES = [
       { name: 'Ława MILTON LA11', type: 'lawa', dims: 'szer. 101,5 × wys. 48 × gł. 67,5 cm', color: 'Dąb cremona torro', img: '/katalog/6683d992ab-la11_torro_a-1000.webp' },
     ],
   },
+  {
+    // zgłoszenia 19.12: ściana z meblami „krzywa” (inna perspektywa niż fronty), meble zbite w jeden rząd
+    id: 'fly-sypialnia-16x9', room: 'sypialnia', style: 'skandynawski', light: 'dzien', aspect: '16:9',
+    items: [
+      { name: 'Szafa FLY 11', type: 'szafa', color: 'dąb Mavuella', file: FLY('11') },
+      { name: 'Komoda FLY 02', type: 'komoda', color: 'dąb Mavuella', file: FLY('02') },
+      { name: 'Szafka wysoka FLY 09', type: 'szafka', color: 'dąb Mavuella', file: FLY('09') },
+      { name: 'Komoda z półkami FLY 04', type: 'komoda', color: 'dąb Mavuella', file: FLY('04') },
+    ],
+  },
+  {
+    // zgłoszenie 19.12: wieczorem meble jak z plastiku i świecące paski pod nimi
+    id: 'fly-loft-wieczor', room: 'salon', style: 'loft', light: 'wieczor', aspect: '16:9',
+    items: [
+      { name: 'Szafa FLY 11', type: 'szafa', color: 'dąb Mavuella', file: FLY('11') },
+      { name: 'Szafka wysoka FLY 09', type: 'szafka', color: 'dąb Mavuella', file: FLY('09') },
+      { name: 'Komoda z półkami FLY 04', type: 'komoda', color: 'dąb Mavuella', file: FLY('04') },
+      { name: 'Komoda mała FLY 05', type: 'komoda', color: 'dąb Mavuella', file: FLY('05') },
+    ],
+  },
 ];
 const ids = only.split(',').map(s => s.trim()).filter(Boolean);
 const cases = CASES.filter(c => !ids.length || ids.includes(c.id));

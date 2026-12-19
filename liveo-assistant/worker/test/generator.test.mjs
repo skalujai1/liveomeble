@@ -163,7 +163,7 @@ test('generator: dokładne ciało zapytania do OpenRouter (domyślne 4:5, high, 
   assert.equal(b2.aspect_ratio, '9:16');
   assert.equal(b2.quality, 'medium');
   assert.match(b2.prompt, /Scene: a bedroom, industrial loft style/);
-  assert.match(b2.prompt, /Light: cosy evening, warm lamps on, LED strips glowing only where products or room already have them, dark windows/);
+  assert.match(b2.prompt, /Light: cosy evening, warm lamps on, soft realistic shadows, dark windows, no glow under furniture/);
   assert.match(b2.prompt, /Frame: tall 9:16 story/);
   assert.match(b2.prompt, /only what fits the room: a bed with linen bedding\./);
 });
@@ -282,7 +282,7 @@ test('prompt: nazwy, typy po angielsku, wymiary, kolory i oczyszczona notatka; o
   assert.ok(p.includes('- Image 2: "Witryna wisząca FORREST FR17", wall-mounted glass display cabinet, real size W 120 × H 40 × D 30 cm\n'));
   assert.ok(p.includes('- Image 3: "Półka ARIS b AS12 /b", colour Dąb evoke\n'));
   for (const rule of ['same number and layout of doors, drawers, shelves and glass panels', 'Never redesign, recolour, mirror, merge, duplicate or omit a piece', 'doors (about 200 cm high)',
-    'Nothing floats or overlaps', 'front unobstructed', 'often shot at an angle; take only the product\'s design, not that camera angle',
+    'Nothing floats or overlaps', 'front unobstructed', 'not lined up side by side', 'one-point perspective', 'LED only where the reference has it', 'never plastic-looking', 'often shot at an angle; take only the product\'s design, not that camera angle',
     'All pieces are square to the walls in the scene\'s own perspective, never turned at an angle', 'eye level (120–150 cm)', 'vertical lines vertical', '24–35 mm lens look', 'no fisheye or extreme wide angle',
     'No text, letters, logos, watermarks, price tags, people or animals', 'Nothing else may look like an extra storage cabinet']) {
     assert.ok(p.includes(rule), rule);
