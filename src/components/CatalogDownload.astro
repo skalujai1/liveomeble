@@ -1,0 +1,53 @@
+---
+// Sekcja „Pobierz katalog” (19.12.2026): okładka katalogu, spis kolekcji i strona aranżacji ułożone w wachlarz, liczby z gotowego
+// PDF-a i przycisk pobrania. Obrazy i dane: tools/katalog-pdf.mjs --site → public/pobierz/ (src/lib/catalog.ts).
+// Bez wygenerowanego katalogu sekcja się nie renderuje. Ruch (wachlarz otwiera się przy wejściu w kadr) to sam CSS
+// na transform; przy ograniczonym ruchu strony leżą od razu rozłożone.
+import { catalog } from '../lib/catalog';
+import { site } from '../lib/site';
+import { fill, plural, sierotki } from '../lib/text';
+import { LOCALE } from '../i18n/locale.js';
+
+interface Props {
+  id?: string;
+  class?: string;
+}
+const { id = 'katalog', class: cls } = Astro.props;
+const t = site.catalog;
+// „156 stron” → liczba osobno (duża cyfra), podpis osobno
+const stat = (forms: Parameters<typeof plural>[0], n: number) => ({ n, label: plural(forms, n).replace(String(n), '').trim() });
+const stats = catalog ? [stat(site.plural.pages, catalog.pages), stat(site.plural.collections, catalog.collections), stat(site.plural.products, catalog.products)] : [];
+// katalog jest tylko po polsku: wersje językowe mówią to wprost
+const note = LOCALE === 'pl' ? '' : 'Katalog jest po polsku, ceny w złotych.';
+const page = (name: 'okladka' | 'spis' | 'aranzacje', small: number, large: number, sizes: string) =>
+  ({ src: catalog!.image(name, small), srcset: `${catalog!.image(name, small)} ${small}w, ${catalog!.image(name, large)} ${large}w`, sizes });
+const SIZES = '(min-width: 60rem) 32rem, 78vw';
+---
+{catalog && (
+  <section class:list={['catalog-band', cls]} id={id} aria-labelledby={`${id}-tytul`}>
+    <div class="container catalog-band__inner">
+      <div class="catalog-band__copy" data-reveal>
+        <p class="catalog-band__kicker">{fill(t.kicker, { edition: catalog.edition })}</p>
+        <h2 class="catalog-band__title" id={`${id}-tytul`}>{sierotki(t.title)}</h2>
+        <p class="catalog-band__lead">{sierotki(t.lead)}</p>
+        <ul class="catalog-band__stats">
+          {stats.map(s => <li><strong>{s.n}</strong> <span>{s.label}</span></li>)}
+        </ul>
+        <p class="cta-row catalog-band__cta">
+          <a class="btn btn--primary catalog-band__btn" href={catalog.href} download={catalog.downloadName}>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="m7 11 5 5 5-5" /><path d="M5 20h14" /></svg>
+            <span>{t.download}</span>
+            <span class="catalog-band__meta">{fill(t.meta, { size: catalog.size })}</span>
+          </a>
+          <a class="link" href={catalog.href} target="_blank" rel="noopener">{t.open}</a>
+        </p>
+        {note && <p class="catalog-band__note">{note}</p>}
+      </div>
+      <a class="catalog-band__stack" href={catalog.href} target="_blank" rel="noopener" data-reveal style="--d: 120ms">
+        <span class="catalog-band__page catalog-band__page--3"><img {...page('aranzacje', 480, 960, SIZES)} alt="" width="960" height="679" loading="lazy" decoding="async" /></span>
+        <span class="catalog-band__page catalog-band__page--2"><img {...page('spis', 480, 960, SIZES)} alt="" width="960" height="679" loading="lazy" decoding="async" /></span>
+        <span class="catalog-band__page catalog-band__page--1"><img {...page('okladka', 640, 1280, SIZES)} alt={fill(t.coverAlt, { edition: catalog.edition })} width="1280" height="905" loading="lazy" decoding="async" /></span>
+      </a>
+    </div>
+  </section>
+)}

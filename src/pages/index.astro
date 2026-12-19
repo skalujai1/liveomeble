@@ -13,6 +13,7 @@ import RoomShowcase from '../components/RoomShowcase.astro';
 import FeaturedTiles from '../components/FeaturedTiles.astro';
 import StoreFinder from '../components/StoreFinder.astro';
 import Faq from '../components/Faq.astro';
+import CatalogDownload from '../components/CatalogDownload.astro';
 import Media from '../components/Media.astro';
 import Rich from '../components/Rich.astro';
 import { collectionImage } from '../lib/images';
@@ -105,6 +106,8 @@ const advisorImg = collectionImage(advisorCol, 'detail');
     <FeaturedTiles products={featured} />
     <p class="section__more"><a href={url.products}>Wszystkie meble</a></p>
   </Section>
+
+  <CatalogDownload />
 
   <section class="feature-band on-dark" aria-labelledby="doradca-tytul">
     <div class="feature-band__media" data-reveal>

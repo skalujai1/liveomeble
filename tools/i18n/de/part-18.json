@@ -46,5 +46,15 @@
  "tyłem do zdjęcia": "Rückseite zur Kamera",
  "przód": "vorne",
  "tył": "hinten",
- "bok": "Seite"
+ "bok": "Seite",
+ "Katalog mebli · {edition}": "Möbelkatalog · {edition}",
+ "Cała oferta Liveo w jednym katalogu": "Das ganze Sortiment in einem Katalog",
+ "Aranżacje, wymiary, kolory i ceny wszystkich mebli. Do przejrzenia na kanapie, także bez internetu.": "Wohnbeispiele, Maße, Farben und Preise aller Möbel. Zum Durchblättern auf dem Sofa, auch ohne Internet.",
+ "Pobierz katalog": "Katalog herunterladen",
+ "Otwórz w przeglądarce": "Im Browser öffnen",
+ "Katalog PDF": "PDF-Katalog",
+ "{n} strona": "{n} Seite",
+ "{n} strony": "{n} Seiten",
+ "{n} stron": "{n} Seiten",
+ "Okładka katalogu mebli Liveo, wydanie {edition}. Otwórz katalog w przeglądarce": "Titelseite des Liveo-Möbelkatalogs, Ausgabe {edition}. Katalog im Browser öffnen"
 }

@@ -21,7 +21,7 @@ const DIST = join(ROOT, 'dist');
 const I18N = join(ROOT, 'tools/i18n');
 const SKIP_FILES = /(resellers|postcodes|kody-pocztowe|salony-kolekcje)\.json$/;
 // adresy plików wspólnych dla wszystkich języków (bez przedrostka)
-const ASSET = /^\/(katalog|og|brand|fonts|liveo-assistant|media|favicon|robots|sitemap|llms)/;
+const ASSET = /^\/(katalog|pobierz|og|brand|fonts|liveo-assistant|media|favicon|robots|sitemap|llms)/;
 
 const opts = process.argv.slice(2).filter(a => a.startsWith('--')), args = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const langs = args.length ? args
@@ -60,12 +60,12 @@ for (const lang of langs) {
   const dict = readDict(lang), miss = new Set();
   const W = join(ROOT, '.i18n', lang);
   rmSync(W, { recursive: true, force: true }); mkdirSync(W, { recursive: true });
-  // kopia projektu: źródła, konfiguracja, public bez zdjęć katalogu; node_modules dowiązane. Pliki zdjęć czyta budowa
+  // kopia projektu: źródła, konfiguracja, public bez zdjęć katalogu i katalogu PDF; node_modules dowiązane. Pliki zdjęć czyta budowa
   // z public/ projektu (zmienna LIVEO_PUBLIC: miniatura i AVIF w HeroPicture.astro)
   for (const p of ['src', 'astro.config.mjs', 'tsconfig.json', 'package.json']) cpSync(join(ROOT, p), join(W, p), { recursive: true });
   cpSync(join(ROOT, 'liveo-assistant'), join(W, 'liveo-assistant'), { recursive: true, filter: s => !/node_modules|\.wrangler/.test(s) });
   mkdirSync(join(W, 'tools'), { recursive: true }); cpSync(join(ROOT, 'tools/sitemap-lastmod.mjs'), join(W, 'tools/sitemap-lastmod.mjs'));
-  cpSync(join(ROOT, 'public'), join(W, 'public'), { recursive: true, filter: s => !/[\\/]public[\\/]katalog([\\/]|$)/.test(s) });
+  cpSync(join(ROOT, 'public'), join(W, 'public'), { recursive: true, filter: s => !/[\\/]public[\\/](katalog|pobierz)([\\/]|$)/.test(s) });
   symlinkSync(join(ROOT, 'node_modules'), join(W, 'node_modules'), 'junction');
   // obrazy OG, robots i llms.txt zostają z wersji polskiej; generator aranżacji (narzędzie) jest tylko po polsku
   for (const p of ['src/pages/og', 'src/pages/generator', 'src/pages/robots.txt.ts', 'src/pages/llms.txt.ts', 'src/pages/llms-full.txt.ts']) rmSync(join(W, p), { recursive: true, force: true });
