@@ -102,6 +102,7 @@
       },
       "visual": {
         "loading": "Wstawiam meble do Twojego zdjęcia. To może chwilę potrwać.",
+        "progressLabel": "Postęp wizualizacji",
         "caption": "Wizualizacja poglądowa wygenerowana przez sztuczną inteligencję. Kolory, proporcje, rozmiar i ustawienie mebla mogą różnić się od rzeczywistości. Przed zakupem sprawdź wymiary na stronie mebla i obejrzyj go w salonie partnerskim.",
         "download": "Pobierz obraz",
         "errors": {

@@ -11,6 +11,7 @@ import {
 type Room = { slug: string; name: string; accusative: string; genitive: string };
 import { track } from './analytics';
 import { discountPercent } from '../lib/pricing.js';
+import { estimateProgress, loadBar, rememberMs, setLoadBar, typicalMs } from '../lib/load-progress';
 import {
   DEFAULT_CAMERA, SCALE_LIMITS, TOUCH_CM, basePoint, clampAnchor, cleanCamera, cropBack, describeBox, dimsFor, elevationFor, frameFor, freeSpot,
   guideSvg, keepTouching, moveBy, nearestInLine, normTurn, placeAt, placeBase, placeOnWall, scaledCamera, shapes, snap, toFrame, toWall, view, wallPointOf,
@@ -1222,7 +1223,10 @@ export function initAdvisor() {
   const status = (text: string, kind: 'loading' | 'error' | '' = '') => {
     stStatus.hidden = !text;
     stStatus.className = `advisor-studio__status${kind ? ` is-${kind}` : ''}`;
-    stStatus.replaceChildren(...(kind === 'loading' ? [h('span', { class: 'advisor-vis__spinner', 'aria-hidden': 'true' })] : []), text);
+    // w trakcie wizualizacji: napis i pasek z szacowanym procentem (lib/load-progress.ts) zamiast kółka
+    stStatus.replaceChildren(...(kind === 'loading'
+      ? [h('span', { class: 'advisor-studio__status-text' }, text), loadBar(V.progressLabel || 'Postęp wizualizacji')]
+      : [text]));
     studio.classList.toggle('is-busy', kind === 'loading');
   };
 
@@ -1236,6 +1240,10 @@ export function initAdvisor() {
     updateStudio();
     status(V.loading || 'Wstawiam meble do Twojego zdjęcia.', 'loading');
     studio.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    // procent szacowany z czasu (model nie podaje postępu): typowy czas to mediana ostatnich wizualizacji w tej przeglądarce
+    const t0 = performance.now(), typ = typicalMs('doradca', 30000);
+    const bar = () => stStatus.querySelector('.load-bar');
+    const tick = window.setInterval(() => setLoadBar(bar(), estimateProgress(performance.now() - t0, typ)), 200);
     try {
       // kadr w proporcjach, które przyjmuje model: inne zdjęcie dostaje marginesy, a wynik przycinamy z powrotem
       const photo = await loadImg(photoSrc);
@@ -1266,6 +1274,10 @@ export function initAdvisor() {
         throw new Error(data.detail ? `${msg} (${data.detail})` : msg);
       }
       const image = await cropToPhoto(data.image, fr);
+      clearInterval(tick);
+      rememberMs('doradca', performance.now() - t0);
+      setLoadBar(bar(), 1);
+      await sleep(350); // pełny pasek widać chwilę, zanim pokaże się wynik
       // kropki tylko tam, gdzie lokalizator widzi mebel na gotowym obrazie (nie w miejscu bryły, gdy model postawił mebel gdzie indziej)
       Object.assign(ST, { result: image, spots: [], made: picked, showOriginal: false });
       status('');
@@ -1275,6 +1287,7 @@ export function initAdvisor() {
       ST.showOriginal = !ST.result;
       status((err as Error).message || 'Wizualizacja jest chwilowo niedostępna.', 'error');
     } finally {
+      clearInterval(tick);
       ST.busy = false;
       updateStudio();
     }

@@ -2,6 +2,7 @@
 // w Workerze doradcy (POST …/generator z kluczem dostępu), galeria ostatnich 12 wyników w IndexedDB, opisy postów.
 // Bez analityki i ciasteczek; jedyne zapytania poza stroną idą do Workera. Klucz w localStorage, nigdy w konsoli.
 import { CHAT_URL } from '../config';
+import { estimateProgress, loadBar, rememberMs, setLoadBar, typicalMs } from '../lib/load-progress';
 import { openCatalogPicker, pieces, type CatalogData, type PickItem, type PickMode } from './catalog-picker';
 
 type Opt = { v: string; label: string; loc?: string; gen?: string; in?: string; tag?: string; phrase?: string; ratio?: string };
@@ -192,7 +193,7 @@ export function initGenerator() {
   const sel = { items: [] as PickItem[], mode: 'manual' as PickMode };
   let results: Result[] = [];
   let activeId: string | null = null;
-  let busy: null | { started: number; settings: Settings; items: PickItem[]; timer: number } = null;
+  let busy: null | { started: number; settings: Settings; items: PickItem[]; timer: number; typ: number } = null;
   let failure: null | { message: string; code: string; settings: Settings; items: PickItem[]; mode: PickMode } = null;
   let captionOpen = false;
   let captionVariant: 'short' | 'long' | 'ask' = 'short';
@@ -431,8 +432,9 @@ export function initGenerator() {
     if (!key) { askForKey('Najpierw wklej i zapisz klucz dostępu.'); return; }
     failure = null;
     captionOpen = false;
-    busy = { started: Date.now(), settings: s, items: items.map(x => ({ ...x })), timer: 0 };
-    busy.timer = window.setInterval(paintClock, 1000);
+    // pasek z procentem szacowanym z czasu (model nie podaje postępu): typowy czas to mediana ostatnich generacji tu
+    busy = { started: Date.now(), settings: s, items: items.map(x => ({ ...x })), timer: 0, typ: typicalMs('generator', 35000) };
+    busy.timer = window.setInterval(paintProgress, 200);
     // wyłączony przycisk gubi fokus: klawiatura i czytnik ekranu przechodzą do podglądu
     if (document.activeElement === goBtn || document.activeElement === document.body) stageTitle.focus({ preventScroll: true });
     paintGo();
@@ -465,7 +467,10 @@ export function initGenerator() {
         throw new GenError(code, msg);
       }
       const image = data.image as string;
-      const size = await imageSize(image);
+      clearInterval(busy.timer);
+      rememberMs('generator', Date.now() - busy.started);
+      setLoadBar(frame.querySelector('.gen-busy .load-bar'), 1);
+      const [size] = await Promise.all([imageSize(image), new Promise(r => setTimeout(r, 350))]); // pełny pasek widać chwilę
       const [aw, ah] = s.aspect.split(':').map(Number);
       const created = Date.now();
       const day = dayOf(created);
@@ -494,9 +499,8 @@ export function initGenerator() {
       renderGallery();
     }
   }
-  function paintClock() {
-    const el = frame.querySelector('[data-gen-sec]');
-    if (el && busy) el.textContent = String(Math.round((Date.now() - busy.started) / 1000));
+  function paintProgress() {
+    if (busy) setLoadBar(frame.querySelector('.gen-busy .load-bar'), estimateProgress(Date.now() - busy.started, busy.typ));
   }
 
   // ----- scena: pusty stan, generowanie, wynik, błąd -------------------------------------------------------------
@@ -524,10 +528,8 @@ export function initGenerator() {
       frame.append(h('div', { class: 'gen-state gen-busy' },
         h('div', { class: 'gen-busy__shine', 'aria-hidden': 'true' }),
         h('div', { class: 'gen-busy__body' },
-          h('span', { class: 'gen-spinner', 'aria-hidden': 'true' }),
           h('p', { class: 'gen-busy__title' }, 'Generuję aranżację'),
-          h('p', { class: 'gen-busy__time' }, h('span', { 'data-gen-sec': '' }, String(Math.round((Date.now() - busy.started) / 1000))), ' s'),
-          h('p', { class: 'gen-busy__hint' }, 'Zwykle 30–60 s'),
+          loadBar('Postęp generowania', estimateProgress(Date.now() - busy.started, busy.typ)),
           h('ul', { class: 'gen-busy__items', 'aria-label': 'Meble w kadrze' },
             busy.items.map(it => h('li', null, h('img', { src: it.img, alt: it.name, width: it.w, height: it.h, decoding: 'async' })))))));
     } else if (failure) {

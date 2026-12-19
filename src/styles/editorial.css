@@ -1145,7 +1145,6 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .advisor-consent input { flex: none; width: 1.125rem; height: 1.125rem; margin-top: 0.125rem; accent-color: var(--color-accent); }
 .advisor-consent a { color: var(--color-text); }
 .advisor-card { position: relative; }
-.advisor-vis__spinner { flex: none; width: 1.25rem; height: 1.25rem; border: 2px solid var(--color-line-strong); border-top-color: var(--color-accent); border-radius: 50%; animation: advisor-spin 900ms linear infinite; }
 
 /* Studio wizualizacji (doradca, krok „Komplety”): zdjęcie klienta na górze, do 3 mebli, kropki z nazwą i linkiem */
 .advisor-studio { display: grid; gap: var(--space-5); margin-bottom: var(--space-7); padding: var(--space-4); background: var(--color-surface); }
@@ -1186,6 +1185,8 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
   padding: 0.875rem 1.125rem; background: var(--color-bg); box-shadow: var(--shadow-overlay); font-size: 0.9375rem; line-height: 1.45;
 }
 .advisor-studio__status.is-error { color: var(--color-error); }
+/* w trakcie wizualizacji: napis, pod nim pasek z procentem (lib/load-progress.ts, .load-bar w base.css) */
+.advisor-studio__status.is-loading { flex-direction: column; align-items: stretch; gap: 0.625rem; width: min(22rem, 90%); }
 .advisor-studio__status[hidden] { display: none; }
 .advisor-studio__status { z-index: 3; }
 /* Bryły mebli na zdjęciu klienta (lib/room-box.js): każda bryła w swoim SVG na całym kadrze (viewBox = piksele zdjęcia),

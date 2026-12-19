@@ -421,3 +421,18 @@ fieldset.field { border: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Pasek postępu generacji obrazu (lib/load-progress.ts): szacowany procent zamiast licznika sekund ---------- */
+.load-bar { --p: 0; display: flex; align-items: center; gap: 0.75rem; width: 100%; }
+.load-bar__track { position: relative; flex: 1; height: 0.375rem; overflow: hidden; border-radius: 999px; background: var(--color-line); }
+.load-bar__fill { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--color-accent); transform-origin: 0 50%; transform: scaleX(var(--p)); transition: transform 260ms linear; }
+/* lekki połysk przesuwający się po wypełnieniu: pasek „żyje”, także gdy pod koniec rośnie wolno */
+.load-bar__fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent) 0 0 / 40% 100% no-repeat; animation: load-bar-shine 1.6s linear infinite; }
+.load-bar.is-done .load-bar__fill { transition: transform 280ms var(--ease-out, ease-out); }
+.load-bar.is-done .load-bar__fill::after { animation: none; }
+.load-bar__pct { min-width: 4ch; font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; text-align: right; }
+@keyframes load-bar-shine { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .load-bar__fill { transition: none; }
+  .load-bar__fill::after { animation: none; }
+}
