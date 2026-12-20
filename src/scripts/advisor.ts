@@ -509,6 +509,12 @@ export function initAdvisor() {
   const stBoxes = $('[data-studio-boxes]');
   const stCoach = $('[data-studio-coach]');
   const stCoachTitle = $('[data-studio-coach-title]');
+  // Na komputerze podpowiedź leży na górze zdjęcia (pas pod kadrem ma stałą wysokość, kadr się nie zmienia), na telefonie pod kadrem
+  const coachHome = stCoach.parentElement as HTMLElement;
+  const coachWide = matchMedia('(min-width: 64rem)');
+  const placeCoach = () => { if (coachWide.matches) stFrame.append(stCoach); else coachHome.prepend(stCoach); };
+  coachWide.addEventListener('change', placeCoach);
+  placeCoach();
   const stLive = $('[data-studio-live]');
   const stScale = $('[data-studio-scale]');
   const stScaleInput = $<HTMLInputElement>('[data-studio-scale-input]');
@@ -1016,7 +1022,7 @@ export function initAdvisor() {
     paintTurn();
     for (const [u, el] of boxEls) { el.svg.classList.toggle('is-selected', u === url); el.chip.classList.toggle('is-selected', u === url); }
   }
-  stFrame.addEventListener('pointerdown', e => { if (!(e.target as Element).closest('.advisor-studio__box, .advisor-studio__chip')) select(''); });
+  stFrame.addEventListener('pointerdown', e => { if (!(e.target as Element).closest('.advisor-studio__box, .advisor-studio__chip, .advisor-studio__coach')) select(''); });
   document.addEventListener('focusin', e => { if (sel && !(e.target as Element).closest?.('[data-studio-boxes]')) select(''); });
   /** Podpis przy bryle: z kim się styka albo jaki ma odstęp od sąsiada w jednej linii (cm). */
   function relation(vw: View, p: Product) {

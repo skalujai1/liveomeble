@@ -251,8 +251,10 @@ const ghost = [
               </div>
             </div>
           </div>
+          {/* Pas narzędzi pod kadrem; na komputerze ma stałą wysokość, żeby kadr nie zmieniał wielkości */}
           <div class="adv-tools">
-            {/* Podpowiedź pod kadrem (nie zasłania mebli): przeciąganie jest opcjonalne; znika po pierwszym przesunięciu albo po zamknięciu */}
+            {/* Podpowiedź: przeciąganie jest opcjonalne; znika po pierwszym przesunięciu albo po zamknięciu.
+                Na telefonie pod kadrem, na komputerze na górze zdjęcia (nie zabiera wysokości kadrowi) */}
             <div class="advisor-studio__coach" data-studio-coach hidden>
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3 9 6M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" /></svg>
               <p class="advisor-studio__coach-text"><b data-studio-coach-title>{tool.visual.hintDrag}</b> <span>{tool.visual.hintOptional}</span></p>
@@ -267,7 +269,7 @@ const ghost = [
                 <button class="advisor-studio__scale-btn" type="button" data-studio-scale-step="-5" aria-label={tool.visual.scaleDown} title={tool.visual.scaleDown}>
                   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg>
                 </button>
-                <input class="advisor-studio__scale-input" id="studio-wielkosc" type="range" min="70" max="140" step="5" value="100" aria-describedby="studio-wielkosc-opis" data-studio-scale-input />
+                <input class="advisor-studio__scale-input" id="studio-wielkosc" type="range" min="70" max="140" step="5" value="100" aria-describedby="studio-wielkosc-opis" title={tool.visual.scaleHint} data-studio-scale-input />
                 <button class="advisor-studio__scale-btn" type="button" data-studio-scale-step="5" aria-label={tool.visual.scaleUp} title={tool.visual.scaleUp}>
                   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg>
                 </button>
@@ -281,7 +283,7 @@ const ghost = [
                 <button class="advisor-studio__scale-btn" type="button" data-studio-turn-step="-15" aria-label={tool.visual.turnLess} title={tool.visual.turnLess}>
                   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v5h5" /><path d="M4.6 9A8 8 0 1 1 4 14" /></svg>
                 </button>
-                <input class="advisor-studio__scale-input" id="studio-obrot" type="range" min="0" max="360" step="5" value="0" aria-describedby="studio-obrot-opis" data-studio-turn-input />
+                <input class="advisor-studio__scale-input" id="studio-obrot" type="range" min="0" max="360" step="5" value="0" aria-describedby="studio-obrot-opis" title={tool.visual.turnHint} data-studio-turn-input />
                 <button class="advisor-studio__scale-btn" type="button" data-studio-turn-step="15" aria-label={tool.visual.turnMore} title={tool.visual.turnMore}>
                   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v5h-5" /><path d="M19.4 9A8 8 0 1 0 20 14" /></svg>
                 </button>
@@ -289,14 +291,15 @@ const ghost = [
               </div>
               <p class="advisor-studio__scale-hint" id="studio-obrot-opis">{tool.visual.turnHint}</p>
             </div>
-            <p class="visually-hidden" role="status" data-studio-live></p>
-          </div>
-          {/* Pod kadrem: przełącznik oryginału i pobieranie (jak pasek wyniku w generatorze) i meble z bieżącego kompletu */}
-          <div class="adv-dock">
+            {/* przełącznik oryginału i pobieranie: w tym samym pasie co suwaki, więc kadr nie zmienia wielkości po wizualizacji */}
             <p class="advisor-studio__links adv-acts">
               <button class="adv-act" type="button" data-studio-toggle hidden>{tool.visual.showOriginal}</button>
               <a class="adv-act" data-studio-download download="liveo-wizualizacja.jpg" href="#" hidden>{tool.visual.download}</a>
             </p>
+            <p class="visually-hidden" role="status" data-studio-live></p>
+          </div>
+          {/* Pod narzędziami: meble z bieżącego kompletu */}
+          <div class="adv-dock">
             <div class="advisor-studio__offer adv-strip" data-studio-offer hidden>
               <p class="advisor-studio__offer-title" id="studio-oferta" data-studio-offer-title></p>
               <ul class="advisor-studio__offer-list" data-studio-offer-list aria-labelledby="studio-oferta"></ul>

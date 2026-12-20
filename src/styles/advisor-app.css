@@ -170,7 +170,7 @@
 .adv .advisor-studio__frame { overflow: hidden; background: var(--adv-cream); }
 .adv .advisor-studio__img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
 .adv-tools { display: grid; justify-items: center; gap: 0.625rem; padding: 0 clamp(1rem, 4vw, 4.5rem); }
-.adv-tools:not(:has(> :not([hidden]):not(.visually-hidden))) { display: none; }
+.adv-tools:not(:has(> :is(.advisor-studio__coach, .advisor-studio__scale):not([hidden]), > .adv-acts > :not([hidden]))) { display: none; }
 .adv-tools > * { width: min(100%, 36rem); }
 /* podpowiedź jako jasna karta na jasnej ścianie (nie czarny blok pod zdjęciem) */
 .adv .advisor-studio__coach { background: var(--adv-sheet); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--adv-rule), 0 10px 24px -16px rgb(31 25 21 / 0.25); }
@@ -235,10 +235,30 @@
 .adv .advisor-chosen__thumbs img { flex: 1 1 0; width: auto; min-width: 0; max-width: 22%; height: auto; max-height: 100%; aspect-ratio: auto; padding: 0; object-fit: contain; }
 /* „Wróć do kompletów” jest na dole pulpitu; ten ze skryptu (renderChosen) byłby drugi */
 .adv .adv-chosen .link-button { display: none; }
-/* od 64rem narzędzia pod kadrem w jednym rzędzie, mniejsze kafle kompletu: więcej miejsca na zdjęcie */
+/* Od 64rem kadr ma stały rozmiar: pas pod nim (suwaki, przełącznik, pobieranie) ma stałą wysokość bez względu na to,
+   co w nim widać, podpowiedź leży na górze zdjęcia, a opisy suwaków są dymkiem i dla czytników. Suwaki obok siebie;
+   na szerokiej ścianie przyciski w tym samym rzędzie, na węższej w drugim. Mniejsze kafle kompletu. */
 @media (min-width: 64rem) {
-  .adv .advisor-studio__scale { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.125rem 1rem; }
-  .adv .advisor-studio__scale-hint { grid-column: 1 / -1; }
+  .adv .advisor-studio { position: relative; container: adv-studio / inline-size; }
+  .adv .adv-studio > .adv-wall { padding-top: clamp(1rem, 3.2vh, 2.5rem); padding-bottom: 0.25rem; }
+  .adv-tools {
+    display: flex; flex-wrap: wrap; align-content: center; align-items: flex-end; justify-content: center; gap: 0.75rem 2rem;
+    height: 7.75rem; padding: 0 clamp(1rem, 2.4vw, 2rem);
+  }
+  .adv-tools:not(:has(> :is(.advisor-studio__coach, .advisor-studio__scale):not([hidden]), > .adv-acts > :not([hidden]))) { display: flex; }
+  .adv-tools > * { width: auto; }
+  /* podstawa 13,5rem (od niej zależy łamanie rzędu), rośnie do 17rem, gdy jest miejsce */
+  .adv .advisor-studio__scale { flex: 1 1 13.5rem; min-width: 13.5rem; max-width: 17rem; grid-template-columns: minmax(0, 1fr); gap: 0.3125rem; padding: 0; }
+  .adv .advisor-studio__scale-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .adv .advisor-studio__scale-value { min-width: 2.625rem; text-align: left; }
+  .adv .advisor-studio__scale-hint { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .adv .adv-tools > .adv-acts { flex: 1 0 100%; }
+  /* skrypt przenosi podpowiedź do kadru (placeCoach), więc mieści się w szerokości zdjęcia */
+  .adv .advisor-studio__coach {
+    position: absolute; z-index: 12; top: 0.75rem; left: 50%; translate: -50% 0; width: min(34rem, calc(100% - 1.5rem));
+    background: color-mix(in srgb, var(--adv-sheet) 94%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .is-dragging-furniture .adv .advisor-studio__coach { opacity: 0; pointer-events: none; }
   .adv .advisor-studio__coach-text { font-size: 0.75rem; }
   .adv .advisor-studio__coach-text b { font-size: 0.875rem; }
   .adv .advisor-studio__offer-list { grid-auto-columns: 5.75rem; }
@@ -246,6 +266,15 @@
   .adv .advisor-offer__name { -webkit-line-clamp: 1; font-size: 0.75rem; }
   .adv .advisor-offer__state { top: 0.5rem; right: 0.5rem; width: 1.5rem; height: 1.5rem; }
   .adv .advisor-offer--more { min-height: 0; }
+}
+/* jeden rząd (suwaki i przyciski), gdy ściana go mieści: 53rem po polsku i angielsku, 57,5rem po niemiecku (dłuższe napisy) */
+@container adv-studio (min-width: 53rem) {
+  html:not([lang|="de"]) .adv-tools { height: 4.75rem; }
+  html:not([lang|="de"]) .adv .adv-tools > .adv-acts { flex: none; }
+}
+@container adv-studio (min-width: 57.5rem) {
+  .adv-tools { height: 4.75rem; }
+  .adv .adv-tools > .adv-acts { flex: none; }
 }
 
 /* ---------- Pulpit ---------- */
@@ -302,7 +331,8 @@
 /* puste miejsce: pełny kontrast napisu na jasnym pulpicie (przygaszone tylko, gdy nie ma czego dodać) */
 .adv .advisor-studio__picked li.is-empty { background: transparent; box-shadow: inset 0 0 0 1px var(--adv-rule-strong); opacity: 1; }
 .adv .advisor-studio__picked li.is-empty:has(:disabled) { opacity: 0.6; }
-.adv .advisor-filters { display: block; padding: 0; background: none; }
+/* odstęp od linii nad sekcją jak w pozostałych sekcjach pulpitu (stara reguła .advisor-filters go zerowała) */
+.adv .advisor-filters { display: block; padding: 1.5rem 0 0; background: none; }
 .adv .advisor-filters > .adv-opt:first-child { margin-top: 0; }
 .adv .advisor-ask { display: block; }
 .adv .advisor-ask__row { display: flex; gap: 0.5rem; }
