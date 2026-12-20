@@ -88,7 +88,7 @@ async function toLog(id, buf, full = false) {
 async function prepare(c) {
   const { data: room, info } = await roomPhoto(c.room.startsWith('/') ? SITE + c.room : c.room);
   writeFileSync(`${out}/${c.id}-pokoj.jpg`, room);
-  const items = await Promise.all(c.items.map(async it => ({ image: dataUrl(await get(`${SITE}/liveomeble${it.img}`), 'image/webp'), name: it.name, dims: it.dims })));
+  const items = await Promise.all(c.items.map(async it => ({ image: dataUrl(await get(`${SITE}/liveomeble${it.img}`), 'image/webp'), name: it.name, dims: it.dims, ...(it.finish ? { finish: it.finish } : {}) })));
   const prep = { c, room, info, items, guide: null, cam: null, camSource: '' };
   if (c.items.some(it => it.bryla)) {
     // kamera jak w doradcy: z modelu (auto) albo podana w przypadku; bez odpowiedzi typowe ustawienia

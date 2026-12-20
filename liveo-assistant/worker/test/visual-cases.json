@@ -254,5 +254,47 @@
         }
       }
     ]
+  },
+  {
+    "id": "8-forrest-polki-lawa",
+    "opis": "Salon z kanapą (jak 4), bryły z uwag z 20.12: półka wisząca FORREST FR14 (98,4 × 20 cm, ma wyjść długa i niska), półka FERRO FE16 (nie większa od bryły), ława FORREST FR11 w orzechu ciemnym (blat ciemny, nie biały: na zdjęciu katalogowym blat odbija światło). Wykończenie mebli w zapytaniu.",
+    "room": "/assets/wizualizacja-salon.webp",
+    "aspect": "3:2",
+    "kamera": "auto",
+    "items": [
+      {
+        "name": "Półka wisząca FORREST FR14",
+        "type": "polka",
+        "dims": "szer. 98,4 × wys. 20 × gł. 26,2 cm",
+        "finish": "Orzech ciemny / dąb milano",
+        "img": "/katalog/0abc61315b-fr14_b-1000.webp",
+        "bryla": {
+          "ax": 62,
+          "ay": 76.5
+        }
+      },
+      {
+        "name": "Półka FERRO FE16",
+        "type": "polka",
+        "dims": "szer. 126 × wys. 53,5 × gł. 24 cm",
+        "finish": "Dąb cremona torro / czarny",
+        "img": "/katalog/b9332d4ce1-fe16_a-1000.webp",
+        "bryla": {
+          "ax": 33,
+          "ay": 76.5
+        }
+      },
+      {
+        "name": "Ława FORREST FR11",
+        "type": "lawa",
+        "dims": "szer. 115,4 × wys. 50 × gł. 67,4 cm",
+        "finish": "Orzech ciemny / dąb milano",
+        "img": "/katalog/6fa8a8bc14-fr11_b-1000.webp",
+        "bryla": {
+          "ax": 46,
+          "ay": 89
+        }
+      }
+    ]
   }
 ]
