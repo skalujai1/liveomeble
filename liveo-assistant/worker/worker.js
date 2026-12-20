@@ -171,7 +171,8 @@ const spec = it => {
 // Kolor blatu: na zdjęciach katalogowych światło z góry rozjaśnia blat prawie do bieli
 const FINISH_RULE = 'Colours: every surface of a piece has its finish named above. Product photos are lit from above, so a top can look much paler or almost white in them: that is reflected light, not its colour. Draw the top in the finish of the piece (a dark walnut piece has a dark walnut top), never white unless white is part of its finish.';
 // Wielkość: model rysował meble większe od bryły i wyższe, niż są
-const FIT_RULE = 'No piece may be bigger than its box or stick out of it: never taller, wider or deeper than its box, and its width-to-height ratio stays exactly as given (a long, low wall shelf stays long and low).';
+// 20.12 (test 8-forrest-polki-lawa): półka FE16 z listwami i bocznymi półeczkami wyszła o ok. 30 % większa od bryły
+const FIT_RULE = 'No piece may be bigger than its box or stick out of it: the box outline is the outline of the whole piece with all its parts (side shelves, slats, tops, legs), so it is never taller, wider or deeper than its box, and its width-to-height ratio stays exactly as given (a long, low wall shelf stays long and low).';
 
 export const VIS_PROMPT_BOXES = items => `Edit the FIRST image: it is a photo of the customer's room. ${BOX_GUIDE} Insert the furniture shown in ${items.length === 1 ? 'image 3' : `images 3–${items.length + 2}`} into the room from the first image so the result looks like a real photograph:
 ${items.map((it, i) => {
