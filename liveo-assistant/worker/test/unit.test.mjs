@@ -528,3 +528,19 @@ test('parseCamera: otwory w ścianach (drzwi, okna) przycięte do zdjęcia, złe
   assert.deepEqual(c.openings, [[60, 25, 70, 70], [-10, 10, 5, 100]]);
   assert.equal(parseCamera('{"horizon": 46, "vp": 50, "height": 130, "fov": 75, "openings": []}').openings, undefined);
 });
+
+test('poprawka klienta: gotowy obraz jako obraz 1, tylko wskazana zmiana, bez wskazówki i brył', async () => {
+  const { readVisual, visBody } = await import('../worker.js');
+  const IMG = 'data:image/jpeg;base64,/9j/4AAQ';
+  const r = readVisual({ consent: true, room: IMG, guide: IMG, fix: '  przesuń komodę "bliżej" okna <b>  ', items: [{ image: IMG, name: 'Komoda DANTE DT03', dims: 'szer. 108,5 × wys. 88 × gł. 40 cm', finish: 'Dąb cremona torro / czarny', box: { x0: 10, y0: 40, x1: 30, y1: 70 } }] });
+  assert.equal(r.fix, 'przesuń komodę bliżej okna b');
+  assert.equal(r.guide, undefined);
+  assert.equal(r.items[0].box, undefined);
+  const b = visBody('openai/gpt-image-2.6-sunburst', r, {});
+  assert.equal(b.input_references.length, 2, 'wynik i packshot, bez wskazówki');
+  assert.match(b.prompt, /Apply ONLY this change requested by the customer .*: "przesuń komodę bliżej okna b"/);
+  assert.match(b.prompt, /- image 2: "Komoda DANTE DT03" in the finish cremona torro oak \/ black/);
+  assert.ok(!/box/i.test(b.prompt.replace('boxes, circles or numbers', '')), 'bez mowy o bryłach');
+  // za długa poprawka przycięta
+  assert.equal(readVisual({ consent: true, room: IMG, fix: 'x'.repeat(500), items: [{ image: IMG, name: 'A' }] }).fix.length, 240);
+});

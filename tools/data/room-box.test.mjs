@@ -414,3 +414,29 @@ test('drzwi i okna: półka nie wisi w otworze, wysoka szafa nie zasłania okna,
   const s0 = rb.placeOnWall(V0, shelf, 0.6 * 1024, 0.45 * 682);
   assert.deepEqual(rb.avoidOpenings(V0, s0), s0);
 });
+
+test('zamiana mebla: tył w tej samej linii, bok przy sąsiedzie, ława środkiem w tym samym miejscu', () => {
+  const at = (x, z, w, d, turn = 0) => ({ ...anchorOf(V, x, z), turn, w, h: 80, d, e: 0 });
+  const a = at(-80, 420, 100, 40);
+  const b = at(-80 + 50 + 30, 420, 60, 40); // styka się prawym bokiem A
+  near(gapBetween(V, a, b), 0, 2, 'przed zamianą stykają się');
+  const wide = rb.swapInPlace(V, b, { w: 120, h: 50, d: 50 }, [a]);
+  near(gapBetween(V, a, wide), 0, 2, 'szersza dalej przy A');
+  near(boxWorld(V, wide).z + 25, boxWorld(V, b).z + 20, 2, 'tył w tej samej linii');
+  assert.equal(wide.turn, b.turn);
+  assert.equal(wide.w, 120);
+  // A zamieniona na węższą: styka się z B (z prawej), więc lewy bok A się przesuwa, a prawy zostaje przy B
+  const narrow = rb.swapInPlace(V, a, { w: 60, h: 80, d: 40 }, [b]);
+  near(gapBetween(V, narrow, b), 0, 2, 'węższa dalej przy B');
+  // bez sąsiadów: środek w tym samym miejscu (wzdłuż ściany)
+  const alone = rb.swapInPlace(V, b, { w: 150, h: 80, d: 40 }, []);
+  near(boxWorld(V, alone).x, boxWorld(V, b).x, 2, 'środek bez sąsiadów');
+  // ława: środek bez zmian, także gdy stoi przy innym meblu
+  const lawa = at(0, 300, 110, 60);
+  const lawa2 = rb.swapInPlace(V, lawa, { w: 90, h: 45, d: 50 }, [at(100, 300, 90, 60)], true);
+  near(boxWorld(V, lawa2).x, 0, 2); near(boxWorld(V, lawa2).z, 300, 2);
+  // bokiem (przy lewej ścianie, obrót 90°): tył przy ścianie zostaje, głębsza rośnie do środka pokoju
+  const side = at(-150, 380, 80, 40, 90);
+  const side2 = rb.swapInPlace(V, side, { w: 80, h: 80, d: 60 }, []);
+  near(boxWorld(V, side2).x - 30, boxWorld(V, side).x - 20, 2, 'tył przy lewej ścianie');
+});

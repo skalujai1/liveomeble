@@ -24,5 +24,16 @@
  "w promieniu {km} km żaden salon nie ma kolekcji {collection} w sklepie internetowym. Zapytaj w najbliższym salonie, czy ją zamówi.": "no showroom within {km} km has the {collection} collection in its online shop. Ask the nearest showroom whether it can order it.",
  "Sprawdziliśmy to w sklepach internetowych salonów (stan na 19.12.2026). Inne salony partnerskie też mogą mieć te meble, więc przed wizytą zadzwoń i zapytaj.": "We checked this in the showrooms' online shops (as of 19.12.2026). Other partner showrooms may have this furniture too, so call and ask before your visit.",
  "Z Twoich mebli w sklepie internetowym salonu: {list}.": "From your furniture in this showroom's online shop: {list}.",
- "Dodaj z kolekcji {collection}": "Add from the {collection} collection"
+ "Dodaj z kolekcji {collection}": "Add from the {collection} collection",
+ "Co poprawić na wizualizacji": "What to fix in the visualisation",
+ "Co poprawić? Np. przesuń komodę bliżej okna": "What to fix? E.g. move the chest of drawers closer to the window",
+ "Popraw": "Fix",
+ "Napisz jednym zdaniem, co poprawić na wizualizacji.": "Write in one sentence what to fix in the visualisation.",
+ "Poprawiam wizualizację. To może chwilę potrwać.": "Fixing the visualisation. This may take a moment.",
+ "Cofnij poprawkę": "Undo the fix",
+ "Zastąp innym meblem": "Replace with another piece",
+ "Zamiast: {name}": "Instead of: {name}",
+ "Zastąp": "Replace",
+ "Zastąp i wstaw do zdjęcia": "Replace and add to the photo",
+ "zamiana gotowa, bryła stoi w miejscu poprzedniej.": "replaced, the box stands where the previous one was."
 }

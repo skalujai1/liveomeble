@@ -2,7 +2,8 @@
 //
 // POST /chat   { messages: [{role:'user'|'assistant', content}], context: { catalog, state } }
 //           →  { reply, action, model }   albo   { error } (widżet przechodzi wtedy w tryb lokalny)
-// POST /wizualizacja { room, items: [{ image, name, dims, finish? }] (1–3 meble, data URL JPEG/PNG/WEBP), aspect, consent: true }
+// POST /wizualizacja { room, items: [{ image, name, dims, finish? }] (1–3 meble, data URL JPEG/PNG/WEBP), aspect, consent: true,
+//                      fix? (poprawka klienta na gotowej wizualizacji: room = wynik, bez brył i wskazówki) }
 //           →  { image (data URL), model, spots: [{ n, x, y }] }   albo   { error, detail }
 // GET  /health →  { ok, configured, image, locate } (modele tej wersji; test po wdrożeniu czeka, aż je poda)
 //
@@ -174,6 +175,13 @@ const FINISH_RULE = 'Colours: every surface of a piece has its finish named abov
 // 20.12 (test 8-forrest-polki-lawa): półka FE16 z listwami i bocznymi półeczkami wyszła o ok. 30 % większa od bryły
 const FIT_RULE = 'No piece may be bigger than its box or stick out of it: the box outline is the outline of the whole piece with all its parts (side shelves, slats, tops, legs), so it is never taller, wider or deeper than its box, and its width-to-height ratio stays exactly as given (a long, low wall shelf stays long and low).';
 
+// Poprawka klienta na gotowej wizualizacji (20.12, pole „Popraw” w doradcy): obraz 1 to wynik, dalej packshoty; zmienia się
+// tylko to, o co prosi klient (po polsku, angielsku, niemiecku albo hiszpańsku), reszta zostaje jak na obrazie 1.
+export const FIX_PROMPT = (text, items) => `Image 1 is a photo of the customer's room with new furniture already placed in it. ${items.length === 1 ? 'Image 2 is the catalogue photo' : `Images 2–${items.length + 1} are the catalogue photos`} of that furniture, for reference only:
+${items.map((it, i) => `- image ${i + 2}: ${spec(it)}`).join('\n')}
+Apply ONLY this change requested by the customer (it may be written in Polish, English, German or Spanish): "${text}".
+Keep everything else exactly as in image 1: the camera viewpoint and framing, the room, walls, floor, windows, existing objects, and every furniture piece's design, colours, proportions, size and position unless the change explicitly says otherwise. ${FINISH_RULE} The result must look like a real photograph. Do not add text, logos, boxes, circles or numbers.`;
+
 export const VIS_PROMPT_BOXES = items => `Edit the FIRST image: it is a photo of the customer's room. ${BOX_GUIDE} Insert the furniture shown in ${items.length === 1 ? 'image 3' : `images 3–${items.length + 2}`} into the room from the first image so the result looks like a real photograph:
 ${items.map((it, i) => {
     const head = `- image ${i + 3}: ${spec(it)}`;
@@ -305,10 +313,15 @@ export function readVisual(body) {
     return out;
   });
   const out = { room: image(body.room), items, aspect: ASPECTS.includes(body.aspect) ? body.aspect : '4:3', model: text(body.model, 80) };
+  const fix = text(body.fix, 240);
+  if (fix) {
+    out.fix = fix;
+    for (const it of items) { delete it.box; delete it.place; }
+  }
   // doradca Liveo prosi o profil jakości także z domeny szybkiego demo (kopia na skaluj.ai/liveomeble)
   if (body.profile === 'quality') out.quality = true;
   // kopia zdjęcia z ponumerowanymi kółkami albo bryłami: tylko wskazówka dla modelu, w wyniku ich nie ma
-  if (items.some(it => it.place || it.box) && body.guide) out.guide = image(body.guide);
+  if (!out.fix && items.some(it => it.place || it.box) && body.guide) out.guide = image(body.guide);
   // bryły bez obrazu wskazówki: zostaje sam środek bryły jako miejsce (prompt z miejscami)
   if (!out.guide) for (const it of items) if (it.box) { it.place = { x: Math.round((it.box.x0 + it.box.x1) / 2), y: it.box.y1 }; delete it.box; }
   return out;
@@ -626,7 +639,7 @@ async function visualize(req, env, cors) {
 export function visBody(model, input, env = {}) {
   const body = {
     model,
-    prompt: input.bench?.prompt || (input.items.some(it => it.box) ? VIS_PROMPT_BOXES(input.items)
+    prompt: input.bench?.prompt || (input.fix ? FIX_PROMPT(input.fix, input.items) : input.items.some(it => it.box) ? VIS_PROMPT_BOXES(input.items)
       : input.items.some(it => it.place) ? (input.fast ? FAST_PROMPT_PLACED : VIS_PROMPT_PLACED)(input.items, !!input.guide)
       : (input.fast ? FAST_PROMPT : VIS_PROMPT)(input.items)),
     input_references: [input.room, ...(input.guide ? [input.guide] : []), ...input.items.map(it => it.image)].map(url => ({ type: 'image_url', image_url: { url } })),

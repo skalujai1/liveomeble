@@ -170,7 +170,7 @@
 .adv .advisor-studio__frame { overflow: hidden; background: var(--adv-cream); }
 .adv .advisor-studio__img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
 .adv-tools { display: grid; justify-items: center; gap: 0.625rem; padding: 0 clamp(1rem, 4vw, 4.5rem); }
-.adv-tools:not(:has(> :is(.advisor-studio__coach, .advisor-studio__scale):not([hidden]), > .adv-acts > :not([hidden]))) { display: none; }
+.adv-tools:not(:has(> :is(.advisor-studio__coach, .advisor-studio__scale, .advisor-studio__fix):not([hidden]), > .adv-acts > :not([hidden]))) { display: none; }
 .adv-tools > * { width: min(100%, 36rem); }
 /* podpowiedź jako jasna karta na jasnej ścianie (nie czarny blok pod zdjęciem) */
 .adv .advisor-studio__coach { background: var(--adv-sheet); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--adv-rule), 0 10px 24px -16px rgb(31 25 21 / 0.25); }
@@ -183,6 +183,20 @@
 .adv .advisor-studio__scale { padding-top: 0; }
 .adv .advisor-studio__scale-label { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); }
 .adv .advisor-studio__scale-btn { background: transparent; }
+/* poprawka na gotowej wizualizacji: pole i przycisk w jednym rzędzie, „Cofnij poprawkę” obok */
+.adv .advisor-studio__fix { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.375rem; margin: 0; }
+.adv .advisor-studio__fix[hidden] { display: none; }
+.adv .advisor-studio__fix-input {
+  flex: 1 1 12rem; min-width: 0; height: 2.5rem; padding: 0 0.875rem; border: 0; border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--color-line-strong); background: var(--adv-sheet); color: var(--color-text); font: inherit; font-size: 0.9375rem;
+}
+.adv .advisor-studio__fix-input::placeholder { color: var(--color-text-muted); }
+.adv .advisor-studio__fix-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
+.adv .advisor-studio__fix-go { background: var(--color-dark); box-shadow: none; color: #fff; }
+.adv .advisor-studio__fix-go:hover { background: var(--color-dark-hover); box-shadow: none; color: #fff; }
+/* „Cofnij poprawkę” w osobnym rzędzie (telefon) stoi na środku, jak przyciski pod nim; w jednym rzędzie pole zabiera resztę miejsca */
+.adv .advisor-studio__undo { margin-inline: auto; }
+.adv .advisor-studio__undo[hidden] { display: none; }
 .adv-dock { display: grid; gap: 0.75rem; padding: 0.875rem clamp(1rem, 2.4vw, 2rem) 1rem; }
 .adv-dock:not(:has(> :not([hidden]):not(:empty))) { display: none; }
 .adv .adv-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.375rem; margin: 0; font-size: 0.8125rem; }
@@ -260,7 +274,7 @@
     display: flex; flex-wrap: wrap; align-content: center; align-items: flex-end; justify-content: center; gap: 0.75rem 2rem;
     height: 7.75rem; padding: 0 clamp(1rem, 2.4vw, 2rem);
   }
-  .adv-tools:not(:has(> :is(.advisor-studio__coach, .advisor-studio__scale):not([hidden]), > .adv-acts > :not([hidden]))) { display: flex; }
+  .adv-tools:not(:has(> :is(.advisor-studio__coach, .advisor-studio__scale, .advisor-studio__fix):not([hidden]), > .adv-acts > :not([hidden]))) { display: flex; }
   .adv-tools > * { width: auto; }
   /* podstawa 13,5rem (od niej zależy łamanie rzędu), rośnie do 17rem, gdy jest miejsce */
   .adv .advisor-studio__scale { flex: 1 1 13.5rem; min-width: 13.5rem; max-width: 17rem; grid-template-columns: minmax(0, 1fr); gap: 0.3125rem; padding: 0; }
@@ -268,6 +282,10 @@
   .adv .advisor-studio__scale-value { min-width: 2.625rem; text-align: left; }
   .adv .advisor-studio__scale-hint { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .adv .adv-tools > .adv-acts { flex: 1 0 100%; }
+  /* poprawka w jednym rzędzie z przyciskami wyniku: pole zabiera wolne miejsce (najwyżej 40rem), bez zawijania,
+     więc pas zostaje tej samej wysokości także z „Cofnij poprawkę” */
+  .adv .adv-tools > .advisor-studio__fix { flex: 1 1 0; max-width: 40rem; flex-wrap: nowrap; }
+  .adv .adv-tools > .advisor-studio__fix .advisor-studio__undo { margin-inline: 0; }
   /* skrypt przenosi podpowiedź do kadru (placeCoach), więc mieści się w szerokości zdjęcia */
   .adv .advisor-studio__coach {
     position: absolute; z-index: 12; top: 0.75rem; left: 50%; translate: -50% 0; width: min(34rem, calc(100% - 1.5rem));

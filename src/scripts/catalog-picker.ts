@@ -41,11 +41,13 @@ export type PickerOptions = {
   kicker?: string;
   /** Napisy przycisków tacki; saveAndGo: null = bez drugiego przycisku. */
   labels?: { save?: string; saveAndGo?: string | null };
+  /** Wymiana jednego mebla (max 1): wybranie innego mebla zastępuje wybrany zamiast blokować przycisk (doradca: „Zastąp mebel”). */
+  swap?: boolean;
   /** Element, który otworzył okno (fokus wraca na niego po zamknięciu). */
   opener?: HTMLElement | null;
   onSave: (items: PickItem[], info: { mode: PickMode; go: boolean }) => void;
   /** Gdzie ma wrócić fokus po zamknięciu (wywoływane po onSave; domyślnie opener, jeśli jest jeszcze na stronie). */
-  returnFocus?: (saved: boolean) => HTMLElement | null | undefined;
+  returnFocus?: (saved: boolean) => HTMLElement | SVGElement | null | undefined;
   onClose?: (saved: boolean) => void;
 };
 
@@ -148,6 +150,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
   let index: { p: CatalogProduct; s: string; c: string }[] = [];
   const limit = () => (mode === 'collection' ? maxSet : max);
   const limitMsg = () => `Najwyżej ${pieces(limit())} w kadrze. Usuń jeden, żeby dodać inny.`;
+  const swapping = () => !!opts.swap && limit() === 1;
 
   // ----- szkielet okna ---------------------------------------------------------------------------------------------
   const live = h('p', { class: 'visually-hidden', role: 'status' });
@@ -169,7 +172,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
   const trayCount = h('b', { class: 'cat-tray__count' });
   const trayNote = h('p', { class: 'cat-tray__note' });
   const clearBtn = h('button', { class: 'cat-link cat-tray__clear', type: 'button', onclick: () => { draft = []; mode = 'manual'; say('Wybór wyczyszczony.'); sync(); } }, 'Wyczyść');
-  const saveBtn = h('button', { class: 'cat-btn cat-btn--line', type: 'button', onclick: () => finishWith(false) }, labels.save);
+  const saveBtn = h('button', { class: 'cat-btn cat-btn--line', type: 'button', onclick: () => finishWith(false) }, labels.save) as HTMLButtonElement;
   const goBtn = labels.saveAndGo ? h('button', { class: 'cat-btn cat-btn--dark', type: 'button', onclick: () => finishWith(true) }, labels.saveAndGo, icon('<path d="M5 12h13M13 6l6 6-6 6"/>')) as HTMLButtonElement : null;
 
   const dlg = h('dialog', { class: 'cat', 'aria-labelledby': 'cat-title' }) as HTMLDialogElement;
@@ -190,7 +193,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
     live));
 
   function finishWith(go: boolean) {
-    if (go && !draft.length) return;
+    if ((go || opts.swap) && !draft.length) return;
     saved = { go };
     dlg.close();
   }
@@ -390,10 +393,10 @@ export function openCatalogPicker(opts: PickerOptions): void {
           h('button', { class: 'cat-crumbs__back', type: 'button', onclick: backToCollections }, icon(I.back), 'Kolekcje'),
           h('span', { class: 'cat-crumbs__sep', 'aria-hidden': 'true' }, '/'),
           h('span', { class: 'cat-crumbs__here', 'aria-current': 'page' }, c.name)),
-        whole('bar')),
+        opts.swap ? null : whole('bar')),
       hero,
       c.note ? h('p', { class: 'cat-note' }, c.note) : null,
-      h('div', { class: 'cat-tools' }, finishes, whole('tools')),
+      h('div', { class: 'cat-tools' }, finishes, opts.swap ? null : whole('tools')),
       groups.map(g => h('section', { class: 'cat-sec', 'aria-label': `${g.title}: ${pieces(g.items.length)}` },
         h('h4', { class: 'cat-sec__title' }, g.title, ' ', h('span', { class: 'cat-sec__n' }, `· ${g.items.length}`)),
         h('ul', { class: 'cat-grid' }, g.items.map(p => card(p))))));
@@ -490,8 +493,8 @@ export function openCatalogPicker(opts: PickerOptions): void {
     el.querySelector('.cat-card__color')!.textContent = v.label;
     const add = el.querySelector<HTMLButtonElement>('.cat-add')!;
     add.setAttribute('aria-pressed', String(on));
-    add.disabled = !on && full;
-    add.title = !on && full ? limitMsg() : '';
+    add.disabled = !on && full && !swapping();
+    add.title = !on && full && !swapping() ? limitMsg() : '';
     add.querySelector('svg')!.replaceWith(icon(on ? I.check : I.plus));
     add.querySelector('.cat-add__text')!.textContent = on ? 'Wybrane' : 'Dodaj';
   }
@@ -509,6 +512,9 @@ export function openCatalogPicker(opts: PickerOptions): void {
       draft.splice(k, 1);
       if (!draft.length) mode = 'manual';
       say(`Usunięto: ${p.name}. Wybrane meble: ${draft.length} z ${limit()}.`);
+    } else if (draft.length >= limit() && swapping()) {
+      draft = [snap(p, variantOf(p))];
+      say(`Wybrano: ${p.name}.`);
     } else if (draft.length >= limit()) {
       say(limitMsg());
       return;
@@ -569,9 +575,12 @@ export function openCatalogPicker(opts: PickerOptions): void {
         h('button', { class: 'cat-thumb__x', type: 'button', 'aria-label': `Usuń z wyboru: ${it.name}, ${it.color}`, title: 'Usuń z wyboru', onclick: () => remove(it.id) }, icon(I.x)))),
       ...Array.from({ length: Math.max(0, lim - n) }, () => h('li', { class: 'cat-thumb is-empty', 'aria-hidden': 'true' })));
     trayCount.textContent = `${n} z ${lim}`;
-    trayNote.textContent = n >= lim ? limitMsg() : n ? (mode === 'collection' ? `Komplet z kolekcji: do ${pieces(maxSet)} w kadrze.` : '') : 'Dodaj meble z kolekcji albo całą kolekcję do pomieszczenia.';
+    trayNote.textContent = swapping()
+      ? (n ? 'Kliknięcie innego mebla zmienia wybór.' : 'Wybierz jeden mebel. Stanie w miejscu obecnego.')
+      : n >= lim ? limitMsg() : n ? (mode === 'collection' ? `Komplet z kolekcji: do ${pieces(maxSet)} w kadrze.` : '') : 'Dodaj meble z kolekcji albo całą kolekcję do pomieszczenia.';
     clearBtn.hidden = !n;
     if (goBtn) goBtn.disabled = !n;
+    if (opts.swap) saveBtn.disabled = !n; // wymiana bez wybranego mebla nic by nie zmieniła
   }
   function remove(id: string) {
     const it = picked(id);

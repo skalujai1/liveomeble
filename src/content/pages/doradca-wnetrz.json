@@ -105,6 +105,12 @@
         "progressLabel": "Postęp wizualizacji",
         "caption": "Wizualizacja poglądowa wygenerowana przez sztuczną inteligencję. Kolory, proporcje, rozmiar i ustawienie mebla mogą różnić się od rzeczywistości. Przed zakupem sprawdź wymiary na stronie mebla i obejrzyj go w salonie partnerskim.",
         "download": "Pobierz obraz",
+        "fixLabel": "Co poprawić na wizualizacji",
+        "fixHint": "Co poprawić? Np. przesuń komodę bliżej okna",
+        "fixGo": "Popraw",
+        "fixEmpty": "Napisz jednym zdaniem, co poprawić na wizualizacji.",
+        "fixLoading": "Poprawiam wizualizację. To może chwilę potrwać.",
+        "undo": "Cofnij poprawkę",
         "buyTitle": "Gdzie kupić te meble?",
         "buyText": "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie Liveo.",
         "buyLabel": "Kod pocztowy",
@@ -142,6 +148,10 @@
         "dropHere": "Upuść mebel na zdjęciu",
         "boxMove": "bryła na zdjęciu. Przeciągnij albo przesuń strzałkami, R obraca, Delete usuwa",
         "boxRemove": "Zdejmij ze zdjęcia",
+        "boxReplace": "Zastąp innym meblem",
+        "replaceKicker": "Zamiast: {name}",
+        "replaceSave": "Zastąp",
+        "replaceGo": "Zastąp i wstaw do zdjęcia",
         "rotate": "Obróć bryłę. Teraz: {turn}",
         "turnFront": "frontem do zdjęcia",
         "turnLeft": "przy lewej ścianie",
@@ -165,7 +175,8 @@
         "saidPlaced": "miejsce na zdjęciu wybrane. Możesz je przesunąć.",
         "saidMoved": "miejsce na zdjęciu zmienione.",
         "saidTurned": "teraz {turn}.",
-        "saidRemoved": "miejsce na zdjęciu usunięte. Dobierzemy je sami."
+        "saidRemoved": "miejsce na zdjęciu usunięte. Dobierzemy je sami.",
+        "saidReplaced": "zamiana gotowa, bryła stoi w miejscu poprzedniej."
       }
     },
     {

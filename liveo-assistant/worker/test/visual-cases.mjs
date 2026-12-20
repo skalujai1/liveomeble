@@ -8,12 +8,11 @@
 // Zmienne: MODELE = modele obrazów po przecinku do porównania, opcjonalnie z jakością po „@” (np.
 // „openai/gpt-image-2.6-sunburst@high,google/gemini-nano-banana-3”); puste = IMAGE_MODEL z wrangler.toml.
 // POWTORZENIA = ile razy wygenerować każdy przypadek każdym modelem (powtarzalność, domyślnie 1).
-// POPRAWKI=1: po pierwszym obrazie druga generacja z poprawką z przypadku („poprawka”), na gotowym obrazie, tym samym
-// modelem (tryb testowy Workera z własnym promptem): jak model słucha dopisanych poleceń.
+// POPRAWKI=1: po pierwszym obrazie druga generacja z poprawką z przypadku („poprawka”) na gotowym obrazie, tym samym
+// modelem i tak jak pole „Popraw” na stronie (zapytanie z `fix`, prompt FIX_PROMPT Workera): jak model słucha poprawek.
 // KAMERA_TYLKO=1: tylko ustawienia kamery (/wizualizacja/kamera) dla zdjęć przypadków, bez generowania obrazów.
 // KAMERA_MODELE = modele z widzeniem po przecinku: przy KAMERA_TYLKO=1 porównanie modeli szacujących kamerę (przez
 // /wizualizacja/kamera z CAMERA_MODEL = model) na każdym zdjęciu, z bryłami przypadku narysowanymi dla wyniku.
-import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import worker from '../worker.js';
@@ -35,9 +34,6 @@ const configs = (process.env.MODELE || env.IMAGE_MODEL).split(',').map(s => s.tr
 const cameraOnly = process.env.KAMERA_TYLKO === '1';
 const repeats = Math.max(1, Math.min(5, Number(process.env.POWTORZENIA) || 1));
 const corrections = process.env.POPRAWKI === '1';
-// klucz trybu testowego tylko na czas testu (Worker porównuje SHA-256 z BENCH_SHA256 z env)
-const BENCH_KEY = `ci-${Date.now()}`;
-env.BENCH_SHA256 = createHash('sha256').update(BENCH_KEY).digest('hex');
 
 const get = async url => {
   const r = await fetch(url);
@@ -70,10 +66,6 @@ const call = (path, body, e = env, extra = {}) => worker.fetch(new Request(`http
   headers: { 'Content-Type': 'application/json', Origin: SITE, 'CF-Connecting-IP': `10.20.${Math.floor(++ip / 250)}.${ip % 250}`, ...extra },
   body: JSON.stringify(body),
 }), e, { waitUntil() {} });
-/** Prompt poprawki na gotowym obrazie: tylko wskazana zmiana, reszta jak na obrazie 1. */
-const correctionPrompt = (text, n) => `Image 1 is a photo of a room with new furniture already placed in it. ${n === 1 ? 'Image 2 is the catalogue photo' : `Images 2–${n + 1} are the catalogue photos`} of that furniture, for reference only. Apply ONLY this change requested by the customer: "${text}". Keep everything else exactly as in image 1: the camera viewpoint and framing, the room, walls, floor, windows, existing objects, and every furniture piece's design, colours, proportions, size and position unless the change explicitly says otherwise. The result must look like a real photograph. Do not add text, logos or anything else.`;
-/** Parametry trybu testowego jak w visBody (tryb testowy nie dokłada ich sam). */
-const benchParams = cfg => (cfg.model.startsWith('openai/') ? { quality: cfg.quality || env.IMAGE_QUALITY || 'medium', output_format: 'jpeg' } : cfg.model.startsWith('google/') ? { resolution: '1K' } : {});
 /** Obraz do logu: pomniejszony JPEG w liniach po 4000 znaków base64; PELNE=1 (pole „pelne_obrazy”): wyniki w pełnym rozmiarze. */
 async function toLog(id, buf, full = false) {
   const small = full && process.env.PELNE === '1'
@@ -181,11 +173,11 @@ async function run(prep, cfg, rep = 1) {
   await toLog(id, image, true);
   const out1 = { id, model: data.model, jakosc: cfg.quality || env.IMAGE_QUALITY, sekundy: seconds, koszt: data.cost ?? null, rozmiar: `${meta.width}x${meta.height}`, kamera: prep.cam, meble: report };
   if (corrections && rep === 1 && c.poprawka) {
-    const items = prep.items.map(({ image: im, name, dims }) => ({ image: im, name, dims }));
+    const items = prep.items.map(({ image: im, name, dims, finish }) => ({ image: im, name, dims, ...(finish ? { finish } : {}) }));
     // Jak na stronie: gotowy obraz wraca jako JPEG do 2048 px (PNG z Seedream ma ponad 3 MB, limit zdjęcia w Workerze).
     const room = `data:image/jpeg;base64,${(await sharp(image).resize({ width: 2048, height: 2048, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 88 }).toBuffer()).toString('base64')}`;
     const t = Date.now();
-    const r2 = await call('/wizualizacja', { room, items, aspect: c.aspect, consent: true, bench: { model: cfg.model, prompt: correctionPrompt(c.poprawka, items.length), params: benchParams(cfg) } }, env, { 'X-Bench': BENCH_KEY });
+    const r2 = await call('/wizualizacja', { room, items, aspect: c.aspect, consent: true, profile: 'quality', fix: c.poprawka }, e);
     const d2 = await r2.json().catch(() => ({}));
     console.log(`--- ${id} poprawka „${c.poprawka}”: HTTP ${r2.status} · ${((Date.now() - t) / 1000).toFixed(1)} s · koszt ${d2.cost ?? '-'} · obraz wejściowy ${meta.format} ${meta.width}x${meta.height} ${Math.round(image.length / 1024)} KB${d2.error ? ` · błąd ${d2.error} ${d2.detail || d2.message || ''}` : ''}`);
     if (typeof d2.image === 'string') await toLog(`${id}-poprawka`, Buffer.from(d2.image.split(',')[1], 'base64'), true);

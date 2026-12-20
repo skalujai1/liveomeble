@@ -24,5 +24,16 @@
  "w promieniu {km} km żaden salon nie ma kolekcji {collection} w sklepie internetowym. Zapytaj w najbliższym salonie, czy ją zamówi.": "kein Studio im Umkreis von {km} km hat die Kollektion {collection} im Onlineshop. Fragen Sie im nächsten Studio, ob es sie bestellen kann.",
  "Sprawdziliśmy to w sklepach internetowych salonów (stan na 19.12.2026). Inne salony partnerskie też mogą mieć te meble, więc przed wizytą zadzwoń i zapytaj.": "Geprüft in den Onlineshops der Studios (Stand 19.12.2026). Andere Partnerstudios können diese Möbel ebenfalls haben, rufen Sie daher vor dem Besuch an.",
  "Z Twoich mebli w sklepie internetowym salonu: {list}.": "Aus Ihren Möbeln im Onlineshop des Studios: {list}.",
- "Dodaj z kolekcji {collection}": "Aus der Kollektion {collection} hinzufügen"
+ "Dodaj z kolekcji {collection}": "Aus der Kollektion {collection} hinzufügen",
+ "Co poprawić na wizualizacji": "Was an der Visualisierung ändern",
+ "Co poprawić? Np. przesuń komodę bliżej okna": "Was ändern? Z. B. die Kommode näher ans Fenster rücken",
+ "Popraw": "Ändern",
+ "Napisz jednym zdaniem, co poprawić na wizualizacji.": "Schreiben Sie in einem Satz, was an der Visualisierung geändert werden soll.",
+ "Poprawiam wizualizację. To może chwilę potrwać.": "Die Visualisierung wird geändert. Das kann einen Moment dauern.",
+ "Cofnij poprawkę": "Änderung rückgängig machen",
+ "Zastąp innym meblem": "Durch ein anderes Möbelstück ersetzen",
+ "Zamiast: {name}": "Anstelle von: {name}",
+ "Zastąp": "Ersetzen",
+ "Zastąp i wstaw do zdjęcia": "Ersetzen und ins Foto einfügen",
+ "zamiana gotowa, bryła stoi w miejscu poprzedniej.": "ersetzt, der Quader steht an der Stelle des vorherigen."
 }

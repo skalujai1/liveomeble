@@ -250,7 +250,7 @@ html.cat-open { overflow: hidden; }
 .cat-btn--dark .cat-ico { color: var(--color-brass); }
 .cat-btn--dark:hover:not(:disabled) { background: var(--color-dark-hover); }
 .cat-btn--line { background: transparent; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }
-.cat-btn--line:hover { background: var(--color-text); color: var(--cat-paper); }
+.cat-btn--line:hover:not(:disabled) { background: var(--color-text); color: var(--cat-paper); }
 .cat-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 /* Okno na telefonie: cały ekran */

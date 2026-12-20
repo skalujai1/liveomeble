@@ -295,6 +295,13 @@ const ghost = [
               </div>
               <p class="advisor-studio__scale-hint" id="studio-obrot-opis">{tool.visual.turnHint}</p>
             </div>
+            {/* poprawka na gotowej wizualizacji (jedno zdanie): w miejscu suwaków, które przy wyniku są ukryte */}
+            <form class="advisor-studio__fix" novalidate data-studio-fix hidden>
+              <label class="visually-hidden" for="studio-popraw">{tool.visual.fixLabel}</label>
+              <input class="advisor-studio__fix-input" id="studio-popraw" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder={tool.visual.fixHint} data-studio-fix-input />
+              <button class="adv-act advisor-studio__fix-go" type="submit">{tool.visual.fixGo}</button>
+              <button class="adv-act advisor-studio__undo" type="button" data-studio-undo hidden>{tool.visual.undo}</button>
+            </form>
             {/* przełącznik oryginału i pobieranie: w tym samym pasie co suwaki, więc kadr nie zmienia wielkości po wizualizacji */}
             <p class="advisor-studio__links adv-acts">
               <button class="adv-act" type="button" data-studio-toggle hidden>{tool.visual.showOriginal}</button>

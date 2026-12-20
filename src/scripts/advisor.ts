@@ -17,7 +17,8 @@ import { normalizePostcode } from '../lib/locator.js';
 import { guessPostcode, postcodeConsent, rememberPostcode } from '../lib/postcode-guess';
 import {
   DEFAULT_CAMERA, SCALE_LIMITS, TOUCH_CM, WALL_HOLD_CM, basePoint, clampAnchor, cleanCamera, cropBack, describeBox, dimsFor, elevationFor, frameFor, freeSpot,
-  freeStanding, guideSvg, insideRoom, keepTouching, moveBy, nearestInLine, normTurn, placeAt, placeBase, placeOnWall, scaledCamera, shapes, snap, toFrame, toWall, view, wallPointOf,
+  freeStanding, guideSvg, insideRoom, keepTouching, moveBy, nearestInLine, normTurn, placeAt, placeBase, placeOnWall, scaledCamera, shapes, snap, swapInPlace, toFrame, toWall, view,
+  wallPointOf,
 } from '../lib/room-box.js';
 
 type Boot = {
@@ -501,6 +502,9 @@ export function initAdvisor() {
   const stConsentCheck = $<HTMLInputElement>('[data-studio-consent-check]');
   const stGo = $<HTMLButtonElement>('[data-studio-go]');
   const stToggle = $<HTMLButtonElement>('[data-studio-toggle]');
+  const stFix = $<HTMLFormElement>('[data-studio-fix]');
+  const stFixInput = $<HTMLInputElement>('[data-studio-fix-input]');
+  const stUndo = $<HTMLButtonElement>('[data-studio-undo]');
   const stDownload = $<HTMLAnchorElement>('[data-studio-download]');
   const stOffer = $('[data-studio-offer]');
   const stOfferTitle = $('[data-studio-offer-title]');
@@ -542,6 +546,8 @@ export function initAdvisor() {
     boxes: {} as Record<string, Box>, // bryły mebli na zdjęciu klienta (adres mebla → bryła), wysyłane z wizualizacją
     cam: undefined as Cam | null | undefined, // aparat zdjęcia z Workera: undefined = jeszcze nie pytaliśmy, null = bez odpowiedzi (typowe ustawienia)
     scale: 100, // suwak „Wielkość mebli na zdjęciu” (%)
+    // wynik sprzed ostatniej poprawki („Cofnij poprawkę”)
+    prev: null as { result: string; spots: { n: number; x: number; y: number }[] } | null,
   };
   const nameOf = (p: Product) => p.model || p.name;
   // na etykiecie bryły nazwa bez kolekcji („Szafka RTV ALVARO AV01” → „Szafka RTV AV01”), pełna jest na liście i dla czytników
@@ -559,6 +565,7 @@ export function initAdvisor() {
   const CHECK_ICON = '<path d="M20 6 9 17l-5-5"/>';
   const ROTATE_ICON = '<path d="M20 4v5h-5"/><path d="M19.4 9A8 8 0 1 0 20 14"/>';
   const CLOSE_ICON = '<path d="M6 6l12 12M18 6 6 18"/>';
+  const SWAP_ICON = '<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>';
   const svgEl = (html: string) => { const t = document.createElement('template'); t.innerHTML = html; return t.content.firstElementChild as Element; };
   const grip = () => svgEl('<svg class="advisor-studio__grip" viewBox="0 0 14 24" aria-hidden="true"><circle cx="4" cy="6" r="1.5"/><circle cx="10" cy="6" r="1.5"/><circle cx="4" cy="12" r="1.5"/><circle cx="10" cy="12" r="1.5"/><circle cx="4" cy="18" r="1.5"/><circle cx="10" cy="18" r="1.5"/></svg>');
   // podpowiedź pod zdjęciem: co można zrobić (przeciągnąć z listy albo przesunąć bryłę), do pierwszego przesunięcia albo zamknięcia
@@ -752,9 +759,72 @@ export function initAdvisor() {
       opener.removeAttribute('aria-busy');
     }
   }
+  // ----- „Zastąp mebel” (przycisk na etykiecie bryły): okno katalogu na jeden mebel, nowy staje w miejscu starego -----
+  let swapped = ''; // mebel wstawiony ostatnią zamianą: na jego bryłę wraca fokus po zamknięciu okna
+  async function openReplace(old: Product, opener: HTMLElement) {
+    if (ST.busy || opener.getAttribute('aria-busy') === 'true') return;
+    opener.setAttribute('aria-busy', 'true');
+    try {
+      const [mod, d] = await Promise.all([import('./catalog-picker'), loadPicker(), catalog()]);
+      const room = S.room && boot.rooms[S.room] ? { value: S.room, label: boot.rooms[S.room].name } : null;
+      swapped = '';
+      mod.openCatalogPicker({
+        load: () => Promise.resolve(d),
+        selected: [],
+        max: 1,
+        maxSet: 1,
+        swap: true,
+        room,
+        kicker: fmt(V.replaceKicker || 'Zamiast: {name}', { name: labelOf(old) }),
+        title: 'Katalog Liveo',
+        labels: { save: V.replaceSave || 'Zastąp', saveAndGo: V.replaceGo || 'Zastąp i wstaw do zdjęcia' },
+        opener,
+        onSave: (items, info) => { if (items[0]) replacePiece(old, fromPick(items[0]), info.go); },
+        returnFocus: saved => (saved && swapped && !ST.busy ? boxEls.get(swapped)?.g : null) ?? (opener.isConnected ? opener : stGo),
+      });
+    } catch { /* bez okna (np. brak sieci): bryła zostaje bez zmian */ } finally {
+      opener.removeAttribute('aria-busy');
+    }
+  }
+  /** Zamiana mebla: nowy na tym samym miejscu listy (ten sam numer) i w miejscu bryły starego (swapInPlace: tył w tej samej
+   *  linii, bok przy sąsiedzie). Mebel wiszący zamiast stojącego (albo odwrotnie) staje na wolnym miejscu, jak po kliknięciu.
+   *  Mebel, który już jest na liście, przenosi się na miejsce zastępowanego. */
+  function replacePiece(old: Product, next: Product, go: boolean) {
+    if (ST.busy || !ST.picked.some(q => q.url === old.url)) return;
+    const was = ST.boxes[old.url], vw = viewNow();
+    // elementy bryły powstaną od nowa (nowy podgląd mebla, nowe podpisy), także przy tym samym meblu w innym kolorze
+    for (const u of [old.url, next.url]) {
+      const el = boxEls.get(u);
+      if (el) { el.svg.remove(); el.chip.remove(); boxEls.delete(u); }
+    }
+    if (next.url !== old.url) { ST.picked = ST.picked.filter(q => q.url !== next.url); delete ST.boxes[next.url]; }
+    ST.picked[ST.picked.findIndex(q => q.url === old.url)] = next;
+    delete ST.boxes[old.url];
+    if (want && (want.url === old.url || want.url === next.url)) { want = null; paintWant(); }
+    if (sel === old.url) sel = '';
+    if (was && vw) {
+      const others = othersOf(next);
+      const size = dimsFor(next.type, next.dims || ''), e = elevationFor(next.type);
+      let b: Box;
+      if ((e > 0) !== onWall(was)) b = freeSpot(vw, baseBox(next), others);
+      else {
+        // półka zamiast półki zostaje na swojej wysokości, lustro zamiast półki wisi na typowej wysokości lustra
+        b = swapInPlace(vw, was, { ...size, e: e > 0 && next.type === old.type ? was.e : e }, others, isFree(next));
+        const wp = onWall(b) ? wallPointOf(vw, b) : null;
+        if (wp) b = placeOnWall(vw, b, wp[0], wp[1], others);
+      }
+      ST.boxes[next.url] = settle(vw, next, b).box;
+      fresh = next.url;
+      turnFor = next.url;
+      swapped = next.url;
+    }
+    say(next, V.saidReplaced || 'zamiana gotowa, bryła stoi w miejscu poprzedniej.');
+    updateStudio();
+    if (go) void generate();
+  }
   function updateStudio() {
     if (!S.photo || !visUrl) { studio.hidden = true; return; }
-    if (ST.forPhoto !== S.photo) Object.assign(ST, { picked: want ? [want] : [], boxes: {}, cam: undefined, scale: 100, result: null, spots: [], made: [], forPhoto: S.photo, showOriginal: false }), coachOff = false;
+    if (ST.forPhoto !== S.photo) Object.assign(ST, { picked: want ? [want] : [], boxes: {}, cam: undefined, scale: 100, result: null, spots: [], made: [], forPhoto: S.photo, showOriginal: false, prev: null }), coachOff = false;
     studio.hidden = false;
     ensurePhotoSize();
     askCamera();
@@ -790,6 +860,8 @@ export function initAdvisor() {
     stToggle.hidden = !ST.result || ST.busy;
     stToggle.textContent = ST.showOriginal ? V.showResult || 'Pokaż wizualizację' : V.showOriginal || 'Pokaż moje zdjęcie';
     stDownload.hidden = !ST.result || ST.busy;
+    stFix.hidden = !ST.result || ST.showOriginal || ST.busy;
+    stUndo.hidden = !ST.prev;
     if (ST.result) stDownload.href = ST.result;
     paintCoach();
     paintScale();
@@ -1001,7 +1073,7 @@ export function initAdvisor() {
   // ----- bryły na zdjęciu: SVG na całym kadrze (viewBox = piksele zdjęcia), ściany od najdalszej, etykieta nad bryłą ------
   type BoxEl = {
     svg: SVGSVGElement; g: SVGGElement; faces: SVGGElement; edges: SVGGElement; tags: SVGGElement; mark: SVGGElement; clip: SVGClipPathElement; pic: SVGImageElement; hit: SVGPathElement;
-    chip: HTMLElement; num: HTMLElement; name: HTMLElement; size: HTMLElement; rot: HTMLButtonElement; del: HTMLButtonElement; hint: HTMLElement;
+    chip: HTMLElement; num: HTMLElement; name: HTMLElement; size: HTMLElement; rot: HTMLButtonElement; swap: HTMLButtonElement; del: HTMLButtonElement; hint: HTMLElement;
   };
   const boxEls = new Map<string, BoxEl>();
   let boxSeq = 0; // id ścieżek przycięcia i filtrów (unikalne w dokumencie, stałe dla bryły)
@@ -1059,13 +1131,15 @@ export function initAdvisor() {
     const size = h('span', { class: 'advisor-studio__chip-size' });
     // obrót: suwak 0–360° pod zdjęciem; przycisk na etykiecie wybiera bryłę i przenosi do suwaka
     const rot = h('button', { class: 'advisor-studio__chip-btn', type: 'button', onclick: () => { select(p.url); turnFor = p.url; paintTurn(); stTurnInput.focus(); }, hidden: onWall(baseBox(p)) }, icon(ROTATE_ICON)) as HTMLButtonElement;
+    // zamiana: okno katalogu na jeden mebel, nowy staje w miejscu tego (tylko tam, gdzie jest okno katalogu)
+    const swap = h('button', { class: 'advisor-studio__chip-btn', type: 'button', 'data-swap': '', onclick: (e: MouseEvent) => void openReplace(p, e.currentTarget as HTMLElement), hidden: !pickerOn }, icon(SWAP_ICON)) as HTMLButtonElement;
     const del = h('button', { class: 'advisor-studio__chip-btn', type: 'button', onclick: () => unplace(p) }, icon(CLOSE_ICON)) as HTMLButtonElement;
     const hint = h('span', { class: 'advisor-studio__chip-hint', 'aria-hidden': 'true', hidden: true });
     const chip = h('div', { class: 'advisor-studio__chip', 'data-chip': p.url },
-      h('span', { class: 'advisor-studio__chip-grab', 'aria-hidden': 'true', onpointerdown: grab }, num, name, size), rot, del, hint);
+      h('span', { class: 'advisor-studio__chip-grab', 'aria-hidden': 'true', onpointerdown: grab }, num, name, size), rot, swap, del, hint);
     chip.addEventListener('focusin', () => select(p.url));
     for (const el of [svg, chip]) el.addEventListener('animationend', () => el.classList.remove('is-new'));
-    return { svg, g, faces, edges, tags, mark, clip, pic, hit, chip, num, name, size, rot, del, hint };
+    return { svg, g, faces, edges, tags, mark, clip, pic, hit, chip, num, name, size, rot, swap, del, hint };
   }
   /** Bryły wybranych mebli na zdjęciu klienta (nie na gotowej wizualizacji). Elementy powstają raz na mebel, potem są
    *  tylko przerysowywane, więc fokus i przeciąganie trwają. Kolejność w DOM = numer mebla (kolejność klawisza Tab). */
@@ -1139,9 +1213,11 @@ export function initAdvisor() {
           { textContent: word.toLocaleUpperCase('pl') })];
       }));
       for (const [part, text] of [[el.num, `${n}.`], [el.name, shortName(p)], [el.size, sizeOf(box)]] as const) if (part.textContent !== text) part.textContent = text;
-      el.rot.disabled = el.del.disabled = busy;
+      el.rot.disabled = el.swap.disabled = el.del.disabled = busy;
       el.rot.title = fmt(V.rotate, { turn: turnName(box.turn) });
       el.rot.setAttribute('aria-label', `${labelOf(p)}: ${el.rot.title}`);
+      el.swap.title = V.boxReplace || 'Zastąp innym meblem';
+      el.swap.setAttribute('aria-label', `${el.swap.title}: ${labelOf(p)}`);
       el.del.title = V.boxRemove || '';
       el.del.setAttribute('aria-label', `${V.boxRemove}: ${labelOf(p)}`);
       el.hint.textContent = hintFor === p.url ? hintText : '';
@@ -1511,7 +1587,7 @@ export function initAdvisor() {
       setLoadBar(bar(), 1);
       await sleep(350); // pełny pasek widać chwilę, zanim pokaże się wynik
       // kropki tylko tam, gdzie lokalizator widzi mebel na gotowym obrazie (nie w miejscu bryły, gdy model postawił mebel gdzie indziej)
-      Object.assign(ST, { result: image, spots: [], made: picked, showOriginal: false });
+      Object.assign(ST, { result: image, spots: [], made: picked, showOriginal: false, prev: null });
       status('');
       track('wizualizacja_ai', { mebli: picked.length, bryly: items.filter(it => it.box).length });
       void loadSpots(image, picked, regions); // kropki po chwili, obraz już widać
@@ -1556,6 +1632,64 @@ export function initAdvisor() {
     ST.spots = spotsInBoxes(located, regions, picked.length);
     updateStudio();
   }
+  /** Poprawka klienta na gotowej wizualizacji: wynik wraca do modelu z jednym zdaniem; zmienia się tylko to (Worker: fix). */
+  async function refine(text: string) {
+    if (ST.busy || !ST.result || !ST.made.length) return;
+    const before = { result: ST.result, spots: ST.spots }, picked = [...ST.made];
+    ST.busy = true;
+    updateStudio();
+    status(V.fixLoading || 'Poprawiam wizualizację.', 'loading');
+    const t0 = performance.now(), typ = typicalMs('doradca', 30000);
+    const bar = () => stStatus.querySelector('.load-bar');
+    const tick = window.setInterval(() => setLoadBar(bar(), estimateProgress(performance.now() - t0, typ)), 200);
+    try {
+      const shot = await loadImg(before.result);
+      const fr = frameFor(shot.naturalWidth, shot.naturalHeight);
+      const room = fr.x || fr.y ? framed(shot, fr).toDataURL('image/jpeg', 0.9) : before.result;
+      const items = await Promise.all(picked.map(async p => ({
+        image: await toDataUrl(p.imgBig || p.img), name: nameOf(p), dims: p.dims || '', ...(p.color?.label ? { finish: p.color.label } : {}),
+      })));
+      const res = await fetch(visUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ room, items, aspect: fr.aspect, consent: true, profile: 'quality', fix: text }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || typeof data.image !== 'string') {
+        if (data.detail) console.warn('[Liveo] poprawka:', data.detail);
+        const msg = V.errors?.[data.error] || V.errors?.default || 'Wizualizacja jest chwilowo niedostępna.';
+        throw new Error(data.detail ? `${msg} (${data.detail})` : msg);
+      }
+      const image = await cropToPhoto(data.image, fr);
+      clearInterval(tick);
+      rememberMs('doradca', performance.now() - t0);
+      setLoadBar(bar(), 1);
+      await sleep(350);
+      Object.assign(ST, { result: image, spots: [], showOriginal: false, prev: before });
+      stFixInput.value = '';
+      status('');
+      void loadSpots(image, picked); // meble mogły się przesunąć: kropki tylko tam, gdzie lokalizator je widzi
+    } catch (err) {
+      status((err as Error).message || 'Wizualizacja jest chwilowo niedostępna.', 'error');
+    } finally {
+      clearInterval(tick);
+      ST.busy = false;
+      updateStudio();
+    }
+  }
+  stFix.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = stFixInput.value.trim();
+    if (!text) { status(V.fixEmpty || 'Napisz, co poprawić.', 'error'); stFixInput.focus(); return; }
+    void refine(text);
+  });
+  stUndo.addEventListener('click', () => {
+    if (!ST.prev || ST.busy) return;
+    Object.assign(ST, { result: ST.prev.result, spots: ST.prev.spots, showOriginal: false, prev: null });
+    status('');
+    updateStudio();
+    stFixInput.focus();
+  });
   stGo.addEventListener('click', () => void generate());
   stConsentCheck.addEventListener('change', () => {
     consentBox.checked = stConsentCheck.checked; // ta sama zgoda co w polu zdjęcia
@@ -1886,7 +2020,7 @@ export function initAdvisor() {
   }
   let restoring = false;
   const cleanBox = (b: any): Box | null => (b && [b.ax, b.ay, b.w, b.h, b.d].every(Number.isFinite) && b.w > 0 && b.h > 0 && b.d > 0
-    ? { ax: b.ax, ay: b.ay, turn: [0, 90, -90].includes(b.turn) ? b.turn : 0, w: b.w, h: b.h, d: b.d, e: Number(b.e) > 0 ? Number(b.e) : 0 } : null);
+    ? { ax: b.ax, ay: b.ay, turn: Number.isFinite(b.turn) ? normTurn(b.turn) : 0, w: b.w, h: b.h, d: b.d, e: Number(b.e) > 0 ? Number(b.e) : 0 } : null);
   // zapis sprzed brył (do 19.12.2026): kółko w miejscu mebla, { x, y } w % zdjęcia
   const cleanAt = (v: any) => (v && Number.isFinite(v.x) && Number.isFinite(v.y) ? { x: Math.min(98, Math.max(2, v.x)), y: Math.min(98, Math.max(2, v.y)) } : null);
   async function restoreState(): Promise<boolean> {

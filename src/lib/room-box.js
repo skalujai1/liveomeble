@@ -601,6 +601,32 @@ export function keepTouching(before, after, boxes) {
 }
 
 /**
+ * Bryła innego mebla w miejscu tej (doradca: „Zastąp mebel”): ten sam obrót, tył w tej samej linii (mebel przy ścianie
+ * zostaje przy ścianie), a gdy bryła stykała się bokiem z sąsiadem tylko z jednej strony, nowa styka się z nim tym samym
+ * bokiem (szersza rośnie w drugą stronę). Mebel stojący swobodnie (ława, stół) zostaje środkiem w tym samym miejscu.
+ * @param {View} V @param {Box} old @param {Dims & { e?: number }} size @param {(Box | null | undefined)[]} [others] @param {boolean} [free]
+ * @returns {Box}
+ */
+export function swapInPlace(V, old, size, others = [], free = false) {
+  const next = { ...old, w: size.w, h: size.h, d: size.d, e: size.e ?? old.e ?? 0 };
+  const o = boxWorld(V, old);
+  if (!o) return next;
+  const t = rad(old.turn || 0), c = Math.cos(t), s = Math.sin(t);
+  let left = false, right = false;
+  for (const b of others) {
+    const g = b ? gapBetween(V, old, b) : null;
+    const w = g !== null && Math.abs(g) <= TOUCH_CM ? boxWorld(V, /** @type {Box} */ (b)) : null;
+    if (!w) continue;
+    // strona sąsiada w układzie mebla: lx < 0 to jego lewy bok
+    if ((w.x - o.x) * c + (w.z - o.z) * s < 0) left = true; else right = true;
+  }
+  const dx = free || left === right ? 0 : ((size.w - old.w) / 2) * (left ? 1 : -1);
+  const dz = free ? 0 : (old.d - size.d) / 2;
+  const a = anchorOf(V, o.x + dx * c - dz * s, o.z + dx * s + dz * c);
+  return a ? clampAnchor(V, { ...next, ...a }) : next;
+}
+
+/**
  * Bryła stawiana kliknięciem (bez przeciągania): środek podłogi, a gdy tam coś stoi, tuż obok innej bryły o tym samym
  * obrocie (boki się stykają, tyły w jednej linii, jak meble jednego kompletu), potem inne typowe miejsca na podłodze.
  * Pierwsze miejsce, w którym nie zasłania innych brył; gdy wszędzie coś stoi, to, w którym zasłania najmniej.
