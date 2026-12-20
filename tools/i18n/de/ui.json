@@ -392,12 +392,7 @@
   "Twoje zdjęcie pokoju": "Foto Ihres Raums",
   "Analizuję zdjęcie w Twojej przeglądarce…": "Das Foto wird in Ihrem Browser analysiert…",
   "Bez zdjęcia doradca dobiera meble w uniwersalnej, jasnej kolorystyce. Zdjęcie możesz dodać w każdej chwili.": "Ohne Foto wählt der Berater Möbel in vielseitigen, hellen Farben. Ein Foto können Sie jederzeit hinzufügen.",
-  " w stylu **${style.label}**": " im Stil **${style.label}**",
-  ", w ${locative(a.palette.words)} barwach": ", in ${locative(a.palette.words)} Farbtönen",
   "Widzę **kuchnię**${styleTxt}${pal}. Do kuchni z częścią jadalną pasują meble z jadalni, czyli stoły i kredensy, więc zaznaczyłem jadalnię.": "Erkannter Raum: **Küche**${styleTxt}${pal}. Zu einer Küche mit Essbereich passen Esszimmermöbel wie Tische und Sideboards, deshalb habe ich das Esszimmer ausgewählt.",
-  "Widzę **${ROOMS[d.room]?.acc ?? 'pomieszczenie'}**, ale nie mam do tego pomieszczenia propozycji. Wybierz inne poniżej.": "Erkannter Raum: **${ROOMS[d.room]?.acc ?? 'pomieszczenie'}**, dafür habe ich aber keine Vorschläge. Bitte wählen Sie unten einen anderen Raum.",
-  " Jeśli to raczej ${ROOMS[d.alternatives[0]].name}, wybierz to poniżej.": " Eher ${ROOMS[d.alternatives[0]].name}? Dann wählen Sie diesen Raum unten aus.",
-  "Widzę **${ROOMS[d.room].acc}**${styleTxt}${pal}.${alt}": "Erkannter Raum: **${ROOMS[d.room].acc}**${styleTxt}${pal}.${alt}",
   "To **puste pomieszczenie**${pal}. Wybierz, czym ma być.": "Das ist ein **leerer Raum**${pal}. Wählen Sie, was daraus werden soll.",
   "Nie mam pewności, jakie to pomieszczenie. Wybierz je poniżej.": "Ich bin nicht sicher, welcher Raum das ist. Bitte wählen Sie ihn unten aus.",
   "Widzę na zdjęciu pojedynczy mebel. Najlepiej działam ze zdjęciem całego pomieszczenia, ale mogę dobrać meble w podobnej kolorystyce. Wybierz pomieszczenie.": "Ich sehe auf dem Foto ein einzelnes Möbelstück. Am besten funktioniere ich mit einem Foto des ganzen Raums, kann aber Möbel in ähnlichen Farben auswählen. Bitte wählen Sie einen Raum.",
@@ -477,7 +472,12 @@
   "Gdzie kupić ${s.collection}": "Wo kaufen: ${s.collection}",
   "Pokaż wszystkie kolekcje (${sets.length - shown.length})": "Alle Kollektionen anzeigen (${sets.length - shown.length})",
   "Kolekcje, które najlepiej pasują ${forWhom}": "Kollektionen, die am besten passen ${forWhom}",
-  "${n} ${n === 1 ? 'mebel' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'meble' : 'mebli'}": "${n} ${n === 1 ? 'Möbelstück' : 'Möbelstücke'}"
+  "${n} ${n === 1 ? 'mebel' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'meble' : 'mebli'}": "${n} ${n === 1 ? 'Möbelstück' : 'Möbelstücke'}",
+  " w stylu **${styleName(style.label)}**": " im Stil **${styleName(style.label)}**",
+  ", w ${paletteText(a.palette.words)} barwach": ", in ${paletteText(a.palette.words)} Farbtönen",
+  "Widzę **${roomAcc(d.room) ?? 'pomieszczenie'}**, ale nie mam do tego pomieszczenia propozycji. Wybierz inne poniżej.": "Erkannter Raum: **${roomAcc(d.room) ?? 'pomieszczenie'}**, dafür habe ich aber keine Vorschläge. Bitte wählen Sie unten einen anderen Raum.",
+  " Jeśli to raczej ${roomName(d.alternatives[0])}, wybierz to poniżej.": " Eher ${roomName(d.alternatives[0])}? Dann wählen Sie diesen Raum unten aus.",
+  "Widzę **${roomAcc(d.room)}**${styleTxt}${pal}.${alt}": "Erkannter Raum: **${roomAcc(d.room)}**${styleTxt}${pal}.${alt}"
  },
  "src/scripts/analytics.ts": {
   "kod pocztowy": "kod pocztowy"

@@ -15,15 +15,19 @@ const countries = [
   { code: 'PL', name: 'Polska', lang: 'pl', flags: ['pl'] },
   { code: 'DE', name: 'Deutschland · Österreich · Schweiz', lang: de, flags: ['de', 'at', 'ch'] },
   { code: 'GB', name: 'United Kingdom', lang: 'en', flags: ['en'] },
+  ...(has('es') ? [{ code: 'ES', name: 'España', lang: 'es', flags: ['es'] }] : []),
   { code: 'XX', name: 'Inny kraj · Other country', lang: 'en', flags: ['en'] },
-] as const;
-const heading = ['Skąd oglądasz stronę?', 'Where are you visiting from?', ...(has('de') ? ['Woher besuchen Sie uns?'] : [])];
+] as { code: string; name: string; lang: string; flags: ('pl' | 'en' | 'de' | 'es' | 'at' | 'ch')[] }[];
+const heading = [
+  { l: 'pl', t: 'Skąd oglądasz stronę?' }, { l: 'en', t: 'Where are you visiting from?' },
+  ...(has('de') ? [{ l: 'de', t: 'Woher besuchen Sie uns?' }] : []), ...(has('es') ? [{ l: 'es', t: '¿Desde dónde nos visitas?' }] : []),
+];
 ---
 {LOCALES.length > 1 && (
   <dialog class="country-picker" aria-labelledby="kraj-tytul" data-country-picker data-path={path} data-no-translate translate="no">
     <form method="dialog" class="country-picker__box">
       <h2 class="country-picker__title" id="kraj-tytul">
-        {heading.map((h, i) => <span lang={['pl', 'en', 'de'][i]}>{h}</span>)}
+        {heading.map(h => <span lang={h.l}>{h.t}</span>)}
       </h2>
       <ul class="country-picker__list">
         {countries.map(c => (

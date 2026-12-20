@@ -158,7 +158,7 @@ for (const lang of langs) {
   // mapa strony języka: adresy z kopii z przedrostkiem, jako sitemap-<n>.xml obok polskiej i wpis w sitemap-index.xml
   const smSrc = join(from, 'sitemap-0.xml'), smIdx = join(DIST, 'sitemap-index.xml');
   if (existsSync(smSrc) && existsSync(smIdx)) {
-    const n = { en: 1, de: 2 }[lang] ?? 9, name = `sitemap-${n}.xml`, origin = (/<loc>(https?:\/\/[^/<]+)\//.exec(readFileSync(smSrc, 'utf8')) || [])[1];
+    const n = { en: 1, de: 2, es: 3 }[lang] ?? 9, name = `sitemap-${n}.xml`, origin = (/<loc>(https?:\/\/[^/<]+)\//.exec(readFileSync(smSrc, 'utf8')) || [])[1];
     writeFileSync(join(DIST, name), readFileSync(smSrc, 'utf8').replace(/<loc>(https?:\/\/[^/<]+)\//g, `<loc>$1/${lang}/`));
     let idx = readFileSync(smIdx, 'utf8');
     if (origin && !idx.includes(`/${name}<`)) idx = idx.replace('</sitemapindex>', `<sitemap><loc>${origin}/${name}</loc></sitemap></sitemapindex>`);

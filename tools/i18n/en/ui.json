@@ -392,12 +392,7 @@
   "Twoje zdjęcie pokoju": "Photo of your room",
   "Analizuję zdjęcie w Twojej przeglądarce…": "Analysing the photo in your browser…",
   "Bez zdjęcia doradca dobiera meble w uniwersalnej, jasnej kolorystyce. Zdjęcie możesz dodać w każdej chwili.": "Without a photo, the adviser picks furniture in versatile, light colours. You can add a photo at any time.",
-  " w stylu **${style.label}**": " in a **${style.label}** style",
-  ", w ${locative(a.palette.words)} barwach": ", in ${locative(a.palette.words)} tones",
   "Widzę **kuchnię**${styleTxt}${pal}. Do kuchni z częścią jadalną pasują meble z jadalni, czyli stoły i kredensy, więc zaznaczyłem jadalnię.": "I can see a **kitchen**${styleTxt}${pal}. Dining room furniture, such as tables and sideboards, suits a kitchen with a dining area, so I’ve selected the dining room.",
-  "Widzę **${ROOMS[d.room]?.acc ?? 'pomieszczenie'}**, ale nie mam do tego pomieszczenia propozycji. Wybierz inne poniżej.": "I can see a **${ROOMS[d.room]?.acc ?? 'pomieszczenie'}**, but I don’t have suggestions for this room. Choose another one below.",
-  " Jeśli to raczej ${ROOMS[d.alternatives[0]].name}, wybierz to poniżej.": " If it’s more of a ${ROOMS[d.alternatives[0]].name}, choose that below.",
-  "Widzę **${ROOMS[d.room].acc}**${styleTxt}${pal}.${alt}": "I can see a **${ROOMS[d.room].acc}**${styleTxt}${pal}.${alt}",
   "To **puste pomieszczenie**${pal}. Wybierz, czym ma być.": "This is an **empty room**${pal}. Choose what it should be.",
   "Nie mam pewności, jakie to pomieszczenie. Wybierz je poniżej.": "I’m not sure what room this is. Choose it below.",
   "Widzę na zdjęciu pojedynczy mebel. Najlepiej działam ze zdjęciem całego pomieszczenia, ale mogę dobrać meble w podobnej kolorystyce. Wybierz pomieszczenie.": "I can see a single piece of furniture in the photo. I work best with a photo of the whole room, but I can match furniture in similar colours. Choose a room.",
@@ -477,7 +472,12 @@
   "Gdzie kupić ${s.collection}": "Where to buy ${s.collection}",
   "Pokaż wszystkie kolekcje (${sets.length - shown.length})": "Show all collections (${sets.length - shown.length})",
   "Kolekcje, które najlepiej pasują ${forWhom}": "Collections that fit best ${forWhom}",
-  "${n} ${n === 1 ? 'mebel' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'meble' : 'mebli'}": "${n} ${n === 1 ? 'piece' : 'pieces'}"
+  "${n} ${n === 1 ? 'mebel' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'meble' : 'mebli'}": "${n} ${n === 1 ? 'piece' : 'pieces'}",
+  " w stylu **${styleName(style.label)}**": " in a **${styleName(style.label)}** style",
+  ", w ${paletteText(a.palette.words)} barwach": ", in ${paletteText(a.palette.words)} tones",
+  "Widzę **${roomAcc(d.room) ?? 'pomieszczenie'}**, ale nie mam do tego pomieszczenia propozycji. Wybierz inne poniżej.": "I can see a **${roomAcc(d.room) ?? 'pomieszczenie'}**, but I don’t have suggestions for this room. Choose another one below.",
+  " Jeśli to raczej ${roomName(d.alternatives[0])}, wybierz to poniżej.": " If it’s more of a ${roomName(d.alternatives[0])}, choose that below.",
+  "Widzę **${roomAcc(d.room)}**${styleTxt}${pal}.${alt}": "I can see a **${roomAcc(d.room)}**${styleTxt}${pal}.${alt}"
  },
  "src/scripts/analytics.ts": {
   "kod pocztowy": "kod pocztowy"

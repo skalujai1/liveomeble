@@ -129,6 +129,22 @@ export function initAdvisor() {
   // Wersje /en/ i /de/: katalog doradcy jest po polsku (silnik czyta polskie nazwy), więc nazwy, kolory i wymiary do
   // wyświetlenia przychodzą z /data/doradca-nazwy.json w języku strony; bez nich (błąd sieci) zostają polskie
   const LANG = (document.documentElement.lang || 'pl').slice(0, 2);
+  // Zdania o zdjęciu w wersjach obcojęzycznych: pomieszczenie z danych strony (boot.rooms, przetłumaczone przy budowie
+  // wersji), styl i barwy z analizy zdjęcia (polskie słowa silnika) z tych tabel; po polsku jak dotąd.
+  const roomAcc = (k: string) => (LANG === 'pl' ? ROOMS[k]?.acc : boot.rooms[k]?.accusative) ?? ROOMS[k]?.acc;
+  const roomName = (k: string) => (LANG === 'pl' ? ROOMS[k]?.name : boot.rooms[k]?.accusative) ?? ROOMS[k]?.name;
+  const STYLE_LOC: Record<string, Record<string, string>> = {
+    en: { nowoczesnym: 'modern', skandynawskim: 'Scandinavian', 'industrialnym (loft)': 'industrial (loft)', klasycznym: 'classic', glamour: 'glamour', boho: 'boho' },
+    de: { nowoczesnym: 'Modern', skandynawskim: 'Skandinavisch', 'industrialnym (loft)': 'Industrial (Loft)', klasycznym: 'Klassisch', glamour: 'Glamour', boho: 'Boho' },
+    es: { nowoczesnym: 'moderno', skandynawskim: 'escandinavo', 'industrialnym (loft)': 'industrial (loft)', klasycznym: 'clásico', glamour: 'glamour', boho: 'boho' },
+  };
+  const PALETTE_LOC: Record<string, Record<string, string>> = {
+    en: { ciepłe: 'warm', jasne: 'light', ciemne: 'dark', chłodne: 'cool', neutralne: 'neutral', stonowane: 'muted' },
+    de: { ciepłe: 'warmen', jasne: 'hellen', ciemne: 'dunklen', chłodne: 'kühlen', neutralne: 'neutralen', stonowane: 'gedeckten' },
+    es: { ciepłe: 'cálidos', jasne: 'claros', ciemne: 'oscuros', chłodne: 'fríos', neutralne: 'neutros', stonowane: 'apagados' },
+  };
+  const styleName = (label: string) => STYLE_LOC[LANG]?.[label] ?? label;
+  const paletteText = (words: string[]) => (LANG === 'pl' ? locative(words) : words.map(w => PALETTE_LOC[LANG]?.[w] ?? w).join(', '));
   const LOC = new Map<string, [string, string, string]>(); // id mebla → [nazwa, kolor, wymiary]
   const colorLoc = new Map<string, string>(); // etykieta koloru z katalogu → w języku strony
   const localNames = (): Promise<Record<string, [string, string, string]>> => (LANG === 'pl' || !boot.namesUrl ? Promise.resolve({})
@@ -376,8 +392,8 @@ export function initAdvisor() {
     } else {
       const d = a.decision;
       const style = a.styles?.[0];
-      const styleTxt = style && style.p > 0.3 ? ` w stylu **${style.label}**` : '';
-      const pal = a.palette ? `, w ${locative(a.palette.words)} barwach` : '';
+      const styleTxt = style && style.p > 0.3 ? ` w stylu **${styleName(style.label)}**` : '';
+      const pal = a.palette ? `, w ${paletteText(a.palette.words)} barwach` : '';
       switch (d.type) {
         case 'room':
           if (d.room === 'kuchnia' && boot.rooms.jadalnia) {
@@ -385,11 +401,11 @@ export function initAdvisor() {
             lead = `Widzę **kuchnię**${styleTxt}${pal}. Do kuchni z częścią jadalną pasują meble z jadalni, czyli stoły i kredensy, więc zaznaczyłem jadalnię.`;
             S.room = 'jadalnia';
           } else if (!boot.rooms[d.room] || (products.length && !availableRoom(d.room, products))) {
-            lead = `Widzę **${ROOMS[d.room]?.acc ?? 'pomieszczenie'}**, ale nie mam do tego pomieszczenia propozycji. Wybierz inne poniżej.`;
+            lead = `Widzę **${roomAcc(d.room) ?? 'pomieszczenie'}**, ale nie mam do tego pomieszczenia propozycji. Wybierz inne poniżej.`;
             S.room = null;
           } else {
-            const alt = d.confidence < 0.6 && d.alternatives?.[0] && boot.rooms[d.alternatives[0]] ? ` Jeśli to raczej ${ROOMS[d.alternatives[0]].name}, wybierz to poniżej.` : '';
-            lead = `Widzę **${ROOMS[d.room].acc}**${styleTxt}${pal}.${alt}`;
+            const alt = d.confidence < 0.6 && d.alternatives?.[0] && boot.rooms[d.alternatives[0]] ? ` Jeśli to raczej ${roomName(d.alternatives[0])}, wybierz to poniżej.` : '';
+            lead = `Widzę **${roomAcc(d.room)}**${styleTxt}${pal}.${alt}`;
           }
           break;
         case 'ask':

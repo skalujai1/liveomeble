@@ -28,7 +28,7 @@ export const lowerFirst = (s: string) => (s ? s[0].toLocaleLowerCase('pl') + s.s
 export const upperFirst = (s: string) => (s ? s[0].toLocaleUpperCase('pl') + s.slice(1) : s);
 
 /** „a, b i c” */
-export function listJoin(items: string[], last = LOCALE === 'pl' ? ' i ' : LOCALE === 'de' ? ' und ' : ' and '): string {
+export function listJoin(items: string[], last = LOCALE === 'pl' ? ' i ' : LOCALE === 'de' ? ' und ' : LOCALE === 'es' ? ' y ' : ' and '): string {
   const xs = items.filter(Boolean);
   if (xs.length <= 1) return xs.join('');
   return `${xs.slice(0, -1).join(', ')}${last}${xs.at(-1)}`;

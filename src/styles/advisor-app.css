@@ -302,10 +302,11 @@
   .adv .advisor-offer__state { top: 0.5rem; right: 0.5rem; width: 1.5rem; height: 1.5rem; }
   .adv .advisor-offer--more { min-height: 0; }
 }
-/* jeden rząd (suwaki i przyciski), gdy ściana go mieści: 53rem po polsku i angielsku, 57,5rem po niemiecku (dłuższe napisy) */
+/* jeden rząd (suwaki i przyciski), gdy ściana go mieści: 53rem po polsku i angielsku, 57,5rem po niemiecku i hiszpańsku
+   (dłuższe napisy) */
 @container adv-studio (min-width: 53rem) {
-  html:not([lang|="de"]) .adv-tools { height: 4.75rem; }
-  html:not([lang|="de"]) .adv .adv-tools > .adv-acts { flex: none; }
+  html:not([lang|="de"]):not([lang|="es"]) .adv-tools { height: 4.75rem; }
+  html:not([lang|="de"]):not([lang|="es"]) .adv .adv-tools > .adv-acts { flex: none; }
 }
 @container adv-studio (min-width: 57.5rem) {
   .adv-tools { height: 4.75rem; }

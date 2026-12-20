@@ -2,7 +2,7 @@
 // tools/i18n/build-locales.mjs: w kopii projektu podmienia LOCALE i kurs EUR, dane i treści na przetłumaczone.
 // Plik .js (nie .ts), bo importują go też skrypty w przeglądarce i testy w Node (pricing.js).
 
-/** @typedef {'pl' | 'en' | 'de'} Locale */
+/** @typedef {'pl' | 'en' | 'de' | 'es'} Locale */
 
 /** @type {Locale} */
 export const LOCALE = 'pl';
@@ -12,12 +12,12 @@ export const LOCALE = 'pl';
 export const LOCALES = ['pl', 'en', 'de'];
 
 /** Nazwy języków we własnym języku (przełącznik, czytnik ekranu). */
-export const LANG_NAMES = { pl: 'Polski', en: 'English', de: 'Deutsch' };
+export const LANG_NAMES = { pl: 'Polski', en: 'English', de: 'Deutsch', es: 'Español' };
 
 /** Atrybut lang, format Intl i og:locale. */
-export const HTML_LANG = { pl: 'pl', en: 'en-GB', de: 'de-DE' }[LOCALE];
-export const INTL = { pl: 'pl-PL', en: 'en-GB', de: 'de-DE' }[LOCALE];
-export const OG_LOCALE = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[LOCALE];
+export const HTML_LANG = { pl: 'pl', en: 'en-GB', de: 'de-DE', es: 'es-ES' }[LOCALE];
+export const INTL = { pl: 'pl-PL', en: 'en-GB', de: 'de-DE', es: 'es-ES' }[LOCALE];
+export const OG_LOCALE = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE', es: 'es_ES' }[LOCALE];
 
 /** Ceny w wersjach obcojęzycznych: złote przeliczone na euro (zł za 1 €). build-locales.mjs wpisuje kurs NBP z dnia budowy;
  *  gdy NBP nie odpowiada, zostaje ten zapasowy. */
