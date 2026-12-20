@@ -708,22 +708,36 @@ export const FACE_FILL = Object.freeze({ front: '#b4b4b4', back: '#9a9a9a', left
 /**
  * Wskazówka dla modelu obrazów: same bryły z numerami (przezroczyste tło), w pikselach zdjęcia width × height.
  * Kolejność rysowania od najdalszej bryły. Numer = numer mebla w zapytaniu (1, 2, 3…): mebel bez bryły to null
- * na swoim miejscu listy, a numery pozostałych się nie przesuwają.
+ * na swoim miejscu listy, a numery pozostałych się nie przesuwają. `pics` (opcjonalnie, indeksy jak `boxes`): packshot
+ * mebla jako data URL, rysowany w bryle stojącej frontem do zdjęcia tak jak w studiu doradcy (bez jasnego tła, 70 %).
  * @param {number} width @param {number} height @param {Partial<Camera>} cam @param {(Box | null | undefined)[]} boxes
+ * @param {(string | null | undefined)[]} [pics]
  */
-export function guideSvg(width, height, cam, boxes) {
+export function guideSvg(width, height, cam, boxes, pics = []) {
   const V = view(width, height, cam);
   const stroke = Math.max(2, Math.round(Math.min(width, height) / 300));
   const r = Math.max(14, Math.round(Math.min(width, height) * 0.032));
-  const list = boxes.map((b, i) => ({ n: i + 1, s: b ? shapes(V, b) : null })).filter(x => x.s).sort((a, b) => b.s.dist - a.s.dist);
+  const list = boxes.map((b, i) => ({ n: i + 1, b, pic: pics[i], s: b ? shapes(V, b) : null })).filter(x => x.s).sort((a, b) => b.s.dist - a.s.dist);
   const f = v => Math.round(v * 10) / 10;
-  const body = list.map(({ n, s }) => {
-    const polys = s.faces.map(fc => `<polygon points="${fc.pts.map(p => `${f(p[0])},${f(p[1])}`).join(' ')}" fill="${FACE_FILL[fc.kind]}" fill-opacity="0.78" stroke="#262626" stroke-width="${stroke}" stroke-linejoin="round"/>`).join('');
+  const pts = fc => fc.pts.map(p => `${f(p[0])},${f(p[1])}`).join(' ');
+  let defs = '';
+  const body = list.map(({ n, b, pic, s }) => {
+    const faces = s.faces.map(fc => `<polygon points="${pts(fc)}" fill="${FACE_FILL[fc.kind]}" fill-opacity="0.78"/>`).join('');
+    // podgląd mebla jak w studiu doradcy: packshot bez jasnego tła, w obrysie bryły stojącej frontem do zdjęcia
+    let img = '';
+    if (pic && b.turn === 0 && s.faces.some(fc => fc.kind === 'front')) {
+      defs += `<clipPath id="lv-c${n}">${s.faces.map(fc => `<polygon points="${pts(fc)}"/>`).join('')}</clipPath>`;
+      const { x0, y0, x1, y1 } = s.bbox;
+      img = `<image href="${pic}" x="${f(x0)}" y="${f(y0)}" width="${f(x1 - x0)}" height="${f(y1 - y0)}" preserveAspectRatio="xMidYMax meet" opacity="0.7" clip-path="url(#lv-c${n})" filter="url(#lv-bez-tla)"/>`;
+    }
+    const edges = s.faces.map(fc => `<polygon points="${pts(fc)}" fill="none" stroke="#262626" stroke-width="${stroke}" stroke-linejoin="round"/>`).join('');
     const at = s.front || s.top || [(s.bbox.x0 + s.bbox.x1) / 2, (s.bbox.y0 + s.bbox.y1) / 2];
     const badge = `<circle cx="${f(at[0])}" cy="${f(at[1])}" r="${r}" fill="#ffffff" stroke="#262626" stroke-width="${stroke}"/><text x="${f(at[0])}" y="${f(at[1])}" dy="0.35em" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${Math.round(r * 1.2)}" fill="#111111">${n}</text>`;
-    return `<g>${polys}${badge}</g>`;
+    return `<g>${faces}${img}${edges}${badge}</g>`;
   }).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${body}</svg>`;
+  // jasne piksele packshotu → przezroczyste (jak filtr w studiu doradcy, advisor.ts)
+  if (defs) defs = `<defs><filter id="lv-bez-tla" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -1.1 -1.1 -1.1 3.25 0"/></filter>${defs}</defs>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${defs}${body}</svg>`;
 }
 
 /** @typedef {{ x0: number, y0: number, x1: number, y1: number }} Rect */

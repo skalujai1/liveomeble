@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       przypadki:
-        description: 'Id przypadków po przecinku (puste = wszystkie)'
+        description: 'Id przypadków po przecinku (puste = wszystkie); „id:sylwetki” = ten sam przypadek z podglądem mebli w bryłach'
         required: false
         default: ''
       modele:

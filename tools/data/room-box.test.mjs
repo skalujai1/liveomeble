@@ -115,6 +115,19 @@ test('wskazówka SVG: mebel bez bryły (null) nie przesuwa numerów pozostałych
   assert.doesNotMatch(svg, />1<\/text>/);
 });
 
+test('wskazówka SVG z podglądem mebla: packshot tylko w bryle frontem do zdjęcia, pod krawędziami i numerem', () => {
+  const cam = { horizon: 46, height: 100, fov: 80 };
+  const boxes = [{ ax: 30, ay: 62, turn: 0, w: 160, h: 50, d: 40 }, { ax: 60, ay: 85, turn: 90, w: 100, h: 45, d: 60 }];
+  const pic = 'data:image/png;base64,AAAA';
+  const svg = guideSvg(1280, 853, cam, boxes, [pic, pic]);
+  assert.equal((svg.match(/<image /g) || []).length, 1, 'bryła bokiem bez podglądu');
+  assert.match(svg, /<filter id="lv-bez-tla"/);
+  assert.match(svg, /<image href="data:image\/png;base64,AAAA"[^>]+clip-path="url\(#lv-c1\)"/);
+  const i = svg.indexOf('<image ');
+  assert.ok(svg.indexOf('fill="none" stroke="#262626"', i) > i && svg.indexOf('>1</text>') > i, 'krawędzie i numer nad podglądem');
+  assert.doesNotMatch(guideSvg(1280, 853, cam, boxes), /<defs>|<image /, 'bez podglądów jak dotąd');
+});
+
 test('suwak wielkości: niższa kamera, bryła większa o tyle samo procent, w tym samym miejscu zdjęcia', () => {
   const cam = { horizon: 46, height: 100, fov: 80, vp: 50 };
   assert.deepEqual(scaledCamera(cam, 100), cam);

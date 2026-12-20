@@ -154,6 +154,8 @@ const FACING = {
   left: 'standing along the right wall with its front facing left',
 };
 const BOX_GUIDE = 'Image 2 is the same photo with numbered grey 3D boxes placed by the customer: box N marks exactly where piece N stands and how big it is (its real size drawn in this room\'s perspective; the lighter face is the front). The boxes are only a guide: never draw grey boxes, outlines, circles or digits in the result.';
+// 20.12: w bryle stojącej frontem do zdjęcia półprzezroczysty podgląd mebla z packshotu, jak w studiu doradcy (guidePics)
+const BOX_PICS = 'A box that faces the camera also shows a faint see-through preview cut from the catalogue photo, only to show which piece stands there: draw the real, solid piece in full as in its catalogue photo, in the room\'s perspective, light and shadows, never a flat or see-through copy of that preview.';
 /** Wymiary z katalogu po angielsku dla modelu: „szer. 102 × wys. 49 × gł. 67 cm” → „102 cm wide × 49 cm high × 67 cm deep”
  *  (skróty „szer., wys., gł.” model obrazów często bierze za coś innego i spłaszcza głębokość mebla). */
 export function dimsEn(t) {
@@ -182,7 +184,7 @@ ${items.map((it, i) => `- image ${i + 2}: ${spec(it)}`).join('\n')}
 Apply ONLY this change requested by the customer (it may be written in Polish, English, German or Spanish): "${text}".
 Keep everything else exactly as in image 1: the camera viewpoint and framing, the room, walls, floor, windows, existing objects, and every furniture piece's design, colours, proportions, size and position unless the change explicitly says otherwise. ${FINISH_RULE} The result must look like a real photograph. Do not add text, logos, boxes, circles or numbers.`;
 
-export const VIS_PROMPT_BOXES = items => `Edit the FIRST image: it is a photo of the customer's room. ${BOX_GUIDE} Insert the furniture shown in ${items.length === 1 ? 'image 3' : `images 3–${items.length + 2}`} into the room from the first image so the result looks like a real photograph:
+export const VIS_PROMPT_BOXES = (items, pics = false) => `Edit the FIRST image: it is a photo of the customer's room. ${BOX_GUIDE}${pics ? ` ${BOX_PICS}` : ''} Insert the furniture shown in ${items.length === 1 ? 'image 3' : `images 3–${items.length + 2}`} into the room from the first image so the result looks like a real photograph:
 ${items.map((it, i) => {
     const head = `- image ${i + 3}: ${spec(it)}`;
     const b = it.box;
@@ -322,6 +324,7 @@ export function readVisual(body) {
   if (body.profile === 'quality') out.quality = true;
   // kopia zdjęcia z ponumerowanymi kółkami albo bryłami: tylko wskazówka dla modelu, w wyniku ich nie ma
   if (!out.fix && items.some(it => it.place || it.box) && body.guide) out.guide = image(body.guide);
+  if (out.guide && body.guidePics === true) out.guidePics = true; // na wskazówce podglądy mebli w bryłach
   // bryły bez obrazu wskazówki: zostaje sam środek bryły jako miejsce (prompt z miejscami)
   if (!out.guide) for (const it of items) if (it.box) { it.place = { x: Math.round((it.box.x0 + it.box.x1) / 2), y: it.box.y1 }; delete it.box; }
   return out;
@@ -639,7 +642,7 @@ async function visualize(req, env, cors) {
 export function visBody(model, input, env = {}) {
   const body = {
     model,
-    prompt: input.bench?.prompt || (input.fix ? FIX_PROMPT(input.fix, input.items) : input.items.some(it => it.box) ? VIS_PROMPT_BOXES(input.items)
+    prompt: input.bench?.prompt || (input.fix ? FIX_PROMPT(input.fix, input.items) : input.items.some(it => it.box) ? VIS_PROMPT_BOXES(input.items, !!input.guidePics)
       : input.items.some(it => it.place) ? (input.fast ? FAST_PROMPT_PLACED : VIS_PROMPT_PLACED)(input.items, !!input.guide)
       : (input.fast ? FAST_PROMPT : VIS_PROMPT)(input.items)),
     input_references: [input.room, ...(input.guide ? [input.guide] : []), ...input.items.map(it => it.image)].map(url => ({ type: 'image_url', image_url: { url } })),

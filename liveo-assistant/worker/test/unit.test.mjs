@@ -544,3 +544,15 @@ test('poprawka klienta: gotowy obraz jako obraz 1, tylko wskazana zmiana, bez ws
   // za długa poprawka przycięta
   assert.equal(readVisual({ consent: true, room: IMG, fix: 'x'.repeat(500), items: [{ image: IMG, name: 'A' }] }).fix.length, 240);
 });
+
+test('podglądy mebli w bryłach (guidePics): zdanie w prompcie tylko z flagą i ze wskazówką', async () => {
+  const { readVisual, visBody } = await import('../worker.js');
+  const IMG = 'data:image/jpeg;base64,/9j/4AAQ';
+  const item = { image: IMG, name: 'Komoda DANTE DT03', dims: 'szer. 108,5 × wys. 88 × gł. 40 cm', box: { x0: 10, y0: 40, x1: 30, y1: 70 } };
+  const on = visBody('openai/gpt-image-2.6-sunburst', readVisual({ consent: true, room: IMG, guide: IMG, guidePics: true, items: [item] }), {});
+  assert.match(on.prompt, /faint see-through preview cut from the catalogue photo/);
+  const off = visBody('openai/gpt-image-2.6-sunburst', readVisual({ consent: true, room: IMG, guide: IMG, items: [item] }), {});
+  assert.doesNotMatch(off.prompt, /see-through preview/);
+  // bez obrazu wskazówki flaga nic nie zmienia
+  assert.equal(readVisual({ consent: true, room: IMG, guidePics: true, items: [item] }).guidePics, undefined);
+});
