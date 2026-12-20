@@ -464,7 +464,11 @@
   "Zwiń listę kolekcji": "Weniger Kollektionen anzeigen",
   "Twoje zdjęcie": "Ihr Foto",
   "Postęp wizualizacji": "Fortschritt der Visualisierung",
-  "Najlepiej dopasowany komplet": "Am besten passendes Set"
+  "Najlepiej dopasowany komplet": "Am besten passendes Set",
+  "Meble do Twojego pokoju": "Möbel für Ihren Raum",
+  "Katalog Liveo": "Liveo-Katalog",
+  "Zapisz wybór": "Auswahl speichern",
+  "Zapisz i wstaw do zdjęcia": "Speichern und ins Foto einfügen"
  },
  "src/scripts/analytics.ts": {
   "kod pocztowy": "kod pocztowy"

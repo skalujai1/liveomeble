@@ -10,6 +10,7 @@ import {
 
 type Room = { slug: string; name: string; accusative: string; genitive: string };
 import { track } from './analytics';
+import type { CatalogData, PickItem } from './catalog-picker';
 import { discountPercent } from '../lib/pricing.js';
 import { estimateProgress, loadBar, rememberMs, setLoadBar, typicalMs } from '../lib/load-progress';
 import { normalizePostcode } from '../lib/locator.js';
@@ -20,7 +21,7 @@ import {
 } from '../lib/room-box.js';
 
 type Boot = {
-  engineUrl: string; catalogUrl: string; embeddingsUrl: string; chatUrl: string;
+  engineUrl: string; catalogUrl: string; embeddingsUrl: string; chatUrl: string; pickerUrl?: string;
   rooms: Record<string, Room>; finishHex: Record<string, string>;
   visual?: Record<string, any>; product?: Record<string, string>; consent?: { required: string };
 };
@@ -613,6 +614,79 @@ export function initAdvisor() {
     else if (ST.picked.length < MAX_PICK) ST.picked.push(p);
     updateStudio();
   }
+  // ----- „Dodaj mebel”: okno katalogu Liveo jak w generatorze (scripts/catalog-picker.ts, dane /generator/katalog.json) -----
+  // Tylko po polsku (katalog okna i jego napisy są polskie); w EN/DE „Dodaj mebel” przewija do mebli kompletu pod zdjęciem.
+  const pickerOn = !!boot.pickerUrl && (document.documentElement.lang || 'pl').startsWith('pl');
+  let pickerData: Promise<CatalogData> | null = null;
+  const loadPicker = () => (pickerData ??= fetch(boot.pickerUrl!).then(r => {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.json() as Promise<CatalogData>;
+  }).catch(err => { pickerData = null; throw err; }));
+  const slugOfUrl = (u: string | null | undefined) => String(u || '').split('/').filter(Boolean).pop() || '';
+  /** Mebel doradcy → pozycja okna (ten sam mebel w tym samym kolorze); null, gdy okno go nie zna. */
+  function toPick(d: CatalogData, p: Product): PickItem | null {
+    const slug = slugOfUrl(p.url);
+    const cp = d.products.find(x => x.id === slug || slugOfUrl(x.url) === slug);
+    if (!cp) return null;
+    const v = cp.v[Math.max(0, cp.v.findIndex(x => x.label === p.color?.label))] ?? cp.v[0];
+    const c = d.collections.find(x => x.slug === cp.c), t = d.types.find(x => x.id === cp.type);
+    return {
+      id: cp.id, c: cp.c, cn: c?.name ?? cp.c.toUpperCase(), curl: c?.url ?? null, code: cp.code, name: cp.name, kind: cp.kind, type: cp.type,
+      tp: t?.plural ?? cp.kind, dims: cp.dims, size: cp.size, color: v.label, hex: v.hex, img: v.img, w: v.w, h: v.h, big: v.big, url: cp.url,
+    };
+  }
+  /** Pozycja okna → mebel doradcy: z katalogu doradcy (ten sam mebel i kolor), inaczej z danych okna (bez ceny). */
+  function fromPick(it: PickItem): Product {
+    const same = productsCache.filter(p => slugOfUrl(p.url) === it.id);
+    const hit = same.find(p => p.color?.label === it.color);
+    if (hit) return hit;
+    const base = same[0];
+    return {
+      id: `${it.id}--${slugOf(it.color).replace(/[^a-z0-9ąćęłńóśźż]+/g, '-')}`, name: it.name, model: it.name, collection: base?.collection ?? it.cn,
+      type: base?.type ?? it.type, rooms: base?.rooms, price: null, regular: null, url: base?.url ?? it.url ?? '', img: it.img, imgBig: it.big,
+      color: { label: it.color }, dims: it.dims || base?.dims,
+    };
+  }
+  /** Zapis z okna: nowa lista mebli (bryły zostają przy meblach, które zostały), „Zapisz i wstaw” od razu generuje. */
+  function applyPicked(items: PickItem[], go: boolean, keep: Product[]) {
+    const next = [...keep, ...items.map(fromPick)].slice(0, MAX_PICK);
+    const urls = new Set(next.map(p => p.url));
+    for (const p of ST.picked) {
+      if (urls.has(p.url)) continue;
+      delete ST.boxes[p.url];
+      if (want?.url === p.url) { want = null; paintWant(); }
+    }
+    ST.picked = next;
+    updateStudio();
+    if (go && next.length) void generate();
+  }
+  async function openPicker(opener: HTMLElement) {
+    if (ST.busy || opener.getAttribute('aria-busy') === 'true') return;
+    opener.setAttribute('aria-busy', 'true');
+    try {
+      const [mod, d] = await Promise.all([import('./catalog-picker'), loadPicker(), catalog()]);
+      // mebel spoza katalogu okna zostaje na liście (okno go nie pokaże, więc nie mogłoby go usunąć ani zachować)
+      const keep = ST.picked.filter(p => !toPick(d, p));
+      const room = S.room && boot.rooms[S.room] ? { value: S.room, label: boot.rooms[S.room].name } : null;
+      mod.openCatalogPicker({
+        load: () => Promise.resolve(d),
+        selected: ST.picked.map(p => toPick(d, p)).filter((x): x is PickItem => !!x),
+        max: MAX_PICK - keep.length,
+        maxSet: MAX_PICK - keep.length,
+        room,
+        kicker: 'Meble do Twojego pokoju',
+        title: 'Katalog Liveo',
+        labels: { save: 'Zapisz wybór', saveAndGo: 'Zapisz i wstaw do zdjęcia' },
+        opener,
+        onSave: (items, info) => applyPicked(items, info.go, keep),
+        returnFocus: () => stPicked.querySelector<HTMLElement>('.advisor-studio__slot-btn') ?? stGo,
+      });
+    } catch {
+      focusOffer(); // bez okna (np. brak sieci): jak dotąd, meble kompletu pod zdjęciem
+    } finally {
+      opener.removeAttribute('aria-busy');
+    }
+  }
   function updateStudio() {
     if (!S.photo || !visUrl) { studio.hidden = true; return; }
     if (ST.forPhoto !== S.photo) Object.assign(ST, { picked: want ? [want] : [], boxes: {}, cam: undefined, scale: 100, result: null, spots: [], made: [], forPhoto: S.photo, showOriginal: false }), coachOff = false;
@@ -636,7 +710,13 @@ export function initAdvisor() {
         ST.boxes[p.url] ? h('small', { class: 'is-placed' }, V.placed) : h('small', null, V.unplaced || p.color?.label || '')),
       h('button', { class: 'link-button', type: 'button', onclick: () => togglePick(p), disabled: ST.busy }, V.remove || 'Usuń'))),
     ...Array.from({ length: MAX_PICK - ST.picked.length }, () => h('li', { class: 'is-empty' },
-      h('button', { class: 'advisor-studio__slot-btn', type: 'button', disabled: ST.busy || !offer.items.length, onclick: focusOffer },
+      h('button', {
+        class: 'advisor-studio__slot-btn', type: 'button', disabled: ST.busy || (!pickerOn && !offer.items.length),
+        onclick: (e: MouseEvent) => (pickerOn ? void openPicker(e.currentTarget as HTMLElement) : focusOffer()),
+        // dane okna (ok. 280 kB) wczytują się już przy najechaniu, więc okno otwiera się od razu
+        onpointerenter: () => { if (pickerOn) loadPicker().catch(() => {}); },
+        onfocus: () => { if (pickerOn) loadPicker().catch(() => {}); },
+      },
         h('span', { class: 'advisor-studio__slot', 'aria-hidden': 'true' }, '+'), h('span', null, V.empty || 'Dodaj mebel')))));
     renderOffer();
     stConsent.hidden = consentBox.checked;

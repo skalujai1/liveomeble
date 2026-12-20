@@ -13,6 +13,8 @@ import { ASSISTANT, CHAT_URL } from '../config';
 import { roomImage } from '../lib/images';
 import { boardFinishes, rooms } from '../lib/site';
 import '../styles/advisor-app.css';
+// okno katalogu jak w generatorze („Dodaj mebel” w studiu)
+import '../styles/catalog-picker.css';
 
 interface Props { tool: any; h1: string; hero: any }
 const { tool, h1, hero } = Astro.props;
@@ -22,6 +24,8 @@ const base = ASSISTANT.scriptUrl.replace(/[^/]+$/, '');
 const boot = {
   engineUrl: `${base}engine.js`,
   catalogUrl: `${base}../data/catalog.json`,
+  // okno katalogu jak w generatorze („Dodaj mebel” w studiu): te same dane co generator
+  pickerUrl: '/generator/katalog.json',
   embeddingsUrl: `${base}../data/text-embeddings.json`,
   chatUrl: CHAT_URL,
   rooms: Object.fromEntries(rooms.map(r => [r.assistantKey, { slug: r.slug, name: r.name, accusative: r.accusative, genitive: r.genitive }])),
