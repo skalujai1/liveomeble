@@ -198,7 +198,22 @@
 .adv .advisor-studio__offer { gap: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--adv-on-rule); }
 .adv .advisor-studio__offer[hidden] { display: none; }
 .adv .advisor-studio__offer-title { margin: 0; font-size: 0.625rem; letter-spacing: 0.16em; color: var(--adv-on-muted); }
-.adv .advisor-studio__offer-list { grid-auto-columns: 7rem; scrollbar-color: var(--color-line-strong) transparent; }
+/* kafle w rzędzie: karty kolekcji (podwójne), meble, wąskie podpisy rodzajów; szerokość kafla w --offer-w */
+.adv .advisor-studio__offer-list { --offer-w: 7rem; display: flex; align-items: stretch; scrollbar-color: var(--color-line-strong) transparent; }
+.adv .advisor-studio__offer-list > li { flex: none; width: var(--offer-w); }
+.adv .advisor-studio__offer-list > .advisor-offer-set { width: calc(var(--offer-w) * 2 + 0.5rem); }
+.adv .advisor-studio__offer-list > .advisor-offer-type { width: 1.375rem; display: grid; place-items: center; }
+.adv .advisor-offer-type span { max-height: 100%; overflow: hidden; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; text-overflow: ellipsis; font: var(--weight-medium) 0.625rem/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); }
+.adv .advisor-offer--set { grid-template-rows: minmax(0, 1fr) auto auto; gap: 0.25rem; padding: 0.375rem 0.5rem 0.5rem; }
+.adv .advisor-offer__thumbs { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 4%; min-height: 3rem; padding: 6% 6% 4%; overflow: hidden; background: var(--adv-cream); }
+.adv .advisor-offer__thumbs img { flex: 1 1 0; min-width: 0; width: auto; height: auto; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.adv .advisor-offer--set .advisor-offer__name { font: 400 1.125rem/1.1 var(--font-name); letter-spacing: 0.04em; -webkit-text-stroke: 0.3px currentColor; -webkit-line-clamp: 1; }
+.adv .advisor-offer__meta { overflow: hidden; font-size: 0.6875rem; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; color: var(--color-text-muted); }
+.adv .advisor-offer--back { grid-template-rows: none; place-content: center; justify-items: center; gap: 0.3125rem; background: transparent; box-shadow: inset 0 0 0 1px var(--color-line-strong); text-align: center; }
+.adv .advisor-offer--back .ico { width: 1.25rem; height: 1.25rem; stroke-width: 1.75; }
+.adv .advisor-offer--back .advisor-offer__name { font-weight: var(--weight-medium); }
+.adv .advisor-offer--back .advisor-offer__meta { white-space: normal; }
+.adv .advisor-offer--more .advisor-offer__name { -webkit-line-clamp: 3; }
 .adv .advisor-offer { background: #fff; box-shadow: inset 0 0 0 1px var(--adv-rule); }
 .adv .advisor-offer__pic { background: var(--adv-cream); }
 .adv .advisor-offer[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--color-brass); }
@@ -261,7 +276,9 @@
   .is-dragging-furniture .adv .advisor-studio__coach { opacity: 0; pointer-events: none; }
   .adv .advisor-studio__coach-text { font-size: 0.75rem; }
   .adv .advisor-studio__coach-text b { font-size: 0.875rem; }
-  .adv .advisor-studio__offer-list { grid-auto-columns: 5.75rem; }
+  /* stała wysokość kafli (karty kolekcji i meble), więc kadr nad paskiem się nie zmienia */
+  .adv .advisor-studio__offer-list { --offer-w: 5.75rem; }
+  .adv .advisor-studio__offer-list > li { height: calc(var(--offer-w) + 1.5rem); }
   .adv .advisor-offer { padding: 0.3125rem 0.3125rem 0.4375rem; gap: 0.3125rem; }
   .adv .advisor-offer__name { -webkit-line-clamp: 1; font-size: 0.75rem; }
   .adv .advisor-offer__state { top: 0.5rem; right: 0.5rem; width: 1.5rem; height: 1.5rem; }
@@ -468,6 +485,49 @@
   box-shadow: inset 0 0 0 1px var(--color-text); font: var(--weight-medium) 0.6875rem/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase;
 }
 .page-advisor .adv .advisor-alt > .btn:hover { background: var(--color-text); color: var(--adv-paper); }
+/* Kolekcje pod narzędziem: zwinięte karty (okładka z meblami, nazwa, kolor, liczba mebli), kliknięta rozwija się
+   we wszystkie meble kolekcji pasujące do pokoju, według rodzaju (jedna naraz) */
+.page-advisor .adv .advisor-colls__list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; box-shadow: 0 1px 0 var(--adv-rule); }
+.page-advisor .adv .advisor-coll { box-shadow: inset 0 1px 0 var(--adv-rule); }
+.page-advisor .adv .advisor-coll__head {
+  display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) auto; align-items: center; gap: 1rem clamp(1rem, 3vw, 2.25rem);
+  width: 100%; padding: 1.25rem 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.page-advisor .adv .advisor-coll__thumbs {
+  position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 3%; aspect-ratio: 16 / 9; padding: 8% 6% 11%; overflow: hidden;
+  background: var(--adv-cream); transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+.page-advisor .adv .advisor-coll__thumbs::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 11%; height: 1px; background: rgb(31 25 21 / 0.1); }
+.page-advisor .adv .advisor-coll__thumbs img { flex: 0 1 auto; width: auto; min-width: 0; max-width: 24%; height: auto; max-height: 100%; padding: 0; object-fit: contain; mix-blend-mode: multiply; }
+.page-advisor .adv .advisor-coll__head:hover .advisor-coll__thumbs { transform: translateY(-3px); box-shadow: 0 18px 36px -12px rgb(31 25 21 / 0.22); }
+.page-advisor .adv .advisor-coll__text { display: grid; gap: 0.5rem; min-width: 0; }
+.page-advisor .adv .advisor-coll__text .advisor-set__kicker { margin: 0; }
+.page-advisor .adv .advisor-coll__name { font: 400 clamp(1.75rem, 1.25rem + 1.4vw, 2.5rem)/1 var(--font-name); letter-spacing: 0.03em; -webkit-text-stroke: 0.35px currentColor; }
+.page-advisor .adv .advisor-coll__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.875rem; font: var(--weight-medium) 0.625rem/1.3 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; }
+.page-advisor .adv .advisor-coll__meta .advisor-finish { letter-spacing: 0; text-transform: none; font-size: 0.8125rem; color: var(--color-text-muted); }
+.page-advisor .adv .advisor-coll__chev {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  transition: transform var(--dur) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.page-advisor .adv .advisor-coll__chev .ico { width: 1.125rem; height: 1.125rem; }
+.page-advisor .adv .advisor-coll__head:hover .advisor-coll__chev { box-shadow: inset 0 0 0 1px var(--color-text); }
+.page-advisor .adv .advisor-coll.is-open .advisor-coll__chev { transform: rotate(180deg); background: var(--color-dark); color: #fff; box-shadow: none; }
+.page-advisor .adv .advisor-coll__body { padding: 0.25rem 0 2.5rem; }
+.page-advisor .adv .advisor-coll__body[hidden] { display: none; }
+.page-advisor .adv .advisor-coll__body > .advisor-set__why { max-width: 46rem; margin: 0 0 0.5rem; }
+.page-advisor .adv .advisor-coll__groups { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem clamp(1.25rem, 2.5vw, 2.5rem); }
+.page-advisor .adv .advisor-coll__group { flex: 0 1 auto; min-width: 0; }
+.page-advisor .adv .advisor-coll__group .advisor-grid { grid-template-columns: repeat(var(--n, 1), minmax(0, 11.5rem)); }
+.page-advisor .adv .advisor-coll__type { display: flex; align-items: baseline; gap: 0.625rem; margin: 1.75rem 0 1rem; font: var(--weight-display) 1.375rem/1.2 var(--font-display); }
+.page-advisor .adv .advisor-coll__type span { font: var(--weight-medium) 0.6875rem/1 var(--font-sans); letter-spacing: 0.12em; color: var(--color-brass-ink); }
+@media (max-width: 47.99rem) {
+  .page-advisor .adv .advisor-coll__group { flex: 1 1 100%; }
+  .page-advisor .adv .advisor-coll__group .advisor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-advisor .adv .advisor-coll__head { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "thumbs thumbs" "text chev"; }
+  .page-advisor .adv .advisor-coll__thumbs { grid-area: thumbs; }
+  .page-advisor .adv .advisor-coll__text { grid-area: text; }
+  .page-advisor .adv .advisor-coll__chev { grid-area: chev; }
+}
 .page-advisor .adv .advisor-alts__toggle {
   min-height: 3rem; margin-top: 2.25rem; border: 0; box-shadow: inset 0 0 0 1px var(--adv-rule-strong); background: transparent;
   font: var(--weight-medium) 0.75rem/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase;
@@ -539,7 +599,7 @@
   .adv-link { min-height: 2.75rem; }
   .adv-act { min-height: 2.75rem; }
   .adv-rooms { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem 0.375rem; }
-  .adv .advisor-studio__offer-list { grid-auto-columns: 6.25rem; }
+  .adv .advisor-studio__offer-list { --offer-w: 6.25rem; }
 }
 
 /* ---------- Ruch ---------- */

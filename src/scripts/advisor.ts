@@ -30,7 +30,7 @@ type Product = {
   lowest30?: number | null; url: string; img: string; color?: { label: string } | null; dims?: string;
 };
 type Catalog = { products: Product[]; collections: Record<string, string> };
-type Set_ = { collection: string; color: { label: string } | null; items: Product[]; total: number };
+type Set_ = { collection: string; color: { label: string } | null; items: Product[]; all?: Product[]; total: number };
 // bryła mebla na zdjęciu (src/lib/room-box.js): kotwica w % zdjęcia, obrót, wymiary w cm, wysokość nad podłogą
 type Box = { ax: number; ay: number; turn: number; w: number; h: number; d: number; e?: number };
 type Cam = { horizon: number; height: number; fov: number; vp: number; walls?: { back: number[] | null; left: number[] | null; right: number[] | null } };
@@ -69,7 +69,7 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const locative = (words: string[]) => words.map(w => w.replace(/e$/, 'ych')).join(', ');
 const slugOf = (collection: string) => collection.toLocaleLowerCase('pl');
-const pieces = (n: number) => `${n} ${n === 1 ? 'mebel' : n < 5 ? 'meble' : 'mebli'}`;
+const pieces = (n: number) => `${n} ${n === 1 ? 'mebel' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'meble' : 'mebli'}`;
 
 export function initAdvisor() {
   const root = document.querySelector<HTMLElement>('[data-advisor]');
@@ -111,6 +111,8 @@ export function initAdvisor() {
     cheaper: false,
     type: '',
     main: null as string | null,
+    /** Kolekcja rozwinięta na liście pod narzędziem (null: wszystkie zwinięte). */
+    open: null as string | null,
     skip: new Set<string>(),
     alts: 2,
     ai: [] as { role: 'user' | 'assistant'; content: string }[],
@@ -503,7 +505,12 @@ export function initAdvisor() {
   const stOffer = $('[data-studio-offer]');
   const stOfferTitle = $('[data-studio-offer-title]');
   const stOfferList = $('[data-studio-offer-list]');
-  let offer: { title: string; items: Product[] } = { title: '', items: [] }; // meble z bieżącego kompletu (renderResults)
+  // pasek pod zdjęciem (renderResults): 3 najlepiej dopasowane kolekcje (sets) albo lista mebli jednego rodzaju (items)
+  let offer: { title: string; items: Product[]; sets?: Set_[] } = { title: '', items: [] };
+  /** Kolekcja rozwinięta w pasku pod zdjęciem (null: karty kolekcji). */
+  let offerOpen: string | null = null;
+  /** Wszystkie dopasowane kolekcje z ostatniego renderResults (rozwinięcie kolekcji spoza pierwszej trójki). */
+  let lastSets: Set_[] = [];
   const stHint = $('[data-studio-hint]');
   const stHintText = stHint.textContent || '';
   const stFrame = $('[data-studio-frame]');
@@ -583,25 +590,83 @@ export function initAdvisor() {
     });
   }
   /** Pasek mebli z kompletu w studiu: miniatura i nazwa, klik dodaje albo usuwa z pokoju (jak „+” przy kartach). */
+  /** Meble według rodzaju w kolejności rodzajów pomieszczenia (salon: RTV, komody, witryny…), nieznane na końcu. */
+  function typeGroups(list: Product[]) {
+    const order: string[] = S.room ? ROOMS[S.room]?.types ?? [] : [];
+    const rank = (t: string) => { const i = order.indexOf(t); return i < 0 ? 99 : i; };
+    const groups = new Map<string, Product[]>();
+    for (const p of [...list].sort((a, b) => rank(a.type) - rank(b.type))) {
+      if (!groups.has(p.type)) groups.set(p.type, []);
+      groups.get(p.type)!.push(p);
+    }
+    return [...groups].map(([type, items]) => ({ type, label: (TYPES as Record<string, string[]>)[type]?.[1] ?? type, items }));
+  }
+  const offerTile = (p: Product) => {
+    const on = ST.picked.some(x => x.url === p.url), full = ST.picked.length >= MAX_PICK;
+    const mark = h('span', { class: 'advisor-offer__state', 'aria-hidden': 'true' });
+    mark.innerHTML = `<svg class="ico" viewBox="0 0 24 24">${on ? '<path d="M20 6 9 17l-5-5"/>' : '<path d="M12 5v14M5 12h14"/>'}</svg>`;
+    return h('li', null, h('button', {
+      class: 'advisor-offer', type: 'button', 'aria-pressed': String(on), disabled: ST.busy || (!on && full),
+      title: on ? `${nameOf(p)}: usuń z pokoju` : full ? V.full || 'Masz już 3 meble' : `${nameOf(p)}: dodaj do pokoju`,
+      onclick: () => togglePick(p),
+    },
+      h('span', { class: 'advisor-offer__pic' }, h('img', { src: p.img, alt: '', width: 120, height: 120, loading: 'lazy', decoding: 'async' })),
+      h('span', { class: 'advisor-offer__name' }, nameOf(p)),
+      mark));
+  };
+  /** Ostatni kafel paska: po polsku cały katalog Liveo (okno jak w generatorze), inaczej przewinięcie do kolekcji niżej. */
+  const offerMore = () => h('li', null, pickerOn
+    ? h('button', { class: 'advisor-offer advisor-offer--more', type: 'button', disabled: ST.busy, onclick: (e: MouseEvent) => void openPicker(e.currentTarget as HTMLElement) },
+      h('span', { class: 'advisor-offer__name' }, 'Cały katalog Liveo'))
+    : h('button', { class: 'advisor-offer advisor-offer--more', type: 'button', onclick: () => results.scrollIntoView({ block: 'start', behavior: 'smooth' }) },
+      h('span', { class: 'advisor-offer__name' }, V.offerMore || 'Inne meble niżej')));
+  /** Pasek pod zdjęciem: najpierw karty 3 najlepiej dopasowanych kolekcji; kliknięta rozwija się w meble według rodzaju
+   *  (wszystkie meble kolekcji pasujące do pokoju). Wysokość paska jest stała, więc kadr się nie zmienia. */
   function renderOffer() {
-    stOffer.hidden = !offer.items.length;
-    if (!offer.items.length) return;
-    stOfferTitle.textContent = offer.title;
-    const full = ST.picked.length >= MAX_PICK;
-    stOfferList.replaceChildren(...offer.items.map(p => {
-      const on = ST.picked.some(x => x.url === p.url);
-      const mark = h('span', { class: 'advisor-offer__state', 'aria-hidden': 'true' });
-      mark.innerHTML = `<svg class="ico" viewBox="0 0 24 24">${on ? '<path d="M20 6 9 17l-5-5"/>' : '<path d="M12 5v14M5 12h14"/>'}</svg>`;
-      return h('li', null, h('button', {
-        class: 'advisor-offer', type: 'button', 'aria-pressed': String(on), disabled: ST.busy || (!on && full),
-        title: on ? `${nameOf(p)}: usuń z pokoju` : full ? V.full || 'Masz już 3 meble' : `${nameOf(p)}: dodaj do pokoju`,
-        onclick: () => togglePick(p),
-      },
-        h('span', { class: 'advisor-offer__pic' }, h('img', { src: p.img, alt: '', width: 120, height: 120, loading: 'lazy', decoding: 'async' })),
-        h('span', { class: 'advisor-offer__name' }, nameOf(p)),
-        mark));
-    }), h('li', null, h('button', { class: 'advisor-offer advisor-offer--more', type: 'button', onclick: () => results.scrollIntoView({ block: 'start', behavior: 'smooth' }) },
-      h('span', { class: 'advisor-offer__name' }, V.offerMore || 'Inne meble niżej'))));
+    const sets = offer.sets ?? [];
+    stOffer.hidden = !sets.length && !offer.items.length;
+    if (stOffer.hidden) return;
+    const set = sets.find(x => x.collection === offerOpen) ?? null;
+    if (sets.length && !set) {
+      stOfferTitle.textContent = 'Kolekcje do Twojego pokoju';
+      stOfferList.replaceChildren(...sets.map((x, i) => {
+        const list = x.all ?? x.items;
+        return h('li', { class: 'advisor-offer-set' }, h('button', {
+          class: 'advisor-offer advisor-offer--set', type: 'button', 'aria-expanded': 'false', 'data-offer-set': x.collection,
+          onclick: () => {
+            offerOpen = x.collection;
+            renderOffer();
+            stOfferList.querySelector<HTMLElement>('.advisor-offer--back')?.focus({ preventScroll: true });
+          },
+        },
+          h('span', { class: 'advisor-offer__thumbs', 'aria-hidden': 'true' }, list.slice(0, 3).map(it => h('img', { src: it.img, alt: '', width: 80, height: 80, loading: 'lazy', decoding: 'async' }))),
+          h('span', { class: 'advisor-offer__name' }, x.collection),
+          h('span', { class: 'advisor-offer__meta' }, i === 0 ? ['Najlepiej dopasowana', ' · '] : null, pieces(list.length))));
+      }), offerMore());
+      stOfferList.scrollLeft = 0;
+      return;
+    }
+    const list = set ? set.all ?? set.items : offer.items;
+    stOfferTitle.textContent = set ? (V.offerTitle || 'Dodaj z kolekcji {collection}').replace('{collection}', set.collection) : offer.title;
+    const tiles: HTMLElement[] = [];
+    if (set) {
+      const back = h('button', {
+        class: 'advisor-offer advisor-offer--back', type: 'button', 'aria-expanded': 'true',
+        onclick: () => {
+          offerOpen = null;
+          renderOffer();
+          stOfferList.querySelector<HTMLElement>(`[data-offer-set="${CSS.escape(set.collection)}"]`)?.focus({ preventScroll: true });
+        },
+      }, h('span', { class: 'advisor-offer__name' }, 'Kolekcje'), h('span', { class: 'advisor-offer__meta' }, `${set.collection} · ${pieces(list.length)}`));
+      back.insertAdjacentHTML('afterbegin', '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>');
+      tiles.push(h('li', null, back));
+    }
+    for (const g of typeGroups(list)) {
+      if (set) tiles.push(h('li', { class: 'advisor-offer-type' }, h('span', null, g.label)));
+      tiles.push(...g.items.map(offerTile));
+    }
+    tiles.push(offerMore());
+    stOfferList.replaceChildren(...tiles);
   }
   function focusOffer() {
     stOffer.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -1548,65 +1613,94 @@ export function initAdvisor() {
       if (S.skip.size) return emptyState('To już wszystkie kolekcje, które pasują do tych ustawień.', { label: 'Pokaż od najlepiej dopasowanej', run: () => { S.skip.clear(); renderResults(); } });
       return emptyState(`Nie ma kompletów${S.maxPrice ? ` z meblami do ${formatPrice(S.maxPrice)}` : ''} do tego pomieszczenia.`, S.maxPrice ? { label: 'Usuń limit ceny', run: () => { S.maxPrice = null; renderResults(); } } : undefined);
     }
+    lastSets = sets;
     const main = sets.find(s => s.collection === S.main) ?? sets[0];
     S.main = main.collection;
-    const alts = sets.filter(s => s !== main);
-    const why = explainSet(main, p, !!S.analysis);
-    const href = collectionsCache[main.collection];
-    offer = { title: (V.offerTitle || 'Dodaj z kompletu {collection}').replace('{collection}', main.collection), items: main.items };
+    // pasek pod zdjęciem: 3 najlepiej dopasowane kolekcje (i wybrana, jeśli jest spoza trójki)
+    const top = sets.slice(0, 3);
+    if (!top.includes(main)) top.push(main);
+    if (offerOpen && !top.some(s => s.collection === offerOpen)) offerOpen = null;
+    offer = { title: (V.offerTitle || 'Dodaj z kolekcji {collection}').replace('{collection}', main.collection), items: main.all ?? main.items, sets: top };
 
-    const mainEl = h('article', { class: 'advisor-set', 'aria-labelledby': 'komplet-tytul' },
-      h('header', { class: 'advisor-set__head' },
-        h('div', null,
-          h('p', { class: 'advisor-set__kicker' }, 'Najlepiej dopasowany komplet'),
-          h('h3', { class: 'advisor-set__title', id: 'komplet-tytul', tabindex: '-1' }, `Kolekcja ${main.collection}`),
-          h('p', { class: 'advisor-set__why' }, why || `Meble z jednej kolekcji ${forWhom}.`)),
-        h('div', { class: 'advisor-match' },
-          S.analysis?.palette && h('span', { class: 'advisor-match__room' }, h('span', { class: 'advisor-palette advisor-palette--small', 'aria-hidden': 'true' }), 'Twój pokój'),
-          S.analysis?.palette && h('span', { class: 'advisor-match__sep', 'aria-hidden': 'true' }),
-          finishChip(main.color))),
-      h('ul', { class: 'product-grid advisor-grid' }, main.items.map(card)),
-      h('footer', { class: 'advisor-set__foot' },
-        h('div', { class: 'advisor-set__actions' },
-          href && h('a', { class: 'btn btn--secondary', href }, `Cała kolekcja ${main.collection}`),
-          h('button', { class: 'btn btn--primary', type: 'button', onclick: () => { S.reached = 3; go(3); } }, `Gdzie kupić ${main.collection}`))));
-    const pal = mainEl.querySelector<HTMLElement>('.advisor-match .advisor-palette');
-    if (pal) renderPalette(pal, S.analysis.palette);
-
-    // „Też pasują”: najpierw 2 kolekcje, pod nimi pasek na całą szerokość ze strzałką, który rozwija wszystkie pozostałe
-    // i zwija je z powrotem (S.alts: 2 albo 999, więc lista zostaje rozwinięta, gdy zmieni się liczba kolekcji)
-    const open = alts.length > 2 && S.alts >= alts.length;
-    const shown = alts.slice(0, S.alts);
-    const chev = h('span', { class: 'advisor-alts__chev', 'aria-hidden': 'true' });
-    chev.innerHTML = '<svg class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
-    const toggleAlts = () => {
-      S.alts = open ? 2 : 999;
+    // Lista kolekcji: najpierw 3 najlepiej dopasowane jako zwinięte karty; kliknięta rozwija się (jedna naraz) we wszystkie
+    // meble kolekcji pasujące do pokoju, według rodzaju. „Pokaż wszystkie kolekcje” dokłada pozostałe karty.
+    const allShown = sets.length > 3 && S.alts >= 999;
+    const shown = allShown ? sets : top;
+    const chevron = () => {
+      const c = h('span', { class: 'advisor-coll__chev', 'aria-hidden': 'true' });
+      c.innerHTML = '<svg class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+      return c;
+    };
+    const collItem = (s: Set_, i: number) => {
+      const list = s.all ?? s.items;
+      const open = S.open === s.collection;
+      const id = `kolekcja-${slugOf(s.collection).replace(/[^a-z0-9]+/g, '-')}`;
+      const href = collectionsCache[s.collection];
+      const body = h('div', { class: 'advisor-coll__body', id: `${id}-meble`, hidden: !open },
+        h('p', { class: 'advisor-set__why' }, explainSet(s, p, !!S.analysis) || `Meble z jednej kolekcji ${forWhom}.`),
+        // rodzaje obok siebie (np. 1 szafka RTV, 2 komody, 1 witryna w jednym rzędzie), każdy z nagłówkiem
+        h('div', { class: 'advisor-coll__groups' }, typeGroups(list).map(g => h('section', { class: 'advisor-coll__group', 'aria-label': g.label, style: `--n:${Math.min(g.items.length, 5)}` },
+          h('h4', { class: 'advisor-coll__type' }, g.label, h('span', null, String(g.items.length))),
+          h('ul', { class: 'product-grid advisor-grid' }, g.items.map(card))))),
+        h('footer', { class: 'advisor-set__foot' },
+          h('div', { class: 'advisor-set__actions' },
+            href && h('a', { class: 'btn btn--secondary', href }, `Cała kolekcja ${s.collection}`),
+            h('button', { class: 'btn btn--primary', type: 'button', onclick: () => { S.main = s.collection; renderChosen(s); S.reached = 3; go(3); } }, `Gdzie kupić ${s.collection}`))));
+      return h('li', { class: `advisor-coll${open ? ' is-open' : ''}` },
+        h('button', {
+          class: 'advisor-coll__head', type: 'button', 'aria-expanded': String(open), 'aria-controls': `${id}-meble`, 'data-coll': s.collection,
+          onclick: () => toggleColl(s.collection),
+        },
+          h('span', { class: 'advisor-coll__thumbs', 'aria-hidden': 'true' }, list.slice(0, 4).map(it => h('img', { src: it.img, alt: '', loading: 'lazy', width: 160, height: 160 }))),
+          h('span', { class: 'advisor-coll__text' },
+            i === 0 ? h('span', { class: 'advisor-set__kicker' }, 'Najlepiej dopasowana') : null,
+            h('span', { class: 'advisor-coll__name', id }, `Kolekcja ${s.collection}`),
+            h('span', { class: 'advisor-coll__meta' }, finishChip(s.color), h('span', null, pieces(list.length)))),
+          chevron()),
+        body);
+    };
+    const toggleAll = () => {
+      S.alts = allShown ? 2 : 999;
       renderResults().then(() => {
         const b = results.querySelector<HTMLElement>('.advisor-alts__toggle');
         if (!b) return;
         b.focus({ preventScroll: true });
-        if (open) b.scrollIntoView({ block: 'nearest' });
+        if (allShown) b.scrollIntoView({ block: 'nearest' });
       });
     };
-    const altsEl = shown.length ? h('section', { class: 'advisor-alts', 'aria-labelledby': 'inne-tytul' },
-      h('h3', { class: 'advisor-alts__title', id: 'inne-tytul' }, `Też pasują ${forWhom}`),
-      h('ul', { class: 'advisor-alts__list', id: 'inne-lista' }, shown.map(s => h('li', { class: 'advisor-alt' },
-        h('div', { class: 'advisor-alt__thumbs', 'aria-hidden': 'true' }, s.items.slice(0, 4).map(it => h('img', { src: it.img, alt: '', loading: 'lazy', width: 160, height: 160 }))),
-        h('div', { class: 'advisor-alt__body' },
-          h('p', { class: 'advisor-alt__name' }, `Kolekcja ${s.collection}`),
-          h('p', { class: 'advisor-alt__meta' }, finishChip(s.color), h('span', null, pieces(s.items.length)))),
-        h('button', { class: 'btn btn--secondary', type: 'button', onclick: () => pickSet(s.collection) }, 'Pokaż ten komplet')))),
-      alts.length > 2 && h('button', { class: 'advisor-alts__toggle', type: 'button', 'aria-expanded': String(open), 'aria-controls': 'inne-lista', onclick: toggleAlts },
-        h('span', null, open ? 'Zwiń listę kolekcji' : `Pokaż wszystkie kolekcje (${alts.length - shown.length})`), chev)) : null;
-
-    results.replaceChildren(mainEl, altsEl ?? '');
+    const more = sets.length > 3 ? h('button', { class: 'advisor-alts__toggle', type: 'button', 'aria-expanded': String(allShown), 'aria-controls': 'kolekcje-lista', onclick: toggleAll },
+      h('span', null, allShown ? 'Zwiń listę kolekcji' : `Pokaż wszystkie kolekcje (${sets.length - shown.length})`), chevron()) : null;
+    const listEl = h('section', { class: 'advisor-colls', 'aria-labelledby': 'kolekcje-tytul' },
+      h('h3', { class: 'advisor-alts__title', id: 'kolekcje-tytul' }, `Kolekcje, które najlepiej pasują ${forWhom}`),
+      h('ol', { class: 'advisor-colls__list', id: 'kolekcje-lista' }, shown.map(collItem)),
+      more);
+    results.replaceChildren(listEl);
     renderChosen(main);
+  }
+
+  /** Rozwinięcie kolekcji na liście (jedna naraz); rozwinięta staje się wybranym kompletem (krok 4, „Gdzie kupić”). */
+  function toggleColl(collection: string) {
+    S.open = S.open === collection ? null : collection;
+    if (S.open) S.main = collection;
+    results.querySelectorAll<HTMLElement>('.advisor-coll').forEach(li => {
+      const head = li.querySelector<HTMLElement>('.advisor-coll__head')!, body = li.querySelector<HTMLElement>('.advisor-coll__body')!;
+      const on = head.dataset.coll === S.open;
+      li.classList.toggle('is-open', on);
+      head.setAttribute('aria-expanded', String(on));
+      body.hidden = !on;
+    });
+    const set = lastSets.find(s => s.collection === S.main);
+    if (set) renderChosen(set);
+    const head = results.querySelector<HTMLElement>(`.advisor-coll__head[data-coll="${CSS.escape(collection)}"]`);
+    if (S.open && head && head.getBoundingClientRect().top < 0) head.scrollIntoView({ block: 'start' });
+    saveState();
   }
 
   function pickSet(collection: string) {
     S.main = collection;
+    S.open = collection;
     renderResults().then(() => {
-      const t = results.querySelector<HTMLElement>('#komplet-tytul');
+      const t = results.querySelector<HTMLElement>(`.advisor-coll__head[data-coll="${CSS.escape(collection)}"]`);
       if (!t) return;
       if (t.getBoundingClientRect().top < 0) t.scrollIntoView({ block: 'center' });
       t.focus({ preventScroll: true });
@@ -1912,7 +2006,7 @@ export function initAdvisor() {
 
   // ----- od nowa --------------------------------------------------------------------
   $$('[data-restart]').forEach(b => b.addEventListener('click', () => {
-    Object.assign(S, { reached: 0, photo: null, analysis: null, room: null, tone: 0, maxPrice: null, cheaper: false, type: '', main: null, alts: 2 });
+    Object.assign(S, { reached: 0, photo: null, analysis: null, room: null, tone: 0, maxPrice: null, cheaper: false, type: '', main: null, open: null, alts: 2 });
     S.skip.clear();
     results.replaceChildren();
     askReply.hidden = true;

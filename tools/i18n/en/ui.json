@@ -468,7 +468,15 @@
   "Meble do Twojego pokoju": "Furniture for your room",
   "Katalog Liveo": "Liveo catalogue",
   "Zapisz wybór": "Save selection",
-  "Zapisz i wstaw do zdjęcia": "Save and add to the photo"
+  "Zapisz i wstaw do zdjęcia": "Save and add to the photo",
+  "Cały katalog Liveo": "Full Liveo catalogue",
+  "Kolekcje do Twojego pokoju": "Collections for your room",
+  "Kolekcje": "Collections",
+  "Najlepiej dopasowana": "Best match",
+  "Cała kolekcja ${s.collection}": "The whole ${s.collection} collection",
+  "Gdzie kupić ${s.collection}": "Where to buy ${s.collection}",
+  "Pokaż wszystkie kolekcje (${sets.length - shown.length})": "Show all collections (${sets.length - shown.length})",
+  "Kolekcje, które najlepiej pasują ${forWhom}": "Collections that fit best ${forWhom}"
  },
  "src/scripts/analytics.ts": {
   "kod pocztowy": "kod pocztowy"

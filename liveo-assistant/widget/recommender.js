@@ -104,6 +104,17 @@ export function recommendSets(products, room, prefs, { skip = new Set(), maxPric
     units.get(key).items.push(p);
   }
 
+  // cała kolekcja w danym kolorze (doradca: rozwinięta kolekcja pokazuje wszystkie meble, rodzaje tego pokoju najpierw)
+  const whole = new Map();
+  for (const p of products) {
+    if (maxPrice && p.price > maxPrice) continue;
+    const key = `${p.collection}|${p.color?.label ?? '-'}`;
+    if (!whole.has(key)) whole.set(key, []);
+    whole.get(key).push(p);
+  }
+  const typeOrder = [...types, ...Object.keys(TYPES).filter(t => !types.includes(t))];
+  const typeRank = t => { const i = typeOrder.indexOf(t); return i < 0 ? 999 : i; };
+
   // waga typów: pierwszy (np. RTV w salonie) najważniejszy
   const weight = types.map((_, i) => 1 / (1 + i * 0.35));
   const coreWeight = weight.slice(0, Math.min(4, types.length)).reduce((a, b) => a + b, 0);
@@ -135,7 +146,12 @@ export function recommendSets(products, room, prefs, { skip = new Set(), maxPric
     const fit = picks.reduce((a, p) => a + tagged(p), 0) / picks.length;
     const score = colorScore(u.color, prefs) * (0.55 + 0.45 * clamp(coverage)) * anchor * (0.85 + 0.15 * fit)
                 + (picks.some(p => p.bestseller) ? 0.03 : 0);
-    sets.push({ collection: u.collection, color: u.color, items: picks, total, score,
+    // all: wszystkie meble kolekcji w tym kolorze według rodzaju, rodzaje pokoju najpierw (bez powtórzeń szerokości łóżka)
+    const seenAll = new Set();
+    const all = (whole.get(`${u.collection}|${u.color?.label ?? '-'}`) || []).slice()
+      .sort((a, b) => typeRank(a.type) - typeRank(b.type) || byPriority(a, b))
+      .filter(p => !seenAll.has(variantKey(p)) && seenAll.add(variantKey(p)));
+    sets.push({ collection: u.collection, color: u.color, items: picks, all, total, score,
                 avg: total / picks.length });
   }
 
