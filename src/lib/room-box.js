@@ -380,6 +380,27 @@ export function toWall(V, box, others = [], reach = WALL_SNAP_CM) {
   return a ? { box: clampAnchor(V, { ...b, ...a }), wall } : { box, wall: null };
 }
 
+/**
+ * Mebel stojący zawsze w pokoju: tył nie za ścianą na wprost, boki nie za ścianami bocznymi (20.12: ława postawiona
+ * automatycznie za tylną ścianą wisiała na zdjęciu na ścianie nad komodą). Bez dosuwania: tylko nie wychodzi za ścianę.
+ * Działa, gdy model kamery podał ściany; mebli wiszących nie rusza.
+ * @param {View} V @param {Box} box @param {(Box | null | undefined)[]} [others]
+ * @returns {Box}
+ */
+export function insideRoom(V, box, others = []) {
+  if (box.e > 0) return box;
+  const W = wallsOf(V, others), o = W.known ? boxWorld(V, box) : null;
+  if (!o) return box;
+  const m = halfExtents(box);
+  let { x, z } = o;
+  if (z + m.hz > W.zb) z = W.zb - m.hz;
+  if (W.xl !== null && x - m.hx < W.xl) x = W.xl + m.hx;
+  if (W.xr !== null && x + m.hx > W.xr) x = W.xr - m.hx;
+  if (x === o.x && z === o.z) return box;
+  const a = z > 0 ? anchorOf(V, x, z) : null;
+  return a ? clampAnchor(V, { ...box, ...a }) : box;
+}
+
 /** Punkt chwytu mebla wiszącego na zdjęciu (px): środek dolnej krawędzi jego tyłu, czyli punkt na ścianie. */
 export function wallPointOf(V, box) {
   const o = boxWorld(V, box);
@@ -536,12 +557,14 @@ export function freeSpot(V, box, others) {
   for (const [x, t] of [[27, 0.6], [73, 0.6], [50, 0.82], [30, 0.36], [70, 0.36], [50, 0.36]]) tries.push([spot(x, t), null]);
   /** @type {{ b: Box, c: number } | null} */
   let best = null;
-  for (const [b, skip] of tries) {
+  for (const [raw, skip] of tries) {
+    // próba za ścianą (np. w 36 % podłogi, gdy pokój jest płytki) staje przy ścianie, w pokoju
+    const b = insideRoom(V, raw, others);
     const c = covered(b, skip);
     if (c < 0.02) return b;
     if (!best || c < best.c) best = { b, c };
   }
-  return best && Number.isFinite(best.c) ? best.b : spot(50, 0.6);
+  return best && Number.isFinite(best.c) ? best.b : insideRoom(V, spot(50, 0.6), others);
 }
 
 /**

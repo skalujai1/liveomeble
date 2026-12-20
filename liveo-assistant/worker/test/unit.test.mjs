@@ -398,7 +398,7 @@ test('wizualizacja: bryły: kopia z bryłami jako obraz 2, obrys i kierunek fron
   const b = calls[0].body;
   assert.equal(b.input_references.length, 5, 'pokój, kopia z bryłami, 3 meble');
   assert.match(b.prompt, /Image 2 is the same photo with numbered grey 3D boxes/);
-  assert.match(b.prompt, /image 3: "Szafka RTV REMI RM01", real size 160 cm wide × 50 cm high × 40 cm deep: fills box 1 exactly \(the whole box spans about 22–49% of the width and 61–74% of the height of the photo\), its front facing the camera; its front fills exactly the lighter front face of the box \(about 24–47% of the width and 63–74% of the height\)/);
+  assert.match(b.prompt, /image 3: "Szafka RTV REMI RM01", real size 160 cm wide × 50 cm high × 40 cm deep \(about 3 times as wide as it is high\): fills box 1 exactly \(the whole box spans about 22–49% of the width and 61–74% of the height of the photo\), its front facing the camera; its front fills exactly the lighter front face of the box \(about 24–47% of the width and 63–74% of the height\)/);
   assert.match(b.prompt, /do not stretch the front over the side/);
   assert.match(b.prompt, /it is exactly as deep as its box/);
   assert.match(b.prompt, /image 4: "Witryna REMI RM07": fills box 2 exactly .* standing along the left wall with its front facing right\n/);
@@ -486,4 +486,38 @@ test('lokalizacja: przybliżony kod z Cloudflare tylko dla dozwolonej strony, be
   assert.deepEqual(other, { country: 'DE', postcode: null, city: null, lat: null, lng: null });
   // obca strona: odmowa
   assert.equal((await worker.fetch(req('https://example.com', { country: 'PL' }), ENV, {})).status, 403);
+});
+
+test('finishEn: wykończenie po angielsku dla modelu obrazów (drewno na końcu, mat i połysk po kolorze)', async () => {
+  const { finishEn } = await import('../finish.js');
+  assert.equal(finishEn('Orzech ciemny / dąb milano'), 'dark walnut / milano oak');
+  assert.equal(finishEn('Dąb cremona torro / antracyt mat'), 'cremona torro oak / anthracite matt');
+  assert.equal(finishEn('Dąb craft złoty / biel alpejska połysk'), 'craft golden oak / alpine white high-gloss');
+  assert.equal(finishEn('Biały mat / czarny'), 'white matt / black');
+  assert.equal(finishEn('Orzech opera mat'), 'opera walnut matt');
+  assert.equal(finishEn('Wiąz jasny'), 'light elm');
+  assert.equal(finishEn(''), '');
+});
+
+test('shapeEn: proporcja szerokości do wysokości słownie', async () => {
+  const { shapeEn } = await import('../finish.js');
+  assert.equal(shapeEn('szer. 98,4 × wys. 20 × gł. 26,2 cm'), 'about 5 times as wide as it is high');
+  assert.equal(shapeEn('szer. 126 × wys. 53,5 × gł. 24 cm'), 'about 2.4 times as wide as it is high');
+  assert.equal(shapeEn('szer. 71 × wys. 197 × gł. 40 cm'), 'about 2.8 times as high as it is wide');
+  assert.equal(shapeEn('szer. 50 × wys. 52 cm'), 'about as wide as it is high');
+  assert.equal(shapeEn('ok. metr'), '');
+});
+
+test('VIS_PROMPT_BOXES: wykończenie, proporcja, mebel nie większy od bryły, jasny blat to odblask', async () => {
+  const { readVisual, VIS_PROMPT_BOXES } = await import('../worker.js');
+  const IMG = 'data:image/jpeg;base64,/9j/4AAQ';
+  const r = readVisual({ consent: true, room: IMG, guide: IMG, items: [{ image: IMG, name: 'PÓŁKA WISZĄCA FORREST FR14', dims: 'szer. 98,4 × wys. 20 × gł. 26,2 cm', finish: 'Orzech ciemny / dąb milano', box: { x0: 60, y0: 20, x1: 75, y1: 28 } }] });
+  assert.equal(r.items[0].finish, 'Orzech ciemny / dąb milano');
+  const p = VIS_PROMPT_BOXES(r.items);
+  assert.match(p, /"PÓŁKA WISZĄCA FORREST FR14" in the finish dark walnut \/ milano oak, real size 98\.4 cm wide × 20 cm high × 26\.2 cm deep \(about 5 times as wide as it is high\)/);
+  assert.match(p, /No piece may be bigger than its box/);
+  assert.match(p, /that is reflected light, not its colour/);
+  // bez wykończenia (starsza strona): opis jak dotąd
+  const q = VIS_PROMPT_BOXES(readVisual({ consent: true, room: IMG, guide: IMG, items: [{ image: IMG, name: 'A', dims: 'szer. 100 × wys. 50 cm', box: { x0: 10, y0: 10, x1: 30, y1: 30 } }] }).items);
+  assert.match(q, /- image 3: "A", real size 100 cm wide × 50 cm high \(about 2 times as wide as it is high\): fills box 1 exactly/);
 });

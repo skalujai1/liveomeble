@@ -10,6 +10,7 @@
 // Dostęp tylko z kluczem: w repo jest wyłącznie jego SHA-256 (GENERATOR_SHA256). Klucz idzie w treści zapytania (bez
 // własnego nagłówka, więc CORS bez zmian) i nie trafia ani do OpenRouter, ani do logów. W logach tylko model, status, czas,
 // koszt, liczba mebli i jakość: bez obrazów, promptów z tekstem użytkownika i klucza.
+import { finishEn } from './finish.js';
 
 const IMAGES_URL = 'https://openrouter.ai/api/v1/images';
 // Model: Seedream 5.5 (wierny detalom packshotów, obraz 2K), zapasowo GPT Image 2.6 Sunburst; zmiana: GENERATOR_MODEL
@@ -85,7 +86,7 @@ function itemLine(it, i) {
   const base = TYPES[it.type] || '';
   const kind = /wisz[aą]c/i.test(it.name) && !/wall/.test(base) ? `wall-mounted ${base || 'piece'}` : base;
   const dims = it.dims && DIMS.reduce((s, [re, to]) => s.replace(re, to), it.dims);
-  return `- Image ${i + 1}${i ? '' : ' (hero piece)'}: "${it.name}"${kind ? `, ${kind}` : ''}${dims ? `, real size ${dims}` : ''}${it.color ? `, colour ${it.color}` : ''}`;
+  return `- Image ${i + 1}${i ? '' : ' (hero piece)'}: "${it.name}"${kind ? `, ${kind}` : ''}${dims ? `, real size ${dims}` : ''}${it.color ? `, colour ${finishEn(it.color)}` : ''}`;
 }
 
 // Stoły i ławy stoją wolno w pokoju, a packshoty mają pod kątem (widok 3/4): bez osobnej reguły model wkleja stół pod
@@ -110,7 +111,7 @@ Reference images: packshots on white, one product each, often shot at an angle; 
 ${items.map(itemLine).join('\n')}
 
 Product rules:
-- Every piece looks exactly like its reference: same shape and proportions, the same number and layout of doors, drawers, shelves and glass panels, the same handles or grooves, legs, materials and colours, LED only where the reference has it; matte stays matte, with wood grain, never plastic-looking. Never redesign, recolour, mirror, merge, widen, duplicate or omit a piece; each appears exactly once.
+- Every piece looks exactly like its reference: same shape and proportions, the same number and layout of doors, drawers, shelves and glass panels, the same handles or grooves, legs, materials and colours, LED only where the reference has it; matte stays matte, with wood grain, never plastic-looking; a pale top in a packshot is glare, not white. Never redesign, recolour, mirror, merge, widen, duplicate or omit a piece; each appears exactly once.
 - True scale from the real sizes, relative to each other, to doors (about 200 cm high) and seats (45 cm).
 - All pieces are square to the walls in the scene's own perspective, never turned at an angle. They stand on the floor, backs flat against a wall, with soft contact shadows (a bed headboard to the wall); shelves, mirrors and wall-mounted pieces hang on the wall. Nothing floats or overlaps.${tablesRule(items, add)}
 - Every piece is fully visible and in focus, its front unobstructed. Spread pieces with gaps, not lined up side by side: the hero piece e.g. centred on the main wall, others on the side walls or near its ends.

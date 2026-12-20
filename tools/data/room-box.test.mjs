@@ -354,3 +354,28 @@ test('sąsiedzi równolegli: biurko przodem do zdjęcia dosuwa się bokiem do ko
   // ława i stół stoją swobodnie, komoda nie
   assert.deepEqual([rb.freeStanding('lawa'), rb.freeStanding('stol'), rb.freeStanding('komoda')], [true, true, false]);
 });
+
+test('meble stojące zawsze w pokoju: za ścianą na wprost albo boczną cofają się do niej (ława też), bez ścian bez zmian', () => {
+  const V = rb.view(1024, 682, { horizon: 46, height: 130, fov: 75, vp: 50, walls: { back: [50, 66], left: [12, 64], right: [88, 64] } });
+  const W = rb.wallsOf(V);
+  const lawa = { turn: 0, w: 102, h: 47, d: 67 };
+  const at = (x, z) => ({ ...lawa, ...rb.anchorOf(V, x, z) });
+  // 20.12: ława „za” tylną ścianą (na zdjęciu na ścianie nad komodą) wraca na podłogę, tyłem przy ścianie
+  const behind = rb.insideRoom(V, at(0, W.zb + 120));
+  near(rb.boxWorld(V, behind).z + 33.5, W.zb, 2, 'tył ławy przy ścianie na wprost');
+  // za lewą ścianą: bok przy ścianie
+  const left = rb.insideRoom(V, at(W.xl - 60, W.zb - 150));
+  near(rb.boxWorld(V, left).x - 51, W.xl, 2, 'bok przy lewej ścianie');
+  // w pokoju: bez zmian; półka (wisi) bez zmian; bez ścian z kamery bez zmian
+  const mid = at(0, W.zb - 200);
+  assert.deepEqual(rb.insideRoom(V, mid), mid);
+  const shelf = { ...at(0, W.zb + 50), e: 135 };
+  assert.deepEqual(rb.insideRoom(V, shelf), shelf);
+  const V0 = rb.view(1024, 682, { horizon: 46, height: 130, fov: 75, vp: 50 });
+  const b0 = { ...lawa, ...rb.anchorOf(V0, 0, 900) };
+  assert.deepEqual(rb.insideRoom(V0, b0), b0);
+  // klik w miniaturę w płytkim pokoju: żadna próba nie ląduje za ścianą
+  const others = [at(-60, W.zb - 120), at(60, W.zb - 120), at(0, W.zb - 60)];
+  const placed = rb.freeSpot(V, lawa, others);
+  assert.ok(rb.boxWorld(V, placed).z + 33.5 <= W.zb + 1, 'freeSpot w pokoju');
+});

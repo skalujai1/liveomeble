@@ -16,7 +16,7 @@ import { normalizePostcode } from '../lib/locator.js';
 import { guessPostcode, postcodeConsent, rememberPostcode } from '../lib/postcode-guess';
 import {
   DEFAULT_CAMERA, SCALE_LIMITS, TOUCH_CM, WALL_HOLD_CM, basePoint, clampAnchor, cleanCamera, cropBack, describeBox, dimsFor, elevationFor, frameFor, freeSpot,
-  freeStanding, guideSvg, keepTouching, moveBy, nearestInLine, normTurn, placeAt, placeBase, placeOnWall, scaledCamera, shapes, snap, toFrame, toWall, view, wallPointOf,
+  freeStanding, guideSvg, insideRoom, keepTouching, moveBy, nearestInLine, normTurn, placeAt, placeBase, placeOnWall, scaledCamera, shapes, snap, toFrame, toWall, view, wallPointOf,
 } from '../lib/room-box.js';
 
 type Boot = {
@@ -818,6 +818,8 @@ export function initAdvisor() {
     const old = urls.map(u => ST.boxes[u]);
     const kept = before ? keepTouching(before, after, old) : old;
     urls.forEach((u, i) => { ST.boxes[u] = clampAnchor(after, kept[i] || old[i]); });
+    // po nowym odczycie kamery (inne ściany) meble stojące zostają w pokoju
+    urls.forEach(u => { ST.boxes[u] = insideRoom(after, ST.boxes[u], urls.filter(x => x !== u).map(x => ST.boxes[x])); });
     // meble wiszące na ścianach nowego widoku (np. gdy model kamery podał, gdzie są ściany), w tym samym miejscu zdjęcia
     urls.forEach(u => {
       const b = ST.boxes[u];
@@ -869,10 +871,13 @@ export function initAdvisor() {
     : ST.picked.filter(q => q.url !== p.url && ST.boxes[q.url] && !isFree(q)).map(q => ST.boxes[q.url]));
   /** Dosunięcie do sąsiadów, a mebla stojącego także do ściany, gdy stoi przy niej (toWall: tylko ze ścianami z kamery).
    *  `hold`: bryła była dosunięta do ściany w poprzednim kroku przeciągania, więc odkleja się dopiero dalej (bez skakania). */
+  // Mebel stojący nie wychodzi za ściany pokoju (insideRoom), także ława i stół, które się do nich nie dosuwają
   const settle = (vw: View, p: Product, b: Box, hold = false): { box: Box; wall: string | null } => {
-    if (isFree(p) && !onWall(b)) return { box: b, wall: null };
+    if (isFree(p) && !onWall(b)) return { box: insideRoom(vw, b, othersOf(p)), wall: null };
     const s1 = snap(vw, b, snapTargets(p, b), SNAP_CM).box;
-    return onWall(s1) ? { box: s1, wall: null } : toWall(vw, s1, othersOf(p), hold ? WALL_HOLD_CM : undefined);
+    if (onWall(s1)) return { box: s1, wall: null };
+    const t = toWall(vw, s1, othersOf(p), hold ? WALL_HOLD_CM : undefined);
+    return t.wall ? t : { box: insideRoom(vw, t.box, othersOf(p)), wall: null };
   };
   function makeBox(p: Product): BoxEl {
     // ściany rysują się od nowa przy każdym ruchu; palec trzyma stały, przezroczysty obrys bryły (hit), bo zdjęty z DOM
@@ -1330,6 +1335,8 @@ export function initAdvisor() {
           image: await toDataUrl(p.imgBig || p.img), // packshot 1000 px: przy miniaturze 480 px model gubił detale (uchwyty, frezy), wizualizacje były gorsze
           name: nameOf(p),
           dims: p.dims || '',
+          // wykończenie (np. „Orzech ciemny / dąb milano”): model nie bierze odblasku na blacie za biały kolor
+          ...(p.color?.label ? { finish: p.color.label } : {}),
           ...(box ? { box } : {}),
         };
       }));

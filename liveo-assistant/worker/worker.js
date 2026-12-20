@@ -2,7 +2,7 @@
 //
 // POST /chat   { messages: [{role:'user'|'assistant', content}], context: { catalog, state } }
 //           →  { reply, action, model }   albo   { error } (widżet przechodzi wtedy w tryb lokalny)
-// POST /wizualizacja { room, items: [{ image, name, dims }] (1–3 meble, data URL JPEG/PNG/WEBP), aspect, consent: true }
+// POST /wizualizacja { room, items: [{ image, name, dims, finish? }] (1–3 meble, data URL JPEG/PNG/WEBP), aspect, consent: true }
 //           →  { image (data URL), model, spots: [{ n, x, y }] }   albo   { error, detail }
 // GET  /health →  { ok, configured, image, locate } (modele tej wersji; test po wdrożeniu czeka, aż je poda)
 //
@@ -14,6 +14,7 @@
 
 import BUNDLED_KNOWLEDGE from '../data/wiedza.txt';
 import { generatorEndpoint, keyEndpoint } from './generator.js';
+import { finishEn, shapeEn } from './finish.js';
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const IMAGES_URL = 'https://openrouter.ai/api/v1/images';
@@ -134,10 +135,10 @@ const FRAME = 'Keep the exact camera viewpoint, lens and framing of the first im
 const PROPORTIONS = 'Draw every new piece with its true proportions from its real size (width : height : depth) and in the same perspective as the room: vertical edges stay vertical, horizontal edges follow the floor and wall lines of the room towards the same vanishing points, and the visible top matches the camera height. Never stretch, squash, enlarge or shrink a piece to fill space.';
 
 const VIS_PROMPT = items => `Edit the FIRST image: it is a photo of the customer's room. Insert the furniture shown in the next ${items.length === 1 ? 'image' : `${items.length} images`} into this room so the result looks like a real photograph:
-${items.map((it, i) => `- image ${i + 2}: "${it.name}"${it.dims ? `, real size ${dimsEn(it.dims)}` : ''}`).join('\n')}
+${items.map((it, i) => `- image ${i + 2}: ${spec(it)}`).join('\n')}
 Keep everything else exactly as it is: walls, floor, windows, lighting, camera angle and all existing objects. ${FRAME} ${KEEP}
 Place each piece in its own natural, free spot (for example against a free wall, standing on the floor), at a realistic scale for its real size, with correct perspective, contact shadows and lighting that matches the room. Pieces must not overlap. ${NO_ROOM} ${PROPORTIONS}
-Keep each piece's design, colours, materials, handles, legs, number of doors and drawers and proportions exactly as in its product photo.
+Keep each piece's design, colours, materials, handles, legs, number of doors and drawers and proportions exactly as in its product photo. ${FINISH_RULE}
 Do not add any other furniture, decorations, people, text, watermarks or logos.`;
 
 // Bryły (od 19.12): klient ustawia meble jako szare bryły w perspektywie zdjęcia, o prawdziwych wymiarach z katalogu
@@ -162,17 +163,27 @@ export function dimsEn(t) {
   return parts.length ? parts.join(' × ') : s;
 }
 
+/** Mebel w prompcie: nazwa, wykończenie, prawdziwe wymiary i proporcja. */
+const spec = it => {
+  const shape = it.dims ? shapeEn(it.dims) : '';
+  return `"${it.name}"${it.finish ? ` in the finish ${finishEn(it.finish)}` : ''}${it.dims ? `, real size ${dimsEn(it.dims)}${shape ? ` (${shape})` : ''}` : ''}`;
+};
+// Kolor blatu: na zdjęciach katalogowych światło z góry rozjaśnia blat prawie do bieli
+const FINISH_RULE = 'Colours: every surface of a piece has its finish named above. Product photos are lit from above, so a top can look much paler or almost white in them: that is reflected light, not its colour. Draw the top in the finish of the piece (a dark walnut piece has a dark walnut top), never white unless white is part of its finish.';
+// Wielkość: model rysował meble większe od bryły i wyższe, niż są
+const FIT_RULE = 'No piece may be bigger than its box or stick out of it: never taller, wider or deeper than its box, and its width-to-height ratio stays exactly as given (a long, low wall shelf stays long and low).';
+
 export const VIS_PROMPT_BOXES = items => `Edit the FIRST image: it is a photo of the customer's room. ${BOX_GUIDE} Insert the furniture shown in ${items.length === 1 ? 'image 3' : `images 3–${items.length + 2}`} into the room from the first image so the result looks like a real photograph:
 ${items.map((it, i) => {
-    const head = `- image ${i + 3}: "${it.name}"${it.dims ? `, real size ${dimsEn(it.dims)}` : ''}`;
+    const head = `- image ${i + 3}: ${spec(it)}`;
     const b = it.box;
     if (!b) return `${head}: no box, place it in a natural free spot`;
     const front = b.front ? `; its front fills exactly the lighter front face of the box (about ${b.front.x0}–${b.front.x1}% of the width and ${b.front.y0}–${b.front.y1}% of the height), the darker faces are its sides and top` : '';
     return `${head}: fills box ${i + 1} exactly (the whole box spans about ${b.x0}–${b.x1}% of the width and ${b.y0}–${b.y1}% of the height of the photo), ${b.angle ? TURNED(b.angle) : FACING[b.facing]}${front}`;
   }).join('\n')}
-Each piece takes the place of its box: the same position, the same outline in the photo, standing on the floor where the box stands (a wall shelf or mirror hangs on the wall where its box is). Keep each piece's real width, height and depth: it is exactly as deep as its box (a 67 cm deep coffee table stays that deep, never a narrow bench). The front of a piece covers only the box's lighter front face, never the whole box: a box seen at an angle shows the piece's side as well, so do not stretch the front over the side. Pieces whose boxes touch must touch each other; keep the gaps between boxes. ${PROPORTIONS}
+Each piece takes the place of its box: the same position, the same outline in the photo, standing on the floor where the box stands (a wall shelf or mirror hangs on the wall where its box is). Keep each piece's real width, height and depth: it is exactly as deep as its box (a 67 cm deep coffee table stays that deep, never a narrow bench). The front of a piece covers only the box's lighter front face, never the whole box: a box seen at an angle shows the piece's side as well, so do not stretch the front over the side. Pieces whose boxes touch must touch each other; keep the gaps between boxes. ${FIT_RULE} ${PROPORTIONS}
 Keep everything else exactly as it is: walls, floor, windows, lighting and all existing objects. ${FRAME} ${KEEP} If a box overlaps existing furniture, keep that furniture and stand the new piece right next to it.
-Keep each piece's design, colours, materials, handles, legs, number of doors and drawers exactly as in its product photo.
+Keep each piece's design, colours, materials, handles, legs, number of doors and drawers exactly as in its product photo. ${FINISH_RULE}
 Add realistic contact shadows and light that matches the room. Do not add any other furniture, decorations, people, text, watermarks, logos, boxes, circles or numbers.`;
 
 // Demo skaluj.ai: prompt z testów porównawczych 08.12 (FLUX 3.1, 4 pokoje × 4 zestawy): typ mebla i miejsce z nazwy,
@@ -211,10 +222,10 @@ const PLACED_SPOT = 'A chosen position is the centre of the piece: on the floor 
 export const VIS_PROMPT_PLACED = (items, guide) => {
   const first = guide ? 3 : 2;
   return `Edit the FIRST image: it is a photo of the customer's room.${guide ? ` ${GUIDE}` : ''} Insert the furniture shown in the next ${items.length === 1 ? 'image' : `${items.length} images`} into the room from the first image so the result looks like a real photograph:
-${items.map((it, i) => `- image ${i + first}: "${it.name}"${it.dims ? `, real size ${dimsEn(it.dims)}` : ''}; ${it.place ? `place it ${guide ? `at circle ${i + 1}, ` : ''}${AT(it)}` : 'place it in a natural, free spot'}`).join('\n')}
+${items.map((it, i) => `- image ${i + first}: ${spec(it)}; ${it.place ? `place it ${guide ? `at circle ${i + 1}, ` : ''}${AT(it)}` : 'place it in a natural, free spot'}`).join('\n')}
 Keep everything else exactly as it is: walls, floor, windows, lighting, camera angle and all existing objects. ${FRAME} ${KEEP}
 ${PLACED_SPOT} ${ON_TOP} Use a realistic scale for each piece's real size, correct perspective, contact shadows and lighting that matches the room. Pieces must not overlap. ${NO_ROOM} ${PROPORTIONS}
-Keep each piece's design, colours, materials, handles, legs, number of doors and drawers and proportions exactly as in its product photo.
+Keep each piece's design, colours, materials, handles, legs, number of doors and drawers and proportions exactly as in its product photo. ${FINISH_RULE}
 Do not add any other furniture, decorations, people, text, watermarks, logos, circles or numbers.`;
 };
 export const FAST_PROMPT_PLACED = (items, guide) => {
@@ -286,6 +297,8 @@ export function readVisual(body) {
     const name = text(it?.name, 120);
     if (!name) throw new Error('brak nazwy mebla');
     const out = { image: image(it.image), name, dims: text(it.dims, 80) };
+    const finish = text(it?.finish, 80);
+    if (finish) out.finish = finish;
     const b = box(it?.box), at = !b && place(it?.place);
     if (b) out.box = b; else if (at) out.place = at;
     return out;
