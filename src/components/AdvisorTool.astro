@@ -25,7 +25,9 @@ const boot = {
   engineUrl: `${base}engine.js`,
   catalogUrl: `${base}../data/catalog.json`,
   // okno katalogu jak w generatorze („Dodaj mebel” w studiu): te same dane co generator
-  pickerUrl: '/generator/katalog.json',
+  pickerUrl: '/data/katalog-okna.json',
+  // nazwy mebli i kolorów w języku strony (w wersji polskiej doradca ich nie pobiera)
+  namesUrl: '/data/doradca-nazwy.json',
   embeddingsUrl: `${base}../data/text-embeddings.json`,
   chatUrl: CHAT_URL,
   rooms: Object.fromEntries(rooms.map(r => [r.assistantKey, { slug: r.slug, name: r.name, accusative: r.accusative, genitive: r.genitive }])),

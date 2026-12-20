@@ -2,7 +2,7 @@
 // („od szaf do kredensów”) z kolorami, wyszukiwarka, „Cała kolekcja” do pomieszczenia i tacka z wyborem.
 // Bez kodu konkretnej strony: strona podaje dane (leniwie), bieżący wybór, limity, pomieszczenie i co zrobić po
 // zapisaniu. Dziś używa go generator aranżacji (/generator/, scripts/generator.ts); tak samo może go użyć doradca.
-// Wygląd: styles/catalog-picker.css (klasy cat-*). Dane: /generator/katalog.json (src/pages/generator/katalog.json.ts).
+// Wygląd: styles/catalog-picker.css (klasy cat-*). Dane: /data/katalog-okna.json (src/pages/data/katalog-okna.json.ts).
 
 export type CatalogVariant = { label: string; hex: string[]; img: string; w: number; h: number; big: string };
 export type CatalogProduct = {

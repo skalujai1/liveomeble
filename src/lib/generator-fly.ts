@@ -1,6 +1,6 @@
 // Kolekcja FLY (nowość, jeszcze bez kart produktu na stronie) dla generatora aranżacji (/generator/).
 // Nazwy i podział robocze, wymiary nieznane: czekamy na dane od Liveo. Po ich przyjściu wystarczy uzupełnić `dims`
-// (cm) i `kind`, a gdy FLY wejdzie do src/data (karty produktu), usunąć ten plik i dopisek w katalog.json.ts.
+// (cm) i `kind`, a gdy FLY wejdzie do src/data (karty produktu), usunąć ten plik i dopisek w src/pages/data/katalog-okna.json.ts.
 //
 // Zdjęcia: public/media/generator/fly/fly-NN-{480,1000}.webp — zamknięte ujęcie 3/4 z prawej z renderów Liveo
 // (archiwum FLY01…FLY12; tam, gdzie 02.jpg to front z otwartymi drzwiami, wzięte 03.jpg), przycięte z białego

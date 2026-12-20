@@ -1,7 +1,7 @@
 ---
 // Generator aranżacji — wewnętrzne narzędzie marketingu Liveo (kopia: skaluj.ai/liveomeble/generator/).
 // Fotorealistyczne aranżacje wybranych mebli do postów na Facebooku i Instagramie: meble z okna katalogu
-// (scripts/catalog-picker.ts, dane /generator/katalog.json), ustawienia sceny, generowanie w Workerze doradcy
+// (scripts/catalog-picker.ts, dane /data/katalog-okna.json), ustawienia sceny, generowanie w Workerze doradcy
 // (scripts/generator.ts), galeria ostatnich wyników w przeglądarce. noindex, nofollow; poza mapą strony i llms.txt;
 // tylko po polsku (tools/i18n/build-locales.mjs nie buduje go w /en/ i /de/).
 import GeneratorLayout from '../../layouts/GeneratorLayout.astro';
@@ -45,7 +45,7 @@ const formats = [
   { v: '16:9', label: 'Poziomy', ratio: '16:9', w: 16, h: 9 },
 ];
 const boot = {
-  catalogUrl: '/generator/katalog.json',
+  catalogUrl: '/data/katalog-okna.json',
   max: MAX,
   maxSet: MAX_SET,
   rooms, styles: styles.map(({ short, ...s }) => s), lights, formats: formats.map(({ w, h, ...f }) => f),

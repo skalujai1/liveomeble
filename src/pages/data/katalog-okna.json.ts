@@ -1,4 +1,6 @@
-// /generator/katalog.json — zwięzły katalog dla generatora aranżacji (/generator/) i okna katalogu (scripts/catalog-picker.ts).
+// /data/katalog-okna.json — zwięzły katalog dla generatora aranżacji (/generator/) i okna katalogu (scripts/catalog-picker.ts).
+// Pod /data/, bo ta ścieżka jest w każdej wersji językowej (/en/data/…, /de/data/…): nazwy, rodzaje i kolory z danych
+// strony przetłumaczonych przy budowie wersji (tools/i18n/build-locales.mjs), FLY z ui.json (src/lib/generator-fly.ts).
 // Kolekcje od A do Z (polskie sortowanie), meble z prawdziwym packshotem (warianty, w których „packshot” jest zdjęciem
 // wnętrza, pomijamy: model nie odróżni na nich mebla), FLY z src/lib/generator-fly.ts. Plik budowany raz, przy buildzie;
 // pobierany dopiero przy pierwszym otwarciu katalogu.

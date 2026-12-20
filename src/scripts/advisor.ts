@@ -22,7 +22,7 @@ import {
 } from '../lib/room-box.js';
 
 type Boot = {
-  engineUrl: string; catalogUrl: string; embeddingsUrl: string; chatUrl: string; pickerUrl?: string;
+  engineUrl: string; catalogUrl: string; embeddingsUrl: string; chatUrl: string; pickerUrl?: string; namesUrl?: string;
   rooms: Record<string, Room>; finishHex: Record<string, string>;
   visual?: Record<string, any>; product?: Record<string, string>; consent?: { required: string };
 };
@@ -126,9 +126,27 @@ export function initAdvisor() {
   let productsCache: Product[] = [];
   let collectionsCache: Record<string, string> = {};
   let catalogP: Promise<Catalog> | null = null;
-  const catalog = () => (catalogP ??= fetch(boot.catalogUrl)
-    .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-    .then((c: Catalog) => { productsCache = c.products; collectionsCache = c.collections || {}; return c; })
+  // Wersje /en/ i /de/: katalog doradcy jest po polsku (silnik czyta polskie nazwy), więc nazwy, kolory i wymiary do
+  // wyświetlenia przychodzą z /data/doradca-nazwy.json w języku strony; bez nich (błąd sieci) zostają polskie
+  const LANG = (document.documentElement.lang || 'pl').slice(0, 2);
+  const LOC = new Map<string, [string, string, string]>(); // id mebla → [nazwa, kolor, wymiary]
+  const colorLoc = new Map<string, string>(); // etykieta koloru z katalogu → w języku strony
+  const localNames = (): Promise<Record<string, [string, string, string]>> => (LANG === 'pl' || !boot.namesUrl ? Promise.resolve({})
+    : fetch(boot.namesUrl).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+  const catalog = () => (catalogP ??= Promise.all([
+    fetch(boot.catalogUrl).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }),
+    localNames(),
+  ])
+    .then(([c, names]: [Catalog, Record<string, [string, string, string]>]) => {
+      productsCache = c.products; collectionsCache = c.collections || {};
+      for (const p of c.products) {
+        const n = p.id ? names[p.id] : undefined;
+        if (!Array.isArray(n)) continue;
+        LOC.set(p.id!, n);
+        if (p.color?.label && n[1]) colorLoc.set(p.color.label, n[1]);
+      }
+      return c;
+    })
     .catch(err => { catalogP = null; throw err; }));
   let engineP: Promise<any> | null = null;
   const engineModule = () => (engineP ??= import(/* @vite-ignore */ boot.engineUrl).catch(err => { engineP = null; throw err; }));
@@ -467,13 +485,13 @@ export function initAdvisor() {
 
   function card(p: Product) {
     const off = discountPercent(p);
-    const name = p.model !== p.collection ? p.model : p.name;
+    const name = LOC.get(p.id ?? '')?.[0] ?? (p.model !== p.collection ? p.model : p.name);
     return h('li', { class: 'product-card advisor-card' },
       h('a', { class: 'product-card__link', href: p.url },
         h('div', { class: 'media media--contain', style: '--media-ratio: 1' },
           h('img', { class: 'media__img', src: p.img, alt: '', loading: 'lazy', decoding: 'async', width: 480, height: 480 })),
         h('h4', { class: 'product-card__title' }, name)),
-      p.color && h('p', { class: 'product-card__meta' }, p.color.label),
+      p.color && h('p', { class: 'product-card__meta' }, colorOf(p)),
       p.price == null ? null : h('div', { class: 'price price--card' + (p.regular ? ' price--promo' : '') },
         h('p', { class: 'price__main' },
           h('span', { class: 'price__current' }, formatPrice(p.price)),
@@ -549,7 +567,11 @@ export function initAdvisor() {
     // wynik sprzed ostatniej poprawki („Cofnij poprawkę”)
     prev: null as { result: string; spots: { n: number; x: number; y: number }[] } | null,
   };
-  const nameOf = (p: Product) => p.model || p.name;
+  const nameOf = (p: Product) => LOC.get(p.id ?? '')?.[0] || p.model || p.name;
+  /** Kolor do wyświetlenia (w języku strony); do Workera idzie etykieta z katalogu (p.color.label). */
+  const colorName = (label: string) => colorLoc.get(label) ?? label;
+  const colorOf = (p: Product) => (p.color?.label ? colorName(p.color.label) : '');
+  const dimsOf = (p: Product) => LOC.get(p.id ?? '')?.[2] || p.dims || '';
   // na etykiecie bryły nazwa bez kolekcji („Szafka RTV ALVARO AV01” → „Szafka RTV AV01”), pełna jest na liście i dla czytników
   const shortName = (p: Product) => nameOf(p).split(/\s+/).filter(w => w.toLocaleUpperCase('pl') !== p.collection.toLocaleUpperCase('pl')).join(' ') || nameOf(p);
   const sizeOf = (b: Box) => `${Math.round(b.w)} × ${Math.round(b.h)} cm`;
@@ -621,7 +643,7 @@ export function initAdvisor() {
       h('span', { class: 'advisor-offer__name' }, nameOf(p)),
       mark));
   };
-  /** Ostatni kafel paska: po polsku cały katalog Liveo (okno jak w generatorze), inaczej przewinięcie do kolekcji niżej. */
+  /** Ostatni kafel paska: cały katalog Liveo (okno jak w generatorze), bez danych okna przewinięcie do kolekcji niżej. */
   const offerMore = () => h('li', null, pickerOn
     ? h('button', { class: 'advisor-offer advisor-offer--more', type: 'button', disabled: ST.busy, onclick: (e: MouseEvent) => void openPicker(e.currentTarget as HTMLElement) },
       h('span', { class: 'advisor-offer__name' }, 'Cały katalog Liveo'))
@@ -686,21 +708,24 @@ export function initAdvisor() {
     else if (ST.picked.length < MAX_PICK) ST.picked.push(p);
     updateStudio();
   }
-  // ----- „Dodaj mebel”: okno katalogu Liveo jak w generatorze (scripts/catalog-picker.ts, dane /generator/katalog.json) -----
-  // Tylko po polsku (katalog okna i jego napisy są polskie); w EN/DE „Dodaj mebel” przewija do mebli kompletu pod zdjęciem.
-  const pickerOn = !!boot.pickerUrl && (document.documentElement.lang || 'pl').startsWith('pl');
+  // ----- „Dodaj mebel”: okno katalogu Liveo jak w generatorze (scripts/catalog-picker.ts, dane /data/katalog-okna.json) -----
+  // We wszystkich wersjach językowych: dane okna (/data/katalog-okna.json) i jego napisy są tłumaczone przy budowie wersji
+  const pickerOn = !!boot.pickerUrl;
   let pickerData: Promise<CatalogData> | null = null;
   const loadPicker = () => (pickerData ??= fetch(boot.pickerUrl!).then(r => {
     if (!r.ok) throw new Error(String(r.status));
     return r.json() as Promise<CatalogData>;
   }).catch(err => { pickerData = null; throw err; }));
   const slugOfUrl = (u: string | null | undefined) => String(u || '').split('/').filter(Boolean).pop() || '';
+  /** Ten sam packshot w innym rozmiarze („…_a-480.webp”, „…_a-1000.webp”): wariant koloru bez względu na język etykiety. */
+  const imgKey = (u: string | null | undefined) => String(u || '').replace(/-\d+\.webp$/, '');
   /** Mebel doradcy → pozycja okna (ten sam mebel w tym samym kolorze); null, gdy okno go nie zna. */
   function toPick(d: CatalogData, p: Product): PickItem | null {
     const slug = slugOfUrl(p.url);
     const cp = d.products.find(x => x.id === slug || slugOfUrl(x.url) === slug);
     if (!cp) return null;
-    const v = cp.v[Math.max(0, cp.v.findIndex(x => x.label === p.color?.label))] ?? cp.v[0];
+    const byImg = cp.v.findIndex(x => imgKey(x.img) === imgKey(p.img));
+    const v = cp.v[byImg >= 0 ? byImg : Math.max(0, cp.v.findIndex(x => x.label === colorOf(p)))] ?? cp.v[0];
     const c = d.collections.find(x => x.slug === cp.c), t = d.types.find(x => x.id === cp.type);
     return {
       id: cp.id, c: cp.c, cn: c?.name ?? cp.c.toUpperCase(), curl: c?.url ?? null, code: cp.code, name: cp.name, kind: cp.kind, type: cp.type,
@@ -710,7 +735,7 @@ export function initAdvisor() {
   /** Pozycja okna → mebel doradcy: z katalogu doradcy (ten sam mebel i kolor), inaczej z danych okna (bez ceny). */
   function fromPick(it: PickItem): Product {
     const same = productsCache.filter(p => slugOfUrl(p.url) === it.id);
-    const hit = same.find(p => p.color?.label === it.color);
+    const hit = same.find(p => imgKey(p.img) === imgKey(it.img)) ?? same.find(p => colorOf(p) === it.color);
     if (hit) return hit;
     const base = same[0];
     return {
@@ -841,8 +866,8 @@ export function initAdvisor() {
         grip(),
         h('img', { src: p.img, alt: '', width: 56, height: 56, loading: 'lazy', draggable: 'false' }),
         ST.boxes[p.url] ? icon(CHECK_ICON) : null),
-      h('span', null, h('b', { title: p.color ? `${nameOf(p)}, ${p.color.label}` : null }, `${i + 1}. ${nameOf(p)}`),
-        ST.boxes[p.url] ? h('small', { class: 'is-placed' }, V.placed) : h('small', null, V.unplaced || p.color?.label || '')),
+      h('span', null, h('b', { title: p.color ? `${nameOf(p)}, ${colorOf(p)}` : null }, `${i + 1}. ${nameOf(p)}`),
+        ST.boxes[p.url] ? h('small', { class: 'is-placed' }, V.placed) : h('small', null, V.unplaced || colorOf(p))),
       h('button', { class: 'link-button', type: 'button', onclick: () => togglePick(p), disabled: ST.busy }, V.remove || 'Usuń'))),
     ...Array.from({ length: MAX_PICK - ST.picked.length }, () => h('li', { class: 'is-empty' },
       h('button', {
@@ -1703,9 +1728,11 @@ export function initAdvisor() {
   /** Kółko koloru mebli; kolor dwóch płyt („Biały mat / dąb naturalny”) jako dwie połówki. */
   function finishChip(color: { label: string } | null) {
     if (!color) return null;
-    const hex = color.label.split('/').map(s => boot.finishHex[s.trim().toLocaleLowerCase('pl')]).filter(Boolean);
+    // kolory płyt w boot.finishHex są w języku strony, tak jak etykieta do wyświetlenia
+    const label = colorName(color.label);
+    const hex = label.split('/').map(s => boot.finishHex[s.trim().toLocaleLowerCase('pl')]).filter(Boolean);
     const [a = '#d6cfc5', b = a] = hex;
-    return h('span', { class: 'advisor-finish' }, h('i', { style: `--c:${a};--c2:${b}` }), color.label);
+    return h('span', { class: 'advisor-finish' }, h('i', { style: `--c:${a};--c2:${b}` }), label);
   }
 
   function emptyState(text: string, action?: { label: string; run: () => void }) {
@@ -2087,7 +2114,7 @@ export function initAdvisor() {
     const link = $<HTMLAnchorElement>('[data-pick-link]');
     link.textContent = nameOf(want);
     link.href = want.url;
-    $('[data-pick-meta]').textContent = [want.color?.label, want.dims].filter(Boolean).join(' · ');
+    $('[data-pick-meta]').textContent = [colorOf(want), dimsOf(want)].filter(Boolean).join(' · ');
   }
   const dropWantParam = () => {
     const u = new URL(location.href);
@@ -2133,7 +2160,7 @@ export function initAdvisor() {
     } catch { want = null; }
     paintWant();
     if (!want) { dropWantParam(); return; }
-    track('doradca_mebel_z_karty', { mebel: nameOf(want) });
+    track('doradca_mebel_z_karty', { mebel: want.model || want.name });
     if (await openStudioWithWant({ focus: false })) return;
     if (restored || S.step !== 0) go(0, { focus: false }); // brak zdjęcia pokoju: zaczynamy od jego dodania
   }
