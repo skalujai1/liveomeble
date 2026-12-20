@@ -33,7 +33,7 @@ const PIECES_KM = 150;
 const readPieces = (sp: URLSearchParams, names: Record<string, string>): Piece[] =>
   sp.getAll('m').slice(0, 6).map(v => {
     const [c = '', name = '', url = ''] = v.split('|').map(x => x.trim());
-    return { c: c.toLowerCase(), name: name.slice(0, 80), url: /^\/produkt\/[\w-]+\/$/.test(url) ? url : '' };
+    return { c: c.toLowerCase(), name: name.slice(0, 80), url: /^\/(?!\/)[\w\/-]{1,200}$/.test(url) ? url : '' }; // adres na tej stronie (też z przedrostkiem kopii i wersji językowej)
   }).filter(p => p.c in names && p.name);
 // Położenie kodów pocztowych okręgu (/data/kody/NN.json, ok. 7 kB): pobierane przy pierwszym wyszukaniu w okręgu.
 const codesCache = new Map<string, Promise<unknown>>();
