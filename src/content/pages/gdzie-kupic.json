@@ -77,6 +77,12 @@
         "webSite": "Sklep internetowy salonu",
         "collectionNote": "Kolekcje sprawdziliśmy w sklepach internetowych salonów, które je mają (stan na 19.12.2026). W pozostałych salonach zapytaj o kolekcję {collection} przed wizytą.",
         "nearestWeb": "Najbliższy salon z kolekcją {collection} w sklepie internetowym: {name}, {km} km.",
+        "piecesTitle": "Meble z Twojej wizualizacji",
+        "piecesAll": "Wszystkie są w sklepie internetowym jednego salonu: {name}, {city}, {km} km. Ten salon jest pierwszy na liście.",
+        "piecesSplit": "Żaden salon w promieniu {km} km nie ma wszystkich tych kolekcji w sklepie internetowym. Tu znajdziesz poszczególne meble (te salony są na początku listy):",
+        "pieceNone": "w promieniu {km} km żaden salon nie ma kolekcji {collection} w sklepie internetowym. Zapytaj w najbliższym salonie, czy ją zamówi.",
+        "piecesNote": "Sprawdziliśmy to w sklepach internetowych salonów (stan na 19.12.2026). Inne salony partnerskie też mogą mieć te meble, więc przed wizytą zadzwoń i zapytaj.",
+        "piecesInStore": "Z Twoich mebli w sklepie internetowym salonu: {list}.",
         "offer": "Oferta",
         "approx": "Pinezka jest przybliżona. Dokładny adres sprawdź przed wyjazdem."
       },

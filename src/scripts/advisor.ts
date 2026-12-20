@@ -663,6 +663,12 @@ export function initAdvisor() {
     const slugs = [...new Set(ST.made.map(p => (collectionsCache[p.collection] || '').split('/').filter(Boolean).pop() || ''))];
     stBuyCol.value = slugs.length === 1 ? slugs[0] : '';
     stBuyCol.disabled = !stBuyCol.value;
+    // meble z wizualizacji dla strony salonów (store-finder.ts): salon z wszystkimi kolekcjami albo który mebel gdzie
+    stBuy.querySelectorAll('input[name="m"]').forEach(x => x.remove());
+    for (const p of ST.made) {
+      const slug = (collectionsCache[p.collection] || '').split('/').filter(Boolean).pop() || slugOf(p.collection);
+      stBuy.append(h('input', { type: 'hidden', name: 'm', value: `${slug}|${nameOf(p)}|${p.url}` }));
+    }
     void fillBuy();
   }
   /** Kod w polu po zgodzie w cookies (lib/postcode-guess.ts): zapamiętany wpisany wcześniej albo z przybliżonej lokalizacji. */

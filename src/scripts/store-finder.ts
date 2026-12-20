@@ -26,6 +26,15 @@ type Texts = {
 };
 
 const NEARBY_KM = 60;
+/** Mebel z wizualizacji doradcy (?m=kolekcja|nazwa|/produkt/…/): salon z wszystkimi kolekcjami albo który mebel gdzie. */
+type Piece = { c: string; name: string; url: string };
+/** Promień, w którym szukamy salonów z kolekcjami mebli z wizualizacji (sklepy internetowe salonów). */
+const PIECES_KM = 150;
+const readPieces = (sp: URLSearchParams, names: Record<string, string>): Piece[] =>
+  sp.getAll('m').slice(0, 6).map(v => {
+    const [c = '', name = '', url = ''] = v.split('|').map(x => x.trim());
+    return { c: c.toLowerCase(), name: name.slice(0, 80), url: /^\/produkt\/[\w-]+\/$/.test(url) ? url : '' };
+  }).filter(p => p.c in names && p.name);
 // Położenie kodów pocztowych okręgu (/data/kody/NN.json, ok. 7 kB): pobierane przy pierwszym wyszukaniu w okręgu.
 const codesCache = new Map<string, Promise<unknown>>();
 const loadCodes = (prefix: string) => {
@@ -71,6 +80,9 @@ function setupFinder(root: HTMLElement) {
   const syncUrl = root.dataset.syncUrl === '1';
   let all: Store[] = [];
   let shown = 0;
+  const pieces = readPieces(new URLSearchParams(location.search), t.collectionNames);
+  const piecesBox = pieces.length ? el('div', { class: 'store-finder__pieces', 'aria-live': 'polite' }) : null;
+  if (piecesBox) note.after(piecesBox);
 
   // Przycisk jest widoczny od razu (bez przesunięcia układu); bez JS ukrywa go CSS (.no-js), bez API — tutaj.
   if (geoWrap && !('geolocation' in navigator)) geoWrap.hidden = true;
@@ -103,7 +115,9 @@ function setupFinder(root: HTMLElement) {
     };
     const web = s.web;
     const proof = collection && web?.has[collection];
-    const highlight = !collection ? null
+    const mine = pieces.filter(p => web?.has[p.c]);
+    const highlight = pieces.length ? (mine.length ? el('p', { class: 'store__highlight store__highlight--web' }, fill(it.piecesInStore, { list: mine.map(p => p.name).join(', ') })) : null)
+      : !collection ? null
       : proof ? el('p', { class: 'store__highlight store__highlight--web' }, `${fill(it.webHas, { collection: name(collection) })} `,
         el('a', { href: proof, target: '_blank', rel: 'noopener' }, it.webProof))
       : web?.no.includes(collection) ? el('p', { class: 'store__highlight store__highlight--no' }, fill(it.webNo, { collection: name(collection) }))
@@ -149,6 +163,36 @@ function setupFinder(root: HTMLElement) {
     me.classList.add('is-visible');
   };
 
+  /** Meble z wizualizacji: najbliższy salon z wszystkimi ich kolekcjami w sklepie internetowym, a gdy go nie ma, dla każdego
+   *  mebla najbliższy salon z jego kolekcją. Te salony idą na początek listy, reszta dalej od najbliższego. */
+  const planPieces = (stores: Store[]): Store[] => {
+    if (!piecesBox) return stores;
+    const it = t.item;
+    const has = (s: Store, c: string) => !!s.web?.has[c];
+    const near = stores.filter(s => s.distanceKm! <= PIECES_KM);
+    const cols = [...new Set(pieces.map(p => p.c))];
+    const best = near.find(s => cols.every(c => has(s, c))) ?? null;
+    const per = pieces.map(p => ({ p, s: best ?? near.find(s => has(s, p.c)) ?? null }));
+    const pinned = [...new Set(per.map(x => x.s).filter((s): s is Store => !!s))].sort((a, b) => a.distanceKm! - b.distanceKm!);
+    const where = (s: Store) => `${s.city}, ${km(s.distanceKm!)} km`;
+    piecesBox.replaceChildren(
+      el('p', { class: 'store-finder__pieces-title' }, it.piecesTitle),
+      el('p', { class: 'store-finder__pieces-lead' }, best ? fill(it.piecesAll, { name: best.name, city: best.city, km: km(best.distanceKm!) }) : fill(it.piecesSplit, { km: PIECES_KM })),
+      el('ul', { class: 'store-finder__pieces-list' }, ...per.map(({ p, s }) => {
+        const li = el('li', {}, p.url ? el('a', { href: p.url }, p.name) : p.name, ': ');
+        if (!s) li.append(fill(it.pieceNone, { km: PIECES_KM, collection: t.collectionNames[p.c] ?? p.c.toUpperCase() }));
+        else {
+          // jeden salon dla wszystkich: jego nazwa jest już w zdaniu wyżej, przy meblu tylko link do karty na stronie salonu
+          if (!best) li.append(el('b', {}, s.name), ` (${where(s)}) · `);
+          const proof = s.web?.has[p.c];
+          if (proof) li.append(el('a', { href: proof, target: '_blank', rel: 'noopener' }, it.webProof));
+        }
+        return li;
+      })),
+      el('p', { class: 'store-finder__pieces-note' }, it.piecesNote));
+    return [...pinned, ...stores.filter(s => !pinned.includes(s))];
+  };
+
   const search = async (point: { lat: number; lng: number }, place: string, collection: string) => {
     let data;
     try {
@@ -181,6 +225,7 @@ function setupFinder(root: HTMLElement) {
       ].filter(Boolean).join(' ');
       note.hidden = false;
     }
+    if (piecesBox) all = planPieces(all);
     list.replaceChildren();
     shown = 0;
     title.textContent = place ? fill(t.titleWithPlace, { place }) : t.title;

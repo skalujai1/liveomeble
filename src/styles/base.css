@@ -332,6 +332,12 @@ fieldset.field { border: 0; padding: 0; }
 .store-finder__status:empty { display: none; }
 .store-finder__results { display: grid; gap: var(--space-4); }
 .store-finder__note { padding: var(--space-3) var(--space-4); background: var(--color-surface); }
+/* meble z wizualizacji doradcy: salon z wszystkimi kolekcjami albo który mebel gdzie */
+.store-finder__pieces { display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--color-surface); box-shadow: inset 3px 0 0 var(--color-brass); }
+.store-finder__pieces p { margin: 0; }
+.store-finder__pieces-title { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.25; }
+.store-finder__pieces-list { display: grid; gap: var(--space-1); margin: 0; padding-left: 1.125rem; }
+.store-finder__pieces-note { font-size: 0.875rem; color: var(--color-text-muted); }
 .store-finder__accuracy, .store-finder__demo, .store-finder__tip { font-size: var(--text-sm); color: var(--color-text-muted); }
 .store-list { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
 .store { display: grid; gap: var(--space-1); padding: var(--space-4); border: var(--border); align-content: start; }
