@@ -379,3 +379,38 @@ test('meble stojące zawsze w pokoju: za ścianą na wprost albo boczną cofają
   const placed = rb.freeSpot(V, lawa, others);
   assert.ok(rb.boxWorld(V, placed).z + 33.5 <= W.zb + 1, 'freeSpot w pokoju');
 });
+
+test('drzwi i okna: półka nie wisi w otworze, wysoka szafa nie zasłania okna, niska komoda pod oknem zostaje', () => {
+  const cam = { horizon: 46, height: 130, fov: 75, vp: 50, walls: { back: [50, 66], left: [12, 64], right: [88, 64] } };
+  // drzwi na ścianie na wprost (55–65 % szerokości, od podłogi), okno na lewo (20–35 %, od wysokości parapetu)
+  const V = rb.view(1024, 682, { ...cam, openings: [[55, 32, 65, 66], [20, 30, 35, 52]] });
+  assert.equal(rb.cleanCamera(V.cam).openings.length, 2);
+  const ops = rb.openingsOf(V);
+  const door = ops.find(o => o.lo < 10), win = ops.find(o => o.lo > 40);
+  assert.ok(door && win, `otwory: ${JSON.stringify(ops)}`);
+  assert.equal(door.wall, 'back');
+  assert.ok(door.hi > 150 && door.hi < 260, `wysokość drzwi ${door.hi}`);
+  const along = b => rb.boxWorld(V, b).x;
+  const clear = (b, op) => { const x = along(b); return x + b.w / 2 <= op.a - rb.OPENING_GAP_CM + 1 || x - b.w / 2 >= op.b + rb.OPENING_GAP_CM - 1; };
+  // 20.12: półka upuszczona w drzwiach przesuwa się obok nich
+  const shelf = { ax: 0, ay: 0, turn: 0, w: 98.4, h: 20, d: 26.2, e: 135 };
+  const onDoor = rb.placeOnWall(V, shelf, 0.6 * 1024, 0.45 * 682);
+  assert.ok(clear(onDoor, door), 'półka obok drzwi');
+  // komoda stojąca przy ścianie na wprost w drzwiach też (dosunięcie do ściany)
+  const komoda = { turn: 0, w: 108, h: 88, d: 40 };
+  const W = rb.wallsOf(V);
+  const inDoor = rb.toWall(V, { ...komoda, ...rb.anchorOf(V, (door.a + door.b) / 2, W.zb - 20 - 10) });
+  assert.equal(inDoor.wall, 'back');
+  assert.ok(clear(inDoor.box, door), 'komoda nie zastawia drzwi');
+  // niska szafka RTV pod oknem zostaje, wysoka witryna przesuwa się obok okna
+  const rtv = { turn: 0, w: 160, h: 50, d: 40 };
+  const underWin = rb.toWall(V, { ...rtv, ...rb.anchorOf(V, (win.a + win.b) / 2, W.zb - 20 - 10) });
+  near(along(underWin.box), (win.a + win.b) / 2, 2, 'RTV pod oknem bez zmian');
+  const tall = { turn: 0, w: 60, h: 197, d: 40 };
+  const tallWin = rb.toWall(V, { ...tall, ...rb.anchorOf(V, (win.a + win.b) / 2, W.zb - 20 - 10) });
+  assert.ok(clear(tallWin.box, win), 'witryna obok okna');
+  // bez otworów (stara kamera w pamięci karty): bez zmian
+  const V0 = rb.view(1024, 682, cam);
+  const s0 = rb.placeOnWall(V0, shelf, 0.6 * 1024, 0.45 * 682);
+  assert.deepEqual(rb.avoidOpenings(V0, s0), s0);
+});

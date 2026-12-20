@@ -521,3 +521,10 @@ test('VIS_PROMPT_BOXES: wykończenie, proporcja, mebel nie większy od bryły, j
   const q = VIS_PROMPT_BOXES(readVisual({ consent: true, room: IMG, guide: IMG, items: [{ image: IMG, name: 'A', dims: 'szer. 100 × wys. 50 cm', box: { x0: 10, y0: 10, x1: 30, y1: 30 } }] }).items);
   assert.match(q, /- image 3: "A", real size 100 cm wide × 50 cm high \(about 2 times as wide as it is high\): fills box 1 exactly/);
 });
+
+test('parseCamera: otwory w ścianach (drzwi, okna) przycięte do zdjęcia, złe pominięte', async () => {
+  const { parseCamera } = await import('../worker.js');
+  const c = parseCamera('{"horizon": 46, "vp": 50, "height": 130, "fov": 75, "walls": {"back": [50, 70], "left": null, "right": null}, "openings": [[60.04, 25, 70, 70], [-20, 10, 5, 120], [1, 1, 1, 50], "drzwi", [10, 20, 30]]}');
+  assert.deepEqual(c.openings, [[60, 25, 70, 70], [-10, 10, 5, 100]]);
+  assert.equal(parseCamera('{"horizon": 46, "vp": 50, "height": 130, "fov": 75, "openings": []}').openings, undefined);
+});

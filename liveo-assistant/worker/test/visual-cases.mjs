@@ -114,6 +114,12 @@ async function prepare(c) {
     prep.guide = await sharp(room).composite([{ input: Buffer.from(svg) }]).jpeg({ quality: 85 }).toBuffer();
     prep.items.forEach((it, i) => { if (boxes[i]) it.box = describeBox(V, boxes[i]); });
     writeFileSync(`${out}/${c.id}-bryly.jpg`, prep.guide);
+    // sama kamera: otwory w ścianach (drzwi, okna) z modelu na zdjęciu, do sprawdzenia przed użyciem w doradcy
+    if (cameraOnly && prep.cam?.openings?.length) {
+      const W = info.width / 100, H = info.height / 100;
+      const rects = prep.cam.openings.map(([x0, y0, x1, y1]) => `<rect x="${x0 * W}" y="${y0 * H}" width="${(x1 - x0) * W}" height="${(y1 - y0) * H}" fill="none" stroke="#00c2ff" stroke-width="4"/>`).join('');
+      await toLog(`${c.id}-otwory`, await sharp(prep.guide).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${info.width}" height="${info.height}">${rects}</svg>`) }]).jpeg({ quality: 80 }).toBuffer());
+    }
     console.log(`[${c.id}] bryły (kamera ${prep.camSource}): ${prep.items.map((it, i) => `${i + 1}. ${it.name} ${it.box ? JSON.stringify(it.box) : 'bez bryły'}`).join(' | ')}`);
     await toLog(`${c.id}-bryly`, prep.guide);
   } else if (c.items.some(it => it.place)) {

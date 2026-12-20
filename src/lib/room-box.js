@@ -68,7 +68,21 @@ export function cleanCamera(c) {
   }
   const walls = cleanWalls(c?.walls);
   if (walls) out.walls = walls;
+  const openings = cleanOpenings(c?.openings);
+  if (openings.length) out.openings = openings;
   return out;
+}
+
+/** Otwory w ścianach z modelu kamery (drzwi, przejścia, okna): obrysy [x0, y0, x1, y1] w % zdjęcia, najwyżej 8. */
+export function cleanOpenings(list) {
+  if (!Array.isArray(list)) return [];
+  return list.slice(0, 8).map(v => {
+    if (!Array.isArray(v) || v.length !== 4) return null;
+    const n = v.map(num);
+    if (!n.every(Number.isFinite)) return null;
+    const r = [clamp(n[0], -10, 110), clamp(n[1], 0, 100), clamp(n[2], -10, 110), clamp(n[3], 0, 100)].map(round1);
+    return r[2] - r[0] >= 1 && r[3] - r[1] >= 3 ? r : null;
+  }).filter(Boolean);
 }
 
 /** Punkt [x %, y %] zdjęcia albo null; x może wyjść poza kadr (narożnik tuż za krawędzią zdjęcia). */
@@ -345,7 +359,7 @@ export function placeOnWall(V, box, u, v, others = []) {
     z = Math.min(hit.z, walls.zb - box.w / 2);
   }
   const a = anchorOf(V, x, z);
-  return a ? clampAnchor(V, { ...box, ...a, turn, e }) : placeBase(V, box, u, v);
+  return a ? avoidOpenings(V, clampAnchor(V, { ...box, ...a, turn, e }), others) : placeBase(V, box, u, v);
 }
 
 /** Meble stojące bliżej ściany niż tyle cm dosuwają się do niej (jak magnes). */
@@ -377,7 +391,77 @@ export function toWall(V, box, others = [], reach = WALL_SNAP_CM) {
   if (W.xr !== null && x + m.hx > W.xr - reach) { x = W.xr - m.hx; if (b.turn === -90 || !wall) wall = 'right'; }
   if (!wall) return { box, wall: null };
   const a = anchorOf(V, x, z);
-  return a ? { box: clampAnchor(V, { ...b, ...a }), wall } : { box, wall: null };
+  return a ? { box: avoidOpenings(V, clampAnchor(V, { ...b, ...a }), others), wall } : { box, wall: null };
+}
+
+/**
+ * Otwory w ścianach pokoju (drzwi, przejścia, okna) z obrysów od modelu kamery: ściana, przedział wzdłuż niej [a, b] w cm
+ * (x dla ściany na wprost, z dla bocznych) i wysokość nad podłogą [lo, hi]. Za małe na drzwi albo okno (obraz, kratka)
+ * i wiszące wyżej niż 160 cm pomijamy. Tylko gdy model kamery podał ściany.
+ * @param {View} V @param {(Box | null | undefined)[]} [others]
+ * @returns {{ wall: 'back' | 'left' | 'right', a: number, b: number, lo: number, hi: number }[]}
+ */
+export function openingsOf(V, others = []) {
+  const list = V.cam.openings;
+  if (!list?.length) return [];
+  const W = wallsOf(V, others);
+  if (!W.known) return [];
+  /** @type {{ wall: 'back' | 'left' | 'right', a: number, b: number, lo: number, hi: number }[]} */
+  const out = [];
+  for (const [x0, y0, x1, y1] of list) {
+    const u0 = (x0 / 100) * V.width, u1 = (x1 / 100) * V.width, uc = (u0 + u1) / 2;
+    const v0 = (y0 / 100) * V.height, v1 = (y1 / 100) * V.height, vm = (v0 + v1) / 2;
+    const hit = wallHit(V, W, uc, vm);
+    if (!hit) continue;
+    const plane = hit.wall === 'back' ? W.zb : hit.wall === 'left' ? W.xl : W.xr;
+    /** punkt płaszczyzny ściany otworu pod pikselem (u, v) */
+    const on = (u, v) => {
+      const D = rayDir(V, u, v), k = hit.wall === 'back' ? D[2] : D[0];
+      const t = Math.abs(k) > 1e-6 ? /** @type {number} */ (plane) / k : NaN;
+      return t > 0 ? { x: t * D[0], y: V.ch + t * D[1], z: t * D[2] } : null;
+    };
+    const L = on(u0, vm), R = on(u1, vm), T = on(uc, v0), B = on(uc, v1);
+    if (!L || !R || !T || !B) continue;
+    const along = p => (hit.wall === 'back' ? p.x : p.z);
+    const a = Math.min(along(L), along(R)), b = Math.max(along(L), along(R));
+    const lo = Math.max(0, Math.min(T.y, B.y)), hi = Math.max(T.y, B.y);
+    if (hi - lo < 60 || b - a < 30 || lo > 160) continue;
+    out.push({ wall: hit.wall, a, b, lo, hi });
+  }
+  return out;
+}
+
+/** Odstęp mebla od krawędzi drzwi albo okna (cm). */
+export const OPENING_GAP_CM = 8;
+
+/**
+ * Mebel przy ścianie nie zasłania drzwi, przejścia ani okna (20.12: półka wisiała w otworze drzwi): przesuwa się wzdłuż
+ * ściany na najbliższe wolne miejsce obok otworu. Mebel stojący omija okno tylko, gdy sięga wyżej niż parapet (niska
+ * komoda pod oknem zostaje). Mebel daleko od ścian i pokój bez otworów: bez zmian.
+ * @param {View} V @param {Box} box @param {(Box | null | undefined)[]} [others]
+ * @returns {Box}
+ */
+export function avoidOpenings(V, box, others = []) {
+  const ops = openingsOf(V, others);
+  const o = ops.length ? boxWorld(V, box) : null;
+  if (!o) return box;
+  const W = wallsOf(V, others), m = halfExtents(box), e = box.e || 0;
+  /** @type {'back' | 'left' | 'right' | null} */
+  const wall = Math.abs(o.z + m.hz - W.zb) < 3 ? 'back'
+    : W.xl !== null && Math.abs(o.x - m.hx - W.xl) < 3 ? 'left'
+    : W.xr !== null && Math.abs(o.x + m.hx - W.xr) < 3 ? 'right' : null;
+  if (!wall) return box;
+  const mine = ops.filter(op => op.wall === wall && e < op.hi - 5 && e + box.h > op.lo + 5);
+  if (!mine.length) return box;
+  const half = wall === 'back' ? m.hx : m.hz, c0 = wall === 'back' ? o.x : o.z;
+  const lim = wall === 'back' ? [W.xl === null ? -Infinity : W.xl + half, W.xr === null ? Infinity : W.xr - half] : [50 + half, W.zb - half];
+  const free = c => mine.every(op => c + half <= op.a - OPENING_GAP_CM + 0.5 || c - half >= op.b + OPENING_GAP_CM - 0.5);
+  if (free(c0)) return box;
+  const best = mine.flatMap(op => [op.a - OPENING_GAP_CM - half, op.b + OPENING_GAP_CM + half])
+    .filter(c => c >= lim[0] && c <= lim[1] && free(c)).sort((p, q) => Math.abs(p - c0) - Math.abs(q - c0))[0];
+  if (best === undefined) return box;
+  const a = wall === 'back' ? anchorOf(V, best, o.z) : anchorOf(V, o.x, best);
+  return a ? clampAnchor(V, { ...box, ...a }) : box;
 }
 
 /**
@@ -559,7 +643,7 @@ export function freeSpot(V, box, others) {
   let best = null;
   for (const [raw, skip] of tries) {
     // próba za ścianą (np. w 36 % podłogi, gdy pokój jest płytki) staje przy ścianie, w pokoju
-    const b = insideRoom(V, raw, others);
+    const b = avoidOpenings(V, insideRoom(V, raw, others), others);
     const c = covered(b, skip);
     if (c < 0.02) return b;
     if (!best || c < best.c) best = { b, c };
@@ -583,7 +667,7 @@ function freeWallSpot(V, box, others) {
   for (const dx of [0, -step, step, -2 * step, 2 * step, -3 * step, 3 * step]) {
     const a = anchorOf(V, lo <= hi ? clamp(x0 + dx, lo, hi) : x0 + dx, z);
     if (!a) continue;
-    const b = clampAnchor(V, { ...box, ...a, turn: 0, e });
+    const b = avoidOpenings(V, clampAnchor(V, { ...box, ...a, turn: 0, e }), others);
     first ??= b;
     const r = shapes(V, b)?.bbox;
     if (!r || r.x0 < -0.02 * V.width || r.x1 > 1.02 * V.width) continue;
