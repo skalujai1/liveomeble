@@ -213,6 +213,27 @@ for (const width of WIDTHS) {
   await swipe([[l.x + 60, l.y], [l.x - 120, l.y]]);
   if (!(await list.evaluate(e => e.scrollLeft) > 0)) fail('doradca @360', 'ruch palcem w bok nie przewija paska mebli');
   if (await page.locator('.advisor-studio__box-svg').count() !== 1) fail('doradca @360', 'przewijanie paska zmieniło meble na zdjęciu');
+  // Mebel na gotowej wizualizacji (odpowiedź Workera podstawiona, bez płatnych wywołań): przytrzymany palcem daje się
+  // przestawić, strona przy tym stoi, a przycisk zmienia się na „Wstaw w nowym miejscu”
+  const room = await page.locator('[data-studio-img]').evaluate(e => e.src);
+  await ctx.route(u => /\/wizualizacja(\/kropki)?\/?$/.test(u.pathname), r => r.fulfill({
+    contentType: 'application/json', headers: { 'access-control-allow-origin': '*' },
+    body: JSON.stringify(r.request().url().includes('kropki') ? { spots: [] } : { image: room }),
+  }));
+  await page.locator('[data-studio-go]').click();
+  const area = page.locator('.advisor-studio__area').first();
+  await area.waitFor({ timeout: 20000 }).catch(() => fail('doradca @360', 'na gotowej wizualizacji nie ma obszaru mebla do chwycenia'));
+  if (await area.count()) {
+    const m = await mid(area), y0 = await page.evaluate(() => scrollY);
+    await touch('touchStart', m.x, m.y);
+    await page.waitForTimeout(600); // przytrzymanie (HOLD_MS w advisor.ts)
+    for (let k = 1; k <= 10; k++) { await touch('touchMove', m.x + 5 * k, m.y - 3 * k); await page.waitForTimeout(20); }
+    await touch('touchEnd');
+    await page.waitForTimeout(500);
+    if (!(await page.locator('.advisor-studio__box-svg').count())) fail('doradca @360', 'mebel przytrzymany palcem na wizualizacji nie dał się podnieść');
+    if (await page.evaluate(() => scrollY) !== y0) fail('doradca @360', 'strona przewinęła się podczas przesuwania mebla z wizualizacji');
+    if (!/nowym miejscu/i.test(await page.locator('[data-studio-go]').innerText())) fail('doradca @360', 'po przestawieniu mebla przycisk nie mówi „Wstaw w nowym miejscu”');
+  }
   await ctx.close();
 }
 

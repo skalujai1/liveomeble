@@ -58,5 +58,13 @@
   "{n} stron": "{n} páginas",
   "Okładka katalogu mebli Liveo, wydanie {edition}. Otwórz katalog w przeglądarce": "Portada del catálogo de muebles Liveo, edición {edition}. Abre el catálogo en el navegador",
   "Dotknij, żeby postawić na zdjęciu": "Toca para colocarlo en la foto",
-  "Przeciągnij mebel z paska na zdjęcie albo dotknij go na liście niżej: szara bryła pokaże jego prawdziwą wielkość.": "Arrastra un mueble de la tira a la foto o tócalo en la lista de abajo: un bloque gris muestra su tamaño real."
+  "Przeciągnij mebel z paska na zdjęcie albo dotknij go na liście niżej: szara bryła pokaże jego prawdziwą wielkość.": "Arrastra un mueble de la tira a la foto o tócalo en la lista de abajo: un bloque gris muestra su tamaño real.",
+ "Przesuń meble": "Mover los muebles",
+ "Chwyć mebel na zdjęciu i przeciągnij go w nowe miejsce.": "Agarra un mueble en la imagen y arrástralo a un sitio nuevo.",
+ "Przytrzymaj mebel palcem, a potem przesuń go w nowe miejsce.": "Mantén pulsado un mueble y después deslízalo a un sitio nuevo.",
+ "Kropka z numerem otwiera stronę mebla.": "El punto con número abre la página del mueble.",
+ "Mebel przestawiony. Wybierz „Wstaw w nowym miejscu”, a pokażemy go tam na Twoim zdjęciu.": "Mueble movido. Elige «Colocar en el sitio nuevo» y te lo mostraremos ahí en tu foto.",
+ "Wstaw w nowym miejscu": "Colocar en el sitio nuevo",
+ "Przeciągnij mebel, żeby go przesunąć": "Arrastra el mueble para moverlo",
+ "Przytrzymaj mebel, żeby go przesunąć": "Mantén pulsado el mueble para moverlo"
 }

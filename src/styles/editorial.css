@@ -1235,6 +1235,37 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 }
 .advisor-studio__label small { font: var(--weight-medium) 0.75rem/1.3 var(--font-sans); color: var(--color-accent); }
 .advisor-studio__spot a:is(:hover, :focus-visible) .advisor-studio__label { opacity: 1; visibility: visible; transition: opacity 200ms ease, visibility 0s; }
+/* Mebel na wizualizacji da się chwycić i przestawić: obszar jego bryły pod kropkami (gdy model ustawił mebel sam: pole
+   wokół kropki). Myszą od razu, palcem po przytrzymaniu, więc zwykły ruch palca po zdjęciu dalej przewija stronę. */
+.advisor-studio__area { position: absolute; min-width: 3rem; min-height: 3rem; pointer-events: auto; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.advisor-studio__area.is-dot { width: 6rem; height: 6rem; translate: -50% -50%; }
+/* narożniki wokół mebla (jak w wizjerze): widać je pod kursorem, a po pokazaniu wizualizacji dwa razy mrugają */
+.advisor-studio__area:not(.is-dot)::after {
+  --c: linear-gradient(#fff 0 0); --l: 0.875rem; --t: 2px;
+  content: ""; position: absolute; inset: -0.25rem; opacity: 0; pointer-events: none; filter: drop-shadow(0 0 1.5px rgb(31 25 21 / 0.7)); transition: opacity 200ms ease;
+  background: var(--c) 0 0 / var(--l) var(--t), var(--c) 0 0 / var(--t) var(--l), var(--c) 100% 0 / var(--l) var(--t), var(--c) 100% 0 / var(--t) var(--l),
+    var(--c) 0 100% / var(--l) var(--t), var(--c) 0 100% / var(--t) var(--l), var(--c) 100% 100% / var(--l) var(--t), var(--c) 100% 100% / var(--t) var(--l);
+  background-repeat: no-repeat;
+}
+.advisor-studio__spots.is-hinting .advisor-studio__area::after { animation: studio-area-hint 1500ms ease 600ms 2; }
+@keyframes studio-area-hint { 50% { opacity: 1; } }
+@media (hover: hover) { .advisor-studio__area:hover::after { opacity: 1; } }
+.advisor-studio__spot a { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
+.advisor-studio__spots.is-lifting { opacity: 0; }
+/* pierścień pod palcem rysuje się przez czas przytrzymania (HOLD_MS w advisor.ts), potem mebel jest w ręku */
+.advisor-studio__hold { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; }
+.advisor-studio__hold svg { display: block; width: 6rem; height: 6rem; translate: -50% -50%; rotate: -90deg; overflow: visible; transition: scale 260ms var(--ease-expo), opacity 260ms ease; }
+.advisor-studio__hold circle { fill: rgb(255 255 255 / 0.2); stroke: rgb(255 255 255 / 0.6); stroke-width: 2.5; }
+.advisor-studio__hold circle + circle { fill: none; stroke: var(--color-brass); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: studio-hold 380ms linear forwards; }
+.advisor-studio__hold.is-armed svg { scale: 1.3; opacity: 0; }
+@keyframes studio-hold { to { stroke-dashoffset: 0; } }
+/* dymek przy palcu po zwykłym dotknięciu mebla: „Przytrzymaj mebel, żeby go przesunąć” */
+.advisor-studio__tip {
+  position: absolute; z-index: 13; width: max-content; max-width: calc(100% - 0.75rem); margin: 0; padding: 0.5rem 0.75rem; translate: -50% -100%;
+  background: var(--color-dark); color: #fff; font: var(--weight-medium) 0.8125rem/1.3 var(--font-sans); box-shadow: 0 6px 18px rgb(31 25 21 / 0.35);
+  pointer-events: none; animation: studio-tip 2200ms ease both;
+}
+@keyframes studio-tip { 0% { opacity: 0; transform: translateY(0.375rem); } 9%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 .advisor-studio__status {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; align-items: center; gap: 0.75rem; width: max-content; max-width: min(26rem, 90%); margin: 0;
   padding: 0.875rem 1.125rem; background: var(--color-bg); box-shadow: var(--shadow-overlay); font-size: 0.9375rem; line-height: 1.45;
@@ -1396,7 +1427,8 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .advisor-studio__scale-hint { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: var(--color-text-muted); }
 @media (prefers-reduced-motion: reduce) {
   .advisor-studio__face, .advisor-studio__coach, .advisor-studio__drop, .advisor-studio__frame::before { transition: none; }
-  .advisor-studio__box-svg.is-new, .advisor-studio__chip.is-new, .advisor-studio__coach { animation: none; }
+  .advisor-studio__box-svg.is-new, .advisor-studio__chip.is-new, .advisor-studio__coach, .advisor-studio__tip, .advisor-studio__hold circle + circle, .advisor-studio__spots.is-hinting .advisor-studio__area::after { animation: none; }
+  .advisor-studio__hold circle + circle { stroke-dashoffset: 0; }
 }
 .advisor-studio__side { display: grid; gap: var(--space-3); align-content: start; }
 .advisor-studio__title { font: var(--weight-display) clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem)/1.15 var(--font-display); }

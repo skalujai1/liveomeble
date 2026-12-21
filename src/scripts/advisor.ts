@@ -575,6 +575,7 @@ export function initAdvisor() {
   const stBoxes = $('[data-studio-boxes]');
   const stCoach = $('[data-studio-coach]');
   const stCoachTitle = $('[data-studio-coach-title]');
+  const stCoachSub = $('[data-studio-coach-sub]');
   // Na komputerze podpowiedź leży na górze zdjęcia (pas pod kadrem ma stałą wysokość, kadr się nie zmienia), na telefonie pod kadrem
   const coachHome = stCoach.parentElement as HTMLElement;
   const coachWide = matchMedia('(min-width: 64rem)');
@@ -596,12 +597,13 @@ export function initAdvisor() {
   const stBuyCol = $<HTMLInputElement>('[data-studio-buy-collection]');
   const stBuyInfo = $('[data-studio-buy-info]');
   const ST = {
-    picked: [] as Product[], result: null as string | null, spots: [] as { n: number; x: number; y: number }[], forPhoto: '', busy: false, showOriginal: false, made: [] as Product[],
+    picked: [] as Product[], result: null as string | null, spots: [] as Spot[], forPhoto: '', busy: false, showOriginal: false, made: [] as Product[],
     boxes: {} as Record<string, Box>, // bryły mebli na zdjęciu klienta (adres mebla → bryła), wysyłane z wizualizacją
     cam: undefined as Cam | null | undefined, // aparat zdjęcia z Workera: undefined = jeszcze nie pytaliśmy, null = bez odpowiedzi (typowe ustawienia)
     scale: 100, // suwak „Wielkość mebli na zdjęciu” (%)
     // wynik sprzed ostatniej poprawki („Cofnij poprawkę”)
-    prev: null as { result: string; spots: { n: number; x: number; y: number }[] } | null,
+    prev: null as { result: string; spots: Spot[] } | null,
+    sig: '', // ustawienie brył, z którego powstała wizualizacja (sigNow); inne ustawienie tych samych mebli = „Wstaw w nowym miejscu”
   };
   const nameOf = (p: Product) => LOC.get(p.id ?? '')?.[0] || p.model || p.name;
   /** Kolor do wyświetlenia (w języku strony); do Workera idzie etykieta z katalogu (p.color.label). */
@@ -627,7 +629,11 @@ export function initAdvisor() {
   const svgEl = (html: string) => { const t = document.createElement('template'); t.innerHTML = html; return t.content.firstElementChild as Element; };
   const grip = () => svgEl('<svg class="advisor-studio__grip" viewBox="0 0 14 24" aria-hidden="true"><circle cx="4" cy="6" r="1.5"/><circle cx="10" cy="6" r="1.5"/><circle cx="4" cy="12" r="1.5"/><circle cx="10" cy="12" r="1.5"/><circle cx="4" cy="18" r="1.5"/><circle cx="10" cy="18" r="1.5"/></svg>');
   // podpowiedź pod zdjęciem: co można zrobić (przeciągnąć z listy albo przesunąć bryłę), do pierwszego przesunięcia albo zamknięcia
-  let coachOff = false, coachT = 0, liveT = 0;
+  // trzy podpowiedzi: „boxes” (bryły na zdjęciu klienta), „lift” (mebel na wizualizacji da się chwycić), „again” (mebel
+  // przestawiony po wizualizacji: co dalej); każda gaśnie osobno, po zrobieniu tego, o czym mówi, albo po „×”
+  type CoachMode = 'boxes' | 'lift' | 'again' | '';
+  const coachOff = new Set<CoachMode>();
+  let coachMode: CoachMode = '', coachT = 0, liveT = 0;
   let fresh = ''; // bryła właśnie postawiona kliknięciem: jednorazowe pojawienie się
   let turnFor = ''; // bryła, którą obraca suwak obrotu, gdy żadna nie jest wybrana (ostatnio postawiona albo przesunięta)
   const labelOf = (p: Product) => `${ST.picked.findIndex(x => x.url === p.url) + 1}. ${nameOf(p)}`;
@@ -642,6 +648,10 @@ export function initAdvisor() {
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** Telefon i tablet bez myszy: meble z listy stawiamy dotknięciem, nie przeciąganiem (lista bywa daleko pod zdjęciem). */
   const touchUI = () => matchMedia('(hover: none) and (pointer: coarse)').matches;
+  /** Ustawienie brył wybranych mebli i suwak wielkości (z dokładnością do 0,1, bez szumu przeliczeń). */
+  const sigNow = () => JSON.stringify([ST.picked.map(p => [p.url, ST.boxes[p.url] ?? null]), ST.scale], (_k, v) => (typeof v === 'number' ? Math.round(v * 10) / 10 : v));
+  /** Te same meble co na wizualizacji, ale ustawione inaczej: przycisk mówi „Wstaw w nowym miejscu”. */
+  const moved = () => !!ST.result && !!ST.sig && ST.sig !== sigNow() && ST.made.length === ST.picked.length && ST.made.every((p, i) => p.url === ST.picked[i].url);
 
   function addButton(p: Product) {
     if (!S.photo || !visUrl) return null;
@@ -890,7 +900,7 @@ export function initAdvisor() {
   }
   function updateStudio() {
     if (!S.photo || !visUrl) { studio.hidden = true; return; }
-    if (ST.forPhoto !== S.photo) Object.assign(ST, { picked: want ? [want] : [], boxes: {}, cam: undefined, scale: 100, result: null, spots: [], made: [], forPhoto: S.photo, showOriginal: false, prev: null }), coachOff = false;
+    if (ST.forPhoto !== S.photo) Object.assign(ST, { picked: want ? [want] : [], boxes: {}, cam: undefined, scale: 100, result: null, spots: [], made: [], forPhoto: S.photo, showOriginal: false, prev: null, sig: '' }), coachOff.clear();
     studio.hidden = false;
     ensurePhotoSize();
     askCamera();
@@ -927,7 +937,9 @@ export function initAdvisor() {
     renderOffer();
     stConsent.hidden = consentBox.checked;
     stGo.disabled = ST.busy || !ST.picked.length;
-    stGo.textContent = `${V.go || 'Wstaw do zdjęcia'}${ST.picked.length ? ` (${ST.picked.length})` : ''}`;
+    const again = moved();
+    stGo.textContent = `${(again && V.goAgain) || V.go || 'Wstaw do zdjęcia'}${ST.picked.length ? ` (${ST.picked.length})` : ''}`;
+    stGo.classList.toggle('is-nudge', again); // przycisk raz się odzywa, gdy mebel zmienił miejsce
     stToggle.hidden = !ST.result || ST.busy;
     stToggle.textContent = ST.showOriginal ? V.showResult || 'Pokaż wizualizację' : V.showOriginal || 'Pokaż moje zdjęcie';
     stDownload.hidden = !ST.result || ST.busy;
@@ -996,11 +1008,28 @@ export function initAdvisor() {
     const showing = ST.result && !ST.showOriginal ? ST.result : S.photo!;
     if (stImg.src !== showing) stImg.src = showing;
     stImg.alt = ST.result && !ST.showOriginal ? `Wizualizacja: ${ST.made.map(nameOf).join(', ')} we wnętrzu z Twojego zdjęcia` : 'Twoje zdjęcie pokoju';
-    // kropki tylko na wizualizacji: numer jak na liście, nazwa po najechaniu, klik prowadzi do mebla
-    stSpots.replaceChildren(...(ST.result && !ST.showOriginal ? ST.spots : []).map(sp => {
+    // kropki tylko na wizualizacji: numer jak na liście, nazwa po najechaniu, klik prowadzi do mebla.
+    // Mebel da się też chwycić i przestawić (startDrag z lift): za obszar jego bryły (pod kropkami; gdy model ustawił
+    // mebel sam, za pole wokół kropki) albo za samą kropkę. Myszą od razu, palcem po przytrzymaniu.
+    // W trakcie takiego przeciągania warstwa zostaje w DOM (usunięty element pod palcem przerywa dotyk), tylko gaśnie.
+    if (drag?.lift) return renderBoxes();
+    const shown = (ST.result && !ST.showOriginal ? ST.spots : []).flatMap(sp => {
       const p = ST.made[sp.n - 1];
-      return p ? h('li', { class: `advisor-studio__spot${sp.x > 55 ? ' is-left' : ''}`, style: `--x:${sp.x}%;--y:${sp.y}%` },
-        h('a', { href: p.url, 'aria-label': `${sp.n}. ${nameOf(p)}` },
+      return p ? [{ sp, p, lift: ST.picked.some(x => x.url === p.url) }] : [];
+    });
+    const grab = (p: Product) => (e: PointerEvent) => startDrag(e, p, 'box', true);
+    const areaOf = (sp: Spot) => (sp.r ? (sp.r[2] - sp.r[0]) * (sp.r[3] - sp.r[1]) : 0);
+    stSpots.classList.toggle('is-hinting', !coachOff.has('lift')); // do pierwszego podniesienia narożniki mebli raz mrugają
+    stSpots.replaceChildren(...shown.filter(s => s.lift).sort((a, b) => areaOf(b.sp) - areaOf(a.sp)).map(({ sp, p }) => h('li', {
+      class: `advisor-studio__area${sp.r ? '' : ' is-dot'}`, 'aria-hidden': 'true', title: liftTipText(), onpointerdown: grab(p),
+      style: sp.r ? `left:${sp.r[0]}%;top:${sp.r[1]}%;width:${sp.r[2] - sp.r[0]}%;height:${sp.r[3] - sp.r[1]}%` : `left:${sp.x}%;top:${sp.y}%`,
+    })), ...shown.map(({ sp, p, lift }) => {
+      return h('li', { class: `advisor-studio__spot${sp.x > 55 ? ' is-left' : ''}`, style: `--x:${sp.x}%;--y:${sp.y}%` },
+        h('a', {
+          href: p.url, 'aria-label': `${sp.n}. ${nameOf(p)}`, draggable: 'false', onpointerdown: lift ? grab(p) : null,
+          // klik, który kończy przeciąganie zaczęte na kropce, nie otwiera strony mebla
+          onclick: (e: MouseEvent) => { if (dragEnd.url === p.url && performance.now() - dragEnd.t < 400) e.preventDefault(); },
+        },
           h('span', { class: 'advisor-studio__dot', 'aria-hidden': 'true' }, String(sp.n)),
           // karta jak przy kropkach na stronie głównej: zdjęcie mebla, nazwa, wymiary, link
           h('span', { class: 'advisor-studio__label', 'aria-hidden': 'true' },
@@ -1008,26 +1037,37 @@ export function initAdvisor() {
             h('span', { class: 'advisor-studio__label-text' },
               h('span', { class: 'advisor-studio__label-name' }, nameOf(p)),
               p.dims ? h('span', { class: 'advisor-studio__label-spec' }, p.dims) : null,
-              h('small', null, 'Zobacz mebel →'))))) : null;
-    }).filter(Boolean) as HTMLElement[]);
+              h('small', null, 'Zobacz mebel →')))));
+    }));
     renderBoxes();
   }
   /** Pasek pod zdjęciem: co można zrobić (przeciągnąć z listy albo przesunąć bryłę) i że to opcjonalne. */
   function paintCoach() {
-    const show = !coachOff && !!ST.picked.length && !ST.busy && !(ST.result && !ST.showOriginal);
-    if (show) stCoachTitle.textContent = (ST.picked.some(p => ST.boxes[p.url]) ? V.hintMove : (touchUI() && V.hintDragTouch) || V.hintDrag) || '';
-    if (!coachT) stCoach.hidden = !show;
+    if (coachT) return; // poprzednia podpowiedź właśnie gaśnie: następna po niej
+    const onResult = !!ST.result && !ST.showOriginal;
+    const mode: CoachMode = ST.busy || !ST.picked.length ? ''
+      : onResult ? (ST.spots.some(sp => ST.picked.some(p => p.url === ST.made[sp.n - 1]?.url)) ? 'lift' : '')
+        : moved() ? 'again' : 'boxes';
+    const show = !!mode && !coachOff.has(mode);
+    if (show) {
+      coachMode = mode;
+      stCoachTitle.textContent = (mode === 'lift' ? (touchUI() && V.hintLiftTouch) || V.hintLift : mode === 'again' ? V.hintAgain
+        : ST.picked.some(p => ST.boxes[p.url]) ? V.hintMove : (touchUI() && V.hintDragTouch) || V.hintDrag) || '';
+      stCoachSub.textContent = (mode === 'lift' ? V.hintLiftSub : mode === 'again' ? '' : V.hintOptional) || '';
+    }
+    stCoach.hidden = !show;
   }
-  /** Pierwsze udane przesunięcie bryły (albo „×” na pasku): podpowiedź zrobiła swoje i gaśnie. */
-  function coachDone(fade = true) {
-    if (coachOff) return;
-    coachOff = true;
-    if (!fade || reducedMotion() || stCoach.hidden) { stCoach.hidden = true; return; }
+  /** Podpowiedź zrobiła swoje (pierwsze przesunięcie bryły, pierwszy mebel podniesiony z wizualizacji) albo „×”: gaśnie. */
+  function coachDone(fade = true, mode: CoachMode = 'boxes') {
+    if (!mode || coachOff.has(mode)) return;
+    coachOff.add(mode);
+    if (coachMode !== mode || stCoach.hidden || coachT) return;
+    if (!fade || reducedMotion()) return paintCoach();
     stCoach.classList.add('is-leaving');
-    coachT = window.setTimeout(() => { coachT = 0; stCoach.hidden = true; stCoach.classList.remove('is-leaving'); }, 340);
+    coachT = window.setTimeout(() => { coachT = 0; stCoach.classList.remove('is-leaving'); paintCoach(); }, 340);
   }
   $('[data-studio-coach-close]').addEventListener('click', () => {
-    coachDone(false);
+    coachDone(false, coachMode);
     (stBoxes.querySelector<HTMLElement>('.advisor-studio__box') ?? stPicked.querySelector<HTMLElement>('[data-token]') ?? stGo).focus({ preventScroll: true });
   });
   const tokenOf = (p: Product) => [...stPicked.querySelectorAll<HTMLElement>('[data-token]')].find(el => el.dataset.token === p.url) ?? null;
@@ -1350,17 +1390,49 @@ export function initAdvisor() {
   }
 
   // ----- przeciąganie: miniatura z listy albo kafel z paska na zdjęcie, bryła po zdjęciu (mysz, dotyk, rysik) -------
-  type Drag = { p: Product; kind: 'token' | 'box' | 'offer'; src: HTMLElement | null; touch: boolean; added?: boolean; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; start: Box | null; over: boolean; held?: boolean };
+  // `lift`: mebel chwycony na gotowej wizualizacji (obszar bryły albo kropka). Palcem podnosi się dopiero po przytrzymaniu
+  // (`wait`, HOLD_MS; pierścień `ring` pod palcem pokazuje, ile jeszcze), bo zwykły ruch palca po zdjęciu przewija stronę.
+  type Drag = { p: Product; kind: 'token' | 'box' | 'offer'; src: HTMLElement | null; touch: boolean; added?: boolean; lift?: boolean; wait?: boolean; link?: boolean; hold?: number; ring?: HTMLElement | null; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; start: Box | null; over: boolean; held?: boolean };
   let drag: Drag | null = null;
   let dragEnd = { url: '', t: 0 }, scrollV = 0, scrollRaf = 0;
-  function startDrag(e: PointerEvent, p: Product, kind: Drag['kind']) {
+  const HOLD_MS = 380; // tyle samo trwa rysowanie pierścienia (editorial.css: studio-hold)
+  const liftTipText = () => (touchUI() && V.liftTipTouch) || V.liftTip || '';
+  // Strona nie przewija się, gdy palec trzyma mebel: touch-action: none nie wszędzie działa na elementach wewnątrz SVG,
+  // a mebel z wizualizacji nie ma go wcale (do przytrzymania palec ma przewijać stronę).
+  stFrame.addEventListener('touchmove', e => { if (drag && !drag.wait && e.cancelable) e.preventDefault(); }, { passive: false });
+  stSpots.addEventListener('contextmenu', e => { if (drag) e.preventDefault(); }); // długie dotknięcie kropki: bez menu linku
+  /** Dymek przy palcu po zwykłym dotknięciu mebla na wizualizacji: jak go przesunąć. */
+  function liftTip(x: number, y: number) {
+    const f = stFrame.getBoundingClientRect();
+    stFrame.querySelector('.advisor-studio__tip')?.remove();
+    const tip = stFrame.appendChild(h('p', { class: 'advisor-studio__tip', 'aria-hidden': 'true' }, liftTipText()));
+    const half = tip.offsetWidth / 2 + 6;
+    tip.style.left = `${clampN(x - f.left, half, f.width - half)}px`;
+    tip.style.top = `${Math.max(tip.offsetHeight + 6, y - f.top - 36)}px`;
+    window.setTimeout(() => tip.remove(), 2200);
+  }
+  function startDrag(e: PointerEvent, p: Product, kind: Drag['kind'], lift = false) {
     if (drag || ST.busy || e.button !== 0 || !e.isPrimary) return;
     // palcem z listy się nie przeciąga (na telefonie zdjęcie jest daleko nad listą): dotknięcie to klik, który stawia bryłę
     if (kind === 'token' && e.pointerType === 'touch') return;
     e.preventDefault(); // bez zaznaczania tekstu i bez przeciągania samego obrazka przez przeglądarkę
-    if (kind === 'box') { select(p.url); boxEls.get(p.url)?.g.focus({ preventScroll: true }); }
-    const start = ST.boxes[p.url] ? { ...ST.boxes[p.url] } : null;
-    drag = { p, kind, src: (e.currentTarget as HTMLElement | null)?.closest('li') ?? null, touch: e.pointerType === 'touch', id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false, ghost: null, start, over: false };
+    if (kind === 'box' && !lift) { select(p.url); boxEls.get(p.url)?.g.focus({ preventScroll: true }); }
+    const start = ST.boxes[p.url] ? { ...ST.boxes[p.url] } : null, touch = e.pointerType === 'touch', src = e.currentTarget as HTMLElement | null;
+    drag = { p, kind, src: src?.closest('li') ?? null, touch, lift, wait: lift && touch, link: lift && src?.tagName === 'A', id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false, ghost: null, start, over: false };
+    if (drag.wait) {
+      drag.ring = document.body.appendChild(h('span', { class: 'advisor-studio__hold', 'aria-hidden': 'true', style: `transform:translate(${e.clientX}px,${e.clientY}px)` },
+        svgEl('<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="21" pathLength="1"/></svg>')));
+      drag.hold = window.setTimeout(() => {
+        const d = drag;
+        if (!d?.wait) return;
+        d.wait = false;
+        d.x0 = d.x; d.y0 = d.y; // mebel jedzie od miejsca, w którym palec go podniósł
+        d.ring?.classList.add('is-armed');
+        navigator.vibrate?.(12);
+        beginDrag(d);
+        moveDrag();
+      }, HOLD_MS);
+    }
     addEventListener('pointermove', onDragMove, { passive: false });
     addEventListener('pointerup', onDragEnd);
     addEventListener('pointercancel', onDragEnd);
@@ -1370,24 +1442,42 @@ export function initAdvisor() {
     if (!d || e.pointerId !== d.id) return;
     if (!d.on) {
       const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+      if (d.wait) { // palec jeszcze nie przytrzymał mebla: ruch to przewijanie strony, nie przeciąganie
+        d.x = e.clientX; d.y = e.clientY;
+        if (Math.hypot(dx, dy) > 10) endDrag(false);
+        return;
+      }
       if (Math.hypot(dx, dy) < (d.kind === 'box' ? 4 : 6)) return; // drobny ruch przy kliknięciu to jeszcze nie przeciąganie
       // palec na pasku: ruch w bok przewija pasek (touch-action: pan-x), mebel jedzie dopiero przy ruchu w górę albo w dół
       if (d.kind === 'offer' && d.touch && Math.abs(dy) <= Math.abs(dx)) return;
-      d.on = true;
-      if (ST.result && !ST.showOriginal) { ST.showOriginal = true; paintStage(); } // bryły stawiamy na zdjęciu klienta
-      studio.classList.add('is-placing');
-      document.documentElement.classList.add('is-dragging-furniture');
-      if (d.kind !== 'box') {
-        // mebel z paska jest wybrany na czas przeciągania (bryła rysuje się tylko dla wybranych); upuszczony obok zdjęcia wraca
-        if (d.kind === 'offer' && !ST.picked.some(x => x.url === d.p.url)) { ST.picked.push(d.p); d.added = true; }
-        studio.classList.add('is-from-list');
-        (d.kind === 'offer' ? d.src : tokenOf(d.p)?.closest('li'))?.classList.add('is-lifted');
-        d.ghost = document.body.appendChild(h('div', { class: 'advisor-studio__ghost', 'aria-hidden': 'true' }, h('img', { src: d.p.img, alt: '', draggable: 'false' })));
-      }
+      beginDrag(d);
     }
     e.preventDefault();
     d.x = e.clientX; d.y = e.clientY;
     moveDrag();
+  }
+  /** Początek przeciągania: kadr pokazuje zdjęcie klienta z bryłami (także gdy mebel chwycono na gotowej wizualizacji). */
+  function beginDrag(d: Drag) {
+    d.on = true;
+    if (d.lift) { stSpots.classList.add('is-lifting'); coachDone(true, 'lift'); }
+    if (ST.result && !ST.showOriginal) { ST.showOriginal = true; paintStage(); } // bryły stawiamy na zdjęciu klienta
+    if (d.lift) {
+      const vw = viewNow(), c = contentRect();
+      if (!d.start && vw && c.width) { // mebel, który model ustawił sam: jego bryła staje spodem pod palcem
+        const k = vw.width / c.width, from = baseBox(d.p), u = (d.x - c.left) * k, v = (d.y - c.top) * k;
+        d.start = ST.boxes[d.p.url] = settle(vw, d.p, onWall(from) ? placeOnWall(vw, from, u, v, othersOf(d.p)) : placeBase(vw, from, u, v)).box;
+      }
+      select(d.p.url);
+    }
+    studio.classList.add('is-placing');
+    document.documentElement.classList.add('is-dragging-furniture');
+    if (d.kind !== 'box') {
+      // mebel z paska jest wybrany na czas przeciągania (bryła rysuje się tylko dla wybranych); upuszczony obok zdjęcia wraca
+      if (d.kind === 'offer' && !ST.picked.some(x => x.url === d.p.url)) { ST.picked.push(d.p); d.added = true; }
+      studio.classList.add('is-from-list');
+      (d.kind === 'offer' ? d.src : tokenOf(d.p)?.closest('li'))?.classList.add('is-lifted');
+      d.ghost = document.body.appendChild(h('div', { class: 'advisor-studio__ghost', 'aria-hidden': 'true' }, h('img', { src: d.p.img, alt: '', draggable: 'false' })));
+    }
   }
   /** Bryła pod palcem: z listy spodem w punkcie palca, po zdjęciu o tyle, o ile przesunął się palec; przy sąsiedzie dosuwa się.
    *  Półka i lustro jeżdżą po ścianie (placeOnWall): palec trzyma środek ich dolnej krawędzi na ścianie. */
@@ -1424,9 +1514,16 @@ export function initAdvisor() {
     });
   }
   function onDragEnd(e: PointerEvent) {
+    if (drag && e.pointerId === drag.id) endDrag(e.type === 'pointerup');
+  }
+  /** `up`: palec albo mysz puściły mebel (inaczej dotyk przerwany albo ruch przed przytrzymaniem). */
+  function endDrag(up: boolean) {
     const d = drag;
-    if (!d || e.pointerId !== d.id) return;
+    if (!d) return;
     drag = null;
+    clearTimeout(d.hold);
+    d.ring?.remove();
+    stSpots.classList.remove('is-lifting');
     removeEventListener('pointermove', onDragMove);
     removeEventListener('pointerup', onDragEnd);
     removeEventListener('pointercancel', onDragEnd);
@@ -1436,10 +1533,13 @@ export function initAdvisor() {
     document.documentElement.classList.remove('is-dragging-furniture');
     d.ghost?.remove();
     d.src?.classList.remove('is-lifted');
-    if (!d.on) return; // zwykłe kliknięcie: miniatura ma onclick, bryła została wybrana
+    if (!d.on) { // zwykłe kliknięcie: miniatura ma onclick, bryła została wybrana; mebel na wizualizacji mówi, jak go przesunąć
+      if (d.lift && up && !d.link) liftTip(d.x, d.y);
+      return;
+    }
     dragEnd = { url: d.p.url, t: performance.now() }; // klik, który kończy to przeciąganie, nie stawia bryły drugi raz
     const vw = viewNow();
-    if (e.type === 'pointerup' && d.over && ST.boxes[d.p.url] && ST.picked.some(x => x.url === d.p.url) && vw) {
+    if (up && d.over && ST.boxes[d.p.url] && ST.picked.some(x => x.url === d.p.url) && vw) {
       turnFor = d.p.url;
       select(d.p.url); // upuszczony mebel jest wybrany: suwak obrotu dotyczy jego (półka i lustro: bez suwaka)
       const rel = relation(vw, d.p);
@@ -1682,7 +1782,8 @@ export function initAdvisor() {
       setLoadBar(bar(), 1);
       await sleep(350); // pełny pasek widać chwilę, zanim pokaże się wynik
       // kropki tylko tam, gdzie lokalizator widzi mebel na gotowym obrazie (nie w miejscu bryły, gdy model postawił mebel gdzie indziej)
-      Object.assign(ST, { result: image, spots: [], made: picked, showOriginal: false, prev: null });
+      Object.assign(ST, { result: image, spots: [], made: picked, showOriginal: false, prev: null, sig: sigNow() });
+      coachOff.delete('again');
       status('');
       track('wizualizacja_ai', { mebli: picked.length, bryly: items.filter(it => it.box).length });
       void loadSpots(image, picked, regions); // kropki po chwili, obraz już widać
@@ -1695,7 +1796,8 @@ export function initAdvisor() {
       updateStudio();
     }
   }
-  type Spot = { n: number; x: number; y: number };
+  /** `r`: obrys bryły mebla w % zdjęcia [x0, y0, x1, y1] (za ten obszar można chwycić mebel na wizualizacji). */
+  type Spot = { n: number; x: number; y: number; r?: number[] };
   type Region = ReturnType<typeof describeBox>;
   /** Kropka mebla z bryłą: punkt z lokalizatora tylko w obrębie bryły (z zapasem), inaczej środek frontu bryły. Model
    *  wstawia mebel w miejsce bryły, a lokalizator szuka po nazwie i myli go z podobnym meblem, który już stał na zdjęciu
@@ -1706,9 +1808,10 @@ export function initAdvisor() {
     for (let i = 0; i < count; i++) {
       const n = i + 1, sp = located.find(s => s.n === n), r = regions[i];
       if (!r) { if (sp) out.push(sp); continue; }
-      if (sp && sp.x >= r.x0 - PAD && sp.x <= r.x1 + PAD && sp.y >= r.y0 - PAD && sp.y <= r.y1 + PAD) { out.push(sp); continue; }
+      const rr = [r.x0, r.y0, r.x1, r.y1];
+      if (sp && sp.x >= r.x0 - PAD && sp.x <= r.x1 + PAD && sp.y >= r.y0 - PAD && sp.y <= r.y1 + PAD) { out.push({ ...sp, r: rr }); continue; }
       const f = r.front ?? r;
-      out.push({ n, x: at((f.x0 + f.x1) / 2), y: at((f.y0 + f.y1) / 2) });
+      out.push({ n, x: at((f.x0 + f.x1) / 2), y: at((f.y0 + f.y1) / 2), r: rr });
     }
     return out;
   }
@@ -1791,7 +1894,13 @@ export function initAdvisor() {
     if (stConsentCheck.checked && !stStatus.classList.contains('is-loading')) status('');
     updateStudio();
   });
-  stToggle.addEventListener('click', () => { ST.showOriginal = !ST.showOriginal; updateStudio(); });
+  stToggle.addEventListener('click', () => {
+    ST.showOriginal = !ST.showOriginal;
+    updateStudio();
+    // „Przesuń meble”: pierwsza bryła jest wybrana i ma fokus, dalej palec, mysz albo strzałki
+    const p = ST.showOriginal ? ST.picked.find(q => ST.boxes[q.url]) : null;
+    if (p) { select(p.url); boxEls.get(p.url)?.g.focus({ preventScroll: true }); }
+  });
   // komplety rysują się od nowa przy każdej zmianie filtrów: odśwież studio i przyciski „+”
   new MutationObserver(() => updateStudio()).observe(results, { childList: true });
 
@@ -2107,7 +2216,7 @@ export function initAdvisor() {
         v: 1, step: S.step, reached: S.reached, photo: S.photo, analysis: S.analysis, room: S.room, tone: S.tone, type: S.type, main: S.main,
         consent: consentBox.checked,
         studio: {
-          picked: ST.picked, boxes: ST.boxes, cam: ST.cam, scale: ST.scale, made: ST.made, spots: ST.spots,
+          picked: ST.picked, boxes: ST.boxes, cam: ST.cam, scale: ST.scale, made: ST.made, spots: ST.spots, sig: ST.sig,
           result: resultSmall?.from === ST.result ? resultSmall.to : null,
         },
       };
@@ -2150,7 +2259,7 @@ export function initAdvisor() {
       }
       Object.assign(ST, {
         forPhoto: S.photo, picked, boxes, cam, scale, made: Array.isArray(t.made) ? t.made : [],
-        spots: Array.isArray(t.spots) ? t.spots : [], result: typeof t.result === 'string' && t.result.startsWith('data:image/') ? t.result : null, showOriginal: false,
+        spots: Array.isArray(t.spots) ? t.spots : [], sig: typeof t.sig === 'string' ? t.sig : '', result: typeof t.result === 'string' && t.result.startsWith('data:image/') ? t.result : null, showOriginal: false,
       });
       if (ST.result) resultSmall = { from: ST.result, to: ST.result };
     }

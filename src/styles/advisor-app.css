@@ -401,6 +401,10 @@
 .adv-go:disabled { background: color-mix(in srgb, var(--color-dark) 14%, var(--color-bg)); color: color-mix(in srgb, var(--color-text) 48%, transparent); cursor: not-allowed; }
 .adv-go:disabled::after { background: currentColor; }
 .adv-go[hidden] { display: none; }
+/* mebel przestawiony na gotowej wizualizacji: przycisk „Wstaw w nowym miejscu” raz się odzywa */
+.adv-go.is-nudge { animation: adv-nudge 900ms var(--ease-expo) 240ms; }
+@keyframes adv-nudge { 30% { transform: translateY(-0.3125rem); } 60% { transform: none; } 80% { transform: translateY(-0.125rem); } }
+@media (prefers-reduced-motion: reduce) { .adv-go.is-nudge { animation: none; } }
 .adv-go--line, .adv-go.is-touch { background: transparent; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }
 .adv-go--line::after, .adv-go.is-touch::after { background: currentColor; }
 .adv-go--line:hover:not(:disabled), .adv-go.is-touch:hover:not(:disabled) { background: var(--color-text); color: var(--color-bg); }
