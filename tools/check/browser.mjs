@@ -227,6 +227,22 @@ for (const width of WIDTHS) {
   // Mebel na gotowej wizualizacji (odpowiedź Workera podstawiona, bez płatnych wywołań): przytrzymany palcem daje się
   // przestawić, strona przy tym stoi, a przycisk zmienia się na „Wstaw w nowym miejscu”
   const room = await page.locator('[data-studio-img]').evaluate(e => e.src);
+  // „Wstecz” w pasku kroków, a w trakcie wizualizacji „Przerwij” (Worker tu nie odpowiada wcale): po przerwaniu wraca układ mebli
+  const back = page.locator('[data-adv-back]');
+  if (!(await back.isVisible()) || (await back.boundingBox()).height < 44) fail('doradca @360', 'w kroku 3 nie widać przycisku „Wstecz” (albo jest mniejszy niż 44 px)');
+  const hang = u => /\/wizualizacja\/?$/.test(u.pathname);
+  await ctx.route(hang, () => {});
+  await page.locator('[data-studio-go]').click();
+  const stopBtn = page.locator('.advisor-studio__stop');
+  await stopBtn.waitFor({ timeout: 5000 }).catch(() => {});
+  if (!(await stopBtn.count()) || !(await back.evaluate(e => e.classList.contains('is-stop')))) fail('doradca @360', 'w trakcie wizualizacji nie ma przycisku „Przerwij”');
+  else {
+    await stopBtn.click();
+    await page.waitForTimeout(300);
+    if (await page.locator('[data-studio].is-busy, [data-studio-status].is-error').count() || await page.locator('.advisor-studio__box-svg').count() !== 1)
+      fail('doradca @360', '„Przerwij” nie przerywa wizualizacji albo gubi ustawienie mebla');
+  }
+  await ctx.unroute(hang);
   await ctx.route(u => /\/wizualizacja(\/kropki)?\/?$/.test(u.pathname), r => r.fulfill({
     contentType: 'application/json', headers: { 'access-control-allow-origin': '*' },
     body: JSON.stringify(r.request().url().includes('kropki') ? { spots: [] } : { image: room }),

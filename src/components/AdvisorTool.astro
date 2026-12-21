@@ -58,6 +58,12 @@ const ghost = [
 <section class="advisor adv" id="doradca" aria-labelledby="doradca-tytul" data-advisor>
   {/* Pasek nad ścianą: nazwa narzędzia i kroki (na komputerze leży na ciemnej ścianie, obok pulpitu) */}
   <header class="adv-bar">
+    {/* wstecz o krok; w trakcie wizualizacji ten sam przycisk ją przerywa (scripts/advisor.ts, paintBack) */}
+    <button class="adv-bar__back" type="button" data-adv-back hidden>
+      <svg class="ico adv-bar__back-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+      <svg class="ico adv-bar__back-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      <span data-adv-back-text>Wstecz</span>
+    </button>
     <h1 class="adv-bar__title" id="doradca-tytul">{h1}</h1>
     <span class="adv-bar__rule" aria-hidden="true"></span>
     <nav class="advisor-steps" aria-label="Kroki doradcy" style="--i: 0">

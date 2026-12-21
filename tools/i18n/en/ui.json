@@ -1,5 +1,6 @@
 {
  "src/components/AdvisorTool.astro": {
+  "Wstecz": "Back",
   "Jaśniejsze": "Lighter",
   "Jak wnętrze": "Match the room",
   "Salon z meblami ATE": "Living room with ATE furniture",
@@ -381,6 +382,8 @@
   "W wersji produkcyjnej zamówienie trafi do Navireo (ERP Liveo). Tu nic nie jest wysyłane.": "In the live version, the order will go to Navireo (Liveo’s ERP). Nothing is sent from here."
  },
  "src/scripts/advisor.ts": {
+  "Wstecz": "Back",
+  "Przerwij": "Cancel",
   "budynek z zewnątrz": "the outside of a building",
   "ogród albo taras": "a garden or terrace",
   "samochód lub ulicę": "a car or a street",

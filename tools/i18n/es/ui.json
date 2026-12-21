@@ -1,5 +1,6 @@
 {
  "src/components/AdvisorTool.astro": {
+  "Wstecz": "Atrás",
   "Jaśniejsze": "Más claros",
   "Jak wnętrze": "Como la habitación",
   "Salon z meblami ATE": "Salón con muebles ATE",
@@ -381,6 +382,8 @@
   "W wersji produkcyjnej zamówienie trafi do Navireo (ERP Liveo). Tu nic nie jest wysyłane.": "En la versión real, el pedido irá a Navireo (el ERP de Liveo). Desde aquí no se envía nada."
  },
  "src/scripts/advisor.ts": {
+  "Wstecz": "Atrás",
+  "Przerwij": "Cancelar",
   "budynek z zewnątrz": "el exterior de un edificio",
   "ogród albo taras": "un jardín o una terraza",
   "samochód lub ulicę": "un coche o una calle",

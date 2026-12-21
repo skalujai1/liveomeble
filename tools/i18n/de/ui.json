@@ -1,5 +1,6 @@
 {
  "src/components/AdvisorTool.astro": {
+  "Wstecz": "Zurück",
   "Jaśniejsze": "Heller",
   "Jak wnętrze": "Wie der Raum",
   "Salon z meblami ATE": "Wohnzimmer mit ATE-Möbeln",
@@ -381,6 +382,8 @@
   "W wersji produkcyjnej zamówienie trafi do Navireo (ERP Liveo). Tu nic nie jest wysyłane.": "In der Produktivversion geht die Bestellung an Navireo (ERP von Liveo). Hier wird nichts gesendet."
  },
  "src/scripts/advisor.ts": {
+  "Wstecz": "Zurück",
+  "Przerwij": "Abbrechen",
   "budynek z zewnątrz": "ein Gebäude von außen",
   "ogród albo taras": "einen Garten oder eine Terrasse",
   "samochód lub ulicę": "ein Auto oder eine Straße",

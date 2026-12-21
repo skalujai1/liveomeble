@@ -184,8 +184,24 @@ export function initAdvisor() {
     return !!S.room && S.reached >= i;
   }
 
+  // Wstecz: krok do tyłu. W trakcie wizualizacji (stop != null) ten sam przycisk i przycisk przy pasku postępu ją przerywają.
+  const backBtn = $<HTMLButtonElement>('[data-adv-back]');
+  let stop: AbortController | null = null;
+  function paintBack() {
+    backBtn.hidden = S.step === 0 && !stop;
+    backBtn.classList.toggle('is-stop', !!stop);
+    backBtn.querySelector('[data-adv-back-text]')!.textContent = stop ? 'Przerwij' : 'Wstecz';
+  }
+  backBtn.addEventListener('click', () => {
+    if (stop) { stop.abort(); return; }
+    const i = Math.max(0, S.step - 1);
+    go(i);
+    if (i === 2) renderResults();
+  });
+
   function go(step: number, { focus = true } = {}) {
     S.step = step;
+    paintBack();
     queueMicrotask(saveState);
     S.reached = Math.max(S.reached, step);
     panels.forEach((p, i) => { p.hidden = i !== step; });
@@ -1803,7 +1819,8 @@ export function initAdvisor() {
     stStatus.className = `advisor-studio__status${kind ? ` is-${kind}` : ''}`;
     // w trakcie wizualizacji: napis i pasek z szacowanym procentem (lib/load-progress.ts) zamiast kółka
     stStatus.replaceChildren(...(kind === 'loading'
-      ? [h('span', { class: 'advisor-studio__status-text' }, text), loadBar(V.progressLabel || 'Postęp wizualizacji')]
+      ? [h('span', { class: 'advisor-studio__status-text' }, text), loadBar(V.progressLabel || 'Postęp wizualizacji'),
+        h('button', { class: 'advisor-studio__stop', type: 'button', onclick: () => stop?.abort() }, 'Przerwij')]
       : [text]));
     studio.classList.toggle('is-busy', kind === 'loading');
   };
@@ -1813,6 +1830,8 @@ export function initAdvisor() {
     if (!consentBox.checked) { status(V.consentNeeded || 'Zaznacz zgodę.', 'error'); stConsentCheck.focus(); return; }
     const picked = [...ST.picked], photoSrc = S.photo;
     const boxes = picked.map(p => ST.boxes[p.url] ?? null), cam = effCam();
+    const ctrl = stop = new AbortController(), wasOriginal = ST.showOriginal;
+    paintBack();
     ST.busy = true;
     ST.showOriginal = true; // w trakcie: oryginał pod przyciemnieniem
     updateStudio();
@@ -1850,6 +1869,7 @@ export function initAdvisor() {
         headers: { 'Content-Type': 'application/json' },
         // profil jakości: ten sam model obrazów co na stronie Liveo także w kopii na skaluj.ai (bez szybkiego demo tej domeny)
         body: JSON.stringify({ room, ...(guide ? { guide: guide.src } : {}), ...(guide?.pics ? { guidePics: true } : {}), items, aspect: fr.aspect, consent: true, profile: 'quality' }),
+        signal: ctrl.signal,
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || typeof data.image !== 'string') {
@@ -1858,6 +1878,9 @@ export function initAdvisor() {
         throw new Error(data.detail ? `${msg} (${data.detail})` : msg);
       }
       const image = await cropToPhoto(data.image, fr);
+      ctrl.signal.throwIfAborted();
+      stop = null; // wynik już jest: nie ma czego przerywać
+      paintBack();
       clearInterval(tick);
       rememberMs('doradca', performance.now() - t0);
       setLoadBar(bar(), 1);
@@ -1869,10 +1892,13 @@ export function initAdvisor() {
       track('wizualizacja_ai', { mebli: picked.length, bryly: items.filter(it => it.box).length });
       void loadSpots(image, picked, regions); // kropki po chwili, obraz już widać
     } catch (err) {
-      ST.showOriginal = !ST.result;
-      status((err as Error).message || 'Wizualizacja jest chwilowo niedostępna.', 'error');
+      // przerwane przez klienta: wraca układ sprzed startu (meble na zdjęciu), bez komunikatu o błędzie
+      ST.showOriginal = ctrl.signal.aborted ? wasOriginal || !ST.result : !ST.result;
+      if (ctrl.signal.aborted) status(''); else status((err as Error).message || 'Wizualizacja jest chwilowo niedostępna.', 'error');
     } finally {
       clearInterval(tick);
+      stop = null;
+      paintBack();
       ST.busy = false;
       updateStudio();
     }
@@ -1915,6 +1941,8 @@ export function initAdvisor() {
   async function refine(text: string) {
     if (ST.busy || !ST.result || !ST.made.length) return;
     const before = { result: ST.result, spots: ST.spots }, picked = [...ST.made];
+    const ctrl = stop = new AbortController();
+    paintBack();
     ST.busy = true;
     updateStudio();
     status(V.fixLoading || 'Poprawiam wizualizację.', 'loading');
@@ -1932,6 +1960,7 @@ export function initAdvisor() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ room, items, aspect: fr.aspect, consent: true, profile: 'quality', fix: text }),
+        signal: ctrl.signal,
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || typeof data.image !== 'string') {
@@ -1940,6 +1969,9 @@ export function initAdvisor() {
         throw new Error(data.detail ? `${msg} (${data.detail})` : msg);
       }
       const image = await cropToPhoto(data.image, fr);
+      ctrl.signal.throwIfAborted();
+      stop = null;
+      paintBack();
       clearInterval(tick);
       rememberMs('doradca', performance.now() - t0);
       setLoadBar(bar(), 1);
@@ -1949,9 +1981,11 @@ export function initAdvisor() {
       status('');
       void loadSpots(image, picked); // meble mogły się przesunąć: kropki tylko tam, gdzie lokalizator je widzi
     } catch (err) {
-      status((err as Error).message || 'Wizualizacja jest chwilowo niedostępna.', 'error');
+      if (ctrl.signal.aborted) status(''); else status((err as Error).message || 'Wizualizacja jest chwilowo niedostępna.', 'error');
     } finally {
       clearInterval(tick);
+      stop = null;
+      paintBack();
       ST.busy = false;
       updateStudio();
     }

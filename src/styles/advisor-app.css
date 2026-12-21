@@ -37,6 +37,30 @@
 .adv-bar { position: relative; z-index: 5; display: flex; align-items: center; gap: 1rem; min-height: var(--adv-bar-h); padding: 0 clamp(1rem, 2.4vw, 2rem); background: var(--adv-wall); color: var(--adv-on); }
 .adv-bar__title { flex: none; margin: 0; font: var(--weight-display) 1.25rem/1 var(--font-display); letter-spacing: 0; white-space: nowrap; color: var(--color-text); }
 .adv-bar__rule { flex: none; width: 1px; height: 1.375rem; background: var(--color-line-strong); }
+/* Wstecz: pełny ciemny przycisk na początku paska, widać go od razu; w trakcie wizualizacji zmienia się w „Przerwij” */
+.adv-bar__back {
+  flex: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.125rem 0 0.875rem; border: 0;
+  background: var(--color-dark); color: #fff; cursor: pointer;
+  font: var(--weight-medium) 0.8125rem/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.adv-bar__back[hidden] { display: none; }
+.adv-bar__back:hover { background: var(--color-dark-hover); }
+.adv-bar__back .ico { width: 1.25rem; height: 1.25rem; color: var(--color-brass); stroke-width: 2; transition: transform var(--dur) var(--ease-out); }
+.adv-bar__back:hover .adv-bar__back-arrow { transform: translateX(-3px); }
+.adv-bar__back-x, .adv-bar__back.is-stop .adv-bar__back-arrow { display: none; }
+.adv-bar__back.is-stop .adv-bar__back-x { display: block; }
+@media (prefers-reduced-motion: reduce) { .adv-bar__back .ico { transition: none; } }
+/* od drugiego kroku miejsce tytułu zajmuje „Wstecz” (tytuł zostaje dla czytników ekranu): kroki mieszczą się jak dotąd */
+.adv-bar:has(.adv-bar__back:not([hidden])) .adv-bar__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.adv-bar:has(.adv-bar__back:not([hidden])) .adv-bar__rule { display: none; }
+/* „Przerwij” przy pasku postępu: po starcie wizualizacji strona przewija się do zdjęcia i pasek kroków bywa poza ekranem */
+.adv .advisor-studio__stop {
+  justify-self: start; min-height: 2.75rem; padding: 0 1.125rem; border: 0; background: none; box-shadow: inset 0 0 0 1.5px #fff; color: #fff; cursor: pointer;
+  font: var(--weight-medium) 0.8125rem/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.adv .advisor-studio__stop:hover { background: #fff; color: var(--color-dark); }
 .adv .advisor-steps { --h: auto; position: static; flex: 1; min-width: 0; margin: 0; }
 .adv .advisor-steps__list { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
 .adv .advisor-steps__item::before { content: none; }
@@ -577,6 +601,7 @@
 @media (max-width: 63.99rem) {
   .adv-bar { flex-wrap: wrap; gap: 0 0.75rem; padding: 0.875rem 1rem 0; }
   .adv-bar__rule { display: none; }
+  .adv-bar__back { order: -3; }
   .adv .advisor-steps { flex: 1 1 100%; }
   /* kroki jako odcinki: zrobione i przyszłe wąskie (numer albo ptaszek), bieżący szeroki z nazwą */
   .adv .advisor-steps__list { display: flex; flex-wrap: nowrap; gap: 0.25rem; }
