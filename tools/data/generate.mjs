@@ -281,7 +281,8 @@ const DODATKOWE_PATH = join(ROOT, 'tools/data/karty-dodatkowe.json');
 const DODATKOWE = existsSync(DODATKOWE_PATH) ? JSON.parse(readFileSync(DODATKOWE_PATH, 'utf8')) : { products: [], kolekcje: {} };
 for (const k of DODATKOWE.products) {
   if (KARTY.products.some(x => x.collection === k.collection && x.code === k.code)) throw new Error(`karty-dodatkowe.json: ${k.collection} ${k.code} jest już w kartach Liveo — usuń wpis`);
-  KARTY.products.push(k);
+  // rendery w repo: więcej ujęć niż z kart Liveo (maxPhotos z pliku, domyślnie 4 zdjęcia na mebel)
+  KARTY.products.push({ ...k, maxPhotos: k.maxPhotos ?? DODATKOWE.maxPhotos });
 }
 const collMap = new Map();
 for (const k of KARTY.products) {
@@ -331,8 +332,8 @@ for (const [collName, list] of collMap) {
         code, sku: v.symbol, ean: v.ean, colorLabel: v.label || 'Standard',
         finish: { body: parts[0] ? decorId(parts[0]) : null, front: decorId(parts[1] ?? parts[0] ?? 'dąb'), accent: parts[2] ? decorId(parts[2]) : null },
         images: { packshot: photo ?? scene, packshotIsScene: !photo && !!scene },
-        // dodatkowe zdjęcia z karty (do 3, pobrane lokalnie); brakujące na serwerze Liveo pomijamy
-        gallery: photosOf(v).slice(1, 4).map(image).filter(Boolean),
+        // dodatkowe zdjęcia z karty (do 3, pobrane lokalnie; karty dodatkowe do maxPhotos − 1); brakujące na serwerze Liveo pomijamy
+        gallery: photosOf(v).slice(1, k.maxPhotos ?? 4).map(image).filter(Boolean),
         description: v.description && !isEnglish(v.description) ? v.description : null,
       };
     });
