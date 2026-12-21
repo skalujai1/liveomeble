@@ -1,0 +1,299 @@
+{
+ "opis": "Literówki z kart produktu Liveo (opisy marketingowe i pola materiałów), poprawiane przez tools/data/generate.mjs przed budową danych: [zapis z karty, poprawny zapis]. Tylko pisownia, odmiana i przecinki, bez zmiany treści. Dopasowanie całymi słowami, z uwzględnieniem wielkości liter. Do zgłoszenia Liveo: po poprawce w karcie wpis nic nie zmienia i można go usunąć.",
+ "opisy": [
+  [
+   "Reagał L/P",
+   "Regał L/P"
+  ],
+  [
+   "tół rozkładany VENA",
+   "Stół rozkładany VENA"
+  ],
+  [
+   "Półkaz kolekcji Pandorato",
+   "Półka z kolekcji Pandora to"
+  ],
+  [
+   "Stół IVO IV -13",
+   "Stół IVO IV-13"
+  ],
+  [
+   "zagłowiem",
+   "zagłówkiem"
+  ],
+  [
+   "akcesorii",
+   "akcesoriów"
+  ],
+  [
+   "w opcj",
+   "w opcji"
+  ],
+  [
+   "ozodoby",
+   "ozdoby"
+  ],
+  [
+   "fotografi lub",
+   "fotografii lub"
+  ],
+  [
+   "niezastapiony",
+   "niezastąpiony"
+  ],
+  [
+   "dzwiami",
+   "drzwiami"
+  ],
+  [
+   "uzupelnieniem",
+   "uzupełnieniem"
+  ],
+  [
+   "przeszkolnym frontem",
+   "przeszklonym frontem"
+  ],
+  [
+   "zanjdująca",
+   "znajdująca"
+  ],
+  [
+   "pozwalaja",
+   "pozwalają"
+  ],
+  [
+   "idealnie sprawdz się",
+   "idealnie sprawdzi się"
+  ],
+  [
+   "wnekę",
+   "wnękę"
+  ],
+  [
+   "funkconalny",
+   "funkcjonalny"
+  ],
+  [
+   "codziennnego",
+   "codziennego"
+  ],
+  [
+   "jednoczesnie",
+   "jednocześnie"
+  ],
+  [
+   "uniwersalny-prawo lub lewo stronny",
+   "uniwersalny: prawostronny lub lewostronny"
+  ],
+  [
+   "wieksza",
+   "większa"
+  ],
+  [
+   "imitujące ogien",
+   "imitujące ogień"
+  ],
+  [
+   "a minimalność w pełni skupić się",
+   "a minimalizm bryły pozwoli w pełni skupić się"
+  ],
+  [
+   "Sworowskiego",
+   "Swarovskiego"
+  ],
+  [
+   "są w tym samym w kolorze dąb kamienny",
+   "są w tym samym kolorze: dąb kamienny"
+  ],
+  [
+   "Dąb Evoke Czarny",
+   "dąb evoke / czarny"
+  ],
+  [
+   "elegancji i szyku Solidna",
+   "elegancji i szyku. Solidna"
+  ],
+  [
+   "za pomocą paska Led",
+   "za pomocą paska LED"
+  ],
+  [
+   "podświetlona LEDem",
+   "podświetlona LED-em"
+  ],
+  [
+   "FE04 - Witryna niska to",
+   "Witryna niska FERRO FE04 to"
+  ],
+  [
+   "FE07 - uniwersalna szafka",
+   "FE07 to uniwersalna szafka"
+  ],
+  [
+   "drzwi maja otwierać",
+   "drzwi mają otwierać"
+  ],
+  [
+   "Najważniejsze zalety: -",
+   "Najważniejsze zalety:"
+  ],
+  [
+   "dzięki szafie 2D Dante",
+   "dzięki szafie 2D Dante DT16."
+  ],
+  [
+   "do nowoczesnych aranżacji Bogate wnętrze",
+   "do nowoczesnych aranżacji. Bogate wnętrze"
+  ],
+  [
+   "do przechowywania Stabilna, solidna",
+   "do przechowywania. Stabilna, solidna"
+  ],
+  [
+   "dodatkowymi wzmocnieniami Kontrastowe",
+   "dodatkowymi wzmocnieniami. Kontrastowe"
+  ],
+  [
+   "złote akcenty Uniwersalne zastosowanie",
+   "złote akcenty. Uniwersalne zastosowanie"
+  ],
+  [
+   "przestrzenie komercyjne Estetyczne",
+   "przestrzenie komercyjne. Estetyczne"
+  ],
+  [
+   "nadają meblowi lekkości Komoda Dante DT07 to przestrzeń",
+   "nadają meblowi lekkości. ¶Komoda Dante DT07 to przestrzeń"
+  ],
+  [
+   "kolorystyczną. do wyboru",
+   "kolorystyczną. Do wyboru"
+  ],
+  [
+   "komody DT09 dostarcza",
+   "komoda DT09 dostarcza"
+  ],
+  [
+   "w w pięciu",
+   "w pięciu"
+  ],
+  [
+   "osób.W stanie",
+   "osób. W stanie"
+  ],
+  [
+   "szyku.W standardzie",
+   "szyku. W standardzie"
+  ],
+  [
+   "świeżości.W standardzie",
+   "świeżości. W standardzie"
+  ],
+  [
+   "uchwytami powodują że",
+   "uchwytami powodują, że"
+  ],
+  [
+   "LED spowoduje że",
+   "LED spowoduje, że"
+  ],
+  [
+   "szafy sprawi że",
+   "szafy sprawi, że"
+  ],
+  [
+   "wykończenie szafki ale jednocześnie",
+   "wykończenie szafki, ale jednocześnie"
+  ],
+  [
+   "w pokoju młodzieżowym ale także",
+   "w pokoju młodzieżowym, ale także"
+  ],
+  [
+   "Niepozorna ale bardzo",
+   "Niepozorna, ale bardzo"
+  ],
+  [
+   "i szafkami która zachwyca",
+   "i szafkami, która zachwyca"
+  ],
+  [
+   "bardzo pojemna ale również",
+   "bardzo pojemna, ale również"
+  ],
+  [
+   "otwarte wnęki które mogą",
+   "otwarte wnęki, które mogą"
+  ],
+  [
+   "do pokoju, stworzona aby",
+   "do pokoju, stworzona, aby"
+  ],
+  [
+   "w salonie ale także",
+   "w salonie, ale także"
+  ],
+  [
+   "szafki we wnętrzu których",
+   "szafki, we wnętrzu których"
+  ],
+  [
+   "pokoju dziennego lecz",
+   "pokoju dziennego, lecz"
+  ]
+ ],
+ "materialy": [
+  [
+   "plasrykow",
+   "plastikow"
+  ],
+  [
+   "rególow",
+   "regulow"
+  ],
+  [
+   "wysów",
+   "wysuw"
+  ],
+  [
+   "wiiórow",
+   "wiórow"
+  ],
+  [
+   "wiorow",
+   "wiórow"
+  ],
+  [
+   "plyta",
+   "płyta"
+  ],
+  [
+   "lamimnowan",
+   "laminowan"
+  ],
+  [
+   "lamiat",
+   "laminat"
+  ],
+  [
+   "laierowan",
+   "lakierowan"
+  ],
+  [
+   "drązek",
+   "drążek"
+  ],
+  [
+   "bezbawrne",
+   "bezbarwne"
+  ],
+  [
+   "podświetlnia",
+   "podświetlenia"
+  ],
+  [
+   "zestawl",
+   "zestaw"
+  ]
+ ]
+}

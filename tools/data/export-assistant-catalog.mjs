@@ -48,6 +48,12 @@ const priceOf = (p, v) => {
 
 const assistantRooms = p => [...new Set(p.rooms.map(r => ROOM_KEY[r]).filter(Boolean))];
 
+/** Czerń, grafit i antracyt; ciemna zieleń i ciemne drewno to nie „czarne akcenty”. */
+const isBlack = f => {
+  const c = [1, 3, 5].map(i => parseInt(f.hex.slice(i, i + 2), 16));
+  return f.light < 0.3 && !f.wood && Math.max(...c) - Math.min(...c) <= 12;
+};
+
 /** Cechy kolorystyczne wariantu dla recommender.colorScore(): jasność, drewno, czerń, połysk. */
 function colorProfile(finish, label) {
   const boards = [[finish.front, 0.55], [finish.body, 0.35], [finish.accent, 0.1]].filter(([id]) => F[id]);
@@ -57,7 +63,7 @@ function colorProfile(finish, label) {
     label,
     light: Math.round(light * 100) / 100,
     wood: boards.some(([id]) => F[id].wood),
-    black: boards.some(([id]) => F[id].light < 0.3),
+    black: boards.some(([id]) => isBlack(F[id])),
     gloss: boards.some(([id]) => F[id].gloss),
   };
 }
@@ -81,6 +87,7 @@ const dimsText = d => (d && d.w && d.h ? `szer. ${cm(d.w)} × wys. ${cm(d.h)}${d
 
 const out = [];
 for (const p of products) {
+  if (p.accessory) continue; // półki do wnętrza szafy: nie da się ich postawić w pokoju
   const coll = C[p.collection];
   for (const v of p.variants) {
     out.push({

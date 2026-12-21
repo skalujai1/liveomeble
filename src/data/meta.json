@@ -7,7 +7,7 @@
     "variants": 512,
     "byIndex": 188,
     "byModelColor": 324,
-    "promotions": 184,
+    "promotions": 185,
     "missing": [
       "AV01 K810/5981 KPL",
       "AV02 K810/5981 KPL",
@@ -232,12 +232,12 @@
   "source": "Google Drive: „karty produktu dla białegostoku” (Liveo, udostępnione 28.10.2026; ALVARO, VENA, MARGO i PANDORA dodane 15.12.2026), eksport Navireo",
   "generator": "tools/data/generate.mjs",
   "counts": {
-    "finishes": 43,
+    "finishes": 42,
     "types": 18,
     "rooms": 7,
     "collections": 37,
     "products": 521,
-    "promotions": 184,
+    "promotions": 185,
     "postcodes": 99,
     "resellers": 448
   },

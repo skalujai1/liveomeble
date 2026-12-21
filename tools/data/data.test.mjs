@@ -72,7 +72,12 @@ test('eksport katalogu doradcy: format widżetu, jeden rekord na wariant, bez ce
     execFileSync(process.execPath, [script, `--out=${out}`], { stdio: 'pipe' });
     const cat = JSON.parse(readFileSync(out, 'utf8'));
     const keys = new Set(data.rooms.map(r => r.assistantKey));
-    assert.equal(cat.products.length, data.products.reduce((a, p) => a + p.variants.length, 0));
+    // półki do wnętrza szafy (accessory) są w katalogu strony, ale nie w doradcy
+    assert.equal(cat.products.length, data.products.filter(p => !p.accessory).reduce((a, p) => a + p.variants.length, 0));
+    assert.ok(cat.products.every(x => !/^Półki do szafy/.test(x.model)));
+    const black = label => cat.products.find(x => x.color.label === label).color.black;
+    assert.equal(black('Dąb evoke / czarny'), true);
+    assert.equal(black('Dąb cremona torro / zielony mat'), false);
     assert.equal(Object.keys(cat.collections).length, data.collections.length);
     for (const x of cat.products) {
       assert.equal(x.collection, x.collection.toUpperCase());
@@ -89,5 +94,13 @@ test('eksport katalogu doradcy: format widżetu, jeden rekord na wariant, bez ce
     assert.ok(cat.products.some(x => x.rooms.includes('kuchnia') && x.type === 'kuchnia'));
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('opisy mebli i kolekcji: bez powtórzonych słów i bez zdań sklejonych po kropce', () => {
+  const texts = [...data.products.flatMap(p => [p.description, ...p.variants.map(v => v.description)]), ...data.collections.flatMap(c => [c.description, c.tagline])].filter(Boolean);
+  for (const t of new Set(texts)) {
+    assert.doesNotMatch(t, /(?<![\p{L}-])(\p{L}+) \1(?![\p{L}-])/iu, t.slice(0, 80));
+    assert.doesNotMatch(t, /\p{Ll}[.!?]\p{Lu}/u, t.slice(0, 80));
   }
 });
