@@ -155,7 +155,7 @@ const FACING = {
 };
 const BOX_GUIDE = 'Image 2 is the same photo with numbered grey 3D boxes placed by the customer: box N marks exactly where piece N stands and how big it is (its real size drawn in this room\'s perspective; the lighter face is the front). The boxes are only a guide: never draw grey boxes, outlines, circles or digits in the result.';
 // 20.12: w bryle stojącej frontem do zdjęcia półprzezroczysty podgląd mebla z packshotu, jak w studiu doradcy (guidePics)
-const BOX_PICS = 'A box that faces the camera also shows a faint see-through preview cut from the catalogue photo, only to show which piece stands there: draw the real, solid piece in full as in its catalogue photo, in the room\'s perspective, light and shadows, never a flat or see-through copy of that preview.';
+const BOX_PICS = 'Where a box shows a faint see-through preview cut from the catalogue photo, it is only there to show which piece stands there: draw the real, solid piece in full as in its catalogue photo, in the room\'s perspective, light and shadows, never a flat or see-through copy of that preview.';
 /** Wymiary z katalogu po angielsku dla modelu: „szer. 102 × wys. 49 × gł. 67 cm” → „102 cm wide × 49 cm high × 67 cm deep”
  *  (skróty „szer., wys., gł.” model obrazów często bierze za coś innego i spłaszcza głębokość mebla). */
 export function dimsEn(t) {

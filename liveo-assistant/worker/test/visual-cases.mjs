@@ -26,8 +26,12 @@ const vars = Object.fromEntries([...toml.matchAll(/^([A-Z_]+)\s*=\s*"([^"]*)"/gm
 const env = { ...vars, OPENROUTER_API_KEY: process.env.OPENROUTER_API_KEY || '' };
 if (!env.OPENROUTER_API_KEY) { console.error('Brak OPENROUTER_API_KEY'); process.exit(2); }
 // „id:sylwetki” w liście przypadków: ten sam przypadek (ta sama kamera i bryły) z podglądem mebli w bryłach na wskazówce
-// (guidePics, jak w studiu doradcy), np. „7-dante-zlota-godzina,7-dante-zlota-godzina:sylwetki” porównuje oba sposoby
-const wanted = only.split(',').map(s => s.trim()).filter(Boolean).map(s => { const [id, opt = ''] = s.split(':'); return { id, pics: opt === 'sylwetki' }; });
+// (guidePics, jak w studiu doradcy), np. „7-dante-zlota-godzina,7-dante-zlota-godzina:sylwetki” porównuje oba sposoby;
+// „id:sylwetki-wiszace” = podgląd tylko w bryłach półek i luster (meble wiszące), pozostałe bryły bez podglądu
+const PICS = { sylwetki: 'all', 'sylwetki-wiszace': 'wall' };
+const WALL_PICS = ['polka', 'lustro'];
+const wanted = only.split(',').map(s => s.trim()).filter(Boolean).map(s => { const [id, opt = ''] = s.split(':'); return { id, pics: PICS[opt] || '' }; });
+const picsTag = mode => (mode === 'all' ? '--sylwetki' : mode === 'wall' ? '--sylwetki-wiszace' : '');
 const ids = wanted.map(x => x.id);
 const cases = JSON.parse(readFileSync(new URL('./visual-cases.json', import.meta.url), 'utf8')).filter(c => !ids.length || ids.includes(c.id));
 const configs = (process.env.MODELE || env.IMAGE_MODEL).split(',').map(s => s.trim()).filter(Boolean).map(s => {
@@ -107,13 +111,14 @@ async function prepare(c) {
     // numery na wskazówce = kolejność mebli; w przypadkach bryłę mają wszystkie meble albo pierwsze z listy
     const svg = guideSvg(info.width, info.height, prep.cam || {}, boxes.filter(Boolean));
     prep.guide = await sharp(room).composite([{ input: Buffer.from(svg) }]).jpeg({ quality: 85 }).toBuffer();
-    if (wanted.some(x => x.id === c.id && x.pics)) {
+    for (const mode of new Set(wanted.filter(x => x.id === c.id && x.pics).map(x => x.pics))) {
       // packshot w bryle (PNG do 512 px: librsvg w sharp nie zawsze czyta WEBP w data URL)
-      const pics = await Promise.all(items.map(async (it, i) => (boxes[i] ? `data:image/png;base64,${(await sharp(Buffer.from(it.image.split(',')[1], 'base64')).resize({ width: 512, height: 512, fit: 'inside', withoutEnlargement: true }).png().toBuffer()).toString('base64')}` : null)));
+      const pics = await Promise.all(items.map(async (it, i) => (boxes[i] && (mode === 'all' || WALL_PICS.includes(c.items[i].type)) ? `data:image/png;base64,${(await sharp(Buffer.from(it.image.split(',')[1], 'base64')).resize({ width: 512, height: 512, fit: 'inside', withoutEnlargement: true }).png().toBuffer()).toString('base64')}` : null)));
       const svg2 = guideSvg(info.width, info.height, prep.cam || {}, boxes.filter(Boolean), pics.filter((_, i) => boxes[i]));
-      prep.guidePics = await sharp(room).composite([{ input: Buffer.from(svg2) }]).jpeg({ quality: 85 }).toBuffer();
-      writeFileSync(`${out}/${c.id}-bryly-sylwetki.jpg`, prep.guidePics);
-      await toLog(`${c.id}-bryly-sylwetki`, prep.guidePics);
+      const buf = await sharp(room).composite([{ input: Buffer.from(svg2) }]).jpeg({ quality: 85 }).toBuffer();
+      (prep.guidePics ||= {})[mode] = buf;
+      writeFileSync(`${out}/${c.id}-bryly${picsTag(mode).slice(1)}.jpg`, buf);
+      await toLog(`${c.id}-bryly${picsTag(mode).slice(1)}`, buf);
     }
     prep.items.forEach((it, i) => { if (boxes[i]) it.box = describeBox(V, boxes[i]); });
     writeFileSync(`${out}/${c.id}-bryly.jpg`, prep.guide);
@@ -156,9 +161,9 @@ async function cameraBench(preps, models) {
 
 async function run(prep, cfg, rep = 1) {
   const { c } = prep;
-  const id = `${configs.length > 1 ? `${c.id}--${cfg.tag}` : c.id}${prep.pics ? '--sylwetki' : ''}${repeats > 1 ? `-p${rep}` : ''}`;
+  const id = `${configs.length > 1 ? `${c.id}--${cfg.tag}` : c.id}${picsTag(prep.pics)}${repeats > 1 ? `-p${rep}` : ''}`;
   const e = { ...env, IMAGE_MODEL: cfg.model, IMAGE_FALLBACK: cfg.model, ...(cfg.quality ? { IMAGE_QUALITY: cfg.quality } : {}) };
-  const guide = prep.pics ? prep.guidePics : prep.guide;
+  const guide = prep.pics ? prep.guidePics[prep.pics] : prep.guide;
   const body = { room: dataUrl(prep.room, 'image/jpeg'), items: prep.items, aspect: c.aspect, consent: true, profile: 'quality', ...(guide ? { guide: dataUrl(guide, 'image/jpeg') } : {}), ...(prep.pics ? { guidePics: true } : {}) };
   const started = Date.now();
   const res = await call('/wizualizacja', body, e);
@@ -205,7 +210,7 @@ for (const c of cases) {
   const p = await prepare(c);
   const vs = wanted.filter(x => x.id === c.id);
   if (!vs.length) preps.push(p);
-  for (const v of vs) preps.push(v.pics && p.guidePics ? { ...p, pics: true } : p);
+  for (const v of vs) preps.push(v.pics && p.guidePics?.[v.pics] ? { ...p, pics: v.pics } : p);
 }
 if (cameraOnly && process.env.KAMERA_MODELE) await cameraBench(preps, process.env.KAMERA_MODELE.split(',').map(x => x.trim()).filter(Boolean));
 if (!cameraOnly) {
