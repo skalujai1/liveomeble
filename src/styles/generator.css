@@ -50,7 +50,6 @@
 .gen-bar__logo img { width: auto; height: 1.625rem; filter: brightness(0) invert(1); }
 .gen-bar__rule { flex: none; width: 1px; height: 1.375rem; background: rgb(255 255 255 / 0.22); }
 .gen-bar__title { font: var(--weight-display) 1.25rem/1 var(--font-display); letter-spacing: 0; white-space: nowrap; }
-.gen-bar__tag { margin-left: 0.25rem; font: var(--weight-medium) 0.625rem/1.2 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gen-on-muted); }
 .gen-bar__back {
   display: inline-flex; align-items: center; gap: 0.25rem; min-height: 2.75rem; margin-left: auto; padding: 0 0.25rem;
   font-size: 0.8125rem; font-weight: var(--weight-medium); color: var(--gen-on-muted); text-decoration: none; white-space: nowrap;
@@ -58,7 +57,6 @@
 }
 .gen-bar__back:hover { color: var(--gen-on); }
 .gen-bar__back .gen-ico { width: 1rem; height: 1rem; }
-@media (max-width: 80rem) { .gen-bar__tag { display: none; } }
 @media (max-width: 30rem) {
   .gen-bar__row { gap: 0.75rem; }
   .gen-bar__logo img { height: 1.375rem; }
