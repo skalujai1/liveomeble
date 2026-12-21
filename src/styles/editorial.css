@@ -1459,7 +1459,10 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .advisor-studio__picked li:has(.advisor-studio__token:not(:disabled):hover) { box-shadow: 0 0 0 1px var(--color-text); }
 .advisor-studio__token:not(:disabled):is(:hover, :focus-visible) { color: var(--color-text); }
 .advisor-studio__token:disabled { cursor: default; }
-.advisor-studio__picked li.is-lifted { opacity: 0.45; }
+.advisor-studio__picked li.is-lifted, .advisor-studio__offer-list li.is-lifted { opacity: 0.45; }
+/* kafel mebla w pasku pod zdjęciem: palec w bok przewija pasek, w górę ciągnie mebel na zdjęcie (advisor.ts startDrag 'offer') */
+.advisor-offer[aria-pressed] { touch-action: pan-x; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.advisor-offer[aria-pressed] img { pointer-events: none; -webkit-user-drag: none; }
 .advisor-studio__token .advisor-studio__ico {
   position: absolute; right: -0.3125rem; bottom: -0.3125rem; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%;
   background: var(--color-accent); color: #fff; box-shadow: 0 0 0 2px var(--color-bg);

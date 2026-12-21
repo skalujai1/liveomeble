@@ -171,6 +171,51 @@ for (const width of WIDTHS) {
   await ctx.close();
 }
 
+// 6. Doradca wnętrz na telefonie: kafel mebla z paska pod zdjęciem daje się przeciągnąć palcem na zdjęcie (prawdziwy dotyk
+//    przez CDP, mysz tego nie pokaże), a ruch w bok dalej przewija pasek. Zapytania poza dist/ (Worker, płatne) są blokowane.
+{
+  const { ctx, page } = await open('/doradca-wnetrz/', 360);
+  await ctx.route(u => !u.href.startsWith(BASE), r => r.abort());
+  await page.evaluate(() => {
+    document.querySelectorAll('.country-picker').forEach(e => e.remove());
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    const c = document.querySelector('[data-consent-photo]');
+    c.checked = true;
+    c.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await page.locator('input[data-file]').setInputFiles(join(ROOT, 'tools/data/aranzacje-hd/brando-0.webp'));
+  // rozpoznanie pokoju pobiera model z CDN (tu zablokowane), więc pokój wybieramy ręcznie jak klient
+  await page.locator('[data-show-sets]:not([disabled])').waitFor({ timeout: 4000 }).catch(() => page.evaluate(() => {
+    const r = document.querySelector('[data-room-radio]');
+    r.checked = true;
+    r.dispatchEvent(new Event('change', { bubbles: true }));
+  }));
+  await page.locator('[data-show-sets]:not([disabled])').click();
+  await page.locator('.advisor-offer--set').first().click();
+  const cdp = await ctx.newCDPSession(page);
+  const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  const swipe = async path => {
+    await touch('touchStart', ...path[0]);
+    for (let n = 1; n < path.length; n++) for (let k = 1; k <= 10; k++) {
+      await touch('touchMove', path[n - 1][0] + (path[n][0] - path[n - 1][0]) * k / 10, path[n - 1][1] + (path[n][1] - path[n - 1][1]) * k / 10);
+      await page.waitForTimeout(20);
+    }
+    await touch('touchEnd');
+    await page.waitForTimeout(500);
+  };
+  const mid = l => l.evaluate(e => { e.scrollIntoView({ block: 'center', behavior: 'instant' }); const b = e.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; });
+  const list = page.locator('[data-studio-offer-list]');
+  const t = await mid(page.locator('.advisor-offer[aria-pressed="false"]').first());
+  const photo = await page.locator('[data-studio-frame]').evaluate(e => { const b = e.getBoundingClientRect(); return { x: b.left + b.width / 2, y: Math.max(100, b.bottom - 60) }; });
+  await swipe([[t.x, t.y], [t.x, t.y - 40], [photo.x, photo.y]]);
+  if (await page.locator('.advisor-studio__box-svg').count() !== 1) fail('doradca @360', 'kafel mebla przeciągnięty palcem z paska nie stanął na zdjęciu');
+  const l = await mid(list);
+  await swipe([[l.x + 60, l.y], [l.x - 120, l.y]]);
+  if (!(await list.evaluate(e => e.scrollLeft) > 0)) fail('doradca @360', 'ruch palcem w bok nie przewija paska mebli');
+  if (await page.locator('.advisor-studio__box-svg').count() !== 1) fail('doradca @360', 'przewijanie paska zmieniło meble na zdjęciu');
+  await ctx.close();
+}
+
 await browser.close();
 server.close();
 

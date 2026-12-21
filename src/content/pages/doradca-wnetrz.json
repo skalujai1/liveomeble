@@ -144,7 +144,7 @@
         "placeLabelTouch": "Dotknij, żeby postawić na zdjęciu",
         "placed": "Na zdjęciu · przesuń",
         "hintDrag": "Przeciągnij mebel na zdjęcie: szara bryła pokazuje jego prawdziwą wielkość.",
-        "hintDragTouch": "Dotknij mebla na liście niżej: jego szara bryła stanie na zdjęciu w prawdziwej wielkości.",
+        "hintDragTouch": "Przeciągnij mebel z paska na zdjęcie albo dotknij go na liście niżej: szara bryła pokaże jego prawdziwą wielkość.",
         "hintMove": "Przesuń bryłę tam, gdzie ma stać. Meble ustawione obok siebie same się dosuną.",
         "hintOptional": "To opcjonalne. Mebel bez wskazanego miejsca ustawimy sami.",
         "hintClose": "Zamknij podpowiedź",

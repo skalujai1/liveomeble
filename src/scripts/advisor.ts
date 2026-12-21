@@ -675,9 +675,12 @@ export function initAdvisor() {
     return h('li', null, h('button', {
       class: 'advisor-offer', type: 'button', 'aria-pressed': String(on), disabled: ST.busy || (!on && full),
       title: on ? `${nameOf(p)}: usuń z pokoju` : full ? V.full || 'Masz już 3 meble' : `${nameOf(p)}: dodaj do pokoju`,
-      onclick: () => togglePick(p),
+      // kafel z paska pod zdjęciem też da się pociągnąć na zdjęcie (na telefonie lista wybranych mebli jest poza ekranem);
+      // klik zaraz po upuszczeniu to koniec przeciągania, nie zdjęcie mebla z listy
+      onpointerdown: (e: PointerEvent) => startDrag(e, p, 'offer'),
+      onclick: () => { if (!(dragEnd.url === p.url && performance.now() - dragEnd.t < 400)) togglePick(p); },
     },
-      h('span', { class: 'advisor-offer__pic' }, h('img', { src: p.img, alt: '', width: 120, height: 120, loading: 'lazy', decoding: 'async' })),
+      h('span', { class: 'advisor-offer__pic' }, h('img', { src: p.img, alt: '', width: 120, height: 120, loading: 'lazy', decoding: 'async', draggable: 'false' })),
       h('span', { class: 'advisor-offer__name' }, nameOf(p)),
       mark));
   };
@@ -1346,8 +1349,8 @@ export function initAdvisor() {
     if (text && !live) hintT = window.setTimeout(() => { hintFor = ''; hintText = ''; boxEls.forEach(x => { x.hint.hidden = true; }); }, 2600);
   }
 
-  // ----- przeciąganie: miniatura z listy na zdjęcie albo bryła po zdjęciu (mysz, dotyk, rysik) --------------------
-  type Drag = { p: Product; kind: 'token' | 'box'; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; start: Box | null; over: boolean; held?: boolean };
+  // ----- przeciąganie: miniatura z listy albo kafel z paska na zdjęcie, bryła po zdjęciu (mysz, dotyk, rysik) -------
+  type Drag = { p: Product; kind: 'token' | 'box' | 'offer'; src: HTMLElement | null; touch: boolean; added?: boolean; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; start: Box | null; over: boolean; held?: boolean };
   let drag: Drag | null = null;
   let dragEnd = { url: '', t: 0 }, scrollV = 0, scrollRaf = 0;
   function startDrag(e: PointerEvent, p: Product, kind: Drag['kind']) {
@@ -1357,7 +1360,7 @@ export function initAdvisor() {
     e.preventDefault(); // bez zaznaczania tekstu i bez przeciągania samego obrazka przez przeglądarkę
     if (kind === 'box') { select(p.url); boxEls.get(p.url)?.g.focus({ preventScroll: true }); }
     const start = ST.boxes[p.url] ? { ...ST.boxes[p.url] } : null;
-    drag = { p, kind, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false, ghost: null, start, over: false };
+    drag = { p, kind, src: (e.currentTarget as HTMLElement | null)?.closest('li') ?? null, touch: e.pointerType === 'touch', id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false, ghost: null, start, over: false };
     addEventListener('pointermove', onDragMove, { passive: false });
     addEventListener('pointerup', onDragEnd);
     addEventListener('pointercancel', onDragEnd);
@@ -1366,14 +1369,19 @@ export function initAdvisor() {
     const d = drag;
     if (!d || e.pointerId !== d.id) return;
     if (!d.on) {
-      if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < (d.kind === 'box' ? 4 : 6)) return; // drobny ruch przy kliknięciu to jeszcze nie przeciąganie
+      const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+      if (Math.hypot(dx, dy) < (d.kind === 'box' ? 4 : 6)) return; // drobny ruch przy kliknięciu to jeszcze nie przeciąganie
+      // palec na pasku: ruch w bok przewija pasek (touch-action: pan-x), mebel jedzie dopiero przy ruchu w górę albo w dół
+      if (d.kind === 'offer' && d.touch && Math.abs(dy) <= Math.abs(dx)) return;
       d.on = true;
       if (ST.result && !ST.showOriginal) { ST.showOriginal = true; paintStage(); } // bryły stawiamy na zdjęciu klienta
       studio.classList.add('is-placing');
       document.documentElement.classList.add('is-dragging-furniture');
-      if (d.kind === 'token') {
+      if (d.kind !== 'box') {
+        // mebel z paska jest wybrany na czas przeciągania (bryła rysuje się tylko dla wybranych); upuszczony obok zdjęcia wraca
+        if (d.kind === 'offer' && !ST.picked.some(x => x.url === d.p.url)) { ST.picked.push(d.p); d.added = true; }
         studio.classList.add('is-from-list');
-        tokenOf(d.p)?.closest('li')?.classList.add('is-lifted');
+        (d.kind === 'offer' ? d.src : tokenOf(d.p)?.closest('li'))?.classList.add('is-lifted');
         d.ghost = document.body.appendChild(h('div', { class: 'advisor-studio__ghost', 'aria-hidden': 'true' }, h('img', { src: d.p.img, alt: '', draggable: 'false' })));
       }
     }
@@ -1402,14 +1410,15 @@ export function initAdvisor() {
       renderBoxes();
       hint(d.p, raw ? relation(vw, d.p) : '', true);
     }
-    studio.classList.toggle('is-over', d.kind === 'token' && inside);
+    studio.classList.toggle('is-over', d.kind !== 'box' && inside);
     if (d.ghost) { d.ghost.style.transform = `translate(${d.x}px, ${d.y}px)`; d.ghost.hidden = d.over; }
     // przy krawędzi okna strona przewija się sama: na telefonie zdjęcie i lista mebli nie mieszczą się naraz
-    const edge = 72;
-    scrollV = d.y < edge ? -Math.ceil((edge - d.y) / 5) : d.y > innerHeight - edge ? Math.ceil((d.y - innerHeight + edge) / 5) : 0;
+    // górna strefa liczy się od dołu przyklejonego nagłówka (pod nim palca nie widać), inaczej strona ledwo pełzła
+    const edge = 96, top = Math.max(0, document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0) + edge;
+    scrollV = d.y < top ? -Math.ceil(Math.min(edge, top - d.y) / 5) : d.y > innerHeight - edge ? Math.ceil((d.y - innerHeight + edge) / 5) : 0;
     if (scrollV && !scrollRaf) scrollRaf = requestAnimationFrame(function step() {
       if (!drag?.on || !scrollV) { scrollRaf = 0; return; }
-      scrollBy(0, scrollV);
+      scrollBy({ top: scrollV, behavior: 'instant' }); // „instant”: przy scroll-behavior: smooth (base.css) każda klatka zaczynała animację od nowa i strona stała
       moveDrag();
       scrollRaf = requestAnimationFrame(step);
     });
@@ -1426,6 +1435,7 @@ export function initAdvisor() {
     studio.classList.remove('is-placing', 'is-over', 'is-from-list');
     document.documentElement.classList.remove('is-dragging-furniture');
     d.ghost?.remove();
+    d.src?.classList.remove('is-lifted');
     if (!d.on) return; // zwykłe kliknięcie: miniatura ma onclick, bryła została wybrana
     dragEnd = { url: d.p.url, t: performance.now() }; // klik, który kończy to przeciąganie, nie stawia bryły drugi raz
     const vw = viewNow();
@@ -1439,6 +1449,7 @@ export function initAdvisor() {
     } else {
       if (d.start) ST.boxes[d.p.url] = d.start; // upuszczenie obok zdjęcia albo przerwany dotyk: bez zmian
       else delete ST.boxes[d.p.url];
+      if (d.added) ST.picked = ST.picked.filter(x => x.url !== d.p.url);
       hint(d.p, '');
     }
     updateStudio();
