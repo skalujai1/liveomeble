@@ -1,6 +1,6 @@
 // Doradca wnętrz Liveo – Cloudflare Worker: widżet → Worker → OpenRouter.
 //
-// POST /chat   { messages: [{role:'user'|'assistant', content}], context: { catalog, state } }
+// POST /chat   { lang? ('en'|'de'|'es', bez niego po polsku), messages: [{role:'user'|'assistant', content}], context: { catalog, state } }
 //           →  { reply, action, model }   albo   { error } (widżet przechodzi wtedy w tryb lokalny)
 // POST /wizualizacja { room, items: [{ image, name, dims, finish? }] (1–3 meble, data URL JPEG/PNG/WEBP), aspect, consent: true,
 //                      fix? (poprawka klienta na gotowej wizualizacji: room = wynik, bez brył i wskazówki) }
@@ -73,6 +73,12 @@ Pokoje (klucze): ${Object.entries(ROOMS).map(([k, v]) => `${k} (${v})`).join(', 
 Typy mebli (klucze): ${Object.entries(TYPES).map(([k, v]) => `${k} (${v})`).join(', ')}.
 Gdy klient szuka mebla albo urządza pomieszczenie – wybierz akcję i napisz jedno–dwa zdania wprowadzenia (karty pokaże widżet).`;
 
+// Wersje językowe strony (/en/, /de/, /es/) podają swój język: odpowiedź po polsku na niemieckiej stronie byłaby niezrozumiała.
+const REPLY_IN = { en: 'angielsku (brytyjska odmiana)', de: 'niemiecku (do klienta „Sie”)', es: 'hiszpańsku (hiszpański z Hiszpanii, do klienta „tú”)' };
+export const rulesFor = lang => (Object.hasOwn(REPLY_IN, lang)
+  ? `${RULES.replace('- Piszesz po polsku,', `- Piszesz po ${REPLY_IN[lang]},`)}\nCały tekst w polu "reply" jest po ${REPLY_IN[lang].split(' ')[0]}, także nazwy rodzajów mebli, pokoi i kolorów z sekcji KATALOG i WIEDZA; nazwy kolekcji zostają bez zmian. Klucze w polu "action" zostają takie jak wyżej.`
+  : RULES);
+
 // ---------------------------------------------------------------------------
 
 export default {
@@ -107,7 +113,7 @@ export default {
 
     const knowledge = await getKnowledge(env, ctx);
     const prompt = [
-      { role: 'system', content: RULES },
+      { role: 'system', content: rulesFor(input.lang) },
       { role: 'system', content: `WIEDZA:\n${knowledge}\n\nKATALOG (kolekcje, rodzaje mebli, kolory, ceny „od”):\n${input.catalog || '(brak danych)'}\n\nSTAN ROZMOWY:\n${input.state || '(początek rozmowy)'}` },
       ...input.messages,
     ];
@@ -680,6 +686,7 @@ async function readInput(req) {
   const ctx = body.context && typeof body.context === 'object' ? body.context : {};
   return {
     messages,
+    lang: typeof body.lang === 'string' ? body.lang : '',
     catalog: typeof ctx.catalog === 'string' ? ctx.catalog.slice(0, LIMITS.catalogChars) : '',
     state: formatState(ctx.state),
   };
