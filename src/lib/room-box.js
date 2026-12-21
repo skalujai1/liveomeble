@@ -253,6 +253,53 @@ export function shapes(V, box) {
   return { faces: faces.map(({ kind, pts }) => ({ kind, pts })), bbox, front: centre('front'), top: centre('top'), dist: Math.hypot(o.x, V.ch - (box.e || 0) - box.h / 2, o.z) };
 }
 
+/**
+ * Mebel „na stojąco”: tak rysuje go studio doradcy, gdy z aparatu widać głównie jego front (wycięte zdjęcie mebla
+ * zamiast bryły). `base`: podstawa w pikselach (przód lewy, przód prawy, tył prawy, tył lewy); (x, y): punkt, w którym
+ * zdjęcie mebla dotyka podłogi (najbliższy aparatu punkt podstawy, tam stoją przednie nogi); `k`: piksele na centymetr
+ * w miejscu mebla; `front`: z aparatu widać front szerzej niż bok (inaczej zdjęcie od frontu by myliło).
+ * @returns {{ base: number[][], x: number, y: number, k: number, front: boolean } | null}
+ */
+export function standee(V, box) {
+  const o = boxWorld(V, box);
+  if (!o) return null;
+  const e = box.e || 0, w = box.w / 2, d = box.d / 2, dist = Math.hypot(o.x, o.z) || 1;
+  const base = [[-w, -d], [w, -d], [w, d], [-w, d]].map(([lx, lz]) => project(V, corner(o, box, lx, 0, lz)));
+  const lo = project(V, [o.x, e, o.z]), hi = project(V, [o.x, e + box.h, o.z]);
+  if (base.some(p => !p) || !lo || !hi) return null;
+  const near = project(V, [o.x - (o.x / dist) * d, e, o.z - (o.z / dist) * d]) || lo;
+  // kąt między frontem a kierunkiem do aparatu: front widać szerzej niż bok, gdy w·cos ≥ d·sin
+  const t = rad(box.turn || 0), cos = (Math.cos(t) * o.z - Math.sin(t) * o.x) / dist, sin = Math.sqrt(Math.max(0, 1 - cos * cos));
+  return { base: /** @type {number[][]} */ (base), x: near[0], y: near[1], k: Math.hypot(hi[0] - lo[0], hi[1] - lo[1]) / (box.h || 1), front: cos > 0 && box.w * cos >= box.d * sin };
+}
+
+/** Obrys mebla na zdjęciu (px), tak jak widać go w studiu: stojący frontem to prostokąt zdjęcia mebla, inaczej obrys bryły. */
+export function outline(V, box) {
+  const st = standee(V, box);
+  if (!st?.front) return shapes(V, box)?.bbox ?? null;
+  const half = (st.k * box.w) / 2;
+  return { x0: st.x - half, y0: st.y - st.k * box.h, x1: st.x + half, y1: st.y };
+}
+
+/**
+ * Mebel w całości w kadrze: gdy wystaje bokiem albo dołem za zdjęcie, kotwica cofa się o tyle, ile wystaje (mebel przy
+ * dolnej krawędzi stoi tuż przy aparacie, więc rośnie i ucina go kadr). Góra zostaje: wysoka szafa blisko aparatu może
+ * sięgać nad kadr. Mebel szerszy niż zdjęcie tylko podnosi się nad dolną krawędź.
+ * @param {View} V @param {Box} box @returns {Box}
+ */
+export function keepInFrame(V, box) {
+  let b = box;
+  for (let i = 0; i < 4; i++) {
+    const r = outline(V, b);
+    if (!r) break;
+    const dx = r.x1 - r.x0 > V.width ? 0 : r.x0 < 0 ? -r.x0 : r.x1 > V.width ? V.width - r.x1 : 0;
+    const dy = r.y1 > V.height ? V.height - r.y1 : 0;
+    if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) break;
+    b = clampAnchor(V, { ...b, ax: b.ax + (dx / V.width) * 100, ay: b.ay + (dy / V.height) * 100 });
+  }
+  return b;
+}
+
 /** Bryła postawiona podstawą pod palcem (upuszczenie miniatury albo klik): kotwica w punkcie (u, v) px, przycięta
  *  do podłogi pod horyzontem. Podczas przeciągania bryła rysuje się na żywo, więc widać, gdzie stanie. */
 export function placeAt(V, box, u, v) {

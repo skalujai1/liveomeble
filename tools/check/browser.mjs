@@ -209,6 +209,17 @@ for (const width of WIDTHS) {
   const photo = await page.locator('[data-studio-frame]').evaluate(e => { const b = e.getBoundingClientRect(); return { x: b.left + b.width / 2, y: Math.max(100, b.bottom - 60) }; });
   await swipe([[t.x, t.y], [t.x, t.y - 40], [photo.x, photo.y]]);
   if (await page.locator('.advisor-studio__box-svg').count() !== 1) fail('doradca @360', 'kafel mebla przeciągnięty palcem z paska nie stanął na zdjęciu');
+  // na zdjęciu stoi sam mebel wycięty z białego tła packshotu (nie szara bryła), w całości w kadrze
+  const pic = page.locator('.advisor-studio__box-svg.is-pictured .advisor-studio__pic');
+  await pic.waitFor({ state: 'attached', timeout: 4000 }).catch(() => {});
+  const cut = await page.evaluate(() => {
+    const p = document.querySelector('.advisor-studio__box-svg.is-pictured .advisor-studio__pic'), f = document.querySelector('[data-studio-frame]')?.getBoundingClientRect();
+    if (!p || !f) return null;
+    const b = p.getBoundingClientRect();
+    return { png: (p.getAttribute('href') || '').startsWith('data:image/png'), inside: b.width > 20 && b.left >= f.left - 2 && b.right <= f.right + 2 && b.bottom <= f.bottom + 2 };
+  });
+  if (!cut?.png) fail('doradca @360', 'mebel na zdjęciu klienta nie pokazuje się jako wycięte zdjęcie mebla');
+  else if (!cut.inside) fail('doradca @360', 'zdjęcie mebla wychodzi poza kadr zdjęcia klienta');
   const l = await mid(list);
   await swipe([[l.x + 60, l.y], [l.x - 120, l.y]]);
   if (!(await list.evaluate(e => e.scrollLeft) > 0)) fail('doradca @360', 'ruch palcem w bok nie przewija paska mebli');

@@ -15,9 +15,10 @@ import { discountPercent } from '../lib/pricing.js';
 import { estimateProgress, loadBar, rememberMs, setLoadBar, typicalMs } from '../lib/load-progress';
 import { normalizePostcode } from '../lib/locator.js';
 import { guessPostcode, postcodeConsent, rememberPostcode } from '../lib/postcode-guess';
+import { cutout } from '../lib/cutout.js';
 import {
   DEFAULT_CAMERA, SCALE_LIMITS, TOUCH_CM, WALL_HOLD_CM, basePoint, clampAnchor, cleanCamera, cropBack, describeBox, dimsFor, elevationFor, frameFor, freeSpot,
-  freeStanding, guideSvg, insideRoom, keepTouching, moveBy, nearestInLine, normTurn, placeAt, placeBase, placeOnWall, scaledCamera, shapes, snap, swapInPlace, toFrame, toWall, view,
+  freeStanding, guideSvg, insideRoom, keepInFrame, keepTouching, moveBy, nearestInLine, normTurn, placeAt, placeBase, placeOnWall, scaledCamera, shapes, snap, standee, swapInPlace, toFrame, toWall, view,
   wallPointOf,
 } from '../lib/room-box.js';
 
@@ -899,6 +900,7 @@ export function initAdvisor() {
     if (go) void generate();
   }
   function updateStudio() {
+    for (const p of ST.picked) void cutOf(p.imgBig || p.img, p.type); // zdjęcie mebla gotowe, zanim stanie na zdjęciu klienta
     if (!S.photo || !visUrl) { studio.hidden = true; return; }
     if (ST.forPhoto !== S.photo) Object.assign(ST, { picked: want ? [want] : [], boxes: {}, cam: undefined, scale: 100, result: null, spots: [], made: [], forPhoto: S.photo, showOriginal: false, prev: null, sig: '' }), coachOff.clear();
     studio.hidden = false;
@@ -1154,6 +1156,7 @@ export function initAdvisor() {
     urls.forEach((u, i) => { ST.boxes[u] = clampAnchor(after, kept[i] || old[i]); });
     // po nowym odczycie kamery (inne ściany) meble stojące zostają w pokoju
     urls.forEach(u => { ST.boxes[u] = insideRoom(after, ST.boxes[u], urls.filter(x => x !== u).map(x => ST.boxes[x])); });
+    urls.forEach(u => { if (!onWall(ST.boxes[u])) ST.boxes[u] = keepInFrame(after, ST.boxes[u]); }); // większy mebel nie wychodzi za zdjęcie
     // meble wiszące na ścianach nowego widoku (np. gdy model kamery podał, gdzie są ściany), w tym samym miejscu zdjęcia
     urls.forEach(u => {
       const b = ST.boxes[u];
@@ -1183,11 +1186,12 @@ export function initAdvisor() {
 
   // ----- bryły na zdjęciu: SVG na całym kadrze (viewBox = piksele zdjęcia), ściany od najdalszej, etykieta nad bryłą ------
   type BoxEl = {
-    svg: SVGSVGElement; g: SVGGElement; faces: SVGGElement; edges: SVGGElement; tags: SVGGElement; mark: SVGGElement; clip: SVGClipPathElement; pic: SVGImageElement; hit: SVGPathElement;
+    svg: SVGSVGElement; g: SVGGElement; faces: SVGGElement; edges: SVGGElement; tags: SVGGElement; mark: SVGGElement; pic: SVGImageElement; hit: SVGPathElement;
+    cut: Cut | null; cutSrc: string; shadow: string;
     chip: HTMLElement; num: HTMLElement; name: HTMLElement; size: HTMLElement; rot: HTMLButtonElement; swap: HTMLButtonElement; del: HTMLButtonElement; hint: HTMLElement;
   };
   const boxEls = new Map<string, BoxEl>();
-  let boxSeq = 0; // id ścieżek przycięcia i filtrów (unikalne w dokumencie, stałe dla bryły)
+  let boxSeq = 0; // id gradientu cienia (unikalne w dokumencie)
   let sel = ''; // bryła wybrana (fokus, dotknięcie, przeciąganie): obrys w kolorze mosiądzu
   let hintFor = '', hintText = '', hintT = 0; // podpis „Styka się z 2” / „Odstęp 24 cm” przy ostatnio przesuniętej bryle
   const SVGNS = 'http://www.w3.org/2000/svg';
@@ -1208,7 +1212,9 @@ export function initAdvisor() {
   /** Dosunięcie do sąsiadów, a mebla stojącego także do ściany, gdy stoi przy niej (toWall: tylko ze ścianami z kamery).
    *  `hold`: bryła była dosunięta do ściany w poprzednim kroku przeciągania, więc odkleja się dopiero dalej (bez skakania). */
   // Mebel stojący nie wychodzi za ściany pokoju (insideRoom), także ława i stół, które się do nich nie dosuwają
+  // i nie wychodzi za zdjęcie (keepInFrame): przy krawędzi kadr ucinał go w pół
   const settle = (vw: View, p: Product, b: Box, hold = false): { box: Box; wall: string | null } => {
+    if (!onWall(b)) b = keepInFrame(vw, b);
     if (isFree(p) && !onWall(b)) return { box: insideRoom(vw, b, othersOf(p)), wall: null };
     const s1 = snap(vw, b, snapTargets(p, b), SNAP_CM).box;
     if (onWall(s1)) return { box: s1, wall: null };
@@ -1218,16 +1224,16 @@ export function initAdvisor() {
   function makeBox(p: Product): BoxEl {
     // ściany rysują się od nowa przy każdym ruchu; palec trzyma stały, przezroczysty obrys bryły (hit), bo zdjęty z DOM
     // element pod palcem przerywa przeciąganie dotykiem (pointercancel)
-    // w środku: ściany, podgląd mebla (packshot), krawędzie, numer; elementy podglądu powstają raz (bez migania przy ruchu)
-    const id = ++boxSeq;
+    // w środku: podstawa albo ściany bryły, zdjęcie mebla (wycięte z tła, paintBoxes), krawędzie, numer
     const g = sv('g', { class: 'advisor-studio__box', tabindex: 0, role: 'button' }) as SVGGElement;
-    const shape = sv('g', { class: 'advisor-studio__shape' }), defs = sv('defs', {});
-    const clip = sv('clipPath', { id: `lv-bryla-${id}` }) as SVGClipPathElement;
-    // jasne piksele packshotu → przezroczyste (alfa = 3,25·A − 1,1·(R + G + B)): zostaje sam mebel, bez białego tła
-    const filter = sv('filter', { id: `lv-bez-tla-${id}`, 'color-interpolation-filters': 'sRGB' });
-    filter.append(sv('feColorMatrix', { type: 'matrix', values: '1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -1.1 -1.1 -1.1 3.25 0' }));
-    defs.append(clip, filter);
-    const pic = sv('image', { class: 'advisor-studio__pic', href: p.img, preserveAspectRatio: 'xMidYMax meet', 'clip-path': `url(#lv-bryla-${id})`, filter: `url(#lv-bez-tla-${id})` }) as SVGImageElement;
+    const shape = sv('g', { class: 'advisor-studio__shape' }), id = `lv-cien-${++boxSeq}`;
+    // cień mebla na podłodze: ciemny środek, miękki brzeg (bez filtra rozmycia, który na telefonie zwalnia przeciąganie)
+    const grad = sv('radialGradient', { id });
+    grad.append(sv('stop', { offset: 0.35, 'stop-color': '#1f1915', 'stop-opacity': 0.5 }), sv('stop', { offset: 1, 'stop-color': '#1f1915', 'stop-opacity': 0 }));
+    const defs = sv('defs', {});
+    defs.append(grad);
+    const pic = sv('image', { class: 'advisor-studio__pic', preserveAspectRatio: 'none' }) as SVGImageElement;
+    pic.style.display = 'none';
     const faces = sv('g', {}) as SVGGElement, edges = sv('g', {}) as SVGGElement, mark = sv('g', { class: 'advisor-studio__badge' }) as SVGGElement;
     const tags = sv('g', { class: 'advisor-studio__tags', 'aria-hidden': 'true' }) as SVGGElement; // „przód”, „tył”, „bok” na ścianach bryły
     shape.append(defs, faces, pic, edges, tags, mark);
@@ -1252,7 +1258,59 @@ export function initAdvisor() {
       h('span', { class: 'advisor-studio__chip-grab', 'aria-hidden': 'true', onpointerdown: grab }, num, name, size), rot, swap, del, hint);
     chip.addEventListener('focusin', () => select(p.url));
     for (const el of [svg, chip]) el.addEventListener('animationend', () => el.classList.remove('is-new'));
-    return { svg, g, faces, edges, tags, mark, clip, pic, hit, chip, num, name, size, rot, swap, del, hint };
+    return { svg, g, faces, edges, tags, mark, pic, hit, chip, num, name, size, rot, swap, del, hint, cut: null, cutSrc: '', shadow: `url(#${id})` };
+  }
+  /** Mebel wycięty z białego tła zdjęcia katalogowego (raz na zdjęcie): sam mebel jako obraz i jego średni kolor.
+   *  null, gdy zdjęcie nie jest packshotem na bieli (kuchnia w aranżacji) albo nie da się go odczytać: wtedy zostaje bryła. */
+  type Cut = { src: string; w: number; h: number; rgb: number[] };
+  const cuts = new Map<string, Promise<Cut | null>>();
+  const HOLE_TYPES = new Set(['stol', 'lawa', 'biurko', 'toaletka']); // meble na nogach: prześwit pod blatem to tło
+  function cutOf(src: string, type: string) {
+    let job = cuts.get(src);
+    if (!job) cuts.set(src, job = (async () => {
+      try {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+        await img.decode();
+        const k = Math.min(1, 720 / Math.max(img.naturalWidth, img.naturalHeight)); // dość na ekran telefonu i komputera
+        const W = Math.round(img.naturalWidth * k), H = Math.round(img.naturalHeight * k);
+        const cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        const cx = cv.getContext('2d', { willReadFrequently: true })!;
+        cx.fillStyle = '#fff';
+        cx.fillRect(0, 0, W, H);
+        cx.drawImage(img, 0, 0, W, H);
+        const data = cx.getImageData(0, 0, W, H);
+        const r = cutout(data.data, W, H, { holes: HOLE_TYPES.has(type) });
+        if (r.kept > 0.95 || r.x1 <= r.x0 || r.y1 <= r.y0) return null;
+        const w = r.x1 - r.x0 + 1, hh = r.y1 - r.y0 + 1;
+        cv.width = w; cv.height = hh; // sam mebel, bez pustych marginesów zdjęcia
+        cx.putImageData(data, -r.x0, -r.y0);
+        return { src: cv.toDataURL('image/png'), w, h: hh, rgb: r.rgb };
+      } catch { return null; }
+    })());
+    return job;
+  }
+  /** Zdjęcie mebla dla bryły: wycinane w tle (zaczyna się już przy wyborze mebla, updateStudio), potem mebel rysuje się
+   *  od nowa. Do tego czasu kształt jest ukryty (is-loading), żeby szara bryła nie mignęła przed zdjęciem mebla. */
+  function loadCut(el: BoxEl, p: Product) {
+    const src = p.imgBig || p.img;
+    if (el.cutSrc === src) return;
+    el.cutSrc = src;
+    el.cut = null;
+    el.svg.classList.add('is-loading');
+    void cutOf(src, p.type).then(cut => {
+      if (el.cutSrc !== src) return;
+      el.svg.classList.remove('is-loading');
+      if (!cut) return;
+      el.cut = cut;
+      el.pic.setAttribute('href', cut.src);
+      // bryła (mebel bokiem albo tyłem) w kolorze mebla: front, jaśniejszy wierzch, ciemniejsze boki
+      const tone = (f: number) => `rgb(${cut.rgb.map(v => Math.round(f > 1 ? 255 - (255 - v) / f : v * f)).join(' ')})`;
+      for (const [k, f] of [['front', 1], ['top', 1.35], ['side', 0.78]] as const) el.svg.style.setProperty(`--lv-${k}`, tone(f));
+      if (boxEls.get(p.url) === el) paintBoxes();
+    });
   }
   /** Bryły wybranych mebli na zdjęciu klienta (nie na gotowej wizualizacji). Elementy powstają raz na mebel, potem są
    *  tylko przerysowywane, więc fokus i przeciąganie trwają. Kolejność w DOM = numer mebla (kolejność klawisza Tab). */
@@ -1270,17 +1328,30 @@ export function initAdvisor() {
     paintBoxes();
   }
   const pts = (f: { pts: number[][] }) => f.pts.map(q => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
-  type Shapes = NonNullable<ReturnType<typeof shapes>>;
-  /** Podgląd mebla w bryle: packshot (mebel od przodu i z boku, jak bryła z frontem i widocznym bokiem) w obrysie bryły,
-   *  bez rozciągania, przycięty do bryły. Tylko gdy bryła stoi frontem do zdjęcia: na bryle bokiem packshot by mylił. */
-  function paintPicture(pic: SVGImageElement, box: Box, s: Shapes) {
-    const on = box.turn === 0 && s.faces.some(f => f.kind === 'front');
-    pic.style.display = on ? '' : 'none';
-    if (!on) return;
-    const { x0, y0, x1, y1 } = s.bbox;
-    for (const [k, v] of [['x', x0], ['y', y0], ['width', x1 - x0], ['height', y1 - y0]] as const) pic.setAttribute(k, v.toFixed(1));
+  /** Mebel frontem do aparatu: jego wycięte zdjęcie stoi na podłodze w całości, bez rozciągania i przycinania, w skali
+   *  z perspektywy (wymiary z katalogu), z miękkim cieniem na podłodze. Linia pod meblem pokazuje, że jest wybrany, a
+   *  obrys bryły pojawia się tylko na czas obracania (widać, dokąd patrzy front). Zwraca obrys na zdjęciu albo null:
+   *  mebel bokiem, tyłem albo bez packshotu zostaje bryłą. */
+  function paintPicture(el: BoxEl, vw: View, box: Box, s: NonNullable<ReturnType<typeof shapes>>) {
+    const st = el.cut ? standee(vw, box) : null, on = !!st?.front;
+    el.svg.classList.toggle('is-pictured', on);
+    el.svg.classList.toggle('is-tinted', !!el.cut);
+    el.pic.style.display = on ? '' : 'none';
+    if (!st || !on) return null;
+    const cut = el.cut!, sc = Math.max((st.k * box.w) / cut.w, (st.k * box.h) / cut.h); // packshot pokazuje też bok i wierzch, stąd większa z dwóch skal
+    const w = cut.w * sc, hh = cut.h * sc, x = st.x - w / 2, y = st.y - hh;
+    for (const [k, v] of [['x', x], ['y', y], ['width', w], ['height', hh]] as const) el.pic.setAttribute(k, v.toFixed(1));
+    // cień: elipsa wielkości podstawy mebla (połowa głębokości w perspektywie), mebel wiszący cienia na podłodze nie ma
+    const mid = st.base.reduce((a, q) => a + q[1], 0) / 4, ry = Math.max(st.y - mid, hh * 0.03);
+    el.faces.replaceChildren(...(box.e > 0 ? [] : [sv('ellipse', { class: 'advisor-studio__shadow', cx: st.x.toFixed(1), cy: (st.y - ry * 0.35).toFixed(1), rx: (w * 0.56).toFixed(1), ry: (ry * 1.5).toFixed(1), fill: el.shadow })]),
+      sv('line', { class: 'advisor-studio__front', x1: x.toFixed(1), y1: st.y.toFixed(1), x2: (x + w).toFixed(1), y2: st.y.toFixed(1) }));
+    el.edges.replaceChildren(...s.faces.map(f => sv('polygon', { class: 'advisor-studio__edge', points: pts(f) })));
+    el.tags.replaceChildren();
+    el.mark.replaceChildren();
+    el.hit.setAttribute('d', `M${x.toFixed(1)},${y.toFixed(1)}h${w.toFixed(1)}v${hh.toFixed(1)}h${(-w).toFixed(1)}Z`);
+    return { x0: x, y0: y, x1: x + w, y1: st.y, cx: st.x };
   }
-  /** Rysuje bryły w perspektywie zdjęcia: ściany, krawędzie, numer na froncie, etykieta nad bryłą (bez nachodzenia). */
+  /** Rysuje meble w perspektywie zdjęcia: zdjęcie mebla albo bryła (ściany, krawędzie, numer na froncie), etykieta nad nim (bez nachodzenia). */
   function paintBoxes() {
     paintTurn();
     const d = photoSize(), c = contentRect();
@@ -1290,9 +1361,11 @@ export function initAdvisor() {
     stBoxes.classList.toggle('is-compact', c.width < 480); // wąskie zdjęcie (telefon): na etykiecie numer i wymiary, nazwy są na liście
     const rows = ST.picked.flatMap((p, i) => {
       const el = boxEls.get(p.url), box = ST.boxes[p.url];
-      return el && box ? [{ p, n: i + 1, el, box, s: shapes(vw, box) }] : [];
+      return el && box ? [{ p, n: i + 1, el, box, s: shapes(vw, box), lay: null as { x0: number; y0: number; x1: number; y1: number; cx: number } | null }] : [];
     });
-    for (const { p, n, el, box, s } of rows) {
+    for (const row of rows) {
+      const { p, n, el, box, s } = row;
+      loadCut(el, p);
       el.svg.setAttribute('viewBox', `0 0 ${d.w} ${d.h}`);
       const busy = ST.busy;
       el.g.setAttribute('tabindex', busy ? '-1' : '0');
@@ -1303,12 +1376,14 @@ export function initAdvisor() {
       if (fresh === p.url) { el.svg.classList.add('is-new'); el.chip.classList.add('is-new'); }
       if (!s) { el.svg.style.display = 'none'; el.chip.hidden = true; continue; }
       el.svg.style.display = '';
-      // ściany z jasną obwódką (czytelne na ciemnym zdjęciu), podgląd mebla, ciemne krawędzie na wierzchu, numer na froncie;
-      // kolory ścian w CSS (front jaśniejszy od boków, jak na obrazie dla modelu: FACE_FILL w room-box.js)
+      el.svg.classList.toggle('is-turning', turning === p.url);
+      row.lay = paintPicture(el, vw, box, s);
+      if (!row.lay) {
+      row.lay = { ...s.bbox, cx: s.top ? s.top[0] : (s.bbox.x0 + s.bbox.x1) / 2 };
+      // bryła: ściany z jasną obwódką (czytelne na ciemnym zdjęciu), ciemne krawędzie na wierzchu, numer na froncie;
+      // kolory ścian w CSS: szare, a po wycięciu zdjęcia w kolorze mebla (front jaśniejszy od boków)
       el.faces.replaceChildren(...s.faces.map(f => sv('polygon', { class: `advisor-studio__face is-${f.kind}`, points: pts(f) })));
       el.edges.replaceChildren(...s.faces.map(f => sv('polygon', { class: 'advisor-studio__edge', points: pts(f) })));
-      el.clip.replaceChildren(...s.faces.map(f => sv('polygon', { points: pts(f) })));
-      paintPicture(el.pic, box, s);
       const at = s.front || s.top || [(s.bbox.x0 + s.bbox.x1) / 2, (s.bbox.y0 + s.bbox.y1) / 2];
       el.mark.replaceChildren(sv('circle', { cx: at[0].toFixed(1), cy: at[1].toFixed(1), r: (10 * k).toFixed(1) }),
         Object.assign(sv('text', { x: at[0].toFixed(1), y: at[1].toFixed(1), dy: '0.35em', 'font-size': (12 * k).toFixed(1) }), { textContent: String(n) }));
@@ -1325,6 +1400,7 @@ export function initAdvisor() {
         return [Object.assign(sv('text', { x: cx.toFixed(1), y: cy.toFixed(1), dy: '0.35em', 'font-size': (9.5 * k).toFixed(1), 'stroke-width': (3 * k).toFixed(1) }),
           { textContent: word.toLocaleUpperCase('pl') })];
       }));
+      }
       for (const [part, text] of [[el.num, `${n}.`], [el.name, shortName(p)], [el.size, sizeOf(box)]] as const) if (part.textContent !== text) part.textContent = text;
       el.rot.disabled = el.swap.disabled = el.del.disabled = busy;
       el.rot.title = fmt(V.rotate, { turn: turnName(box.turn) });
@@ -1341,10 +1417,10 @@ export function initAdvisor() {
     [...rows].filter(r => r.s).sort((a, b) => b.s!.dist - a.s!.dist).forEach((r, i) => { r.el.svg.style.zIndex = String(i + 1); });
     // etykieta nad bryłą (przy górnej krawędzi zdjęcia pod nią); bliższa bryła ma pierwszeństwo, następne nie nachodzą
     const W = c.width, H = c.height, taken: { x: number; y: number; w: number; h: number }[] = [];
-    for (const { el, s } of [...rows].filter(r => r.s).sort((a, b) => a.s!.dist - b.s!.dist)) {
+    for (const { el, lay } of [...rows].filter(r => r.s && r.lay).sort((a, b) => a.s!.dist - b.s!.dist)) {
       el.chip.hidden = false;
       const cw = el.chip.offsetWidth, chh = el.chip.offsetHeight, gap = 8;
-      const cx = (s!.top ? s!.top[0] : (s!.bbox.x0 + s!.bbox.x1) / 2) / k, y0 = s!.bbox.y0 / k, y1 = s!.bbox.y1 / k;
+      const cx = lay!.cx / k, y0 = lay!.y0 / k, y1 = lay!.y1 / k;
       const left = clampN(cx - cw / 2, 4, W - cw - 4);
       let top = y0 - chh - gap, below = false;
       if (top < 4) { below = true; top = y1 + gap + chh <= H - 4 ? y1 + gap : y0 + gap; }
@@ -1583,7 +1659,7 @@ export function initAdvisor() {
     if (!mv) return;
     e.preventDefault();
     const du = (mv[0] / 100) * vw.width, dv = (mv[1] / 100) * vw.height, wp = onWall(box) ? wallPointOf(vw, box) : null;
-    const raw = wp ? placeOnWall(vw, box, wp[0] + du, wp[1] + dv, othersOf(p)) : moveBy(vw, box, du, dv);
+    const raw = wp ? placeOnWall(vw, box, wp[0] + du, wp[1] + dv, othersOf(p)) : keepInFrame(vw, moveBy(vw, box, du, dv));
     const snapped = settle(vw, p, raw).box;
     // przyciąganie nie cofa ruchu z klawiatury: dosuniętą bryłę da się odsunąć o 1 %
     const along = (b: Box) => (b.ax - box.ax) * mv[0] + (b.ay - box.ay) * mv[1];
@@ -1602,6 +1678,7 @@ export function initAdvisor() {
     setTurn(p, box.turn + step, true);
     saveState();
   }
+  let turning = '', turnT = 0;
   /** Obrót bryły o dowolny kąt (suwak 0–360°): przy kątach prostych (±4°) przyciąga do nich, a wtedy dosuwa się do ściany
    *  i do sąsiadów; przy innych kątach mebel stoi swobodnie. Mebel wiszący obraca się sam według ściany, na której wisi. */
   function setTurn(p: Product, deg: number, announce = false) {
@@ -1616,6 +1693,10 @@ export function initAdvisor() {
       coachDone();
     }
     turnFor = p.url;
+    // na czas obracania na zdjęciu mebla widać obrys bryły: zdjęcie pokazuje mebel od frontu, obrys to, dokąd front patrzy
+    turning = p.url;
+    clearTimeout(turnT);
+    turnT = window.setTimeout(() => { turning = ''; paintBoxes(); }, 1400);
     const rel = relation(vw, p);
     hint(p, rel, !announce);
     paintBoxes();

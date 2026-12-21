@@ -7,9 +7,50 @@ import {
   toPlane, view,
 } from '../../src/lib/room-box.js';
 import * as rb from '../../src/lib/room-box.js';
+import { cutout } from '../../src/lib/cutout.js';
 
 const near = (a, b, eps, msg) => assert.ok(Math.abs(a - b) <= eps, `${msg ?? ''} ${a} ≉ ${b}`);
 const V = view(1280, 853, { horizon: 46, height: 100, fov: 80, vp: 50 });
+
+test('mebel na stojąco: skala z perspektywy, zdjęcie tylko gdy widać głównie front, mebel nie wychodzi z kadru', () => {
+  const box = { ...placeAt(V, { ax: 50, ay: 80, turn: 0, w: 157, h: 60, d: 39, e: 0 }, 640, 640) };
+  const st = rb.standee(V, box), far = rb.standee(V, placeAt(V, box, 640, 500));
+  assert.ok(st && far && st.front);
+  assert.ok(st.k > far.k, 'bliżej aparatu mebel jest większy');
+  assert.ok(st.y >= Math.max(st.base[2][1], st.base[3][1]), 'zdjęcie mebla stoi przy przedniej krawędzi podstawy, nie przy tylnej');
+  assert.equal(rb.standee(V, { ...box, turn: 90 }).front, false, 'bokiem do aparatu: bryła, nie zdjęcie');
+  assert.equal(rb.standee(V, { ...box, turn: 180 }).front, false, 'tyłem do aparatu: bryła');
+  assert.equal(rb.standee(V, { ...box, turn: 30 }).front, true);
+  // przy lewej i dolnej krawędzi zdjęcia mebel wraca w kadr (z dokładnością do zaokrąglenia kotwicy do 0,1 %)
+  for (const turn of [0, 90]) {
+    const kept = rb.keepInFrame(V, placeAt(V, { ...box, turn }, 20, 850)), r = rb.outline(V, kept);
+    assert.ok(r.x0 >= -2 && r.x1 <= V.width + 2 && r.y1 <= V.height + 2, `obrót ${turn}: ${JSON.stringify(r)}`);
+  }
+  assert.deepEqual(rb.keepInFrame(V, box), box, 'mebel w kadrze stoi tam, gdzie stał');
+});
+
+test('wycinanie mebla z białego tła: tło znika, biały front zostaje, prześwit między nogami tylko na życzenie', () => {
+  const W = 40, H = 30, mk = () => {
+    const px = new Uint8ClampedArray(W * H * 4).fill(255);
+    const set = (x, y, v) => { for (let k = 0; k < 3; k++) px[(y * W + x) * 4 + k] = v; };
+    for (let y = 8; y < 24; y++) for (let x = 10; x < 30; x++) set(x, y, 120); // mebel
+    for (let y = 10; y < 14; y++) for (let x = 13; x < 27; x++) set(x, y, 246); // biały front (nie czysta biel)
+    for (let y = 16; y < 22; y++) for (let x = 13; x < 27; x++) set(x, y, 255); // prześwit między nogami
+    return px;
+  };
+  const alpha = (px, x, y) => px[(y * W + x) * 4 + 3];
+  const a = mk(), ra = cutout(a, W, H);
+  assert.deepEqual([ra.x0, ra.y0, ra.x1, ra.y1], [10, 8, 29, 23]);
+  assert.equal(alpha(a, 0, 0), 0);
+  assert.equal(alpha(a, 20, 12), 255, 'biały front zostaje');
+  assert.equal(alpha(a, 20, 19), 255, 'zamknięta biel zostaje (lustro, biały wieniec)');
+  assert.ok(ra.kept > 0.2 && ra.kept < 0.4);
+  const b = mk();
+  cutout(b, W, H, { holes: true });
+  assert.equal(alpha(b, 20, 19), 0, 'prześwit między nogami znika');
+  assert.equal(alpha(b, 20, 12), 255);
+  assert.equal(cutout(new Uint8ClampedArray(W * H * 4).fill(90), W, H).kept, 1, 'zdjęcie bez białego tła zostaje całe');
+});
 
 test('ustawienia kamery: domyślne i przycięte do zakresu', () => {
   assert.deepEqual(cleanCamera(undefined), { ...DEFAULT_CAMERA });
