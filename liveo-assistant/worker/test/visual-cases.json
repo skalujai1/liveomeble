@@ -297,5 +297,36 @@
         }
       }
     ]
+  },
+  {
+    "id": "9-lustro-dante",
+    "opis": "Ten sam salon co 8, bryły: lustro DANTE DT20 (88 × 66 cm, rama dąb cremona torro, antracyt) na ścianie na wprost i ława FORREST FR11 na dywanie. Do porównania z podglądem mebla tylko w bryle lustra (:sylwetki-wiszace).",
+    "room": "/assets/wizualizacja-salon.webp",
+    "aspect": "3:2",
+    "kamera": "auto",
+    "items": [
+      {
+        "name": "Lustro DANTE DT20",
+        "type": "lustro",
+        "dims": "szer. 88 × wys. 66 × gł. 2 cm",
+        "finish": "Dąb cremona torro / antracyt mat",
+        "img": "/katalog/466ffbd67e-dt20_ac_a-818.webp",
+        "bryla": {
+          "ax": 45,
+          "ay": 76.5
+        }
+      },
+      {
+        "name": "Ława FORREST FR11",
+        "type": "lawa",
+        "dims": "szer. 115,4 × wys. 50 × gł. 67,4 cm",
+        "finish": "Orzech ciemny / dąb milano",
+        "img": "/katalog/6fa8a8bc14-fr11_b-1000.webp",
+        "bryla": {
+          "ax": 46,
+          "ay": 89
+        }
+      }
+    ]
   }
 ]
