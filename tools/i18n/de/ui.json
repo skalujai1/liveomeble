@@ -36,7 +36,8 @@
   "Dodaj zdjęcie pokoju": "Raumfoto hinzufügen",
   "Wróć do kompletów": "Zurück zu den Sets",
   "Doradca wnętrz działa w przeglądarce i wymaga włączonego JavaScriptu. Bez niego przejrzyj": "Der Einrichtungsberater läuft im Browser und benötigt aktiviertes JavaScript. Stöbern Sie stattdessen in unseren",
-  "albo wybierz pomieszczenie poniżej.": "oder wählen Sie unten einen Raum."
+  "albo wybierz pomieszczenie poniżej.": "oder wählen Sie unten einen Raum.",
+  "Jak to działa?": "Wie funktioniert es?"
  },
  "src/components/ArticleCard.astro": {
   "Czytaj artykuł": "Artikel lesen"
@@ -659,5 +660,41 @@
   "Szafki": "Schränke",
   "Zestaw": "Set",
   "Zestawy": "Sets"
+ },
+ "src/components/AdvisorTour.astro": {
+  "Jak to działa": "So funktioniert es",
+  "Doradca wnętrz w 4 krokach": "Der Einrichtungsberater in 4 Schritten",
+  "Zamknij samouczek": "Anleitung schließen",
+  "Zdjęcie pokoju": "Foto des Raums",
+  "Krok 1 z 4": "Schritt 1 von 4",
+  "Krok 2 z 4": "Schritt 2 von 4",
+  "Krok 3 z 4": "Schritt 3 von 4",
+  "Krok 4 z 4": "Schritt 4 von 4",
+  "Dodaj zdjęcie pokoju": "Foto des Raums hinzufügen",
+  "Zrób zdjęcie telefonem albo wybierz je z komputera. Najlepiej całe pomieszczenie, z drzwi albo z rogu, w świetle dziennym.": "Machen Sie ein Foto mit dem Handy oder wählen Sie eines auf dem Computer aus. Am besten den ganzen Raum, von der Tür oder aus einer Ecke, bei Tageslicht.",
+  "Salon": "Wohnzimmer",
+  "Kolory wnętrza": "Farben im Raum",
+  "Jaśniejsze": "Heller",
+  "Jak wnętrze": "Wie der Raum",
+  "Ciemniejsze": "Dunkler",
+  "Sprawdź, co widzi doradca": "Sehen Sie, was der Berater sieht",
+  "Doradca rozpozna pokój i odczyta kolory wnętrza. Jeśli się pomyli, popraw to i wybierz, czy meble mają być jaśniejsze, czy ciemniejsze.": "Der Berater erkennt den Raum und liest seine Farben aus. Wenn er sich irrt, korrigieren Sie es und wählen Sie, ob die Möbel heller oder dunkler sein sollen.",
+  "Zobacz w swoim pokoju": "Im eigenen Raum ansehen",
+  "Zobacz meble u siebie": "Möbel im eigenen Raum ansehen",
+  "Wybierz komplet z dopasowanych kolekcji, ustaw meble na zdjęciu i zobacz, jak będą wyglądały w Twoim pokoju.": "Wählen Sie ein Set aus den passenden Kollektionen, stellen Sie die Möbel ins Foto und sehen Sie, wie sie in Ihrem Raum aussehen.",
+  "Kod pocztowy": "Postleitzahl",
+  "Pokaż salony": "Möbelhäuser anzeigen",
+  "Salon partnerski": "Partner-Möbelhaus",
+  "Znajdź salon w pobliżu": "Möbelhaus in der Nähe finden",
+  "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie z wybraną kolekcją.": "Geben Sie Ihre Postleitzahl ein, und wir zeigen Ihnen die nächsten Partner-Möbelhäuser mit der gewählten Kollektion.",
+  "Kroki samouczka": "Schritte der Anleitung",
+  "Krok 1": "Schritt 1",
+  "Krok 2": "Schritt 2",
+  "Krok 3": "Schritt 3",
+  "Krok 4": "Schritt 4",
+  "Pomiń": "Überspringen",
+  "Wstecz": "Zurück",
+  "Dalej": "Weiter",
+  "Zaczynam": "Los geht’s"
  }
 }

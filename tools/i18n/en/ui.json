@@ -36,7 +36,8 @@
   "Dodaj zdjęcie pokoju": "Add a room photo",
   "Wróć do kompletów": "Back to sets",
   "Doradca wnętrz działa w przeglądarce i wymaga włączonego JavaScriptu. Bez niego przejrzyj": "The interior adviser runs in your browser and needs JavaScript enabled. Without it, browse our",
-  "albo wybierz pomieszczenie poniżej.": "or choose a room below."
+  "albo wybierz pomieszczenie poniżej.": "or choose a room below.",
+  "Jak to działa?": "How does it work?"
  },
  "src/components/ArticleCard.astro": {
   "Czytaj artykuł": "Read article"
@@ -659,5 +660,43 @@
   "Szafki": "Cabinets",
   "Zestaw": "Set",
   "Zestawy": "Sets"
+ },
+ "src/components/AdvisorTour.astro": {
+  "Jak to działa": "How it works",
+  "Doradca wnętrz w 4 krokach": "The interior adviser in 4 steps",
+  "Zamknij samouczek": "Close the guide",
+  "Zdjęcie pokoju": "Room photo",
+  "Krok 1 z 4": "Step 1 of 4",
+  "Krok 2 z 4": "Step 2 of 4",
+  "Krok 3 z 4": "Step 3 of 4",
+  "Krok 4 z 4": "Step 4 of 4",
+  "Dodaj zdjęcie pokoju": "Add a photo of your room",
+  "Zrób zdjęcie telefonem albo wybierz je z komputera. Najlepiej całe pomieszczenie, z drzwi albo z rogu, w świetle dziennym.": "Take a photo with your phone or choose one from your computer. Ideally the whole room, from the doorway or a corner, in daylight.",
+  "Salon": "Living room",
+  "Kolory wnętrza": "Room colours",
+  "Jaśniejsze": "Lighter",
+  "Jak wnętrze": "Match the room",
+  "Ciemniejsze": "Darker",
+  "Sprawdź, co widzi doradca": "See what the adviser sees",
+  "Doradca rozpozna pokój i odczyta kolory wnętrza. Jeśli się pomyli, popraw to i wybierz, czy meble mają być jaśniejsze, czy ciemniejsze.": "The adviser recognises the room and reads its colours. If it gets something wrong, correct it and choose whether the furniture should be lighter or darker.",
+  "Zobacz w swoim pokoju": "See it in your room",
+  "Zobacz meble u siebie": "See the furniture in your room",
+  "Wybierz komplet z dopasowanych kolekcji, ustaw meble na zdjęciu i zobacz, jak będą wyglądały w Twoim pokoju.": "Choose a set from the matching collections, place the furniture in your photo and see how it will look in your room.",
+  "Kod pocztowy": "Postcode",
+  "Pokaż salony": "View showrooms",
+  "Salon partnerski": "Partner showroom",
+  "2,4 km": "2.4 km",
+  "5,1 km": "5.1 km",
+  "Znajdź salon w pobliżu": "Find a showroom near you",
+  "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie z wybraną kolekcją.": "Enter your postcode and we will show you the nearest partner showrooms with the chosen collection.",
+  "Kroki samouczka": "Guide steps",
+  "Krok 1": "Step 1",
+  "Krok 2": "Step 2",
+  "Krok 3": "Step 3",
+  "Krok 4": "Step 4",
+  "Pomiń": "Skip",
+  "Wstecz": "Back",
+  "Dalej": "Next",
+  "Zaczynam": "Let’s start"
  }
 }

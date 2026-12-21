@@ -9,6 +9,7 @@
 import Media from './Media.astro';
 import Rich from './Rich.astro';
 import StoreFinder from './StoreFinder.astro';
+import AdvisorTour from './AdvisorTour.astro';
 import { ASSISTANT, CHAT_URL } from '../config';
 import { roomImage } from '../lib/images';
 import { boardFinishes, rooms } from '../lib/site';
@@ -75,6 +76,11 @@ const ghost = [
       </ol>
       <p class="advisor-steps__now" aria-hidden="true">Krok <b data-step-n>1</b> z {steps.length} · <span data-step-label>{steps[0].label}</span></p>
     </nav>
+    {/* samouczek w 4 krokach (AdvisorTour.astro): sam otwiera się przy pierwszym wejściu, ten przycisk w każdej chwili */}
+    <button class="adv-bar__help" type="button" data-adv-tour-open aria-haspopup="dialog">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7" /><path d="M12 17.2h.01" /></svg>
+      <span>Jak to działa?</span>
+    </button>
   </header>
   <noscript><p class="adv-noscript">Doradca wnętrz działa w przeglądarce i wymaga włączonego JavaScriptu. Bez niego przejrzyj <a href="/kolekcje/">kolekcje</a> albo wybierz pomieszczenie poniżej.</p></noscript>
 
@@ -460,6 +466,7 @@ const ghost = [
       </div>
     </div>
   </div>
+  <AdvisorTour privacy={hero?.privacy} />
   <script type="application/json" is:inline data-advisor-boot set:html={JSON.stringify(boot).replace(/</g, '\\u003c')} />
 </section>
 

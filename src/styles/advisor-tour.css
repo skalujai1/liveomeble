@@ -1,0 +1,302 @@
+/* Samouczek doradcy wnętrz (components/AdvisorTour.astro): okno z czterema krokami i małymi animacjami rysunku pokoju.
+   Animacje ruszają, gdy krok dostaje klasę is-active (skrypt dokłada ją od nowa przy każdym wejściu). Stan końcowy jest
+   stylem bazowym, a klatki kluczowe opisują tylko drogę do niego: przy ograniczonym ruchu widać od razu gotowy obraz. */
+
+.adv-tour {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  --t-wall: #ece3d5;
+  --t-floor-a: #c9a177;
+  --t-floor-b: #ad8359;
+  --t-oak-a: #bb8e5f;
+  --t-oak-b: #d0a576;
+  width: min(44rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 30px 80px rgb(31 25 21 / 0.35);
+}
+.adv-tour::backdrop { background: rgb(31 25 21 / 0.62); }
+.adv-tour[open] { animation: t-dialog-in 320ms var(--ease-out) both; }
+.adv-tour :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.adv-tour__box { display: grid; gap: 1rem; padding: 1.5rem 1.5rem 0; }
+.adv-tour__head { position: relative; padding-right: 2.75rem; }
+.adv-tour__kicker { margin: 0 0 0.375rem; font: var(--weight-medium) 0.6875rem/1.2 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-brass-ink); }
+.adv-tour__title { margin: 0; font: var(--weight-display) 1.625rem/1.15 var(--font-display); letter-spacing: 0; }
+.adv-tour__x { position: absolute; top: -0.625rem; right: -0.625rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--color-text); cursor: pointer; }
+.adv-tour__x .ico { width: 1.25rem; height: 1.25rem; }
+
+/* kroki w jednej komórce siatki: okno ma stałą wysokość najdłuższego kroku i nie skacze przy przełączaniu
+   (bez atrybutu hidden, bo base.css chowa [hidden] przez display: none !important) */
+.adv-tour__slides { display: grid; }
+.adv-tour__slide { grid-area: 1 / 1; min-width: 0; }
+.adv-tour__slide:not(.is-active) { visibility: hidden; }
+.adv-tour__n { margin: 1.125rem 0 0.375rem; font: var(--weight-medium) 0.6875rem/1 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-brass-ink); }
+.adv-tour__step { margin: 0 0 0.5rem; font: var(--weight-display) 1.375rem/1.2 var(--font-display); letter-spacing: 0; }
+.adv-tour__text { max-width: 38rem; margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--color-text-muted); }
+.adv-tour__note { display: flex; align-items: flex-start; gap: 0.5rem; max-width: 38rem; margin: 0.75rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: var(--color-text-muted); }
+.adv-tour__note .ico { flex: none; width: 1rem; height: 1rem; margin-top: 0.0625rem; color: var(--color-brass-ink); }
+
+/* stopka przyklejona do dołu okna: przy niskim ekranie treść się przewija, a „Dalej” zostaje pod palcem */
+.adv-tour__foot { position: sticky; bottom: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.75rem 0 1.25rem; border-top: 1px solid var(--color-line); background: var(--color-bg); }
+.adv-tour__dots { display: flex; gap: 0.125rem; }
+.adv-tour__dot { position: relative; width: 2rem; height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.adv-tour__dot::before { content: ""; position: absolute; left: 0.25rem; right: 0.25rem; top: 50%; height: 3px; margin-top: -1.5px; background: var(--color-line); transition: background-color var(--dur) var(--ease-out); }
+.adv-tour__dot[aria-current="step"]::before { background: var(--color-brass-ink); }
+.adv-tour__dot:hover::before { background: var(--color-line-strong); }
+.adv-tour__nav { display: flex; align-items: center; gap: 0.25rem; margin-left: auto; }
+.adv-tour__link { min-height: 2.75rem; padding: 0 0.75rem; border: 0; background: none; color: var(--color-text); font: var(--weight-medium) 0.75rem/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: 5px; cursor: pointer; }
+.adv-tour__link[hidden] { display: none; }
+.adv-tour__next {
+  display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 1.25rem; border: 0;
+  background: var(--color-dark); color: #fff; font: var(--weight-medium) 0.75rem/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.adv-tour__next::after { content: ""; flex: none; width: 1.125rem; height: 1.125rem; background: var(--color-brass); -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; transition: transform var(--dur) var(--ease-out); }
+.adv-tour__next:hover { background: var(--color-dark-hover); }
+.adv-tour__next:hover::after { transform: translateX(3px); }
+
+/* przycisk „Jak to działa?” w pasku doradcy */
+.adv-bar__help {
+  flex: none; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; margin-left: auto; padding: 0 0.25rem;
+  border: 0; background: none; color: var(--color-text); font: var(--weight-medium) 0.8125rem/1 var(--font-sans); white-space: nowrap; cursor: pointer;
+}
+.adv-bar__help .ico { width: 1.125rem; height: 1.125rem; color: var(--color-brass-ink); }
+.adv-bar__help:hover span { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 63.99rem) {
+  .adv-bar__title { order: -2; }
+  .adv-bar__help { order: -1; }
+}
+
+/* ---------- scena: rysunek pokoju ---------- */
+.t-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: color-mix(in srgb, var(--color-brass) 11%, var(--color-surface)); font-size: clamp(0.5625rem, 1.5vw, 0.75rem); }
+.t-frame { position: absolute; left: 6%; right: 6%; top: 8%; bottom: 8%; }
+.t-room {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, transparent calc(64% - 3px), #faf5ec calc(64% - 3px) 64%, transparent 64%),
+    linear-gradient(to bottom, var(--t-wall) 0 64%, transparent 64%),
+    repeating-linear-gradient(98deg, rgb(70 42 18 / 0.12) 0 1px, transparent 1px 13%),
+    linear-gradient(var(--t-floor-a), var(--t-floor-b));
+  box-shadow: 0 10px 28px rgb(31 25 21 / 0.2);
+}
+.t-room__window {
+  position: absolute; left: 8%; top: 10%; width: 18%; height: 44%;
+  background:
+    linear-gradient(#fff, #fff) 50% 0 / 3px 100% no-repeat,
+    linear-gradient(#fff, #fff) 0 44% / 100% 3px no-repeat,
+    linear-gradient(165deg, #fbfaf6, #d6e3ea);
+  box-shadow: inset 0 0 0 4px #fff, 0 0 0 1px rgb(0 0 0 / 0.07);
+}
+.t-room__sun { position: absolute; left: 4%; top: 66%; width: 36%; height: 24%; background: radial-gradient(closest-side, rgb(255 240 210 / 0.55), transparent); transform: skewX(-24deg); }
+.t-room__plant {
+  position: absolute; right: 7%; bottom: 27%; width: 7%; aspect-ratio: 1 / 2.3;
+  background:
+    radial-gradient(circle at 50% 22%, #6f8a59 0 30%, transparent 31%),
+    radial-gradient(circle at 26% 42%, #5d7849 0 26%, transparent 27%),
+    radial-gradient(circle at 74% 44%, #7b9562 0 26%, transparent 27%),
+    linear-gradient(#bda98f, #a48e73) 50% 100% / 64% 30% no-repeat;
+}
+
+/* krok 1: zdjęcie trafia z telefonu do pustego kadru */
+.t-drop {
+  position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 0.6em;
+  border: 2px dashed color-mix(in srgb, var(--color-brass-ink) 55%, transparent); background: color-mix(in srgb, #fff 45%, transparent);
+  color: var(--color-brass-ink); font: var(--weight-medium) 1em/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0;
+}
+.t-drop .ico { width: 2.4em; height: 2.4em; }
+.t-ok { position: absolute; z-index: 3; top: -0.9em; right: -0.9em; display: grid; place-items: center; width: 2.6em; height: 2.6em; border-radius: 50%; background: var(--color-dark); color: var(--color-brass); box-shadow: 0 4px 12px rgb(31 25 21 / 0.3); }
+.t-ok .ico { width: 1.3em; height: 1.3em; stroke-width: 2.5; }
+.t-phone { position: absolute; right: 10%; bottom: 6%; z-index: 4; width: 13%; aspect-ratio: 9 / 17; padding: 0.5em; border-radius: 0.9em; background: var(--color-dark); box-shadow: 0 8px 24px rgb(31 25 21 / 0.35); opacity: 0; }
+.t-phone__shot { display: block; width: 100%; height: 100%; border-radius: 0.4em; background: linear-gradient(to bottom, var(--t-wall) 0 60%, var(--t-floor-a) 60%); }
+.is-active .t-stage--1 .t-phone { animation: t-phone 1.7s ease both 0.15s; }
+.is-active .t-stage--1 .t-drop { animation: t-drop 2s ease both; }
+.is-active .t-stage--1 .t-room { animation: t-room-in 0.8s var(--ease-out) 1.15s backwards; }
+.is-active .t-stage--1 .t-ok { animation: t-pop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) 2s backwards; }
+
+/* krok 2: odczyt pokoju i kolorów */
+.t-scan { position: absolute; z-index: 2; left: 0; right: 0; top: 100%; height: 2px; background: var(--color-brass); box-shadow: 0 0 16px 5px rgb(210 173 120 / 0.55); opacity: 0; }
+.t-chip { position: absolute; z-index: 3; left: 4%; top: 6%; padding: 0.5em 0.8em; background: rgb(255 255 255 / 0.94); box-shadow: 0 2px 8px rgb(31 25 21 / 0.14); font: var(--weight-medium) 1em/1 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; }
+.t-palette { position: absolute; z-index: 3; left: 4%; bottom: 7%; display: flex; align-items: center; gap: 0.5em; padding: 0.55em 0.8em; background: rgb(255 255 255 / 0.94); box-shadow: 0 2px 8px rgb(31 25 21 / 0.14); }
+.t-palette__label { margin-right: 0.2em; font: var(--weight-medium) 0.85em/1 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); }
+.t-palette i { width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14); }
+.t-tone { position: absolute; z-index: 3; right: 4%; bottom: 4%; display: flex; padding: 0.3em; gap: 0.3em; background: #fff; box-shadow: 0 4px 14px rgb(31 25 21 / 0.18); font: var(--weight-medium) 0.9em/1 var(--font-sans); }
+.t-tone span { padding: 0.55em 0.75em; white-space: nowrap; }
+.t-tone .is-on { background: var(--color-dark); color: #fff; }
+.is-active .t-stage--2 .t-scan { animation: t-scan 1.6s ease-in-out 0.3s both; }
+.is-active .t-stage--2 .t-chip { animation: t-rise 0.4s var(--ease-out) 1.75s backwards; }
+.is-active .t-stage--2 .t-palette { animation: t-rise 0.4s var(--ease-out) 1.95s backwards; }
+.is-active .t-stage--2 .t-palette i { animation: t-pop 0.35s cubic-bezier(0.2, 1.5, 0.4, 1) backwards; }
+.is-active .t-stage--2 .t-palette i:nth-of-type(1) { animation-delay: 2.15s; }
+.is-active .t-stage--2 .t-palette i:nth-of-type(2) { animation-delay: 2.27s; }
+.is-active .t-stage--2 .t-palette i:nth-of-type(3) { animation-delay: 2.39s; }
+.is-active .t-stage--2 .t-palette i:nth-of-type(4) { animation-delay: 2.51s; }
+.is-active .t-stage--2 .t-tone { animation: t-rise 0.4s var(--ease-out) 2.7s backwards; }
+.is-active .t-stage--2 .t-tone .is-on { animation: t-select 0.35s ease 3.15s backwards; }
+
+/* krok 3: szare bryły na zdjęciu, przesunięcie, „Zobacz w swoim pokoju”, meble w kolorze dębu */
+.t-block { position: absolute; z-index: 2; background: rgb(118 118 118 / 0.38); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.75); }
+.t-block::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 0.7em; background: rgb(160 160 160 / 0.4); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6); transform: skewX(-38deg); transform-origin: bottom; opacity: 0; }
+.t-block--tall { left: 70%; width: 12%; bottom: 27%; height: 50%; }
+.t-block--low { left: 40%; width: 27%; bottom: 28%; height: 15%; }
+.t-block--shelf { left: 42.5%; width: 22%; top: 25%; height: 4.5%; }
+.t-furn { position: absolute; inset: 0; box-shadow: 0 6px 10px -4px rgb(31 25 21 / 0.35); }
+.t-block--tall .t-furn {
+  background:
+    linear-gradient(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.28)) 50% 9% / 72% 44% no-repeat,
+    linear-gradient(#ffe2b0, #ffe2b0) 50% 7% / 72% 2px no-repeat,
+    linear-gradient(#5c4430, #5c4430) 50% 72% / 2px 30% no-repeat,
+    linear-gradient(90deg, var(--t-oak-a), var(--t-oak-b) 55%, var(--t-oak-a));
+}
+.t-block--low .t-furn {
+  background:
+    linear-gradient(#5c4430, #5c4430) 50% 55% / 1px 70% no-repeat,
+    linear-gradient(#5c4430, #5c4430) 30% 30% / 14% 2px no-repeat,
+    linear-gradient(#5c4430, #5c4430) 70% 30% / 14% 2px no-repeat,
+    linear-gradient(90deg, var(--t-oak-a), var(--t-oak-b) 50%, var(--t-oak-a));
+}
+.t-block--shelf .t-furn { background: linear-gradient(var(--t-oak-b), var(--t-oak-a)); }
+.t-block--shelf .t-furn::after {
+  content: ""; position: absolute; left: 14%; bottom: 100%; width: 30%; height: 300%;
+  background: linear-gradient(90deg, #6d7c8a 0 20%, transparent 20% 26%, #cdb68e 26% 46%, transparent 46% 52%, #8a5a4a 52% 72%, transparent 72% 78%, #a7a08f 78% 96%, transparent 96%);
+}
+.t-flash { position: absolute; z-index: 3; inset: 0; background: radial-gradient(circle at 56% 58%, rgb(255 255 255 / 0.9), transparent 62%); opacity: 0; pointer-events: none; }
+.t-cursor { position: absolute; z-index: 5; left: 50%; top: 91%; width: 2em; height: 2em; fill: #fff; stroke: var(--color-dark); stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3)); opacity: 0; }
+.t-cta {
+  position: absolute; z-index: 4; left: 50%; bottom: 5%; transform: translateX(-50%); padding: 0.75em 1.1em; white-space: nowrap;
+  background: var(--color-dark); color: #fff; font: var(--weight-medium) 0.95em/1 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; box-shadow: 0 6px 16px rgb(31 25 21 / 0.3);
+}
+.is-active .t-stage--3 .t-block { animation: t-drop-in 0.5s var(--ease-out) backwards; }
+.is-active .t-stage--3 .t-block--tall { animation-delay: 0.2s; }
+.is-active .t-stage--3 .t-block--shelf { animation-delay: 0.6s; }
+.is-active .t-stage--3 .t-block--low { animation: t-drag 2.3s var(--ease-out) 0.4s both; }
+.is-active .t-stage--3 .t-block::before { animation: t-face 3.4s linear both; }
+.is-active .t-stage--3 .t-cursor { animation: t-cursor 3.1s ease-in-out 0.3s both; }
+.is-active .t-stage--3 .t-cta { animation: t-rise-x 0.4s var(--ease-out) 2.35s backwards, t-press-x 0.3s ease 3.05s; }
+.is-active .t-stage--3 .t-flash { animation: t-flash 0.9s ease 3.25s both; }
+.is-active .t-stage--3 .t-furn { animation: t-fade 0.7s ease 3.4s backwards; }
+
+/* krok 4: kod pocztowy, pinezki na mapie, lista salonów */
+.t-map {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 78% 24%, #dfe8d2 0 11%, transparent 11.5%),
+    radial-gradient(circle at 60% 82%, #dfe8d2 0 8%, transparent 8.5%),
+    repeating-linear-gradient(32deg, transparent 0 15%, #fff 15% 16.3%),
+    repeating-linear-gradient(-58deg, transparent 0 21%, #fff 21% 22.6%),
+    #eef0ea;
+}
+.t-map__river { position: absolute; left: -10%; top: 58%; width: 120%; height: 40%; border-top: 0.6em solid #c4dbe8; border-radius: 50%; }
+.t-pin { position: absolute; z-index: 2; width: 2.2em; height: 2.2em; margin: -2.2em 0 0 -1.1em; color: var(--color-dark); }
+.t-pin .ico { width: 100%; height: 100%; fill: var(--color-brass); stroke: var(--color-dark); stroke-width: 1.4; }
+.t-pin--a { left: 74%; top: 44%; }
+.t-pin--b { left: 86%; top: 66%; }
+.t-pin--c { left: 61%; top: 30%; }
+.t-you { position: absolute; left: 70%; top: 58%; width: 0.9em; height: 0.9em; margin: -0.45em 0 0 -0.45em; border-radius: 50%; background: var(--color-focus); box-shadow: 0 0 0 0.25em #fff; }
+.t-search { position: absolute; z-index: 3; left: 5%; top: 9%; width: 47%; display: grid; gap: 0.5em; padding: 1.1em; background: #fff; box-shadow: 0 8px 22px rgb(31 25 21 / 0.16); }
+.t-search__label { font: var(--weight-medium) 0.85em/1 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); }
+.t-search__row { display: flex; gap: 0.4em; }
+.t-search__input { flex: 1; display: flex; align-items: center; min-width: 0; padding: 0 0.7em; height: 2.6em; box-shadow: inset 0 0 0 1px var(--color-line-strong); font: 600 1.15em/1 var(--font-sans); letter-spacing: 0.04em; }
+.t-type { display: inline-block; overflow: hidden; width: 6ch; white-space: nowrap; font-weight: 600; }
+.t-caret { display: inline-block; width: 1px; height: 1.1em; margin-left: 1px; background: currentColor; opacity: 0; }
+.t-search__go { display: grid; place-items: center; padding: 0 0.8em; background: var(--color-dark); color: #fff; font: var(--weight-medium) 0.85em/1 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.t-list { display: grid; gap: 0.35em; margin: 0.2em 0 0; padding: 0; list-style: none; }
+.t-list li { display: flex; justify-content: space-between; gap: 0.6em; padding: 0.55em 0.7em; background: color-mix(in srgb, var(--color-brass) 10%, #fff); font: 1em/1.2 var(--font-sans); }
+.t-list b { font-weight: 600; }
+.t-list span { color: var(--color-text-muted); white-space: nowrap; }
+.is-active .t-stage--4 .t-type { animation: t-type 1s steps(6, end) 0.35s backwards; }
+.is-active .t-stage--4 .t-caret { animation: t-blink 0.5s steps(1) 0.2s 4 both; }
+.is-active .t-stage--4 .t-search__go { animation: t-press 0.3s ease 1.5s; }
+.is-active .t-stage--4 .t-pin { animation: t-pin 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+.is-active .t-stage--4 .t-pin--c { animation-delay: 1.75s; }
+.is-active .t-stage--4 .t-pin--a { animation-delay: 1.95s; }
+.is-active .t-stage--4 .t-pin--b { animation-delay: 2.15s; }
+.is-active .t-stage--4 .t-you { animation: t-pulse 1.4s ease-out 1.6s 3; }
+.is-active .t-stage--4 .t-list li { animation: t-rise 0.4s var(--ease-out) backwards; }
+.is-active .t-stage--4 .t-list li:nth-child(1) { animation-delay: 2.35s; }
+.is-active .t-stage--4 .t-list li:nth-child(2) { animation-delay: 2.55s; }
+
+/* ---------- klatki kluczowe ---------- */
+@keyframes t-dialog-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+@keyframes t-phone {
+  0% { opacity: 0; transform: translateY(35%); }
+  25%, 62% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translate(-60%, -45%) scale(0.7); }
+}
+@keyframes t-drop { 0%, 58% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes t-room-in { from { opacity: 0; transform: translateY(6%) scale(0.96); } }
+@keyframes t-pop { from { opacity: 0; transform: scale(0.3); } }
+@keyframes t-rise { from { opacity: 0; transform: translateY(0.8em); } }
+@keyframes t-rise-x { from { opacity: 0; transform: translate(-50%, 0.8em); } }
+@keyframes t-scan { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 86% { top: 100%; opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes t-select { from { background: transparent; color: inherit; } }
+@keyframes t-drop-in { from { opacity: 0; transform: translateY(-30%); } }
+@keyframes t-drag {
+  0% { opacity: 0; transform: translate(-22%, -30%); }
+  14% { opacity: 1; transform: translate(-22%, 0); }
+  42% { transform: translate(-22%, 0); }
+  74%, 100% { opacity: 1; transform: none; }
+}
+@keyframes t-face { 0%, 8% { opacity: 0; } 18%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes t-cursor {
+  0% { opacity: 0; left: 82%; top: 96%; transform: none; }
+  20% { opacity: 1; left: 47%; top: 66%; transform: none; }
+  26% { left: 47%; top: 66%; transform: scale(0.82); }
+  52% { left: 53.5%; top: 66%; transform: scale(0.82); }
+  58% { left: 53.5%; top: 66%; transform: none; }
+  80% { left: 52%; top: 90%; transform: none; }
+  86% { left: 52%; top: 90%; transform: scale(0.82); }
+  92% { opacity: 1; left: 52%; top: 90%; transform: none; }
+  100% { opacity: 0; left: 52%; top: 90%; transform: none; }
+}
+@keyframes t-press-x { 50% { transform: translateX(-50%) scale(0.94); } }
+@keyframes t-press { 50% { transform: scale(0.94); } }
+@keyframes t-flash { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes t-fade { from { opacity: 0; } }
+@keyframes t-type { from { width: 0; } }
+@keyframes t-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes t-pin { from { opacity: 0; transform: translateY(-70%); } }
+@keyframes t-pulse { 0% { box-shadow: 0 0 0 0.25em #fff, 0 0 0 0.25em rgb(46 84 64 / 0.45); } 100% { box-shadow: 0 0 0 0.25em #fff, 0 0 0 1.6em rgb(46 84 64 / 0); } }
+
+/* ---------- niski ekran komputera: rysunek obok tekstu, żeby całe okno mieściło się bez przewijania ---------- */
+@media (min-width: 48rem) and (max-height: 47.99rem) {
+  .adv-tour { width: min(58rem, calc(100vw - 1.5rem)); }
+  .adv-tour__slide { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto auto auto 1fr; column-gap: 1.75rem; align-content: start; }
+  .adv-tour__slide > .t-stage { grid-column: 1; grid-row: 1 / span 4; align-self: start; }
+  .adv-tour__slide > :not(.t-stage) { grid-column: 2; }
+  .adv-tour__n { margin-top: 0.25rem; }
+}
+
+/* ---------- telefon: okno od dołu ekranu ---------- */
+@media (max-width: 40rem) {
+  .adv-tour { width: 100vw; max-width: 100vw; max-height: calc(100dvh - 2.5rem); margin: auto 0 0; }
+  .adv-tour__box { gap: 0.75rem; padding: 1.125rem 1rem 0; }
+  .adv-tour__foot { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+  .adv-tour__title { font-size: 1.375rem; }
+  .adv-tour__step { font-size: 1.25rem; }
+  .adv-tour__text { font-size: 0.875rem; }
+  .adv-tour__n { margin-top: 0.875rem; }
+  .t-stage { aspect-ratio: 4 / 3; }
+  .t-frame { left: 5%; right: 5%; top: 7%; bottom: 7%; }
+  .t-tone span:not(.is-on) { display: none; }
+  .t-search { width: 62%; }
+  .adv-tour__foot { gap: 0.5rem; }
+  .adv-tour__dot { width: 1.5rem; }
+  .adv-tour__link { padding: 0 0.5rem; letter-spacing: 0.1em; }
+  .adv-tour__next { padding: 0 1rem; letter-spacing: 0.1em; }
+}
+/* niski telefon: niższy rysunek */
+@media (max-width: 40rem) and (max-height: 44rem) {
+  .t-stage { aspect-ratio: 16 / 10; }
+  .adv-tour__n { margin-top: 0.625rem; }
+}
+
+/* bez ruchu: od razu stan końcowy każdego kroku (style bazowe), bez migającej karetki i pulsu */
+@media (prefers-reduced-motion: reduce) {
+  .adv-tour[open], .adv-tour .t-stage *, .adv-tour .t-stage *::before, .adv-tour .t-stage *::after { animation: none !important; }
+}

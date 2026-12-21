@@ -1,0 +1,117 @@
+---
+// Samouczek doradcy wnętrz: okno przy pierwszym wejściu na stronę doradcy (i po „Jak to działa?” w pasku narzędzia)
+// z czterema krokami jak w narzędziu: zdjęcie → pokój i kolory → meble u siebie → salon w pobliżu. Każdy krok ma małą
+// animację z rysunku pokoju (bez zdjęć i bez dodatkowych plików), przy ograniczonym ruchu od razu stan końcowy.
+// Zachowanie: src/scripts/advisor-tour.ts (zapamiętanie w localStorage, kolejność z oknem wyboru kraju). Bez analityki.
+// Napisy są zwykłym tekstem między znacznikami i w atrybutach: wersje językowe tłumaczy tools/i18n/<lang>/ui.json.
+import '../styles/advisor-tour.css';
+
+interface Props { privacy?: string }
+const { privacy } = Astro.props;
+const x = '<path d="M6 6l12 12M18 6 6 18"/>';
+const check = '<path d="M20 6 9 17l-5-5"/>';
+const up = '<path d="M12 16V5M7 10l5-5 5 5M5 19h14"/>';
+const lock = '<rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
+const cursor = '<path d="M5 3l14 8-6 1.6L10 19z"/>';
+const pin = '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>';
+---
+<dialog class="adv-tour" aria-labelledby="adv-tour-title" data-adv-tour>
+  <div class="adv-tour__box">
+    <header class="adv-tour__head">
+      <p class="adv-tour__kicker">Jak to działa</p>
+      <h2 class="adv-tour__title" id="adv-tour-title">Doradca wnętrz w 4 krokach</h2>
+      <button class="adv-tour__x" type="button" data-tour-close aria-label="Zamknij samouczek"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" set:html={x} /></button>
+    </header>
+
+    <div class="adv-tour__slides">
+      <section class="adv-tour__slide is-active" data-tour-slide="0" aria-labelledby="adv-tour-s1">
+        <div class="t-stage t-stage--1" aria-hidden="true">
+          <div class="t-frame">
+            <div class="t-drop"><svg class="ico" viewBox="0 0 24 24" set:html={up} /><span>Zdjęcie pokoju</span></div>
+            <div class="t-room"><i class="t-room__window"></i><i class="t-room__sun"></i><i class="t-room__plant"></i></div>
+            <span class="t-ok"><svg class="ico" viewBox="0 0 24 24" set:html={check} /></span>
+          </div>
+          <div class="t-phone"><i class="t-phone__shot"></i></div>
+        </div>
+        <p class="adv-tour__n">Krok 1 z 4</p>
+        <h3 class="adv-tour__step" id="adv-tour-s1">Dodaj zdjęcie pokoju</h3>
+        <p class="adv-tour__text">Zrób zdjęcie telefonem albo wybierz je z komputera. Najlepiej całe pomieszczenie, z drzwi albo z rogu, w świetle dziennym.</p>
+        {privacy && <p class="adv-tour__note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" set:html={lock} /><span>{privacy}</span></p>}
+      </section>
+
+      <section class="adv-tour__slide" data-tour-slide="1" aria-labelledby="adv-tour-s2">
+        <div class="t-stage t-stage--2" aria-hidden="true">
+          <div class="t-frame">
+            <div class="t-room"><i class="t-room__window"></i><i class="t-room__sun"></i><i class="t-room__plant"></i></div>
+            <i class="t-scan"></i>
+            <span class="t-chip">Salon</span>
+            <div class="t-palette"><span class="t-palette__label">Kolory wnętrza</span><i style="--c:#e9dfcf"></i><i style="--c:#b98e62"></i><i style="--c:#8e8a84"></i><i style="--c:#6e7c58"></i></div>
+          </div>
+          <div class="t-tone"><span>Jaśniejsze</span><span class="is-on">Jak wnętrze</span><span>Ciemniejsze</span></div>
+        </div>
+        <p class="adv-tour__n">Krok 2 z 4</p>
+        <h3 class="adv-tour__step" id="adv-tour-s2">Sprawdź, co widzi doradca</h3>
+        <p class="adv-tour__text">Doradca rozpozna pokój i odczyta kolory wnętrza. Jeśli się pomyli, popraw to i wybierz, czy meble mają być jaśniejsze, czy ciemniejsze.</p>
+      </section>
+
+      <section class="adv-tour__slide" data-tour-slide="2" aria-labelledby="adv-tour-s3">
+        <div class="t-stage t-stage--3" aria-hidden="true">
+          <div class="t-frame">
+            <div class="t-room"><i class="t-room__window"></i><i class="t-room__sun"></i><i class="t-room__plant"></i></div>
+            <span class="t-block t-block--tall"><i class="t-furn"></i></span>
+            <span class="t-block t-block--low"><i class="t-furn"></i></span>
+            <span class="t-block t-block--shelf"><i class="t-furn"></i></span>
+            <i class="t-flash"></i>
+            <svg class="t-cursor" viewBox="0 0 24 24" set:html={cursor} />
+            <span class="t-cta">Zobacz w swoim pokoju</span>
+          </div>
+        </div>
+        <p class="adv-tour__n">Krok 3 z 4</p>
+        <h3 class="adv-tour__step" id="adv-tour-s3">Zobacz meble u siebie</h3>
+        <p class="adv-tour__text">Wybierz komplet z dopasowanych kolekcji, ustaw meble na zdjęciu i zobacz, jak będą wyglądały w Twoim pokoju.</p>
+      </section>
+
+      <section class="adv-tour__slide" data-tour-slide="3" aria-labelledby="adv-tour-s4">
+        <div class="t-stage t-stage--4" aria-hidden="true">
+          <div class="t-map">
+            <i class="t-map__river"></i>
+            <span class="t-pin t-pin--a"><svg class="ico" viewBox="0 0 24 24" set:html={pin} /></span>
+            <span class="t-pin t-pin--b"><svg class="ico" viewBox="0 0 24 24" set:html={pin} /></span>
+            <span class="t-pin t-pin--c"><svg class="ico" viewBox="0 0 24 24" set:html={pin} /></span>
+            <i class="t-you"></i>
+          </div>
+          <div class="t-search">
+            <span class="t-search__label">Kod pocztowy</span>
+            <span class="t-search__row"><span class="t-search__input"><b class="t-type">35-060</b><i class="t-caret"></i></span><span class="t-search__go">Pokaż salony</span></span>
+            <ul class="t-list">
+              <li><b>Salon partnerski</b><span>2,4 km</span></li>
+              <li><b>Salon partnerski</b><span>5,1 km</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="adv-tour__n">Krok 4 z 4</p>
+        <h3 class="adv-tour__step" id="adv-tour-s4">Znajdź salon w pobliżu</h3>
+        <p class="adv-tour__text">Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie z wybraną kolekcją.</p>
+      </section>
+    </div>
+
+    <footer class="adv-tour__foot">
+      <div class="adv-tour__dots" role="group" aria-label="Kroki samouczka">
+        <button class="adv-tour__dot" type="button" data-tour-go="0" aria-label="Krok 1" aria-current="step"></button>
+        <button class="adv-tour__dot" type="button" data-tour-go="1" aria-label="Krok 2"></button>
+        <button class="adv-tour__dot" type="button" data-tour-go="2" aria-label="Krok 3"></button>
+        <button class="adv-tour__dot" type="button" data-tour-go="3" aria-label="Krok 4"></button>
+      </div>
+      <div class="adv-tour__nav">
+        <button class="adv-tour__link" type="button" data-tour-close data-tour-skip>Pomiń</button>
+        <button class="adv-tour__link" type="button" data-tour-prev hidden>Wstecz</button>
+        <button class="adv-tour__next" type="button" data-tour-next data-last="Zaczynam">Dalej</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+
+<script>
+  import { initAdvisorTour } from '../scripts/advisor-tour';
+  initAdvisorTour();
+</script>

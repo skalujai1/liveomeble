@@ -36,7 +36,8 @@
   "Dodaj zdjęcie pokoju": "Añadir una foto de la habitación",
   "Wróć do kompletów": "Volver a los conjuntos",
   "Doradca wnętrz działa w przeglądarce i wymaga włączonego JavaScriptu. Bez niego przejrzyj": "El asesor de interiores funciona en el navegador y necesita JavaScript activado. Sin él, consulta",
-  "albo wybierz pomieszczenie poniżej.": "o elige una estancia abajo."
+  "albo wybierz pomieszczenie poniżej.": "o elige una estancia abajo.",
+  "Jak to działa?": "¿Cómo funciona?"
  },
  "src/components/ArticleCard.astro": {
   "Czytaj artykuł": "Leer el artículo"
@@ -659,5 +660,41 @@
   "Szafki": "Muebles auxiliares",
   "Zestaw": "Conjunto",
   "Zestawy": "Conjuntos"
+ },
+ "src/components/AdvisorTour.astro": {
+  "Jak to działa": "Cómo funciona",
+  "Doradca wnętrz w 4 krokach": "El asesor de interiores en 4 pasos",
+  "Zamknij samouczek": "Cerrar la guía",
+  "Zdjęcie pokoju": "Foto de la habitación",
+  "Krok 1 z 4": "Paso 1 de 4",
+  "Krok 2 z 4": "Paso 2 de 4",
+  "Krok 3 z 4": "Paso 3 de 4",
+  "Krok 4 z 4": "Paso 4 de 4",
+  "Dodaj zdjęcie pokoju": "Añade una foto de tu habitación",
+  "Zrób zdjęcie telefonem albo wybierz je z komputera. Najlepiej całe pomieszczenie, z drzwi albo z rogu, w świetle dziennym.": "Haz una foto con el móvil o elige una del ordenador. Mejor de toda la habitación, desde la puerta o desde una esquina, con luz de día.",
+  "Salon": "Salón",
+  "Kolory wnętrza": "Colores del interior",
+  "Jaśniejsze": "Más claros",
+  "Jak wnętrze": "Como la habitación",
+  "Ciemniejsze": "Más oscuros",
+  "Sprawdź, co widzi doradca": "Mira lo que ve el asesor",
+  "Doradca rozpozna pokój i odczyta kolory wnętrza. Jeśli się pomyli, popraw to i wybierz, czy meble mają być jaśniejsze, czy ciemniejsze.": "El asesor reconoce la estancia y lee los colores del interior. Si se equivoca, corrígelo y elige si los muebles deben ser más claros o más oscuros.",
+  "Zobacz w swoim pokoju": "Verlo en tu habitación",
+  "Zobacz meble u siebie": "Mira los muebles en tu casa",
+  "Wybierz komplet z dopasowanych kolekcji, ustaw meble na zdjęciu i zobacz, jak będą wyglądały w Twoim pokoju.": "Elige un conjunto entre las colecciones que encajan, coloca los muebles en la foto y mira cómo quedarán en tu habitación.",
+  "Kod pocztowy": "Código postal",
+  "Pokaż salony": "Ver tiendas",
+  "Salon partnerski": "Tienda asociada",
+  "Znajdź salon w pobliżu": "Encuentra una tienda cerca",
+  "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie z wybraną kolekcją.": "Escribe tu código postal y te mostraremos las tiendas asociadas más cercanas con la colección elegida.",
+  "Kroki samouczka": "Pasos de la guía",
+  "Krok 1": "Paso 1",
+  "Krok 2": "Paso 2",
+  "Krok 3": "Paso 3",
+  "Krok 4": "Paso 4",
+  "Pomiń": "Omitir",
+  "Wstecz": "Atrás",
+  "Dalej": "Siguiente",
+  "Zaczynam": "Empezar"
  }
 }
