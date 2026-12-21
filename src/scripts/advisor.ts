@@ -1131,6 +1131,8 @@ export function initAdvisor() {
   const onWall = (b: Box | null | undefined) => !!b && (b.e || 0) > 0;
   // ława i stół stoją swobodnie: nie dosuwają się do ścian ani do sąsiadów i inne meble nie dosuwają się do nich
   const isFree = (p: Product) => freeStanding(p.type);
+  // meble, których podgląd (packshot) idzie do modelu w bryle na obrazie z bryłami
+  const PIC_TYPES = new Set(['polka', 'lustro']);
   const snapTargets = (p: Product, b: Box) => (onWall(b) ? othersOf(p).filter(onWall)
     : ST.picked.filter(q => q.url !== p.url && ST.boxes[q.url] && !isFree(q)).map(q => ST.boxes[q.url]));
   /** Dosunięcie do sąsiadów, a mebla stojącego także do ściany, gdy stoi przy niej (toWall: tylko ze ścianami z kamery).
@@ -1531,19 +1533,29 @@ export function initAdvisor() {
     g.restore();
     return c;
   }
-  /** Obraz 2 dla modelu: zdjęcie z bryłami (guideSvg, numery jak w zapytaniu) w tym samym kadrze i rozmiarze co zdjęcie pokoju. */
-  async function guideImage(photo: HTMLImageElement, fr: Frame, cam: Cam, boxes: (Box | null)[]) {
-    const url = URL.createObjectURL(new Blob([guideSvg(fr.w, fr.h, cam, boxes)], { type: 'image/svg+xml' }));
+  /** Obraz 2 dla modelu: zdjęcie z bryłami (guideSvg, numery jak w zapytaniu) w tym samym kadrze i rozmiarze co zdjęcie pokoju.
+   *  `pics` (indeksy jak `boxes`): packshot w bryle, jak w studiu; `pics: true` w wyniku, gdy podgląd naprawdę jest na obrazie. */
+  async function guideImage(photo: HTMLImageElement, fr: Frame, cam: Cam, boxes: (Box | null)[], pics: (string | null)[] = []) {
+    const draw = async (svg: string) => {
+      const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+      try {
+        const over = await loadImg(url);
+        await over.decode?.().catch(() => {});
+        const c = canvasOf(fr.w, fr.h), g = c.getContext('2d')!;
+        g.drawImage(photo, 0, 0, fr.w, fr.h);
+        g.drawImage(over, 0, 0, fr.w, fr.h);
+        return (fr.x || fr.y ? framed(c, fr) : c).toDataURL('image/jpeg', 0.85);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    };
+    const withPics = pics.some(Boolean) ? guideSvg(fr.w, fr.h, cam, boxes, pics) : '';
+    // podgląd tylko w bryle stojącej frontem do zdjęcia; gdy przeglądarka nie odda obrazu z podglądem, same bryły
+    if (withPics.includes('<image ')) try { return { src: await draw(withPics), pics: true }; } catch { /* dalej bez podglądu */ }
     try {
-      const over = await loadImg(url);
-      const c = canvasOf(fr.w, fr.h), g = c.getContext('2d')!;
-      g.drawImage(photo, 0, 0, fr.w, fr.h);
-      g.drawImage(over, 0, 0, fr.w, fr.h);
-      return (fr.x || fr.y ? framed(c, fr) : c).toDataURL('image/jpeg', 0.85);
+      return { src: await draw(guideSvg(fr.w, fr.h, cam, boxes)), pics: false };
     } catch {
       return null; // bez obrazu z bryłami Worker bierze same miejsca brył
-    } finally {
-      URL.revokeObjectURL(url);
     }
   }
   /** Gotowy obraz z modelu (kadr z marginesami) przycięty z powrotem do kadru zdjęcia klienta. */
@@ -1609,12 +1621,14 @@ export function initAdvisor() {
         };
       }));
       const room = fr.x || fr.y ? framed(photo, fr).toDataURL('image/jpeg', 0.9) : photoSrc;
-      const guide = items.some(it => it.box) ? await guideImage(photo, fr, cam, boxes) : null;
+      // podgląd mebla w bryle tylko dla półek i luster (testy 20–21.12: półki w rozmiarze bryły, ława z podglądem za mała)
+      const pics = picked.map((p, i) => (boxes[i] && PIC_TYPES.has(p.type) ? items[i].image : null));
+      const guide = items.some(it => it.box) ? await guideImage(photo, fr, cam, boxes, pics) : null;
       const res = await fetch(visUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         // profil jakości: ten sam model obrazów co na stronie Liveo także w kopii na skaluj.ai (bez szybkiego demo tej domeny)
-        body: JSON.stringify({ room, ...(guide ? { guide } : {}), items, aspect: fr.aspect, consent: true, profile: 'quality' }),
+        body: JSON.stringify({ room, ...(guide ? { guide: guide.src } : {}), ...(guide?.pics ? { guidePics: true } : {}), items, aspect: fr.aspect, consent: true, profile: 'quality' }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || typeof data.image !== 'string') {
