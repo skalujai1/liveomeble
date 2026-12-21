@@ -196,7 +196,7 @@ for (const [path, page] of pages) {
     a: norm(it.querySelector('[data-faq-answer]')?.text),
   }));
   // Poradnik: FAQ to sekcja Markdown „Najczęstsze pytania” (H3 = pytanie, akapity do następnego H3 = odpowiedź).
-  const faqH2 = doc.querySelectorAll('[data-article-body] h2').find(h => /Najczęstsze pytania|Frequently asked questions|Häufig gestellte Fragen/.test(h.text));
+  const faqH2 = doc.querySelectorAll('[data-article-body] h2').find(h => /Najczęstsze pytania|Frequently asked questions|Häufig gestellte Fragen|Preguntas frecuentes/.test(h.text));
   for (let el = faqH2?.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
     if (el.tagName === 'H3') faqHtml.push({ q: norm(el.text), a: '' });
     else if (faqHtml.length) faqHtml[faqHtml.length - 1].a = norm(`${faqHtml[faqHtml.length - 1].a} ${el.text}`);
