@@ -2,6 +2,9 @@
 // w Workerze doradcy (POST …/generator z kluczem dostępu), ostatnie 12 wyników w IndexedDB, opisy postów.
 // Scena pokazuje albo wybrany wynik, albo nowy kadr: makietę z wybranymi meblami na tle w palecie stylu, która
 // reaguje na każdą zmianę w panelu i w czasie generowania zamienia się w pokaz postępu.
+// Po wejściu na stronę scena zawsze zaczyna od nowego kadru: świeży wynik pokazuje się po generowaniu, a starsze
+// otwiera się z galerii (przy jednym komputerze kilka osób nie widzi na starcie cudzej ostatniej aranżacji).
+// Wybór mebli i ustawienia trzyma karta przeglądarki (sessionStorage: zostają po odświeżeniu, nowe wejście jest puste).
 // Bez analityki i ciasteczek; jedyne zapytania poza stroną idą do Workera. Klucz w localStorage, nigdy w konsoli.
 import { CHAT_URL } from '../config';
 import { estimateProgress, loadBar, rememberMs, setLoadBar, typicalMs } from '../lib/load-progress';
@@ -101,6 +104,11 @@ const store = {
   get(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k: string, v: string) { try { localStorage.setItem(k, v); } catch { /* pamięć przeglądarki niedostępna */ } },
   del(k: string) { try { localStorage.removeItem(k); } catch { /* jw. */ } },
+};
+/** Pamięć karty: wybór mebli i ustawienia na czas wizyty (odświeżenie ich nie gubi, nowe wejście zaczyna od zera). */
+const tab = {
+  get(k: string) { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k: string, v: string) { try { sessionStorage.setItem(k, v); } catch { /* pamięć karty niedostępna */ } },
 };
 const lowerFirst = (s: string) => (s ? s[0].toLocaleLowerCase('pl') + s.slice(1) : s);
 const upperFirst = (s: string) => (s ? s[0].toLocaleUpperCase('pl') + s.slice(1) : s);
@@ -285,7 +293,7 @@ export function initGenerator() {
     if (typeof s.note === 'string') note.value = s.note.slice(0, 300);
     paintNote();
   };
-  const saveState = () => store.set(STATE_STORE, JSON.stringify({ items: sel.items, mode: sel.mode, settings: settings() }));
+  const saveState = () => tab.set(STATE_STORE, JSON.stringify({ items: sel.items, mode: sel.mode, settings: settings() }));
   const paintNote = () => { noteCount.textContent = `${note.value.length} / 300`; };
   // zmiana pomieszczenia, stylu, światła albo formatu: scena pokazuje nowy kadr z tymi ustawieniami (wynik zostaje
   // w pasku ostatnich aranżacji); uwagi go nie przełączają, bo często opisują poprawkę do oglądanego zdjęcia
@@ -1021,7 +1029,8 @@ export function initGenerator() {
 
   // ----- start -------------------------------------------------------------------------------------------------
   try {
-    const saved = JSON.parse(store.get(STATE_STORE) || 'null');
+    store.del(STATE_STORE); // stan z localStorage sprzed 21.12.2026 (przechodził na każde następne wejście)
+    const saved = JSON.parse(tab.get(STATE_STORE) || 'null');
     if (saved && Array.isArray(saved.items)) {
       sel.items = saved.items.filter((x: PickItem) => x && typeof x.id === 'string' && typeof x.img === 'string').slice(0, B.maxSet);
       sel.mode = saved.mode === 'collection' && sel.items.length ? 'collection' : 'manual';
@@ -1041,7 +1050,7 @@ export function initGenerator() {
     const sorted = [...results, ...all.filter(r => r && r.id && !known.has(r.id) && typeof r.image === 'string')].sort((a, b) => b.created - a.created);
     for (const old of sorted.slice(KEEP)) void db.del(old.id);
     results = sorted.slice(0, KEEP);
-    if (!activeId) activeId = results[0]?.id ?? null;
+    // bez automatycznego wyboru ostatniego wyniku: scena zostaje przy nowym kadrze, wyniki czekają w galerii
     paintStage();
     renderGallery();
     void backfillThumbs();
