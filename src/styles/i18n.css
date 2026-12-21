@@ -21,13 +21,16 @@
 .country-picker__btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .country-picker__flags { display: flex; gap: 0.25rem; flex: none; }
 .country-picker__flag { width: 1.75rem; height: 1.125rem; flex: none; }
-/* Telefon: flagi węższe, a na najwęższych ekranach „Gdzie kupić” zostaje samą ikoną (napis dla czytników ekranu),
-   żeby logo, flagi, „Gdzie kupić” i „Menu” zmieściły się w jednym wierszu. */
+/* Telefon: flagi węższe (cztery po 28 px), a do 567 px „Gdzie kupić” zostaje samą ikoną (napis dla czytników ekranu),
+   żeby logo, „Promocje”, flagi, „Gdzie kupić” i „Menu” zmieściły się w jednym wierszu (po hiszpańsku z napisem
+   od ok. 565 px). Przy otwartym menu w ciasnym układzie (do 467 px) flagi się chowają: „Zamknij” i „Schließen”
+   są dłuższe niż „Menu”, a przycisk zamknięcia wychodził za ekran. */
 @media (max-width: 59.99rem) {
-  .lang-switch a { min-width: 2rem; }
-  .lang-switch a[aria-current]::after { left: 0.3125rem; right: 0.3125rem; }
+  .lang-switch a { min-width: 1.75rem; }
+  .lang-switch a[aria-current]::after { left: 0.1875rem; right: 0.1875rem; }
 }
-@media (max-width: 34rem) {
+@media (max-width: 29.24rem) { .js.menu-open .lang-switch { display: none; } }
+@media (max-width: 35.49rem) {
   .site-header__where span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 

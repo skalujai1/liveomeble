@@ -1675,12 +1675,18 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 }
 .site-header__promo { order: 1; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.375rem; font-size: var(--text-sm); font-weight: var(--weight-medium); text-decoration: none; white-space: nowrap; }
 .site-header__promo[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 27rem) {
+/* Ciasny układ telefonu do 467 px: dopiero od 468 px logo 2rem, „Promocje”, cztery flagi, ikona salonów i „Menu”
+   z ikoną mieszczą się w marginesach 16 px (najszerzej po niemiecku, ok. 466 px; pomiar 21.12.2026). */
+@media (max-width: 29.24rem) {
   .site-header__promo { padding: 0 0.25rem; }
   .site-header__logo img { height: 1.75rem; }
   .site-header__toggle { padding: 0 0.25rem; }
   .site-header__burger { display: none; }
 }
-/* do 374 px „Promocje” tylko w menu: przy 360 px (częsty Android) logo, Promocje, flagi języków, salony i Menu
-   potrzebują ok. 390 px i przycisk Menu wystawał za ekran (poziomy scroll, kontrola 18.12.2026) */
-@media (min-width: 60rem), (max-width: 23.4rem) { .site-header__promo { display: none; } }
+/* Do 331 px mniejsze logo: logo, cztery flagi, salony i „Menu” potrzebują 327 px. */
+@media (max-width: 20.74rem) { .site-header__logo img { height: 1.5rem; } }
+/* Do 411 px „Promocje” tylko w menu: logo, Promocje, cztery flagi języków, salony i Menu potrzebują do 409 px
+   (po niemiecku) i przycisk Menu wchodził w margines albo za ekran (kontrole 18.12 i 21.12.2026).
+   Przy otwartym menu też tylko w menu (są tam z kropką): napis „Zamknij” jest dłuższy niż „Menu”. */
+@media (min-width: 60rem), (max-width: 25.74rem) { .site-header__promo { display: none; } }
+@media (max-width: 59.99rem) { .js.menu-open .site-header__promo { display: none; } }
