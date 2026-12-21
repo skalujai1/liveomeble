@@ -1450,6 +1450,12 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 }
 .advisor-studio__token img { display: block; pointer-events: none; -webkit-user-drag: none; }
 .advisor-studio__grip { display: block; width: 0.875rem; height: 1.5rem; fill: currentColor; }
+/* telefon i tablet bez myszy: miniaturę się dotyka (bryła staje na zdjęciu), nie przeciąga, więc bez uchwytu, a przesunięcie
+   palcem po miniaturze przewija stronę */
+@media (hover: none) and (pointer: coarse) {
+  .advisor-studio__token { grid-template-columns: 3.5rem; cursor: pointer; touch-action: manipulation; }
+  .advisor-studio__grip { display: none; }
+}
 .advisor-studio__picked li:has(.advisor-studio__token:not(:disabled):hover) { box-shadow: 0 0 0 1px var(--color-text); }
 .advisor-studio__token:not(:disabled):is(:hover, :focus-visible) { color: var(--color-text); }
 .advisor-studio__token:disabled { cursor: default; }

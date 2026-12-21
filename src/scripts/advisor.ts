@@ -198,8 +198,28 @@ export function initAdvisor() {
     $('[data-step-label]').textContent = labels[step];
     if (!focus) return;
     const title = panels[step].querySelector<HTMLElement>('.advisor-panel__title')!;
-    if (nav.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    toTop();
     title.focus({ preventScroll: true });
+  }
+  /** Nowy krok zawsze od góry strony. Po zmianie panelu strona bywa dużo krótsza i przeglądarka (zakotwiczenie przewijania,
+   *  powrót z aparatu na telefonie) zostawiała widok przy pytaniach (FAQ). Od razu, po klatce i po chwili, chyba że
+   *  w tym czasie ktoś sam przewija. Bez płynnego przewijania: z dołu długiej strony trwałoby za długo. */
+  function toTop() {
+    let own = false;
+    const stop = () => { own = true; };
+    const opts = { once: true, passive: true } as const;
+    addEventListener('touchstart', stop, opts);
+    addEventListener('wheel', stop, opts);
+    addEventListener('keydown', stop, { once: true });
+    const up = () => { if (!own && scrollY > 0) scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); };
+    up();
+    requestAnimationFrame(up);
+    setTimeout(() => {
+      up();
+      removeEventListener('touchstart', stop);
+      removeEventListener('wheel', stop);
+      removeEventListener('keydown', stop);
+    }, 400);
   }
 
   tabs.forEach((t, i) => t.addEventListener('click', () => {
@@ -620,6 +640,8 @@ export function initAdvisor() {
     liveT = window.setTimeout(() => { stLive.textContent = msg; }, 250); // seria strzałek daje jeden komunikat
   };
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /** Telefon i tablet bez myszy: meble z listy stawiamy dotknięciem, nie przeciąganiem (lista bywa daleko pod zdjęciem). */
+  const touchUI = () => matchMedia('(hover: none) and (pointer: coarse)').matches;
 
   function addButton(p: Product) {
     if (!S.photo || !visUrl) return null;
@@ -873,17 +895,22 @@ export function initAdvisor() {
     paintStage();
     // zawsze trzy miejsca o stałej wysokości: dodanie mebla wypełnia miejsce, panel nie rośnie;
     // miniaturę mebla można przeciągnąć na zdjęcie (albo kliknąć: bryła staje na wolnym miejscu i można ją przesunąć)
-    stPicked.replaceChildren(...ST.picked.map((p, i) => h('li', null,
+    // na telefonie lista jest daleko pod zdjęciem i przeciągnąć się nie da: dotknięcie całego wiersza stawia bryłę na zdjęciu
+    // i przewija do zdjęcia (placeByClick), a napisy mówią „dotknij” zamiast „przeciągnij”
+    const touch = touchUI(), placeLabel = (touch && V.placeLabelTouch) || V.placeLabel;
+    stPicked.replaceChildren(...ST.picked.map((p, i) => h('li', {
+      onclick: (e: MouseEvent) => { if (!(e.target as Element).closest('button')) placeByClick(p); },
+    },
       h('button', {
         class: `advisor-studio__token${ST.boxes[p.url] ? ' is-placed' : ''}`, type: 'button', 'data-token': p.url, disabled: ST.busy,
-        'aria-label': `${i + 1}. ${nameOf(p)}: ${V.placeLabel}`, title: V.placeLabel,
+        'aria-label': `${i + 1}. ${nameOf(p)}: ${placeLabel}`, title: placeLabel,
         onpointerdown: (e: PointerEvent) => startDrag(e, p, 'token'), onclick: () => placeByClick(p),
       },
         grip(),
         h('img', { src: p.img, alt: '', width: 56, height: 56, loading: 'lazy', draggable: 'false' }),
         ST.boxes[p.url] ? icon(CHECK_ICON) : null),
       h('span', null, h('b', { title: p.color ? `${nameOf(p)}, ${colorOf(p)}` : null }, `${i + 1}. ${nameOf(p)}`),
-        ST.boxes[p.url] ? h('small', { class: 'is-placed' }, V.placed) : h('small', null, V.unplaced || colorOf(p))),
+        ST.boxes[p.url] ? h('small', { class: 'is-placed' }, V.placed) : h('small', null, (touch && V.unplacedTouch) || V.unplaced || colorOf(p))),
       h('button', { class: 'link-button', type: 'button', onclick: () => togglePick(p), disabled: ST.busy }, V.remove || 'Usuń'))),
     ...Array.from({ length: MAX_PICK - ST.picked.length }, () => h('li', { class: 'is-empty' },
       h('button', {
@@ -985,7 +1012,7 @@ export function initAdvisor() {
   /** Pasek pod zdjęciem: co można zrobić (przeciągnąć z listy albo przesunąć bryłę) i że to opcjonalne. */
   function paintCoach() {
     const show = !coachOff && !!ST.picked.length && !ST.busy && !(ST.result && !ST.showOriginal);
-    if (show) stCoachTitle.textContent = (ST.picked.some(p => ST.boxes[p.url]) ? V.hintMove : V.hintDrag) || '';
+    if (show) stCoachTitle.textContent = (ST.picked.some(p => ST.boxes[p.url]) ? V.hintMove : (touchUI() && V.hintDragTouch) || V.hintDrag) || '';
     if (!coachT) stCoach.hidden = !show;
   }
   /** Pierwsze udane przesunięcie bryły (albo „×” na pasku): podpowiedź zrobiła swoje i gaśnie. */
@@ -1325,6 +1352,8 @@ export function initAdvisor() {
   let dragEnd = { url: '', t: 0 }, scrollV = 0, scrollRaf = 0;
   function startDrag(e: PointerEvent, p: Product, kind: Drag['kind']) {
     if (drag || ST.busy || e.button !== 0 || !e.isPrimary) return;
+    // palcem z listy się nie przeciąga (na telefonie zdjęcie jest daleko nad listą): dotknięcie to klik, który stawia bryłę
+    if (kind === 'token' && e.pointerType === 'touch') return;
     e.preventDefault(); // bez zaznaczania tekstu i bez przeciągania samego obrazka przez przeglądarkę
     if (kind === 'box') { select(p.url); boxEls.get(p.url)?.g.focus({ preventScroll: true }); }
     const start = ST.boxes[p.url] ? { ...ST.boxes[p.url] } : null;
