@@ -10,7 +10,7 @@ readingTime: 7
 cover:
   image: "5b2d9eddb9-dante_02_antracyt_2160px"
   alt: "Salón con muebles de la colección DANTE: mueble de TV, mesa con sillas, vitrina y cómoda"
-keyTakeaway: "Un mueble de TV debe ser más ancho que el televisor y que la distancia entre sus patas, lo bastante profundo para el soporte y los equipos, y lo bastante bajo para que el centro de la pantalla quede más o menos a la altura de los ojos de quien está sentado en el sofá."
+keyTakeaway: "Un mueble de TV debe ser más ancho que el televisor y que la distancia entre sus patas, lo bastante profundo para el soporte y los equipos, y lo bastante bajo para que el centro de la pantalla quede más o menos a la altura de los ojos de quien se sienta en el sofá."
 related:
   - "jak-zmierzyc-wneke-pod-szafe"
   - "plyta-meblowa-laminowana"
@@ -23,7 +23,7 @@ faq:
   - q: "¿Qué ancho debe tener un mueble de TV para un televisor de 65 pulgadas?"
     a: "Para un televisor de 65 pulgadas, elige un mueble de al menos unos 155 cm de ancho, o de 170–200 cm para tener algo de margen. Una pantalla de 65 pulgadas mide unos 144 cm de ancho sin el marco."
   - q: "¿A qué altura debe estar el centro de la pantalla?"
-    a: "El centro de la pantalla debe quedar más o menos a la altura de los ojos de quien está sentado en el sofá, o un poco más abajo. Lo más sencillo es medir la altura de tus ojos en tu propio sofá y ajustar a ella la altura del mueble."
+    a: "El centro de la pantalla debe quedar más o menos a la altura de los ojos de quien se sienta en el sofá, o un poco más abajo. Lo más sencillo es medir la altura de tus ojos en tu propio sofá y ajustar a ella la altura del mueble."
   - q: "¿Puede el televisor ser más ancho que el mueble de TV?"
     a: "Mejor que no, porque un televisor más ancho que el mueble es más fácil de golpear y parece inestable. La excepción es un televisor colgado en la pared. En ese caso el mueble puede ser más estrecho, aunque uno más ancho suele dar un aspecto más tranquilo."
   - q: "¿Funcionará el mando a distancia a través de las puertas del mueble de TV?"
@@ -32,7 +32,7 @@ faq:
 
 Un mueble de TV suele ser el mueble más largo del salón, y es el que miras todas las noches. Cuando está bien elegido, no llama la atención: el televisor está estable, los cables quedan ocultos y la pantalla está a una altura cómoda. En este artículo te enseñamos a comprobarlo todo en unos minutos, con una cinta métrica y la ficha técnica de tu televisor.
 
-**Lo esencial en breve:** Un mueble de TV debe ser más ancho que el televisor y que la distancia entre sus patas, lo bastante profundo para el soporte y los equipos, y lo bastante bajo para que el centro de la pantalla quede más o menos a la altura de los ojos de quien está sentado en el sofá.
+**Lo esencial en breve:** Un mueble de TV debe ser más ancho que el televisor y que la distancia entre sus patas, lo bastante profundo para el soporte y los equipos, y lo bastante bajo para que el centro de la pantalla quede más o menos a la altura de los ojos de quien se sienta en el sofá.
 
 ## ¿Qué ancho debe tener un mueble de TV?
 
@@ -70,7 +70,7 @@ Los equipos se calientan. El manual del aparato suele indicar cuánto espacio li
 
 ## ¿A qué altura debe estar la pantalla?
 
-El centro de la pantalla debe quedar más o menos a la altura de los ojos de quien está sentado en el sofá, o un poco más abajo. Así no tienes que echar la cabeza hacia atrás y no se te cansa el cuello.
+El centro de la pantalla debe quedar más o menos a la altura de los ojos de quien se sienta en el sofá, o un poco más abajo. Así no tienes que echar la cabeza hacia atrás y no se te cansa el cuello.
 
 Cómo comprobarlo:
 
@@ -140,7 +140,7 @@ Para un televisor de 65 pulgadas, elige un mueble de al menos unos 155 cm de anc
 
 ### ¿A qué altura debe estar el centro de la pantalla?
 
-El centro de la pantalla debe quedar más o menos a la altura de los ojos de quien está sentado en el sofá, o un poco más abajo. Lo más sencillo es medir la altura de tus ojos en tu propio sofá y ajustar a ella la altura del mueble.
+El centro de la pantalla debe quedar más o menos a la altura de los ojos de quien se sienta en el sofá, o un poco más abajo. Lo más sencillo es medir la altura de tus ojos en tu propio sofá y ajustar a ella la altura del mueble.
 
 ### ¿Puede el televisor ser más ancho que el mueble de TV?
 

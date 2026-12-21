@@ -72,7 +72,7 @@ Delante de la cómoda tiene que haber sitio para un cajón abierto y para que t�
 
 ## ¿Por qué conviene fijar la cómoda a la pared?
 
-Una cómoda puede volcar cuando hay varios cajones abiertos a la vez o cuando un niño trepa por ellos como por una escalera. El centro de gravedad se desplaza entonces fuera de la base del mueble. También pasa con las cómodas más bajas, y los topes de los cajones no eliminan el riesgo.
+Una cómoda puede volcar cuando hay varios cajones abiertos a la vez o cuando un niño o una niña trepa por ellos como por una escalera. El centro de gravedad se desplaza entonces fuera de la base del mueble. También pasa con las cómodas más bajas, y los topes de los cajones no eliminan el riesgo.
 
 Por eso los fabricantes recomiendan fijar a la pared los muebles altos. Si el paquete incluye una fijación a la pared, úsala. Si no, compra una escuadra o una cinta antivuelco y tacos adecuados a tu tipo de pared: unos para hormigón y ladrillo, y otros para pladur.
 
