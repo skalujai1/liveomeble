@@ -27,7 +27,7 @@ faq:
   - q: "¿El rodapié estorba al colocar un armario?"
     a: "Sí, el rodapié separa el armario de la pared tanto como su propio grosor y reduce el fondo del hueco a ras de suelo. Puedes quitar el rodapié en el tramo que queda detrás del armario o tenerlo en cuenta al medir el fondo."
   - q: "¿Hay que fijar el armario a la pared?"
-    a: "Conviene fijar a la pared un armario alto, porque así no puede volcar, sobre todo si hay niños en casa. Usa tacos adecuados para tu tipo de pared y consulta las recomendaciones de las instrucciones del mueble."
+    a: "Conviene fijar a la pared un armario alto, porque así no puede volcar, sobre todo si hay niñas o niños en casa. Usa tacos adecuados para tu tipo de pared y consulta las recomendaciones de las instrucciones del mueble."
 ---
 
 Un hueco parece un rectángulo, pero rara vez lo es. Las paredes pueden no estar a plomo y el suelo puede ser irregular, y en la esquina puede haber un rodapié, una tubería o un enchufe. Tomar varias medidas en lugar de una te ahorrará un armario que sobra por un centímetro. Este artículo te guía paso a paso por la medición, desde la cinta métrica hasta la comprobación del techo.
@@ -114,7 +114,7 @@ El fondo del armario también importa para la ropa. Una percha normal mide unos 
 - No comprobar la diagonal del lateral del armario.
 - Puertas de armario que chocan con la puerta de la habitación, la cama o el radiador.
 - Comparar las medidas interiores del armario con las medidas del hueco.
-- Un armario alto sin fijar a la pared. Conviene asegurarlo para que no vuelque, sobre todo si hay niños en casa.
+- Un armario alto sin fijar a la pared. Conviene asegurarlo para que no vuelque, sobre todo si hay niñas o niños en casa.
 - Olvidar el camino hasta la habitación: comprueba que el paquete más largo pase por la puerta, por la curva del pasillo y por la escalera.
 
 ## ¿Cómo hacerlo, paso a paso?
@@ -148,7 +148,7 @@ Sí, el rodapié separa el armario de la pared tanto como su propio grosor y red
 
 ### ¿Hay que fijar el armario a la pared?
 
-Conviene fijar a la pared un armario alto, porque así no puede volcar, sobre todo si hay niños en casa. Usa tacos adecuados para tu tipo de pared y consulta las recomendaciones de las instrucciones del mueble.
+Conviene fijar a la pared un armario alto, porque así no puede volcar, sobre todo si hay niñas o niños en casa. Usa tacos adecuados para tu tipo de pared y consulta las recomendaciones de las instrucciones del mueble.
 
 ## ¿Dónde ver armarios con todas las medidas?
 
