@@ -2,7 +2,7 @@
 title: "¿Cama de 140, 160 o 180 cm? Cómo elegir el ancho de la cama"
 seoTitle: "¿Cama de 140 o 160 cm? Cómo elegir el ancho | Liveo"
 slug: "lozko-140-czy-160"
-description: "¿Cama de 140 o 160 cm para dos? Espacio por persona en camas de 140, 160 y 180 cm, qué ancho necesita la habitación, uno o dos colchones y una prueba sencilla de comodidad."
+description: "¿Cama de 140 o 160 cm para dos? Espacio por persona en camas de 140, 160 y 180 cm, ancho de la habitación, uno o dos colchones y una prueba sencilla."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Equipo editorial de Liveo"

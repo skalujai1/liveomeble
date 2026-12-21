@@ -2,7 +2,7 @@
 title: "¿Qué cómoda para el dormitorio? Medidas, cajones y seguridad"
 seoTitle: "Cómoda para el dormitorio: medidas y cajones | Liveo"
 slug: "jaka-komoda-do-sypialni"
-description: "¿Baja y ancha o alta y estrecha? Cómo elegir el tamaño de una cómoda para el dormitorio, cuánto espacio dejar para los cajones y por qué fijarla a la pared."
+description: "¿Baja y ancha o alta y estrecha? Cómo elegir una cómoda para el dormitorio, cuánto espacio dejar para los cajones y por qué fijarla a la pared."
 date: "2026-11-10"
 updated: "2026-12-18"
 author: "Equipo editorial de Liveo"

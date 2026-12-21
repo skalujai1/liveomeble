@@ -2,7 +2,7 @@
 title: "¿De qué color elegir los muebles para un suelo claro u oscuro?"
 seoTitle: "Color de los muebles para suelos claros y oscuros | Liveo"
 slug: "kolor-mebli-do-podlogi"
-description: "¿Qué color de muebles va con un suelo claro, oscuro o gris? Contraste o tono parecido, subtonos de la madera, la regla de tres y una tabla de colores de Liveo."
+description: "¿Qué color de muebles va con un suelo claro, oscuro o gris? Contraste o tono parecido, subtonos de la madera, la regla de tres y los colores de Liveo."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Equipo editorial de Liveo"

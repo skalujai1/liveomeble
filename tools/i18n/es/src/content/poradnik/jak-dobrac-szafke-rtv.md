@@ -2,7 +2,7 @@
 title: "Cómo elegir un mueble de TV para tu televisor y tu salón"
 seoTitle: "Elegir un mueble de TV para tu televisor y tu salón | Liveo"
 slug: "jak-dobrac-szafke-rtv"
-description: "¿Qué ancho, fondo y alto debe tener un mueble de TV? Tabla de anchos para televisores de 43–75 pulgadas, altura de la pantalla, equipos, cables y errores frecuentes."
+description: "¿Qué ancho, fondo y alto debe tener un mueble de TV? Tabla para televisores de 43–75 pulgadas, altura de la pantalla, equipos, cables y errores."
 date: "2026-10-20"
 updated: "2026-10-20"
 author: "Equipo editorial de Liveo"

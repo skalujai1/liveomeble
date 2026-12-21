@@ -2,7 +2,7 @@
 title: "¿Vitrina, aparador o estantería? Diferencias y qué elegir para el salón y el comedor"
 seoTitle: "¿Vitrina, aparador o estantería? Qué elegir | Liveo"
 slug: "witryna-czy-kredens"
-description: "¿Vitrina o aparador? Medidas de vitrinas, aparadores y estanterías, carga de los estantes de vidrio (2,5 kg), espacio delante y qué va mejor en un comedor pequeño."
+description: "¿Vitrina o aparador? Medidas de vitrinas, aparadores y estanterías, carga de los estantes de vidrio (2,5 kg) y qué va mejor en un comedor pequeño."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Equipo editorial de Liveo"

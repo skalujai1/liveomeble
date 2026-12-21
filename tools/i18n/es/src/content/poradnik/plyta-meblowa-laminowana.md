@@ -2,7 +2,7 @@
 title: "Tablero laminado para muebles: lo que conviene saber antes de comprar"
 seoTitle: "Tablero laminado para muebles: lo que debes saber | Liveo"
 slug: "plyta-meblowa-laminowana"
-description: "Qué es el tablero laminado, en qué se diferencia del MDF, la chapa y la madera maciza, el grosor y los cantos, la humedad y las emisiones, y cómo cuidar los muebles de tablero."
+description: "Qué es el tablero laminado y en qué se diferencia del MDF, la chapa y la madera maciza: grosor, cantos, humedad, emisiones y cuidado."
 date: "2026-10-20"
 updated: "2026-10-20"
 author: "Equipo editorial de Liveo"

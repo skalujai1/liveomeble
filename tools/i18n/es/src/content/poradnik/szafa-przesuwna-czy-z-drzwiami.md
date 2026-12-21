@@ -2,7 +2,7 @@
 title: "¿Armario de puertas correderas o batientes para el dormitorio? Una comparación"
 seoTitle: "¿Armario de puertas correderas o batientes? | Liveo"
 slug: "szafa-przesuwna-czy-z-drzwiami"
-description: "¿Armario de puertas correderas o batientes para el dormitorio? Espacio delante, fondo de 62 y de 52–57,5 cm, acceso al interior, cajones, espejo y cuidado de las puertas."
+description: "¿Armario de puertas correderas o batientes para el dormitorio? Espacio delante, fondo, acceso al interior, cajones, espejo y cuidado de las puertas."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Equipo editorial de Liveo"

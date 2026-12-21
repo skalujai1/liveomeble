@@ -1,8 +1,8 @@
 ---
 title: "Cómo amueblar un dormitorio pequeño: muebles y distribución"
-seoTitle: "Cómo amueblar un dormitorio pequeño: muebles y distribución | Liveo"
+seoTitle: "Dormitorio pequeño: muebles y distribución | Liveo"
 slug: "jak-urzadzic-mala-sypialnie"
-description: "Cómo amueblar un dormitorio pequeño: tamaño de la cama, pasos, distribución, elección del armario, almacenaje y cómo hacer que la habitación parezca más grande. Con el ejemplo de una habitación de 3 × 3,3 m."
+description: "Cómo amueblar un dormitorio pequeño: tamaño de la cama, pasos, distribución, armario y almacenaje, con el ejemplo de una habitación de 3 × 3,3 m."
 date: "2026-10-20"
 updated: "2026-10-20"
 author: "Equipo editorial de Liveo"

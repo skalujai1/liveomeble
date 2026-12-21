@@ -1,8 +1,8 @@
 ---
 title: "¿Qué altura de escritorio necesitas? Tabla según la estatura, para estudiar y trabajar"
-seoTitle: "¿Qué altura de escritorio? Tabla según la estatura y para trabajar | Liveo"
+seoTitle: "¿Qué altura de escritorio? Tabla por estatura | Liveo"
 slug: "wysokosc-biurka"
-description: "¿Qué altura de escritorio necesita una persona adulta o en edad escolar? Tabla de la norma EN 1729-1, la prueba del codo, silla, reposapiés y monitor. Escritorios Liveo: 75–77 cm."
+description: "¿Qué altura de escritorio para una persona adulta o en edad escolar? Tabla de la norma EN 1729-1, prueba del codo, silla, reposapiés y monitor."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Equipo editorial de Liveo"

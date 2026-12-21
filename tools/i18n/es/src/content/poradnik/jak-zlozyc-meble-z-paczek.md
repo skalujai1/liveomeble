@@ -2,7 +2,7 @@
 title: "Cómo montar muebles en kit: armario, cómoda y cama paso a paso"
 seoTitle: "Cómo montar muebles en kit paso a paso | Liveo"
 slug: "jak-zlozyc-meble-z-paczek"
-description: "Montar un armario, una cómoda y una cama que llegan en kit: herramientas, orden de trabajo, escuadrar el cuerpo, ajustar las puertas, fijar a la pared y bultos de Liveo."
+description: "Montar un armario, una cómoda y una cama en kit: herramientas, orden de trabajo, escuadrar el cuerpo, ajustar las puertas y fijar a la pared."
 date: "2026-12-17"
 updated: "2026-12-18"
 author: "Equipo editorial de Liveo"

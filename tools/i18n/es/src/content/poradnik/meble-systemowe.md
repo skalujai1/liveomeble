@@ -1,8 +1,8 @@
 ---
 title: "Muebles modulares: qué son y cómo amueblar una estancia con una sola colección"
-seoTitle: "Muebles modulares: qué son y cómo planificar una estancia | Liveo"
+seoTitle: "Muebles modulares: qué son y cómo planificarlos | Liveo"
 slug: "meble-systemowe"
-description: "Qué son los muebles modulares, cuándo elegir muebles a medida y cómo planificar la pared del salón, con medidas reales de una colección y errores frecuentes."
+description: "Qué son los muebles modulares, cuándo elegir muebles a medida y cómo planificar la pared del salón, con medidas reales y errores frecuentes."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Equipo editorial de Liveo"

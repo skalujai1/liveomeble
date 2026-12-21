@@ -2,7 +2,7 @@
 title: "Armarios para el recibidor: fondo, puertas y cuánto espacio dejar"
 seoTitle: "Armarios para el recibidor: fondo y puertas | Liveo"
 slug: "szafa-do-przedpokoju"
-description: "Qué fondo debe tener un armario para el recibidor, puertas correderas o abatibles y cuánto paso hay que dejar en el recibidor. Ejemplos con cifras y una lista de comprobación."
+description: "Qué fondo debe tener un armario de recibidor, puertas correderas o abatibles y cuánto paso dejar. Ejemplos con cifras y una lista de comprobación."
 date: "2026-11-10"
 updated: "2026-11-10"
 author: "Equipo editorial de Liveo"

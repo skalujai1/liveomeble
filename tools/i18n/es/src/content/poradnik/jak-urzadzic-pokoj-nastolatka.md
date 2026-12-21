@@ -1,8 +1,8 @@
 ---
 title: "Cómo amueblar una habitación juvenil: distribución, muebles y zona de estudio"
-seoTitle: "Cómo amueblar una habitación juvenil: distribución y muebles | Liveo"
+seoTitle: "Habitación juvenil: distribución y muebles | Liveo"
 slug: "jak-urzadzic-pokoj-nastolatka"
-description: "Cómo amueblar una habitación juvenil: zonas, dónde poner la cama, el escritorio y el armario, luz para estudiar, medidas de los muebles y un ejemplo de habitación de 2,8 × 3,4 m."
+description: "Cómo amueblar una habitación juvenil: zonas, dónde poner la cama, el escritorio y el armario, luz para estudiar y un ejemplo de 2,8 × 3,4 m."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Equipo editorial de Liveo"

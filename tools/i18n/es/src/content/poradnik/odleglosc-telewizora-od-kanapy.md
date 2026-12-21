@@ -2,7 +2,7 @@
 title: "¿A qué distancia del sofá debe estar el televisor? Distancia de visionado para televisores de 43–85 pulgadas"
 seoTitle: "Distancia del sofá al televisor: 43–85 pulgadas | Liveo"
 slug: "odleglosc-telewizora-od-kanapy"
-description: "¿A qué distancia del sofá debe estar un televisor de 43–85 pulgadas? Tabla de distancias según los ángulos de visión de THX y SMPTE, el mínimo para 4K y Full HD, y cómo medir."
+description: "¿A qué distancia del sofá poner un televisor de 43–85 pulgadas? Tabla según los ángulos de THX y SMPTE, el mínimo para 4K y Full HD y cómo medir."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Equipo editorial de Liveo"

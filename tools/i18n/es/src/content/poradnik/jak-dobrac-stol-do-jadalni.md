@@ -1,8 +1,8 @@
 ---
 title: "Cómo elegir una mesa de comedor según el número de personas"
-seoTitle: "Elegir una mesa de comedor según el número de personas | Liveo"
+seoTitle: "Mesa de comedor según el número de personas | Liveo"
 slug: "jak-dobrac-stol-do-jadalni"
-description: "¿Qué tamaño de mesa para 4, 6 u 8 personas? Largo de tablero por persona, espacio detrás de las sillas y cuándo elegir una mesa extensible. Tabla de medidas y lista de comprobación."
+description: "¿Qué mesa para 4, 6 u 8 personas? Largo por persona, espacio detrás de las sillas, mesas extensibles y una tabla de medidas."
 date: "2026-11-10"
 updated: "2026-11-10"
 author: "Equipo editorial de Liveo"

@@ -2,7 +2,7 @@
 title: "¿Qué altura de mesa de centro va con tu sofá y a qué distancia ponerla?"
 seoTitle: "Altura de la mesa de centro y distancia al sofá | Liveo"
 slug: "wysokosc-lawy"
-description: "¿Qué altura de mesa de centro va con tu sofá y a qué distancia ponerla? La regla del asiento, una separación de 40–45 cm, dos tercios del largo del sofá y 27 modelos de Liveo."
+description: "¿Qué altura de mesa de centro va con tu sofá y a qué distancia ponerla? La regla del asiento, 40–45 cm de separación y 27 modelos de Liveo."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Equipo editorial de Liveo"

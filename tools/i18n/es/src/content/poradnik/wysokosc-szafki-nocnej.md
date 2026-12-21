@@ -2,7 +2,7 @@
 title: "¿Qué altura debe tener una mesita de noche? Cómo ajustarla a la cama"
 seoTitle: "¿Qué altura debe tener una mesita de noche? | Liveo"
 slug: "wysokosc-szafki-nocnej"
-description: "¿Qué altura debe tener una mesita de noche? A la altura del colchón, con unos 5 cm de margen. Cómo medir la cama, el ancho, las mesitas colgadas y las lámparas."
+description: "¿Qué altura debe tener una mesita de noche? A la altura del colchón, con unos 5 cm de margen. Cómo medir la cama, mesitas colgadas y lámparas."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Equipo editorial de Liveo"

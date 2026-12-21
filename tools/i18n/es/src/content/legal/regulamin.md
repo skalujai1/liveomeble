@@ -2,7 +2,7 @@
 title: "Términos y condiciones de la web"
 seoTitle: "Términos y condiciones de la web | Liveo"
 slug: "regulamin"
-description: "Condiciones de uso de la web de Liveo Meble: catálogo de muebles, buscador de tiendas, formularios, asesor de interiores con IA y zona de socios. Normas y reclamaciones."
+description: "Condiciones de uso de la web de Liveo Meble: catálogo, buscador de tiendas, formularios, asesor de interiores con IA, zona de socios y reclamaciones."
 status: "wzor"
 legalReview: "wymagana"
 version: "0.1 (borrador)"

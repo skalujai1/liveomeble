@@ -1,8 +1,8 @@
 ---
 title: "Tocador para el dormitorio: medidas, espejo, iluminación y ubicación"
-seoTitle: "Tocador para el dormitorio: medidas, espejo e iluminación | Liveo"
+seoTitle: "Tocador de dormitorio: medidas, espejo y luz | Liveo"
 slug: "toaletka-do-sypialni"
-description: "¿Qué tocador elegir para el dormitorio? Tablero a unos 75 cm, fondo de 40–50 cm, taburete y espacio para las piernas, espejo, luz para maquillarse y un sitio junto a la ventana."
+description: "¿Qué tocador elegir para el dormitorio? Tablero a unos 75 cm, fondo de 40–50 cm, taburete, espejo, luz para maquillarse y el mejor sitio."
 date: "2026-12-17"
 updated: "2026-12-18"
 author: "Equipo editorial de Liveo"

@@ -2,7 +2,7 @@
 title: "Cómo elegir un fabricante de muebles para tu tienda: preguntas que hacer antes de colaborar"
 seoTitle: "Elegir un fabricante de muebles para tu tienda | Liveo"
 slug: "jak-wybrac-producenta-mebli-do-salonu"
-description: "Guía para propietarios de tiendas de muebles: qué preguntar a un fabricante antes de firmar un contrato. Colecciones, plazos, datos de producto, pedidos y reclamaciones."
+description: "Guía para tiendas de muebles: qué preguntar a un fabricante antes de firmar. Colecciones, plazos, datos de producto, pedidos y reclamaciones."
 date: "2026-11-10"
 updated: "2026-11-10"
 author: "Equipo editorial de Liveo"

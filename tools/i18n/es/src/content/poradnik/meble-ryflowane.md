@@ -1,8 +1,8 @@
 ---
 title: "Muebles acanalados: cómo combinarlos y qué interiores les van"
-seoTitle: "Muebles acanalados: cómo combinarlos y dónde quedan bien | Liveo"
+seoTitle: "Muebles acanalados: cómo combinarlos | Liveo"
 slug: "meble-ryflowane"
-description: "¿Qué son los muebles acanalados y en qué se diferencia el acanalado de las lamas? Qué interiores les van y cómo combinar frentes acanalados con muebles lisos y colores."
+description: "¿Qué son los muebles acanalados y en qué se diferencian de las lamas? Qué interiores les van y cómo combinarlos con muebles lisos y colores."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Equipo editorial de Liveo"
