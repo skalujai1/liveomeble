@@ -2,7 +2,7 @@
 // z wybranymi meblami Liveo do postów na Facebooka i Instagrama. W odróżnieniu od /wizualizacja nie ma zdjęcia klienta:
 // model obrazów tworzy pokój od zera z opisu (pokój, styl, światło) i packshotów mebli na białym tle.
 //
-// POST /generator { key, items: [{ image, name, type?, dims?, color? }] (1–6 mebli, data URL JPEG/PNG/WEBP),
+// POST /generator { key, items: [{ image, name, type?, dims?, color? }] (1–10 mebli, data URL JPEG/PNG/WEBP),
 //                   room, style, light, aspect, quality, note? }
 //           →  { image (data URL), model, ms }   albo   { error, detail? }
 // POST /generator/klucz { key } →  { ok: true }   albo   401 { error: 'unauthorized' } (strona sprawdza klucz przed pracą)
@@ -17,7 +17,7 @@ const IMAGES_URL = 'https://openrouter.ai/api/v1/images';
 // (lista po przecinku, kolejność prób), na końcu zawsze IMAGE_FALLBACK.
 // Limity na IP liczone w pamięci jednej instancji („best effort”); twardy limit kosztów to limit wydatków na kluczu OpenRouter.
 const GEN = {
-  model: 'bytedance-seed/seedream-5-5,openai/gpt-image-2.6-sunburst', fallback: 'openai/gpt-image-2.6-sunburst', quality: 'high', maxItems: 6,
+  model: 'bytedance-seed/seedream-5-5,openai/gpt-image-2.6-sunburst', fallback: 'openai/gpt-image-2.6-sunburst', quality: 'high', maxItems: 10,
   bodyBytes: 12_000_000, keyBodyBytes: 4000, imageBytes: 3_000_000, keyChars: 256, timeoutMs: 170_000,
   limit: 40, windowMs: 60 * 60_000, keyLimit: 20, keyWindowMs: 10 * 60_000,
 };

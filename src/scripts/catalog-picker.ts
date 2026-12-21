@@ -34,6 +34,8 @@ export type PickerOptions = {
   /** Limit mebli wybieranych ręcznie (domyślnie 4) i z przycisku „Cała kolekcja” (domyślnie 6). */
   max?: number;
   maxSet?: number;
+  /** Ile mebli wybiera sam przycisk „Cała kolekcja” (domyślnie maxSet); resztę do maxSet można dobrać ręcznie. */
+  setSize?: number;
   /** Pomieszczenie dla „Cała kolekcja” (wartość jak w katalogu: salon, sypialnia, mlodziezowy…). */
   room?: { value: string; label: string } | null;
   roomPriority?: Record<string, string[]>;
@@ -132,6 +134,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
   openNow = true;
   const max = opts.max ?? 4;
   const maxSet = opts.maxSet ?? 6;
+  const setSize = Math.min(opts.setSize ?? maxSet, maxSet);
   const room = opts.room ?? { value: 'salon', label: 'Salon' };
   const priority = opts.roomPriority ?? WHOLE_SET_PRIORITY;
   const labels = { save: 'Zapisz wybór', saveAndGo: 'Zapisz i generuj' as string | null, ...opts.labels };
@@ -424,7 +427,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
     const rank = (p: CatalogProduct) => (p.rooms.includes(room.value) ? 0 : 2) + (finish && p.v.some(v => v.label === finish) ? 0 : 1);
     const picks: CatalogProduct[] = [];
     for (const t of prio) {
-      if (picks.length >= maxSet) break;
+      if (picks.length >= setSize) break;
       const cands = list.filter(p => p.type === t).map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i);
       if (cands.length) picks.push(cands[0].p);
     }

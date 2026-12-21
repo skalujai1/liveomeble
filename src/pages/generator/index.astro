@@ -7,8 +7,10 @@
 import GeneratorLayout from '../../layouts/GeneratorLayout.astro';
 
 const path = '/generator/';
-const MAX = 4;
-const MAX_SET = 6;
+// do 10 mebli w kadrze (ręcznie i po „Cała kolekcja”); sam przycisk „Cała kolekcja” wybiera gotowy komplet do 6 mebli
+const MAX = 10;
+const MAX_SET = 10;
+const SET_SIZE = 6;
 
 // Wartości (v) idą do Workera (te same klucze co ROOMS, STYLES, LIGHTS i FRAMES w liveo-assistant/worker/generator.js);
 // reszta to napisy, odmiany do opisów postów i hashtagi.
@@ -48,6 +50,7 @@ const boot = {
   catalogUrl: '/data/katalog-okna.json',
   max: MAX,
   maxSet: MAX_SET,
+  setSize: SET_SIZE,
   rooms, styles: styles.map(({ short, ...s }) => s), lights, formats: formats.map(({ w, h, ...f }) => f),
 };
 // jednoliterowe a, i, o, u, w, z nie zostają na końcu wiersza (twarda spacja), jak w składzie strony (sierotki)

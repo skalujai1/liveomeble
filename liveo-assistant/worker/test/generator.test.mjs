@@ -83,12 +83,12 @@ test('/generator/klucz: dobry klucz → { ok: true }, zły i brakujący → 401,
   assert.equal(calls.length, 0);
 });
 
-test('generator: walidacja → 400 z komunikatem (0 i 7 mebli, złe zdjęcie, brak nazwy, za duże zdjęcie i zapytanie)', async () => {
+test('generator: walidacja → 400 z komunikatem (0 i 11 mebli, złe zdjęcie, brak nazwy, za duże zdjęcie i zapytanie)', async () => {
   const calls = mockOpenRouter(() => image());
   const cases = [
-    [{ ...BODY, items: [] }, /^od 1 do 6 mebli$/],
-    [{ key: KEY }, /^od 1 do 6 mebli$/],
-    [{ ...BODY, items: Array.from({ length: 7 }, (_, i) => ({ ...ITEM, image: IMG(i) })) }, /^od 1 do 6 mebli$/],
+    [{ ...BODY, items: [] }, /^od 1 do 10 mebli$/],
+    [{ key: KEY }, /^od 1 do 10 mebli$/],
+    [{ ...BODY, items: Array.from({ length: 11 }, (_, i) => ({ ...ITEM, image: IMG(i) })) }, /^od 1 do 10 mebli$/],
     [{ ...BODY, items: [{ ...ITEM, image: 'https://liveomeble.pl/katalog/a.jpg' }] }, /^mebel 1: zdjęcie musi być w formacie JPG, PNG albo WEBP$/],
     [{ ...BODY, items: [ITEM, { ...ITEM, image: 'data:image/svg+xml;base64,AAAA' }] }, /^mebel 2: zdjęcie musi być/],
     [{ ...BODY, items: [{ ...ITEM, name: '  ' }] }, /^mebel 1: brak nazwy$/],
@@ -307,7 +307,7 @@ test('prompt: stoły i ławy stoją prosto, z numerami zdjęć; bez reguły, gdy
   }
 });
 
-test('prompt: meble uzupełniające pasują do pokoju i nie dublują produktów; długość do ~3800 znaków', () => {
+test('prompt: meble uzupełniające pasują do pokoju i nie dublują produktów; długość do ~4500 znaków', () => {
   const p = (room, types, style = 'japandi') => generatorPrompt(readGenerator({ room, style, items: types.map((type, i) => ({ ...ITEM, image: IMG(i), type })) }, {}));
   assert.ok(p('salon', ['rtv']).includes('only what fits the room: a linen sofa, a glass coffee table with a thin black frame, unlike the products\' materials.'));
   assert.ok(p('salon', ['rtv'], 'glamour').includes('only what fits the room: an emerald velvet sofa, a marble coffee table with a gold base, unlike'));
@@ -316,21 +316,21 @@ test('prompt: meble uzupełniające pasują do pokoju i nie dublują produktów;
   assert.ok(p('kuchnia', ['kuchnia']).includes('only what fits the room: a dining table with chairs, unlike'));
   assert.ok(p('biuro', ['biurko', 'regal']).includes('only what fits the room: an office chair, unlike'));
   assert.ok(p('przedpokoj', ['szafa', 'szafka_na_buty']).includes('Add no other furniture.'));
-  // najdłuższe realne dane z katalogu: 6 mebli i notatka 300 znaków w każdym presecie
+  // najdłuższe realne dane z katalogu: 10 mebli (limit generatora) i notatka 300 znaków w każdym presecie
   const long = { name: 'Łóżko 180 z pojemnikiem DORIAN DN14', type: 'lozko', dims: 'szer. 162,4 × wys. 193,6 × gł. 39,6 cm', color: 'Dąb april / czarny / listwa drewno sosnowe' };
   let max = 0;
   for (const room of ['salon', 'sypialnia', 'jadalnia', 'przedpokoj', 'biuro', 'mlodziezowy', 'kuchnia']) {
     for (const style of ['japandi', 'skandynawski', 'nowoczesny', 'loft', 'klasyczny', 'glamour', 'boho', 'minimalistyczny']) {
       for (const light of ['dzien', 'zlota', 'wieczor']) {
         for (const aspect of ['4:5', '1:1', '9:16', '16:9', '4:3', '3:4']) {
-          const prompt = generatorPrompt(readGenerator({ room, style, light, aspect, note: 'n'.repeat(300), items: Array.from({ length: 6 }, (_, i) => ({ ...long, image: IMG(i) })) }, {}));
+          const prompt = generatorPrompt(readGenerator({ room, style, light, aspect, note: 'n'.repeat(300), items: Array.from({ length: 10 }, (_, i) => ({ ...long, image: IMG(i) })) }, {}));
           assert.ok(!/undefined|null|\$\{/.test(prompt), `${room}/${style}/${light}/${aspect}`);
           max = Math.max(max, prompt.length);
         }
       }
     }
   }
-  assert.ok(max < 3800, `najdłuższy prompt: ${max} znaków`);
+  assert.ok(max < 4500, `najdłuższy prompt: ${max} znaków`);
 });
 
 test('logi: bez klucza, obrazów, nazw mebli i notatki; jedna linia na próbę modelu', async () => {

@@ -12,7 +12,7 @@ import { openCatalogPicker, pieces, type CatalogData, type PickItem, type PickMo
 
 type Opt = { v: string; label: string; loc?: string; gen?: string; in?: string; tag?: string; phrase?: string; ratio?: string; sw?: string[] };
 type Boot = {
-  catalogUrl: string; max: number; maxSet: number;
+  catalogUrl: string; max: number; maxSet: number; setSize?: number;
   rooms: Opt[]; styles: Opt[]; lights: Opt[]; formats: Opt[];
 };
 type Settings = { room: string; style: string; light: string; aspect: string; quality: string; note: string };
@@ -386,7 +386,7 @@ export function initGenerator() {
   let lastOpener: { slot: number; kind: 'slot' | 'change' | 'empty' } = { slot: 0, kind: 'slot' };
   function renderTiles() {
     const n = sel.items.length, slots = slotsNow();
-    tiles.classList.toggle('is-six', slots > 4);
+    tiles.classList.toggle('is-six', slots > 4 && slots <= 6); // 5–6 miejsc: 3 kolumny; 4 albo 10: 4 kolumny
     const kids = sel.items.map((it, i) => h('li', { class: 'gen-tile' },
       h('button', { class: 'gen-tile__open', type: 'button', 'data-slot': i, 'aria-label': `${it.name}, ${it.color}. Zmień w katalogu`, title: `${it.name} · ${it.color}`, onclick: () => openPicker({ slot: i, kind: 'slot' }) },
         h('span', { class: 'gen-tile__media' },
@@ -440,6 +440,7 @@ export function initGenerator() {
       mode: sel.mode,
       max: B.max,
       maxSet: B.maxSet,
+      setSize: B.setSize,
       room: { value: room.v, label: room.label },
       kicker: 'Meble do aranżacji',
       title: 'Katalog Liveo',
@@ -519,7 +520,7 @@ export function initGenerator() {
       if (!res.ok || typeof data.image !== 'string' || !data.image) {
         const code = typeof data.error === 'string' && data.error ? data.error : STATUS_ERROR[res.status] ?? (res.status === 400 ? 'bad_request' : 'unavailable');
         const workerMsg = [data.message, data.detail].find(x => typeof x === 'string' && x) as string | undefined;
-        // bad_request: krótki opis z Workera („od 1 do 6 mebli”) jako zdanie
+        // bad_request: krótki opis z Workera („od 1 do 10 mebli”) jako zdanie
         const msg = code === 'bad_request' ? (workerMsg ? upperFirst(workerMsg.trim()).replace(/([^.!?…])$/, '$1.') : ERRORS.bad_request) : ERRORS[code] ?? ERRORS.unavailable;
         throw new GenError(code, msg);
       }
