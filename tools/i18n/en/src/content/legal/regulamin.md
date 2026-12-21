@@ -49,7 +49,7 @@ This English version is a translation provided for convenience. The Polish versi
 <h2 id="5-jak-traktowac-informacje-o-meblach">§ 5. How should information about furniture be treated?</h2>
 
 1. The Website is for information purposes. **Liveo does not sell furniture through the Website.** Furniture can be bought in partner stores; you conclude the sales contract with the partner store, which is liable to you for the furniture's conformity with the contract.
-2. The Website does not give furniture prices. The price, availability and the cost of delivery and assembly are provided by the partner store. Information about furniture on the Website does not constitute an offer within the meaning of the Civil Code (Kodeks cywilny) [do weryfikacji przez prawnika].
+2. Furniture prices on the Website come from the liveomeble.pl shop and may differ from the prices in partner stores. The final price, availability and the cost of delivery and assembly are provided by the partner store. Information about furniture on the Website does not constitute an offer within the meaning of the Civil Code (Kodeks cywilny) [do weryfikacji przez prawnika].
 3. Information about furniture (dimensions, materials, colours, photos) comes from Liveo product data sheets.
 4. The colours of furniture on screen may differ from the actual colours, as they depend on screen settings and lighting. We give dimensions in centimetres as the external dimensions of the furniture [do uzupełnienia: permissible dimensional tolerances, if Liveo wishes to state them].
 5. The list of partner stores, their addresses, opening hours and collections are for information purposes. The distance to a store is calculated approximately.

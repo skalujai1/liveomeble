@@ -3,12 +3,10 @@
   "Wstecz": "Atrás",
   "Jaśniejsze": "Más claros",
   "Jak wnętrze": "Como la habitación",
-  "Salon z meblami ATE": "Salón con muebles ATE",
   "Wczytuję zdjęcie": "Cargando la foto",
   "Sprawdzam, co jest na zdjęciu": "Comprobando qué hay en la foto",
   "Rozpoznaję styl i kolory": "Reconociendo el estilo y los colores",
   "Wszystkie sklepy i mapa": "Todas las tiendas y el mapa",
-  "Doradca wnętrz w czterech krokach": "Asesor de interiores en cuatro pasos",
   "Upuść zdjęcie": "Suelta la foto aquí",
   "Zacznij od nowa": "Empezar de nuevo",
   "Bez zdjęcia": "Sin foto",
@@ -21,7 +19,6 @@
   "Dodaj inne zdjęcie": "Añadir otra foto",
   "To jest pomieszczenie": "Esto es una estancia",
   "Zmień": "Cambiar",
-  "Ton i rodzaj mebla": "Tono y tipo de mueble",
   "Budżet na jeden mebel": "Presupuesto por mueble",
   "Bez limitu": "Sin límite",
   "Rodzaj mebla": "Tipo de mueble",
@@ -38,7 +35,11 @@
   "Wróć do kompletów": "Volver a los conjuntos",
   "Doradca wnętrz działa w przeglądarce i wymaga włączonego JavaScriptu. Bez niego przejrzyj": "El asesor de interiores funciona en el navegador y necesita JavaScript activado. Sin él, consulta",
   "albo wybierz pomieszczenie poniżej.": "o elige una estancia abajo.",
-  "Jak to działa?": "¿Cómo funciona?"
+  "Jak to działa?": "¿Cómo funciona?",
+  "Krok {i + 1}:": "Paso {i + 1}:",
+  "Krok": "Paso",
+  "z {steps.length} ·": "de {steps.length} ·",
+  "kolekcje": "colecciones"
  },
  "src/components/ArticleCard.astro": {
   "Czytaj artykuł": "Leer el artículo"
@@ -59,7 +60,6 @@
  },
  "src/components/CollectionSpread.astro": {
   "Aranżacja poglądowa: ${img.title}": "Ambiente ilustrativo: ${img.title}",
-  "Kolekcja ${c.name}, ${what.toLocaleLowerCase('pl')}": "Colección ${c.name}, ${what.toLocaleLowerCase('pl')}",
   "Aranżacja": "Ambiente",
   "Kolekcja ${c.name}": "Colección ${c.name}",
   "Zbliżenie": "Detalle",
@@ -69,7 +69,9 @@
   "Meble": "Muebles",
   "Gdzie kupić": "Dónde comprar",
   "Zobacz kolekcję {c.name}": "Ver la colección {c.name}",
-  "Nowość": "Novedad"
+  "Nowość": "Novedad",
+  "Kolekcja ${c.name}, ${lowerFirst(what)}": "Colección ${c.name}, ${lowerFirst(what)}",
+  "Detal ${c.name}": "Detalle de ${c.name}"
  },
  "src/components/ConsentBanner.astro": {
   "Niezbędne (zawsze włączone)": "Necesarias (siempre activas)",
@@ -84,7 +86,8 @@
   "Kontakt z Liveo": "Contactar con Liveo"
  },
  "src/components/FeaturedTiles.astro": {
-  "Kolory: ${p.variants.map(x => x.colorLabel).join(', ')}": "Colores: ${p.variants.map(x => x.colorLabel).join(', ')}"
+  "Kolory: ${p.variants.map(x => x.colorLabel).join(', ')}": "Colores: ${p.variants.map(x => x.colorLabel).join(', ')}",
+  "Kolekcja {col.name} we wnętrzu": "Colección {col.name} en un interior"
  },
  "src/components/Form.astro": {
   "Wpisz pełny adres strony, np. https://sklep.pl.": "Escribe la dirección completa de la web, p. ej. https://tienda.es.",
@@ -121,7 +124,10 @@
   "salonów partnerskich": "tiendas asociadas",
   " · ${salony(abroad.length)} w Słowenii": " · ${salony(abroad.length)} en Eslovenia",
   "${label}: ${salony(pl.length)}. Województwa prowadzą do list salonów.": "${label}: ${salony(pl.length)}. Cada voivodato lleva a su lista de tiendas.",
-  "Raniżów": "Raniżów"
+  "Raniżów": "Raniżów",
+  "{n} salon": "{n} tienda",
+  "{n} salony": "{n} tiendas",
+  "{pl.length} w Polsce, w {byRegion.size} województwach{abroad.length > 0 && ` · ${salony(abroad.length)} w Słowenii`}": "{pl.length} en Polonia, en {byRegion.size} voivodatos{abroad.length > 0 && ` · ${salony(abroad.length)} en Eslovenia`}"
  },
  "src/components/ProductCard.astro": {
   "${p.name}, aranżacja kolekcji ${col.name}": "${p.name}, ambiente de la colección ${col.name}",
@@ -130,8 +136,7 @@
  "src/components/ProductListing.astro": {
   "Więcej kolorów": "Más colores",
   "Więcej": "Más",
-  "Pokaż meble": "Ver muebles",
-  "Pokaż więcej": "Mostrar más"
+  "Pokaż meble": "Ver muebles"
  },
  "src/components/RoomCard.astro": {
   "Aranżacja: ${img.title}": "Ambiente: ${img.title}"
@@ -161,7 +166,8 @@
   "Szukaj mebla albo salonu": "Busca un mueble o una tienda",
   "Szukaj": "Buscar",
   "Gdzie kupić": "Dónde comprar",
-  "np. DT04, biała komoda, 35-060": "p. ej. DT04, cómoda blanca, 35-060"
+  "np. DT04, biała komoda, 35-060": "p. ej. DT04, cómoda blanca, 35-060",
+  "Zamknij wyszukiwarkę": "Cerrar el buscador"
  },
  "src/components/StoreDirectory.astro": {
   "Słowenia": "Słowenia",
@@ -170,7 +176,7 @@
   "Wyznacz trasę": "Cómo llegar"
  },
  "src/components/StoreFinder.astro": {
-  "Salony w największych miastach": "Tiendas en las ciudades más grandes"
+  "Miasta z największą liczbą salonów": "Ciudades con más tiendas"
  },
  "src/config.ts": {
   "Meble Przykładowe s.c. (DEMO)": "Muebles de Ejemplo S.L. (DEMO)"
@@ -200,13 +206,11 @@
  "src/lib/llms.ts": {
   "> Liveo Meble sp. z o.o. (dawniej BOG-FRAN) to polski producent mebli skrzyniowych i systemowych z Raniżowa (Podkarpacie).": "> Liveo Meble sp. z o.o. (antes BOG-FRAN) es un fabricante polaco de muebles de cuerpo y modulares con sede en Raniżów (Subcarpacia).",
   "> Meble są projektowane w kolekcjach: szafka RTV, komoda, witryna czy szafa z jednej kolekcji mają te same kolory.": "> Los muebles se diseñan en colecciones: un mueble TV, una cómoda, una vitrina o un armario de la misma colección comparten colores.",
-  "> Liveo nie ma własnych salonów i nie sprzedaje mebli na tej stronie: meble kupuje się w salonach partnerskich, które podają cenę i termin dostawy.": "> Liveo no tiene tiendas propias y no vende muebles en esta web: los muebles se compran en tiendas asociadas, que indican el precio y el plazo de entrega.",
   "## Jak kupić": "## Cómo comprar",
   "- [Gdzie kupić](${abs('/gdzie-kupic/')}): wyszukiwarka salonów partnerskich po kodzie pocztowym.": "- [Dónde comprar](${abs('/gdzie-kupic/')}): buscador de tiendas asociadas por código postal.",
   "- [O nas](${abs('/o-nas/')}): kim jest Liveo i dlaczego meble w kolekcjach.": "- [Sobre nosotros](${abs('/o-nas/')}): quién es Liveo y por qué los muebles vienen en colecciones.",
   "- [Kontakt](${abs('/kontakt/')}): dane producenta; zakup i reklamacje załatwia sklep partnerski.": "- [Contacto](${abs('/kontakt/')}): datos del fabricante; la compra y las reclamaciones las gestiona la tienda asociada.",
   "- [Dla partnerów](${abs('/dla-partnerow/')}): współpraca dla sklepów meblowych.": "- [Para socios](${abs('/dla-partnerow/')}): colaboración para tiendas de muebles.",
-  "- [Doradca wnętrz](${abs('/doradca-wnetrz/')}): asystent AI, który dobiera komplet z jednej kolekcji do zdjęcia pokoju; zdjęcie zostaje na urządzeniu.": "- [Asesor de interiores](${abs('/doradca-wnetrz/')}): un asistente de IA que elige un conjunto de una sola colección a juego con la foto de tu habitación; la foto se queda en tu dispositivo.",
   "- [Polityka prywatności](${abs('/polityka-prywatnosci/')})": "- [Política de privacidad](${abs('/polityka-prywatnosci/')})",
   "- [Pełna treść artykułów z bloga i FAQ](${abs('/llms-full.txt')})": "- [Texto completo de los artículos del blog y las preguntas frecuentes](${abs('/llms-full.txt')})",
   "# Liveo Meble: blog i najczęstsze pytania": "# Liveo Meble: blog y preguntas frecuentes",
@@ -243,7 +247,7 @@
   "salonów partnerskich": "tiendas asociadas",
   "w ${new Set(pl.map(r => r.voivodeship)).size} województwach i w Słowenii": "en ${new Set(pl.map(r => r.voivodeship)).size} voivodatos y en Eslovenia",
   "meble do salonu, jadalni, sypialni i przedpokoju": "muebles para salón, comedor, dormitorio y recibidor",
-  "${pieces(products.length, 'mebel', 'meble', 'mebli')} w katalogu": "${pieces(products.length, 'mebel', 'meble', 'mebli')} en el catálogo",
+  "${pieces(products.length, 'mebel', 'meble', 'mebli')} w katalogu": "${pieces(products.length, 'mueble', 'muebles', 'muebles')} en el catálogo",
   "z wymiarami, paczkami i kodami EAN": "con medidas, bultos y códigos EAN",
   "Dla partnerów": "Para socios",
   "Meble z kolekcji ${sideCol.name} w aranżacji": "Muebles de la colección ${sideCol.name} en un ambiente",
@@ -252,11 +256,11 @@
   "Zobacz mapę salonów": "Ver el mapa de tiendas",
   "Wolisz porozmawiać?": "¿Prefieres hablar?",
   "Zadzwoń do biura Liveo albo napisz, a przekażemy zgłoszenie do działu handlowego.": "Llama a la oficina de Liveo o escríbenos y pasaremos tu solicitud al departamento comercial.",
-  "Liveo w liczbach": "Liveo en cifras"
- },
- "src/pages/doradca-wnetrz.astro": {
-  "Doradca wnętrz działa w przeglądarce i wymaga włączonego JavaScriptu. Bez niego przejrzyj": "El asesor de interiores funciona en el navegador y necesita JavaScript activado. Sin él, consulta",
-  "albo wybierz pomieszczenie poniżej.": "o elige una estancia abajo."
+  "Liveo w liczbach": "Liveo en cifras",
+  "kolekcja": "colección",
+  "kolekcje": "colecciones",
+  "kolekcji": "colecciones",
+  "Aranżacja": "Ambiente"
  },
  "src/pages/gdzie-kupic.astro": {
   "Gdzie kupić": "Dónde comprar",
@@ -282,15 +286,14 @@
   "Kolekcja ${c.name}": "Colección ${c.name}",
   "Kolekcja ${c.name}, kolejna aranżacja": "Colección ${c.name}, otro ambiente",
   "W kolekcji: ${productCount(list.length)}.": "En la colección: ${productCount(list.length)}.",
-  "Meble kolekcji ${c.name} według pomieszczeń": "Muebles de la colección ${c.name} por estancia",
   "Więcej sklepów z tą kolekcją": "Más tiendas con esta colección",
   "Aranżacje z materiałów Liveo. Kolory na ekranie mogą nieco różnić się od rzeczywistych.": "Ambientes de los materiales de Liveo. Los colores en pantalla pueden diferir ligeramente de los reales.",
   "Wszystkie kolekcje": "Todas las colecciones",
   "Otwórz doradcę wnętrz": "Abrir el asesor de interiores",
-  "Nie wiesz, który kolor wybrać?": "¿No sabes qué color elegir?",
-  "Wszystkie meble do {gr.room.genitive}": "Todos los muebles para {gr.room.genitive}",
   "Rodzaj mebla w kolekcji ${c.name}": "Tipo de mueble de la colección ${c.name}",
-  "Wszystkie": "Todos"
+  "Wszystkie": "Todos",
+  "Kolekcja ${c.name}: ${ogShot.title}": "Colección ${c.name}: ${ogShot.title}",
+  "${productCount(fast)} z ${list.length}": "${fast} de ${productCount(list.length)}"
  },
  "src/pages/kolekcje/index.astro": {
   "Pokazane kolekcje: ${n}": "Colecciones mostradas: ${n}",
@@ -307,7 +310,11 @@
   "Meble": "Muebles",
   "Aranżacja: ${headImg.title}": "Ambiente: ${headImg.title}",
   "Inne rodzaje mebli": "Otros tipos de muebles",
-  "Więcej na blogu:": "Más en el blog:"
+  "Więcej na blogu:": "Más en el blog:",
+  "od ${formatPrice(minPrice)} do ${formatPrice(maxPrice!)}": "de ${formatPrice(minPrice)} a ${formatPrice(maxPrice!)}",
+  "Meble do {r.genitive}": "Muebles para {r.genitive}",
+  "{t.plural} w kolekcjach": "{t.plural} por colección",
+  "${t.plural}: lista": "${t.plural}: lista"
  },
  "src/pages/meble/index.astro": {
   "Meble": "Muebles"
@@ -326,7 +333,12 @@
   "Kolekcja ${c.name}": "Colección ${c.name}",
   "salonów": "tiendas",
   "Liveo w liczbach": "Liveo en cifras",
-  "Przykładowe kolekcje": "Colecciones destacadas"
+  "Przykładowe kolekcje": "Colecciones destacadas",
+  "{plural({ one: 'salon', few: 'salony', many: 'salonów' }, resellers.length).replace(/^\\d+\\s*/, '')} w Polsce i Słowenii": "{plural({ one: 'tienda', few: 'tiendas', many: 'tiendas' }, resellers.length).replace(/^\\d+\\s*/, '')} en Polonia y Eslovenia",
+  "Aranżacja": "Ambiente",
+  "{n} kolekcja": "{n} colección",
+  "{n} kolekcje": "{n} colecciones",
+  "{n} kolekcji": "{n} colecciones"
  },
  "src/pages/pomieszczenia/[slug].astro": {
   "Brak treści pomieszczenia ${r.slug} w pomieszczenia.json": "No hay contenido para la estancia ${r.slug} en pomieszczenia.json",
@@ -339,15 +351,15 @@
   "Kolekcje": "Colecciones",
   "Wszystkie kolekcje": "Todas las colecciones",
   "Wstęp": "Introducción",
-  "{productCount(list.length)} z {colls.length} kolekcji": "{productCount(list.length)} de {colls.length} colecciones"
+  "{productCount(list.length)} z {colls.length} kolekcji": "{productCount(list.length)} de {colls.length} colecciones",
+  "Wszystkie ({g.items.length})": "Ver todo ({g.items.length})",
+  "Na blogu:": "En el blog:"
  },
  "src/pages/pomieszczenia/index.astro": {
   "Pomieszczenia": "Estancias"
  },
  "src/pages/produkt/[slug].astro": {
-  " : '';\n\nconst vars: Record<string, string | number | null | undefined> = {\n  name: p.name, colorLabel: dv.colorLabel, collectionName: c.name, collection: c.slug, dimsLong: dimsLong(p),\n  w: num(p.dims.w), h: num(p.dims.h), d: num(p.dims.d), weightKg: p.weightKg ? num(p.weightKg) : null,\n  assembly: p.assembly, equipment: p.equipment ?? 'instrukcja montażu i akcesoria montażowe', colorLabels,\n  siblingTypesList: listJoin(siblingTypes), description: p.description, sku: dv.sku, ean: dv.ean, packagesText,\n  weightSentence: p.weightKg ? ": " : '';\n\nconst vars: Record<string, string | number | null | undefined> = {\n  name: p.name, colorLabel: dv.colorLabel, collectionName: c.name, collection: c.slug, dimsLong: dimsLong(p),\n  w: num(p.dims.w), h: num(p.dims.h), d: num(p.dims.d), weightKg: p.weightKg ? num(p.weightKg) : null,\n  assembly: p.assembly, equipment: p.equipment ?? 'instrucciones y herrajes de montaje', colorLabels,\n  siblingTypesList: listJoin(siblingTypes), description: p.description, sku: dv.sku, ean: dv.ean, packagesText,\n  weightSentence: p.weightKg ? ",
   " o łącznej wadze ok. ${num(Math.round(packagesGross * 10) / 10)} kg": " con un peso total de aprox. ${num(Math.round(packagesGross * 10) / 10)} kg",
-  "].filter(Boolean);\nlet description = descParts.join(' ');\nif (description.length > tpl.seo.descriptionMax) description = descParts.slice(0, 2).join(' ');\nif (description.length > tpl.seo.descriptionMax) description = descParts[0];\n\nconst faq = tpl.faq.items\n  .filter(it => !('showIf' in it) || (it.showIf === 'packages' ? packages.length > 0 : p.assembly === 'do samodzielnego montażu'))\n  .filter(it => !it.a.includes('{siblingTypesList}') || siblingTypes.length > 0)\n  .map(it => ({ q: fill(it.q, vars), a: fill(it.a, vars) }));\n\n\nconst hex = (id?: string | null) => (id && finishById.get(id)?.hex) || '#ccc';\nconst variants = p.variants.map(v => {\n  const img = packshotFor(p, v);\n  const alt = img?.approximate\n    ? ": "].filter(Boolean);\nlet description = descParts.join(' ');\nif (description.length > tpl.seo.descriptionMax) description = descParts.slice(0, 2).join(' ');\nif (description.length > tpl.seo.descriptionMax) description = descParts[0];\n\nconst faq = tpl.faq.items\n  .filter(it => !('showIf' in it) || (it.showIf === 'packages' ? packages.length > 0 : p.assembly === 'do samodzielnego montażu'))\n  .filter(it => !it.a.includes('{siblingTypesList}') || siblingTypes.length > 0)\n  .map(it => ({ q: fill(it.q, vars), a: fill(it.a, vars) }));\n\n\nconst hex = (id?: string | null) => (id && finishById.get(id)?.hex) || '#ccc';\nconst variants = p.variants.map(v => {\n  const img = packshotFor(p, v);\n  const alt = img?.approximate\n    ? ",
   "Meble": "Muebles",
   "Powiększ zdjęcie: ${p.name}": "Ampliar foto: ${p.name}",
   "Kolekcja ${c.name} w aranżacji": "Colección ${c.name} en un ambiente",
@@ -379,7 +391,10 @@
   "Usuń": "Eliminar",
   "Potwierdź zamówienie (DEMO)": "Confirmar pedido (DEMO)",
   "Wróć do edycji": "Volver a editar",
-  "W wersji produkcyjnej zamówienie trafi do Navireo (ERP Liveo). Tu nic nie jest wysyłane.": "En la versión real, el pedido irá a Navireo (el ERP de Liveo). Desde aquí no se envía nada."
+  "W wersji produkcyjnej zamówienie trafi do Navireo (ERP Liveo). Tu nic nie jest wysyłane.": "En la versión real, el pedido irá a Navireo (el ERP de Liveo). Desde aquí no se envía nada.",
+  "DEMO: link nie zostanie wysłany. {L.form.forgotDone}": "DEMO: no se enviará ningún enlace. {L.form.forgotDone}",
+  "(DEMO, plik niedostępny)": "(DEMO, archivo no disponible)",
+  "Aranżacja": "Ambiente"
  },
  "src/scripts/advisor.ts": {
   "Wstecz": "Atrás",
@@ -435,14 +450,8 @@
   "To już wszystkie kolekcje, które pasują do tych ustawień.": "Estas son todas las colecciones que encajan con estos ajustes.",
   "Pokaż od najlepiej dopasowanej": "Mostrar desde la que mejor encaja",
   "Nie ma kompletów${S.maxPrice ? ": "No hay conjuntos${S.maxPrice ? ",
-  "Kolekcja ${main.collection}": "Colección ${main.collection}",
   "Meble z jednej kolekcji ${forWhom}.": "Muebles de una sola colección ${forWhom}.",
-  "Twój pokój": "Tu habitación",
-  "Cała kolekcja ${main.collection}": "Toda la colección ${main.collection}",
-  "Gdzie kupić ${main.collection}": "Dónde comprar ${main.collection}",
-  "Też pasują ${forWhom}": "También encajan ${forWhom}",
   "Kolekcja ${s.collection}": "Colección ${s.collection}",
-  "Pokaż ten komplet": "Ver este conjunto",
   "pusta odpowiedź": "respuesta vacía",
   "[Liveo] asystent AI niedostępny — tryb lokalny": "[Liveo] asistente de IA no disponible — modo local",
   "Kontakt z Liveo": "Contactar con Liveo",
@@ -462,11 +471,9 @@
   "Nie zrozumiałem tego polecenia. Spróbuj np. „biała komoda”, „jaśniejsze” albo „szafa do przedpokoju”.": "No he entendido la petición. Prueba con «cómoda blanca», «más claros» o «armario para el recibidor».",
   "Twój komplet: kolekcja ${set.collection}": "Tu conjunto: colección ${set.collection}",
   "Wróć do kompletów": "Volver a los conjuntos",
-  "Pokaż wszystkie kolekcje (${alts.length - shown.length})": "Ver todas las colecciones (${alts.length - shown.length})",
   "Zwiń listę kolekcji": "Ver menos colecciones",
   "Twoje zdjęcie": "Tu foto",
   "Postęp wizualizacji": "Progreso de la visualización",
-  "Najlepiej dopasowany komplet": "El conjunto que mejor encaja",
   "Meble do Twojego pokoju": "Muebles para tu habitación",
   "Katalog Liveo": "Catálogo Liveo",
   "Zapisz wybór": "Guardar selección",
@@ -484,7 +491,26 @@
   ", w ${paletteText(a.palette.words)} barwach": ", en tonos ${paletteText(a.palette.words)}",
   "Widzę **${roomAcc(d.room) ?? 'pomieszczenie'}**, ale nie mam do tego pomieszczenia propozycji. Wybierz inne poniżej.": "Estancia detectada: **${roomAcc(d.room) ?? 'pomieszczenie'}**, pero no tengo propuestas para esta estancia. Elige otra abajo.",
   " Jeśli to raczej ${roomName(d.alternatives[0])}, wybierz to poniżej.": " ¿Es más bien ${roomName(d.alternatives[0])}? Elígelo abajo.",
-  "Widzę **${roomAcc(d.room)}**${styleTxt}${pal}.${alt}": "Estancia detectada: **${roomAcc(d.room)}**${styleTxt}${pal}.${alt}"
+  "Widzę **${roomAcc(d.room)}**${styleTxt}${pal}.${alt}": "Estancia detectada: **${roomAcc(d.room)}**${styleTxt}${pal}.${alt}",
+  "podjazd": "una entrada para coches",
+  "krajobraz": "un paisaje",
+  "Wygląda na to, że to zdjęcie przedstawia **${place}**.": "Parece que esta foto muestra **${place}**.",
+  "do ${room?.genitive ?? ROOMS[S.room].gen}": "para tu ${room?.genitive ?? ROOMS[S.room].gen}",
+  "Nie ma takich mebli${S.maxPrice ? ": "No hay muebles así${S.maxPrice ? ",
+  " do ${formatPrice(S.maxPrice)}": " hasta ${formatPrice(S.maxPrice)}",
+  " z meblami do ${formatPrice(S.maxPrice)}": " con muebles hasta ${formatPrice(S.maxPrice)}",
+  " : ''} do tego pomieszczenia.": " : ''} para esta estancia.",
+  "Asystent jest chwilowo niedostępny. Wybierz rodzaj mebla i kolory w ustawieniach poniżej.": "El asistente no está disponible en este momento. Elige el tipo de mueble y los colores en los ajustes de abajo.",
+  "zamiana gotowa, bryła stoi w miejscu poprzedniej.": "cambio hecho, el mueble nuevo está en el mismo sitio.",
+  "Poprawiam wizualizację.": "Corrigiendo la visualización.",
+  "Napisz, co poprawić.": "Escribe qué hay que cambiar.",
+  "Dodaj mebel": "Añadir un mueble",
+  "Dodaj z kolekcji {collection}": "Añadir de la colección {collection}",
+  "Wstaw do zdjęcia": "Colocar en la foto",
+  "Zastąp innym meblem": "Sustituir por otro mueble",
+  "Zastąp": "Sustituir",
+  "Zastąp i wstaw do zdjęcia": "Sustituir y colocar en la foto",
+  "do ${formatPrice(S.maxPrice)}": "hasta ${formatPrice(S.maxPrice)}"
  },
  "src/scripts/analytics.ts": {
   "kod pocztowy": "kod pocztowy"
@@ -495,9 +521,6 @@
  },
  "src/scripts/forms.ts": {
   "Dane są poprawne (DEMO)": "Los datos son correctos (DEMO)"
- },
- "src/scripts/listing.ts": {
-  "Pokaż więcej (${rest > PAGE ? ": "Mostrar más (${rest > PAGE ? "
  },
  "src/scripts/motion.ts": {
   "Odtwórz": "Reproducir"
@@ -518,7 +541,7 @@
  "src/scripts/search.ts": {
   "Pokaż salony przy ${q}": "Ver tiendas cerca de ${q}",
   "Brak mebli dla „${q}”. Wpisz nazwę kolekcji, rodzaj albo symbol, np. DT04, albo kod pocztowy.": "No hay muebles para «${q}». Escribe el nombre de una colección, un tipo o una referencia, p. ej. DT04, o un código postal.",
-  "i jeszcze ${hits.length - 6} ${forms(hits.length - 6)}. Doprecyzuj, np. dodaj kolor albo kolekcję.": "y ${hits.length - 6} ${forms(hits.length - 6)} más. Concreta un poco, p. ej. añade un color o una colección."
+  "i jeszcze ${countText(hits.length - 6)}. Doprecyzuj, np. dodaj kolor albo kolekcję.": "y otros ${countText(hits.length - 6)}. Concreta un poco, p. ej. añade un color o una colección."
  },
  "src/content/pages/poradnik.json": {
   "Opublikowano: {date}": "Publicado: {date}",
@@ -662,7 +685,18 @@
   "Szafka": "Mueble auxiliar",
   "Szafki": "Muebles auxiliares",
   "Zestaw": "Conjunto",
-  "Zestawy": "Conjuntos"
+  "Zestawy": "Conjuntos",
+  "ciepłe drewno": "madera cálida",
+  "jasna kolorystyka": "colores claros",
+  "głęboki, ciemny kolor": "un color intenso y oscuro",
+  "czarne akcenty": "detalles en negro",
+  "elegancki połysk": "brillo elegante",
+  "jasna, uniwersalna kolorystyka": "colores claros y versátiles",
+  "ponadczasowa kolorystyka": "colores atemporales",
+  " i ": " y ",
+  "${list[0].toUpperCase() + list.slice(1)}: ${fits} do tego, co widzę na zdjęciu.": "${list[0].toUpperCase() + list.slice(1)}: ${fits} con lo que veo en la foto.",
+  "pasuje": "encaja",
+  "pasują": "encajan"
  },
  "src/components/AdvisorTour.astro": {
   "Jak to działa": "Cómo funciona",
@@ -699,5 +733,23 @@
   "Wstecz": "Atrás",
   "Dalej": "Siguiente",
   "Zaczynam": "Empezar"
+ },
+ "src/components/PromoSection.astro": {
+  "Kolekcja ${c.name}": "Colección ${c.name}"
+ },
+ "src/pages/data/szukaj.json.ts": {
+  "z lustrem lustro": "con espejo espejo",
+  "podświetlenie oświetlenie LED": "iluminación LED luz iluminado",
+  "z pojemnikiem na pościel": "con almacenaje canapé arcón",
+  "rozkładany rozkładana": "extensible",
+  "Kolekcja ${col.name} · ${p.variants.length > 1 ? colorCount(p) : p.variants[0].colorLabel}": "Colección ${col.name} · ${p.variants.length > 1 ? colorCount(p) : p.variants[0].colorLabel}"
+ },
+ "src/scripts/product.ts": {
+  "Zamknij powiększenie": "Cerrar la ampliación",
+  "Poprzednie zdjęcie": "Foto anterior",
+  "Następne zdjęcie": "Foto siguiente"
+ },
+ "src/scripts/store-finder.ts": {
+  ", Słowenia": ", Eslovenia"
  }
 }

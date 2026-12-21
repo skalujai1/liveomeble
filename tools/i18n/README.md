@@ -20,6 +20,8 @@ stron tłumaczą się same.
    `src/i18n/locale.js`), przetłumaczonymi danymi i treściami → `dist/<lang>/` (linki z przedrostkiem `/<lang>`,
    zdjęcia i fonty wspólne).
 5. `node tools/i18n/leftovers.mjs <lang>` — co na stronach języka zostało identyczne jak po polsku (do dotłumaczenia).
+   `node tools/i18n/polskie.mjs <lang>` — szuka polskich słów w gotowych plikach (strony, dane, skrypty), także w kawałkach
+   szablonów („do ${…}”), których porównanie nie pokaże. Po budowie robi to też `tools/check/run-all.mjs` (ostrzeżenie).
    Ostatnie poprawki na gotowym tekście (opcjonalnie): `tools/i18n/<lang>/out.json` (`{ "tekst": "tłumaczenie" }`).
 
 Nowy język: dodać go do `LOCALES` w `src/i18n/locale.js` (flagi, okno wyboru kraju, hreflang) i katalog z tłumaczeniami.

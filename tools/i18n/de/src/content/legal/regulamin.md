@@ -49,7 +49,7 @@ Diese deutsche Fassung ist eine Übersetzung zu Informationszwecken. Rechtlich v
 <h2 id="5-jak-traktowac-informacje-o-meblach">§ 5. Wie sind die Informationen zu den Möbeln zu verstehen?</h2>
 
 1. Die Website dient der Information. **Liveo verkauft über die Website keine Möbel.** Möbel können in Partnergeschäften gekauft werden; den Kaufvertrag schließen Sie mit dem Partnergeschäft, das Ihnen gegenüber für die Vertragsmäßigkeit des Möbelstücks haftet.
-2. Die Website nennt keine Möbelpreise. Preis, Verfügbarkeit sowie die Kosten für Lieferung und Montage nennt das Partnergeschäft. Die Informationen zu den Möbeln auf der Website stellen kein Angebot im Sinne des Zivilgesetzbuchs (Kodeks cywilny) dar [do weryfikacji przez prawnika].
+2. Die Möbelpreise auf der Website stammen aus dem Shop liveomeble.pl und können von den Preisen in den Partnergeschäften abweichen. Endpreis, Verfügbarkeit sowie die Kosten für Lieferung und Montage nennt das Partnergeschäft. Die Informationen zu den Möbeln auf der Website stellen kein Angebot im Sinne des Zivilgesetzbuchs (Kodeks cywilny) dar [do weryfikacji przez prawnika].
 3. Die Informationen zu den Möbeln (Maße, Materialien, Farben, Fotos) stammen aus den Liveo-Produktdatenblättern.
 4. Die Farben der Möbel auf dem Bildschirm können von den tatsächlichen Farben abweichen, da sie von den Bildschirmeinstellungen und der Beleuchtung abhängen. Maße geben wir in Zentimetern als Außenmaße des Möbelstücks an [do uzupełnienia: zulässige Maßtoleranzen, falls Liveo sie angeben möchte].
 5. Die Liste der Partnergeschäfte, ihre Adressen, Öffnungszeiten und Kollektionen dienen der Information. Die Entfernung zum Geschäft wird näherungsweise berechnet.

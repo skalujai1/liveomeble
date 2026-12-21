@@ -9,11 +9,13 @@
 //   linki      każdy link wewnętrzny i zasób (href, src, srcset) istnieje w dist/, kotwice #id istnieją, adresy stron z „/”
 //   a11y       unikalne id, etykiety pól formularzy, nazwy przycisków, alt/width/height obrazów, lazy poza LCP
 //   sitemap    wszystkie strony indeksowane (i tylko one) z lastmod; robots.txt; llms.txt
+//   języki     teksty po polsku w /en/, /de/, /es/ (tools/i18n/polskie.mjs) = ostrzeżenie
 //   DEMO       przy DEMO = false znaczniki [do potwierdzenia] / [do uzupełnienia] na stronach indeksowanych = błąd
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'node-html-parser';
+import { polishIn } from '../i18n/polskie.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const DIST = join(ROOT, 'dist');
@@ -375,6 +377,13 @@ for (const f of ['llms.txt', 'llms-full.txt']) {
     const u = new URL(m[1]);
     if (u.origin === SITE && !resolveTarget(u.pathname)) err(f, `martwy link ${m[1]}`);
   }
+}
+
+// ── wersje językowe: teksty, które zostały po polsku (nazwy i adresy salonów się nie liczą) ──
+// Ostrzeżenie, nie błąd: nowy mebel bez tłumaczenia nie może zatrzymać publikacji cen. Pełna lista: node tools/i18n/polskie.mjs
+for (const lang of Object.keys(LANG_OF).filter(l => existsSync(join(DIST, l, 'index.html')))) {
+  const left = [...polishIn(DIST, lang)];
+  if (left.length) warn(`/${lang}/`, `po polsku zostało ${left.length} tekstów, np. ${left.slice(0, 4).map(([s]) => `„${s.slice(0, 60)}”`).join(', ')}`);
 }
 
 // ── raport ──

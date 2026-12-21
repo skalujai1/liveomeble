@@ -54,7 +54,7 @@ Am sichersten prüfen Sie das zu Hause: Markieren Sie den Umriss des Schranks mi
 
 ## Schwebetüren oder Drehtüren?
 
-| | Drehtüren | Schwebetüren |
+| Merkmal | Drehtüren | Schwebetüren |
 |---|---|---|
 | Platz vor dem Schrank | nötig für den geöffneten Türflügel | nicht nötig |
 | Zugriff auf den Innenraum | der ganze Innenraum auf einmal | meist die Hälfte auf einmal |
