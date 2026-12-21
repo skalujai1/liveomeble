@@ -577,6 +577,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
         h('span', { class: 'cat-thumb__code', 'aria-hidden': 'true' }, it.code),
         h('button', { class: 'cat-thumb__x', type: 'button', 'aria-label': `Usuń z wyboru: ${it.name}, ${it.color}`, title: 'Usuń z wyboru', onclick: () => remove(it.id) }, icon(I.x)))),
       ...Array.from({ length: Math.max(0, lim - n) }, () => h('li', { class: 'cat-thumb is-empty', 'aria-hidden': 'true' })));
+    trayList.classList.toggle('is-many', lim > 6); // generator: do 10 miniatur w jednym rzędzie
     trayCount.textContent = `${n} z ${lim}`;
     trayNote.textContent = swapping()
       ? (n ? 'Kliknięcie innego mebla zmienia wybór.' : 'Wybierz jeden mebel. Stanie w miejscu obecnego.')
