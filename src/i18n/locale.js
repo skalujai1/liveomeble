@@ -1,4 +1,4 @@
-// Język tej budowy strony. Strona polska buduje się z LOCALE = 'pl'; wersje językowe (/en/, /de/) składa
+// Język tej budowy strony. Strona polska buduje się z LOCALE = 'pl'; wersje językowe (/en/, /de/, /es/) składa
 // tools/i18n/build-locales.mjs: w kopii projektu podmienia LOCALE i kurs EUR, dane i treści na przetłumaczone.
 // Plik .js (nie .ts), bo importują go też skrypty w przeglądarce i testy w Node (pricing.js).
 
@@ -9,7 +9,7 @@ export const LOCALE = 'pl';
 
 /** Języki, które mają gotowe tłumaczenie: przełącznik flag i okno wyboru kraju pokazują tylko je. */
 /** @type {Locale[]} */
-export const LOCALES = ['pl', 'en', 'de'];
+export const LOCALES = ['pl', 'en', 'de', 'es'];
 
 /** Nazwy języków we własnym języku (przełącznik, czytnik ekranu). */
 export const LANG_NAMES = { pl: 'Polski', en: 'English', de: 'Deutsch', es: 'Español' };

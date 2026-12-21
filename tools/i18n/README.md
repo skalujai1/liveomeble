@@ -1,6 +1,6 @@
-# Wersje językowe (EN, DE)
+# Wersje językowe (EN, DE, ES)
 
-Strona po polsku zostaje bez zmian pod `/`. Wersje językowe powstają pod `/en/` i `/de/` z tych samych szablonów,
+Strona po polsku zostaje bez zmian pod `/`. Wersje językowe powstają pod `/en/`, `/de/` i `/es/` z tych samych szablonów,
 z przetłumaczonymi danymi i treściami (nie z tłumaczenia gotowego HTML-a), więc alty, opisy meta, JSON-LD i tytuły
 stron tłumaczą się same.
 
@@ -26,7 +26,8 @@ Nowy język: dodać go do `LOCALES` w `src/i18n/locale.js` (flagi, okno wyboru k
 
 ## Zasady tłumaczenia
 
-- Język: angielski brytyjski (EN), niemiecki standardowy z formą „Sie” (DE). Naturalnie, jak sklep meblowy, nie dosłownie.
+- Język: angielski brytyjski (EN), niemiecki standardowy z formą „Sie” (DE), hiszpański z Hiszpanii z formą „tú”
+  i cudzysłowami «» (ES). Naturalnie, jak sklep meblowy, nie dosłownie.
 - Bez zmian: nazwy kolekcji i kody (DANTE, DT12, AS01 D/C KPL), marka Liveo, adresy, e-maile, telefony, liczby, jednostki
   (cm, mm, kg), znaczniki `{name}`, `{count}` itp., znaczniki HTML i Markdown (linki, pogrubienia, nagłówki, tabele),
   front matter `.md` — tłumaczymy tylko wartości tekstowe (title, description itp.), nie klucze, daty ani ścieżki.

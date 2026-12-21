@@ -44,9 +44,9 @@ function walk(dir, out = []) {
 const allFiles = walk(DIST);
 const htmlFiles = allFiles.filter(f => f.endsWith('.html'));
 const pathOf = f => '/' + relative(DIST, f).replace(/\\/g, '/').replace(/index\.html$/, '').replace(/^((?:[a-z]{2}\/)?)404\.html$/, '$1404');
-// wersje językowe (tools/i18n): /en/…, /de/… — własny lang, strona główna i 404 pod przedrostkiem
-const LANG_OF = { en: 'en-GB', de: 'de-DE' };
-const langPrefix = p => (/^\/(en|de)\//.exec(p) || [])[1] || '';
+// wersje językowe (tools/i18n): /en/…, /de/…, /es/… — własny lang, strona główna i 404 pod przedrostkiem
+const LANG_OF = { en: 'en-GB', de: 'de-DE', es: 'es-ES' };
+const langPrefix = p => (/^\/(en|de|es)\//.exec(p) || [])[1] || '';
 
 /** Czy adres (ścieżka bez parametrów) istnieje w dist/. */
 function resolveTarget(pathname) {
