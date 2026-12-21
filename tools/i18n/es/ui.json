@@ -46,12 +46,14 @@
  },
  "src/components/CollectionHero.astro": {
   "Meble w kolekcji": "Muebles de la colección",
-  "Gdzie kupić": "Dónde comprar"
+  "Gdzie kupić": "Dónde comprar",
+  "Nowość": "Novedad"
  },
  "src/components/CollectionRail.astro": {
   "Kolekcja ${c.name}": "Colección ${c.name}",
   "Poprzednie kolekcje": "Colecciones anteriores",
-  "Następne kolekcje": "Colecciones siguientes"
+  "Następne kolekcje": "Colecciones siguientes",
+  "Nowość": "Novedad"
  },
  "src/components/CollectionSpread.astro": {
   "Aranżacja poglądowa: ${img.title}": "Ambiente ilustrativo: ${img.title}",
@@ -64,7 +66,8 @@
   "Kolory": "Colores",
   "Meble": "Muebles",
   "Gdzie kupić": "Dónde comprar",
-  "Zobacz kolekcję {c.name}": "Ver la colección {c.name}"
+  "Zobacz kolekcję {c.name}": "Ver la colección {c.name}",
+  "Nowość": "Novedad"
  },
  "src/components/ConsentBanner.astro": {
   "Niezbędne (zawsze włączone)": "Necesarias (siempre activas)",
@@ -521,7 +524,7 @@
   "Aranżacja z meblami kolekcji {name} {heroRoomLocative}": "Ambiente con muebles de la colección {name} {heroRoomLocative}"
  },
  "src/components/CatalogDownload.astro": {
-  "Katalog jest po polsku, ceny w złotych.": "El catálogo está en polaco, con precios en złotys."
+  "Katalog jest po polsku, ceny w złotych.": "El catálogo está en polaco, con precios en eslotis (PLN)."
  },
  "src/scripts/catalog-picker.ts": {
   "Salon": "Salón",

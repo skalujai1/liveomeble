@@ -226,8 +226,9 @@ strong, b { font-weight: var(--weight-bold); }
 @media (min-width: 60rem) and (max-width: 84.99rem) {
   .site-nav__item--more { display: none; }
 }
-/* „Pomieszczenia” są też w mega-menu „Meble”, więc na laptopach ustępują miejsca „Promocjom” (17.12.2026) */
-@media (min-width: 60rem) and (max-width: 91.99rem) {
+/* „Pomieszczenia” są też w mega-menu „Meble”, więc na laptopach ustępują miejsca „Promocjom” (17.12.2026).
+   Próg 93.5rem: z czterema flagami polski nagłówek mieści się od 1484 px (pomiar 21.12.2026). */
+@media (min-width: 60rem) and (max-width: 93.49rem) {
   .site-nav__item--rooms { display: none; }
 }
 @media (min-width: 60rem) and (max-width: 65.99rem) {

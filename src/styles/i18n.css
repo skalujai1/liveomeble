@@ -30,3 +30,30 @@
 @media (max-width: 34rem) {
   .site-header__where span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* Nagłówek w wersjach językowych: napisy są dłuższe niż po polsku, więc druga grupa menu, „Pomieszczenia” i napis
+   „Gdzie kupić” chowają się przy szerszym oknie niż w theme.css. Progi z pomiaru (najmniejsze okno, w którym nagłówek
+   się mieści) plus ok. 12 px zapasu, 21.12.2026: EN 1404 / 1103 px, DE 1410 / 1120 px, ES 1462 / 1155 px, ES z „Pomieszczeniami” 1564 px. */
+@media (min-width: 60rem) and (max-width: 88.49rem) { html:lang(en) .site-nav__item--more { display: none; } }
+@media (min-width: 60rem) and (max-width: 88.99rem) { html:lang(de) .site-nav__item--more { display: none; } }
+@media (min-width: 60rem) and (max-width: 92.24rem) { html:lang(es) .site-nav__item--more { display: none; } }
+@media (min-width: 60rem) and (max-width: 98.49rem) { html:lang(es) .site-nav__item--rooms { display: none; } }
+@media (min-width: 60rem) and (max-width: 69.74rem) {
+  html:lang(en) .site-header__where { padding: 0 0.875rem; }
+  html:lang(en) .site-header__where span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (min-width: 60rem) and (max-width: 70.99rem) {
+  html:lang(de) .site-header__where { padding: 0 0.875rem; }
+  html:lang(de) .site-header__where span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (min-width: 60rem) and (max-width: 72.99rem) {
+  html:lang(es) .site-header__where { padding: 0 0.875rem; }
+  html:lang(es) .site-header__where span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* Najwęższy komputer (960–1015 px): po niemiecku i hiszpańsku ciaśniejsze menu, flagi i odstępy */
+@media (min-width: 60rem) and (max-width: 63.49rem) {
+  html:is(:lang(de), :lang(es)) .site-header__row { gap: 0.5rem; }
+  html:is(:lang(de), :lang(es)) .site-nav__link { padding: 0 0.3125rem; }
+  html:is(:lang(de), :lang(es)) .site-nav__link::after { left: 0.3125rem; right: 0.3125rem; }
+  html:is(:lang(de), :lang(es)) .lang-switch a { min-width: 1.875rem; }
+}

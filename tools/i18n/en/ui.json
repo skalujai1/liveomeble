@@ -46,12 +46,14 @@
  },
  "src/components/CollectionHero.astro": {
   "Meble w kolekcji": "Furniture in the collection",
-  "Gdzie kupić": "Where to buy"
+  "Gdzie kupić": "Where to buy",
+  "Nowość": "New"
  },
  "src/components/CollectionRail.astro": {
   "Kolekcja ${c.name}": "${c.name} collection",
   "Poprzednie kolekcje": "Previous collections",
-  "Następne kolekcje": "Next collections"
+  "Następne kolekcje": "Next collections",
+  "Nowość": "New"
  },
  "src/components/CollectionSpread.astro": {
   "Aranżacja poglądowa: ${img.title}": "Illustrative room setting: ${img.title}",
@@ -64,7 +66,8 @@
   "Kolory": "Colours",
   "Meble": "Furniture",
   "Gdzie kupić": "Where to buy",
-  "Zobacz kolekcję {c.name}": "See the {c.name} collection"
+  "Zobacz kolekcję {c.name}": "See the {c.name} collection",
+  "Nowość": "New"
  },
  "src/components/ConsentBanner.astro": {
   "Niezbędne (zawsze włączone)": "Essential (always on)",

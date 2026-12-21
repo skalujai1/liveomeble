@@ -46,12 +46,14 @@
  },
  "src/components/CollectionHero.astro": {
   "Meble w kolekcji": "Möbel der Kollektion",
-  "Gdzie kupić": "Wo kaufen"
+  "Gdzie kupić": "Wo kaufen",
+  "Nowość": "Neu"
  },
  "src/components/CollectionRail.astro": {
   "Kolekcja ${c.name}": "Kollektion ${c.name}",
   "Poprzednie kolekcje": "Vorherige Kollektionen",
-  "Następne kolekcje": "Nächste Kollektionen"
+  "Następne kolekcje": "Nächste Kollektionen",
+  "Nowość": "Neu"
  },
  "src/components/CollectionSpread.astro": {
   "Aranżacja poglądowa: ${img.title}": "Symbolbild: ${img.title}",
@@ -64,7 +66,8 @@
   "Kolory": "Farben",
   "Meble": "Möbel",
   "Gdzie kupić": "Wo kaufen",
-  "Zobacz kolekcję {c.name}": "Kollektion {c.name} ansehen"
+  "Zobacz kolekcję {c.name}": "Kollektion {c.name} ansehen",
+  "Nowość": "Neu"
  },
  "src/components/ConsentBanner.astro": {
   "Niezbędne (zawsze włączone)": "Notwendig (immer aktiv)",
