@@ -16,10 +16,10 @@ import Rich from '../../components/Rich.astro';
 import { collectionImage, collectionImages, collectionShot, isSharp } from '../../lib/images';
 import { faqPage, itemList, webPage } from '../../lib/jsonld';
 import {
-  collections, colorsCount, finishById, finishLabels, finishLabelsSentence, pages, productCount,
+  collections, colorsCount, dotStyle, finishDot, finishLabels, finishLabelsSentence, pages, productCount,
   productsByCollection, roomBySlug, rooms, roomsList, styleOf, typePluralList, types, url, type Collection, type Product,
 } from '../../lib/site';
-import { fill, truncateSentence } from '../../lib/text';
+import { colorInText, fill, truncateSentence } from '../../lib/text';
 
 export function getStaticPaths() {
   return collections.map(c => ({ params: { slug: c.slug }, props: { c } }));
@@ -32,12 +32,17 @@ const path = url.collection(c.slug);
 const style = styleOf(c);
 const heroRoom = roomBySlug.get(c.heroRoom)!;
 const list = productsByCollection(c.slug);
+// Dostawa w 72 h: gdy karty kolekcji jej nie podają (FLY, ALVARO, VIGO), wiersza nie ma, bo „nie” byłoby zgadywaniem.
+const fast = list.filter(p => p.delivery72).length;
+const facts = sec('szczegoly').items.filter((it: any) => fast > 0 || !it.value.includes('{delivery72Text}'));
+const oneColor = c.finishes.length === 1;
+const hasDims = list.some(p => p.dims.w);
 const vars = {
   name: c.name, slug: c.slug, tagline: c.tagline, description: c.description, styleIn: style.in, styleLabel: style.label,
   roomsList: roomsList(c.rooms), finishLabels: finishLabelsSentence(c), heroRoomLocative: heroRoom.locative,
-  finishLabel: c.finishes[0].label.toLocaleLowerCase('pl'), productCountText: productCount(list.length),
+  finishLabel: colorInText(c.finishes[0].label), productCountText: productCount(list.length),
   finishCount: c.finishes.length === 1 ? c.finishes[0].label : colorsCount(c.finishes.length),
-  delivery72Text: (() => { const n = list.filter(p => p.delivery72).length; return n === list.length ? 'wszystkie meble' : n ? `${productCount(n)} z ${list.length}` : 'nie'; })(),
+  delivery72Text: fast === list.length ? 'wszystkie meble' : `${productCount(fast)} z ${list.length}`,
   typePluralList: typePluralList([...new Set(list.map(p => p.type))]),
 };
 let title = fill(tpl.seo.title, vars);
@@ -60,18 +65,21 @@ const others = collections
   .sort((a, b) => b.score - a.score || a.x.name.localeCompare(b.x.name, 'pl'))
   .map(o => o.x);
 
-const faq = tpl.faq.items.map(it => ({ q: fill(it.q, vars), a: fill(it.a, vars) }));
+const faq = tpl.faq.items.map((it: any) => ({ q: fill(it.q, vars), a: fill((oneColor && it.aOne) || (!hasDims && it.aNoDims) || it.a, vars) }));
 const heroAlt = fill(sec('hero').image.alt, vars);
-const swatch = (id?: string | null) => (id ? finishById.get(id)?.hex : undefined);
 // Fakt „Kolory”: kropki + liczba jak w rozkładówce (pełne nazwy są niżej, w sekcji „Kolory kolekcji”).
-const finishDots = c.finishes.map(f => ({ label: f.label, a: swatch(f.front) ?? '#ccc', b: swatch(f.body) ?? swatch(f.front) ?? '#ccc' }));
-// Galeria: aranżacje z kart Liveo (bez pierwszej — jest w hero); układ wide / detal / pod kątem, reszta w rzędzie.
+const finishDots = c.finishes.map(f => ({ label: f.label, style: dotStyle(f) }));
+// Galeria: aranżacje z kart Liveo (bez pierwszej — jest w hero). Od trzech dużych zdjęć układ wide / detal / pod kątem,
+// reszta po dwa w rzędzie; przy nieparzystej liczbie ostatnie duże idzie na całą szerokość, żeby nie było pustej połowy.
 const all = collectionImages(c);
 const rest = all.length > 1 ? all.slice(1) : all;
 // Duże kadry (pełna szerokość, pod kątem) tylko dla zdjęć od 1600 × 900 px; mniejsze idą do rzędu po dwa, gdzie są ostre.
 const big = rest.filter(i => isSharp(i.pub));
-const [gWide, gDetail, gAngle, ...bigMore] = big;
-const gMore = [...bigMore, ...rest.filter(i => !big.includes(i))];
+const [gWide, gDetail, gAngle] = big.length >= 3 ? big : [];
+const pairs = [...big.slice(big.length >= 3 ? 3 : 0), ...rest.filter(i => !big.includes(i))];
+const lastBig = pairs.length % 2 ? pairs.findLastIndex(i => isSharp(i.pub)) : -1;
+const gLast = lastBig < 0 ? null : pairs[lastBig];
+const gMore = pairs.filter(i => i !== gLast);
 // Bez zdjęć aranżacji (FLY): nagłówek z rzędem mebli na lnie pod zwykłym paskiem nawigacji, bez galerii,
 // a podgląd linku to packshot mebla na lnie (og/[...slug].jpg.ts).
 const hasScene = !!collectionImage(c, 'cinema');
@@ -104,9 +112,9 @@ const ogShot = collectionShot(c, 'wide');
       <div data-reveal style="--d: 120ms">
         <h3 class="collection-intro__facts-title">{sec('szczegoly').title}</h3>
         <dl class="facts collection-intro__facts">
-          {sec('szczegoly').items.map((it: any) => (
+          {facts.map((it: any) => (
             <div class="facts__row"><dt>{it.label}</dt>{it.swatches
-              ? <dd class="spread__dots" aria-label={finishLabels(c)}>{finishDots.map(d => <i style={`--c: ${d.a}; --c2: ${d.b}`} title={d.label}></i>)}<span>{fill(it.value, vars)}</span></dd>
+              ? <dd class="spread__dots" aria-label={finishLabels(c)}>{finishDots.map(d => <i style={d.style} title={d.label}></i>)}<span>{fill(it.value, vars)}</span></dd>
               : <dd>{fill(it.value, vars)}</dd>}</div>
           ))}
         </dl>
@@ -137,6 +145,11 @@ const ogShot = collectionShot(c, 'wide');
             <Media image={g} alt={`Kolekcja ${c.name}, aranżacja`} widths={[1280]} sizes="(min-width: 64rem) 38vw, 100vw" ratio="3 / 2" placeholderLabel={`Kolekcja ${c.name}`} />
           </figure>
         ))}
+        {gLast && (
+          <figure class="collection-gallery__item collection-gallery__item--wide" data-reveal>
+            <Media image={gLast} alt={`Kolekcja ${c.name}, aranżacja`} widths={[1280, 2400]} sizes="(min-width: 80rem) 76rem, 100vw" ratio="16 / 9" placeholderLabel={`Kolekcja ${c.name}`} />
+          </figure>
+        )}
         <p class="collection-gallery__caption">Aranżacje z materiałów Liveo. Kolory na ekranie mogą nieco różnić się od rzeczywistych.</p>
       </div>
     </section>
@@ -160,14 +173,13 @@ const ogShot = collectionShot(c, 'wide');
     <ul class="link-list">{typeLinks.map(t => <li><a href={url.category(t.slug)}>{t.plural}</a></li>)}</ul>
   </Section>
 
-  <Section id="kolory" title={fill(sec('kolory').title, vars)} lead={sec('kolory').lead} class="section--alt">
+  <Section id="kolory" title={fill(oneColor ? sec('kolory').titleOne : sec('kolory').title, vars)} lead={oneColor ? sec('kolory').leadOne : sec('kolory').lead} class="section--alt">
     <ul class="swatches">
       {c.finishes.map(f => {
-        const a = swatch(f.front) ?? '#ccc';
-        const b = swatch(f.body) ?? a;
+        const d = finishDot(f);
         return (
           <li class="swatches__item">
-            <span class="swatches__chip swatches__chip--split" style={`--swatch: ${a}; --swatch-2: ${b}`} aria-hidden="true"></span>
+            <span class="swatches__chip swatches__chip--split" style={`--swatch: ${d.a}; --swatch-2: ${d.b}${d.cut ? `; --cut: ${d.cut}` : ''}`} aria-hidden="true"></span>
             <span>{fill(sec('kolory').item, { label: f.label })}</span>
           </li>
         );
@@ -187,8 +199,8 @@ const ogShot = collectionShot(c, 'wide');
     <CollectionRail collections={others} label="Inne kolekcje Liveo" />
   </section>
 
-  <Section id="doradca" title="Nie wiesz, który kolor wybrać?" class="section--band">
-    <div class="band"><p class="band__text">Wyślij zdjęcie pokoju, a doradca wnętrz podpowie kolor kolekcji {c.name} pasujący do podłogi i ścian.</p></div>
+  <Section id="doradca" title={oneColor ? sec('doradca').titleOne : sec('doradca').title} class="section--band">
+    <div class="band"><p class="band__text">{fill(oneColor ? sec('doradca').textOne : sec('doradca').text, vars)}</p></div>
     <p class="cta-row"><a class="btn btn--primary" href={url.advisor}>Otwórz doradcę wnętrz</a></p>
   </Section>
 

@@ -198,8 +198,9 @@ export function explainSet(set, prefs, hasPhoto) {
   if (c.gloss && prefs.gloss > 0.5) why.push('elegancki połysk');
   if (!why.length) why.push(c.light > 0.6 ? 'jasna, uniwersalna kolorystyka' : 'ponadczasowa kolorystyka');
   const list = why.length > 1 ? why.slice(0, -1).join(', ') + ' i ' + why.at(-1) : why[0];
+  const fits = why.length > 1 || list === 'czarne akcenty' ? 'pasują' : 'pasuje';
   return hasPhoto
-    ? `${list[0].toUpperCase() + list.slice(1)}: ${why.length > 1 ? 'pasują' : 'pasuje'} do tego, co widzę na zdjęciu.`
+    ? `${list[0].toUpperCase() + list.slice(1)}: ${fits} do tego, co widzę na zdjęciu.`
     : `${list[0].toUpperCase() + list.slice(1)}.`;
 }
 

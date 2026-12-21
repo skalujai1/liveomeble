@@ -47,7 +47,7 @@ effectiveFrom: "[do uzupełnienia]"
 ## § 5. Jak traktować informacje o meblach?
 
 1. Strona ma charakter informacyjny. **Liveo nie sprzedaje mebli przez Stronę.** Meble można kupić w sklepach partnerskich; umowę sprzedaży zawierasz ze sklepem partnerskim, który odpowiada wobec Ciebie za zgodność mebla z umową.
-2. Strona nie podaje cen mebli. Cenę, dostępność, koszt dostawy i montażu podaje sklep partnerski. Informacje o meblach na Stronie nie stanowią oferty w rozumieniu Kodeksu cywilnego [do weryfikacji przez prawnika].
+2. Ceny mebli na Stronie pochodzą ze sklepu liveomeble.pl i mogą się różnić od cen w sklepach partnerskich. Ostateczną cenę, dostępność, koszt dostawy i montażu podaje sklep partnerski. Informacje o meblach na Stronie nie stanowią oferty w rozumieniu Kodeksu cywilnego [do weryfikacji przez prawnika].
 3. Informacje o meblach (wymiary, materiały, kolory, zdjęcia) pochodzą z kart produktu Liveo.
 4. Kolory mebli na ekranie mogą się różnić od rzeczywistych, bo zależą od ustawień ekranu i oświetlenia. Wymiary podajemy w centymetrach jako wymiary zewnętrzne mebla [do uzupełnienia: dopuszczalne tolerancje wymiarów, jeśli Liveo chce je podawać].
 5. Lista sklepów partnerskich, ich adresy, godziny otwarcia i kolekcje mają charakter informacyjny. Odległość do sklepu jest liczona w przybliżeniu.

@@ -565,7 +565,7 @@ class LiveoAssistant {
   async showType(type) {
     await this.catalogReady;
     const items = recommendByType(this.products, type, this.prefs, { ...this.opts, room: this.room });
-    const name = TYPES[type][1].toLowerCase();
+    const name = TYPES[type][1][0].toLowerCase() + TYPES[type][1].slice(1); // „szafki RTV”, nie „szafki rtv”
     if (!items.length) {
       await this.say(`Nie znalazłem: ${name}${this.opts.maxPrice ? ` do ${formatPrice(this.opts.maxPrice)}` : ''}.`);
       return this.chips([{ label: 'Pokaż bez limitu ceny', run: () => { delete this.opts.maxPrice; this.showType(type); } }, this.photoChip(false)]);

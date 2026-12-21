@@ -12,10 +12,10 @@ import { CHAT_URL } from '../../config';
 import { collectionImage, isSharp, packshotFor, srcOf, type PublicImage } from '../../lib/images';
 import { abs, faqPage, productLd, webPage, type VariantLd } from '../../lib/jsonld';
 import {
-  collectionOf, defaultVariant, dimsLong, finishById, num, pages, priceAt, products, productsSorted, site, typeOf, url,
+  collectionOf, colorCount, defaultVariant, dimsLong, finishDot, formatPrice, num, pages, priceAt, products, productsSorted, site, typeOf, url,
   type Product,
 } from '../../lib/site';
-import { descriptionBlocks, fill, firstSentence, listJoin, lowerFirst, promoLastDay } from '../../lib/text';
+import { colorInText, dateLong, descriptionBlocks, descriptionPlain, fill, firstSentence, listJoin, lowerFirst, plural, promoLastDay } from '../../lib/text';
 
 export function getStaticPaths() {
   return products.map(p => ({ params: { slug: p.slug }, props: { p } }));
@@ -36,12 +36,13 @@ const sceneSizes = sceneNat
 const t = typeOf(p);
 const path = url.product(p.slug);
 const dv = defaultVariant(p);
-const colorLabels = listJoin(p.variants.map(v => lowerFirst(v.colorLabel)));
+const colorLabels = listJoin(p.variants.map(v => colorInText(v.colorLabel)));
 
 // Komplet: ta sama kolekcja i kolor, wspólne pomieszczenie, bez bieżącego (i bez innych rozmiarów tego samego modelu).
 // Najpierw po jednym meblu z każdego innego rodzaju (szafka RTV + witryna + …), potem reszta; 4 = jeden rząd na desktopie.
+// Wkłady do szafy (accessory) nie są osobnym meblem do kompletu.
 const kandydaci = productsSorted
-  .filter(x => x.collection === p.collection && x.sku !== p.sku && x.rooms.some(r => p.rooms.includes(r)) && x.variants.some(v => v.code === dv.code))
+  .filter(x => x.collection === p.collection && !('accessory' in x && x.accessory) && x.sku !== p.sku && x.rooms.some(r => p.rooms.includes(r)) && x.variants.some(v => v.code === dv.code))
   .filter((x, i, all) => all.findIndex(y => y.sku === x.sku) === i);
 const poRodzaju = kandydaci.filter((x, i, all) => x.type !== p.type && all.findIndex(y => y.type === x.type) === i);
 const komplet = [...new Set([...poRodzaju, ...kandydaci])].slice(0, 4);
@@ -49,13 +50,14 @@ const siblingTypes = [...new Set(komplet.map(x => lowerFirst(typeOf(x).plural)))
 
 const packages = (p.packages ?? []) as { ean: string | null; w: number | null; h: number | null; d: number | null; kg: number | null }[];
 const packagesGross = packages.reduce((a, x) => a + (x.kg ?? 0), 0);
-const plPaczki = (n: number) => (n === 1 ? 'paczka' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'paczki' : 'paczek');
-const packagesText = packages.length ? `${packages.length} ${plPaczki(packages.length)}${packagesGross ? `, razem ok. ${num(Math.round(packagesGross * 10) / 10)} kg` : ''}` : '';
+const packagesCount = plural(sec('wymiary').packages, packages.length);
+const packagesText = !packages.length ? '' : packagesGross
+  ? fill(sec('wymiary').packagesWeight, { packages: packagesCount, kg: num(Math.round(packagesGross * 10) / 10) }) : packagesCount;
 
 const vars: Record<string, string | number | null | undefined> = {
   name: p.name, colorLabel: dv.colorLabel, collectionName: c.name, collection: c.slug, dimsLong: dimsLong(p),
   w: num(p.dims.w), h: num(p.dims.h), d: num(p.dims.d), weightKg: p.weightKg ? num(p.weightKg) : null,
-  assembly: p.assembly, equipment: p.equipment ?? 'instrukcja montażu i akcesoria montażowe', colorLabels,
+  assembly: p.assembly, equipment: p.equipment ?? sec('podsumowanie').equipment, colorLabels,
   siblingTypesList: listJoin(siblingTypes), description: p.description, sku: dv.sku, ean: dv.ean, packagesText,
   weightSentence: p.weightKg ? ` Waży ok. ${num(p.weightKg)} kg netto.` : '',
   // Szablon jako jeden literał, żeby wersje językowe (tools/i18n/<lang>/ui.json) mogły przetłumaczyć całe zdanie.
@@ -69,28 +71,43 @@ const vars: Record<string, string | number | null | undefined> = {
 let title = fill(tpl.seo.title, vars);
 if (title.length > 60) title = fill(tpl.seo.titleLong, vars);
 if (title.length > 60) title = `${p.name}${site.brand.titleSuffix}`;
-// description: nazwa + wymiary, pierwsze zdanie opisu, kolory — przycinane całymi zdaniami do 155 znaków.
-const descParts = [`${p.name}: ${dimsLong(p)}.`, p.description ? firstSentence(p.description) : '', `Kolory: ${p.variants.map(v => v.colorLabel).join(', ')}.`].filter(Boolean);
-let description = descParts.join(' ');
-if (description.length > tpl.seo.descriptionMax) description = descParts.slice(0, 2).join(' ');
-if (description.length > tpl.seo.descriptionMax) description = descParts[0];
+// description: najbogatszy zestaw zdań, który mieści się w 155 znakach (produkt.json → seo._notes).
+const dimsPart = `${p.name}: ${dimsLong(p)}.`;
+const sentence = p.description ? firstSentence(descriptionPlain(p.description)) : '';
+const colorsPart = fill(p.variants.length === 1 ? tpl.seo.colorsOne : tpl.seo.colors, { colors: p.variants.map(v => v.colorLabel).join(', ') });
+const description = !p.dims.w ? fill(tpl.seo.noDims, vars)
+  : [[dimsPart, sentence, colorsPart], [dimsPart, sentence], [dimsPart, colorsPart], [dimsPart, fill(tpl.seo.extra, { ...vars, colorCountText: colorCount(p) })]]
+    .filter(parts => parts.every(Boolean)).map(parts => parts.join(' ')).find(x => x.length <= tpl.seo.descriptionMax) ?? dimsPart;
 
+// Cena w odpowiedzi: jedna, z promocją (z datą końca, więc zdanie jest prawdziwe także po niej) albo zakres dla kolorów.
+const states = p.variants.map(v => priceAt(p, v.code)).filter(x => x !== null);
+const priceText = (() => {
+  if (!states.length) return '';
+  const T = tpl.faq.priceTexts, [pr] = states;
+  if (new Set(states.map(x => `${x.price}|${x.regular}`)).size > 1) {
+    const all = states.map(x => x.price), min = Math.min(...all), max = Math.max(...all);
+    return min === max ? formatPrice(min) : fill(T.range, { min: formatPrice(min), max: formatPrice(max) });
+  }
+  if (!(pr.regular && pr.regular > pr.price)) return formatPrice(pr.price);
+  const lastDay = promoLastDay(pr.promo?.endsAt);
+  return fill(lastDay ? T.promoUntil : T.promo, { price: formatPrice(pr.price), regular: formatPrice(pr.regular), lastDay: lastDay ? dateLong(lastDay) : '' });
+})();
 const faq = tpl.faq.items
-  .filter(it => !('showIf' in it) || (it.showIf === 'packages' ? packages.length > 0 : p.assembly === 'do samodzielnego montażu'))
+  .filter(it => !('showIf' in it) || (it.showIf === 'packages' ? packages.length > 0
+    : it.showIf === 'dims' ? !!p.dims.w : p.assembly === 'do samodzielnego montażu'))
   .filter(it => !it.a.includes('{siblingTypesList}') || siblingTypes.length > 0)
-  .map(it => ({ q: fill(it.q, vars), a: fill(it.a, vars) }));
+  .map((it: any) => ({ q: fill(it.q, vars), a: fill((priceText && it.aPrice) || (p.variants.length === 1 && it.aOne) || it.a, { ...vars, priceText }) }));
 
 // Warianty: zdjęcie główne, dodatkowe zdjęcia z karty (serwer Liveo), próbki kolorów.
-const hex = (id?: string | null) => (id && finishById.get(id)?.hex) || '#ccc';
 const variants = p.variants.map(v => {
   const img = packshotFor(p, v);
   const alt = img?.approximate
     ? `${p.name}, aranżacja kolekcji ${c.name}`
-    : fill(sec('galeria').imageAlt[0], { name: p.name, colorLabel: v.colorLabel.toLocaleLowerCase('pl') });
+    : fill(sec('galeria').imageAlt[0], { name: p.name, colorLabel: colorInText(v.colorLabel) });
   const ldImage = img?.pub && !img.approximate ? srcOf(img.pub, 1000) : undefined;
   // dodatkowe zdjęcia z karty (serwer Liveo): bez pierwszego — to packshot powyżej
   const extra = (v.gallery ?? []) as PublicImage[];
-  return { v, img, alt, ldImage, extra, c1: hex(v.finish.front), c2: hex(v.finish.body ?? v.finish.front) };
+  return { v, img, alt, ldImage, extra, dot: finishDot(v.finish) };
 });
 const descriptions = [...new Set(p.variants.map(v => v.description).filter(Boolean))];
 // Obraz OG: packshot wariantu domyślnego na lnianym tle 1200×630 (src/pages/og).
@@ -124,7 +141,7 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
   breadcrumbs={[{ name: 'Meble', url: url.products }, { name: t.plural, url: url.category(t.slug) }, { name: p.name, url: path }]}
   jsonLd={[
     webPage('ItemPage', { path, title, description, hasBreadcrumb: true, extra: { mainEntity: { '@id': `${abs(path)}#product` } } }),
-    productLd({ path, name: p.name, description: p.description ?? description, sku: p.sku, category: t.plural, dims: p.dims, weightKg: p.weightKg, variants: ld }),
+    productLd({ path, name: p.name, description: descriptionPlain(p.description) || description, sku: p.sku, category: t.plural, dims: p.dims, weightKg: p.weightKg, variants: ld }),
     faqPage(path, faq),
   ]}
 >
@@ -168,7 +185,7 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
           {extra.map((g, i) => (
             <li>
               <a href={srcOf(g, 1600)}>
-                <img src={srcOf(g, 1000)} alt={fill(sec('galeria').moreAlt, { name: p.name, colorLabel: v.colorLabel.toLocaleLowerCase('pl'), i: i + 2 })} loading="lazy" decoding="async" width={g.w} height={g.h} sizes="(min-width: 64rem) 12rem, 30vw" />
+                <img src={srcOf(g, 1000)} alt={fill(sec('galeria').moreAlt, { name: p.name, colorLabel: colorInText(v.colorLabel), i: i + 2 })} loading="lazy" decoding="async" width={g.w} height={g.h} sizes="(min-width: 64rem) 12rem, 30vw" />
               </a>
             </li>
           ))}
@@ -187,11 +204,11 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
           <span data-color-title data-template={summary.colorTitle}>{fill(summary.colorTitle, vars)}</span>
         </legend>
         <ul class="variants__list">
-          {variants.map(({ v, c1, c2 }) => (
+          {variants.map(({ v, dot }) => (
             <li>
               <label class="variant">
                 <input type="radio" name="kolor" value={v.code} checked={v.code === dv.code} data-label={v.colorLabel} />
-                <span class="variant__chip" style={`--c1: ${c1}; --c2: ${c2}`} aria-hidden="true"></span>
+                <span class="variant__chip" style={`--c1: ${dot.a}; --c2: ${dot.b}${dot.cut ? `; --cut: ${dot.cut}` : ''}`} aria-hidden="true"></span>
                 <span class="variant__text"><span>{v.colorLabel}</span></span>
               </label>
             </li>
@@ -201,7 +218,7 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
 
       {/* Wizualizacja „w swoim pokoju”: doradca wnętrz otwiera się z tym meblem w wybranym kolorze i prosi o zdjęcie pokoju
           (?mebel= to id z katalogu doradcy: slug--kod koloru). Jeden link na kolor, przełącza je wybór koloru jak ceny. */}
-      {CHAT_URL && variants.map(({ v }) => (
+      {CHAT_URL && !('accessory' in p && p.accessory) && variants.map(({ v }) => (
         <a class="room-view" href={`${url.advisor}?mebel=${p.slug}--${v.code}`} rel="nofollow" data-room-view data-variant-only data-variant={v.code} hidden={v.code !== dv.code}>
           <svg class="ico room-view__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z" /><circle cx="12" cy="13" r="3.2" /></svg>
           <span class="room-view__text"><span class="room-view__label">Wizualizacja AI</span><b>{summary.roomView.title}</b><span>{summary.roomView.text}</span></span>
@@ -239,10 +256,15 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
           {(() => { const d = descriptionBlocks(v.description); return (<>
             {d.lead && <p class="prose__lead">{d.lead}</p>}
             {d.paragraphs.slice(0, 1).map(par => <p>{par}</p>)}
-            {d.paragraphs.length > 1 && (
+            {(d.paragraphs.length > 1 || d.sections.length > 0) && (
               <details class="prose__more">
                 <summary><span class="prose__more-open">Czytaj cały opis</span><span class="prose__more-close">Zwiń opis</span></summary>
                 {d.paragraphs.slice(1).map(par => <p>{par}</p>)}
+                {d.sections.map(x => (<>
+                  <h3 class="prose__h">{x.heading}</h3>
+                  {x.paragraphs.map(par => <p>{par}</p>)}
+                  {x.items.length > 0 && <ul class="prose__list">{x.items.map(it => <li>{it}</li>)}</ul>}
+                </>))}
               </details>
             )}
           </>); })()}
@@ -264,6 +286,8 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
     </section>
   )}
 
+  {/* Mebel bez wymiarów w karcie (FLY): bez pustej sekcji, „zapytaj w salonie” jest przy nazwie */}
+  {(dimRows.length > 0 || p.drawing) && (
   <Section id="wymiary" title={dimsSec.title} lead={dimsSec.lead}>
     <div class="dims-layout">
       <div>
@@ -278,6 +302,7 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
         {packages.length > 0 && (
           <details class="fold">
           <summary>{dimsSec.packagesCaption}</summary>
+          <div class="fold__scroll">
           <table class="data-table data-table--packages">
             <caption class="visually-hidden">{dimsSec.packagesCaption}</caption>
             <thead><tr>{dimsSec.packageCols.map((h: string) => <th scope="col">{h}</th>)}</tr></thead>
@@ -292,6 +317,7 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
               ))}
             </tbody>
           </table>
+          </div>
           </details>
         )}
       </div>
@@ -301,8 +327,9 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
         </figure>
       )}
     </div>
-    <p class="section__more"><a href={dimsSec.guideLink.href}>{dimsSec.guideLink.label}</a></p>
+    <p class="section__more section__more--text"><a href={dimsSec.guideLink.href}>{dimsSec.guideLink.label}</a></p>
   </Section>
+  )}
 
   {p.specs.length > 0 && (
     <Section id="specyfikacja" title={specSec.title} lead={specSec.lead} width="narrow">

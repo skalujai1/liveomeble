@@ -56,4 +56,5 @@ const only = variantOnly ? { 'data-variant-only': '', 'data-variant': variant, h
 <script>
   import { initPrices } from '../scripts/prices';
   initPrices();
+  document.addEventListener('liveo:cena', e => initPrices(e.target as HTMLElement)); // cena podmieniona filtrem koloru (listing.ts)
 </script>

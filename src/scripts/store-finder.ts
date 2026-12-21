@@ -3,6 +3,7 @@
 // pobieramy w całości (/data/*.json), a odległości liczy src/lib/locator.js.
 
 import { REGION_API } from '../config';
+import { INTL } from '../i18n/locale.js';
 import { lookupPostcode, lookupPostcodeExact, nearestResellers, normalizePostcode } from '../lib/locator.js';
 import { rememberPostcode } from '../lib/postcode-guess';
 
@@ -18,7 +19,7 @@ type Texts = {
   ipHint: { text: string; action: string; dismiss: string };
   geoLoading: string;
   item: Record<string, any>;
-  title: string; titleWithPlace: string; resultsAnnounce: string;
+  title: string; titleWithPlace: string; resultsAnnounce: string; resultsAnnounceNone: string;
   stores: { one: string; few: string; many: string };
   myLocation: string;
   collectionNames: Record<string, string>;
@@ -50,7 +51,7 @@ const loadData = () =>
 
 const PR = new Intl.PluralRules('pl');
 const fill = (tpl: string, v: Record<string, string | number>) => tpl.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m));
-const km = (n: number) => n.toLocaleString('pl-PL', { maximumFractionDigits: 1 });
+const km = (n: number) => n.toLocaleString(INTL, { maximumFractionDigits: 1 });
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string> = {}, ...children: (Node | string | null | false)[]) {
   const node = document.createElement(tag);
@@ -239,8 +240,10 @@ function setupFinder(root: HTMLElement) {
       if (code) u.searchParams.set('kod', code);
       moreLink.href = u.pathname + u.search;
     }
-    const n = all.length;
-    say(fill(t.resultsAnnounce, { count: fill(t.stores[PR.select(n) as 'one'] ?? t.stores.many, { n }) }));
+    // lista pokazuje wszystkie salony od najbliższego, więc w komunikacie liczy się okolica, a nie cała baza
+    const n = all.filter(s => s.distanceKm! <= NEARBY_KM).length;
+    const nearest = Math.min(...all.map(s => s.distanceKm!));
+    if (all.length) say(fill(n ? t.resultsAnnounce : t.resultsAnnounceNone, { km: NEARBY_KM, distance: km(nearest), count: fill(t.stores[PR.select(n) as 'one'] ?? t.stores.many, { n }) }));
   };
 
   const runPostcode = async () => {

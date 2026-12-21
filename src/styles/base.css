@@ -94,6 +94,8 @@ main { display: block; padding-bottom: var(--space-8); }
 .breadcrumbs__list { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
 .breadcrumbs__item + .breadcrumbs__item::before { content: "/"; margin-right: var(--space-2); color: var(--color-line-strong); }
 .breadcrumbs a { color: inherit; }
+/* Telefon: bieżąca strona zostaje dla czytników, a wizualnie jest zaraz pod spodem w nagłówku */
+@media (max-width: 40rem) { .breadcrumbs__item:last-child:not(:only-child) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 
 /* ---------- Nagłówek strony ---------- */
 .page-header { padding-top: var(--space-6); }
@@ -192,23 +194,51 @@ html.js:not(.fcp) .media img[loading="lazy"] { display: none; }
 .stock[data-stock="wyprzedany"] { color: var(--color-text-muted); }
 
 /* ---------- Lista z filtrami ---------- */
-.listing { display: grid; gap: var(--space-5); }
-.listing__filters-toggle { justify-self: start; }
+.listing { display: grid; gap: var(--space-5); scroll-margin-top: calc(var(--header-h) + var(--space-3)); }
+/* Pasek nad kartami: „Filtry” (telefon), liczba mebli, sortowanie i wybrane filtry */
+.listing__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+.listing__sort { display: inline-flex; align-items: center; gap: var(--space-3); margin-left: auto; }
+.listing__sort-label { font-size: var(--text-sm); color: var(--color-text-muted); }
+.listing__sort .field__control { width: auto; min-width: 15rem; }
+.listing__active { display: flex; flex: 1 0 100%; flex-wrap: wrap; gap: var(--space-2); }
+.listing__active[hidden] { display: none; }
+.listing__chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.75rem 0 1rem; border: 1px solid var(--color-line-strong); background: var(--color-bg); color: var(--color-text); font-size: 0.9375rem; line-height: 1.2; text-align: left; cursor: pointer; }
+.listing__chip .ico { width: 1rem; height: 1rem; stroke-width: 2; }
+.listing__chip:hover { border-color: var(--color-text); }
+.listing__chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.listing__status { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
 .filters { display: grid; gap: var(--space-5); padding: var(--space-5); background: var(--color-surface); }
-.listing--js .filters { display: none; }
-.listing--js .filters.is-open { display: grid; }
+/* Zwinięte od pierwszej klatki (klasa .js z <head>), a nie dopiero po starcie scripts/listing.ts: lista nie podskakuje */
+.js .filters { display: none; }
+.js .filters.is-open { display: grid; }
+.no-js .listing__filters-toggle { display: none; }
+/* zanim skrypt schowa karty spoza pierwszej strony listy (PAGE = 24 w scripts/listing.ts) */
+.js .listing:not(.listing--js) [data-listing-list] > :nth-child(n + 25) { display: none; }
 .filters__groups { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
 .filters__group { border: 0; padding: 0; min-width: 0; }
 .filters__legend { font-weight: var(--weight-bold); margin-bottom: var(--space-2); padding: 0; }
 .filters__hint { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-2); }
 .filters__options { display: grid; gap: var(--space-1); }
 .filters__footer { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3) var(--space-4); }
-.listing--js .filters__submit { display: none; }
-.listing__count { font-weight: var(--weight-medium); }
+/* Telefon: filtry i sortowanie obok siebie; w otwartym panelu „Pokaż N mebli” zawsze pod kciukiem */
+@media (max-width: 63.99rem) {
+  .listing__bar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); }
+  .js .listing__filters-toggle { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .listing__sort { margin-left: 0; }
+  .no-js .listing__sort { grid-column: 1 / -1; }
+  .listing__sort-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .listing__sort .field__control { width: 100%; min-width: 0; }
+  .listing__count, .listing__active { grid-column: 1 / -1; order: 1; }
+  .listing--js .filters__footer { position: sticky; bottom: 0; z-index: 2; align-items: center; gap: 0 var(--space-3); margin: 0 calc(-1 * var(--space-5)) calc(-1 * var(--space-5)); padding: var(--space-3) var(--space-4); background: var(--color-surface); box-shadow: 0 -1px 0 var(--color-line); }
+  .listing--js .filters__footer .btn { white-space: nowrap; }
+  .listing--js .filters__footer .btn--text { padding-inline: 0; }
+  .listing--js .filters__submit { padding-inline: var(--space-4); } /* z „Wyczyść filtry” w jednym wierszu od 360 px */
+}
+.listing__count { margin: 0; font-weight: var(--weight-medium); }
 .listing__empty { display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-6); border: var(--border); }
 @media (min-width: 64rem) {
-  .listing--js .filters, .listing--js .filters.is-open { display: grid; }
-  .listing__filters-toggle { display: none !important; }
+  .js .filters, .js .filters.is-open { display: grid; }
+  .listing__filters-toggle, .js .filters__submit { display: none !important; }
 }
 .check { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2rem; cursor: pointer; }
 .check input { width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--color-accent); flex: none; }
@@ -268,8 +298,13 @@ fieldset.field { border: 0; padding: 0; }
 .swatches { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .swatches__item { display: flex; align-items: center; gap: var(--space-2); }
 .swatches__chip { width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.2); background: var(--swatch); }
-.swatches__chip--split { background: linear-gradient(135deg, var(--swatch) 50%, var(--swatch-2) 50%); }
-.room-group + .room-group { margin-top: var(--space-7); }
+.swatches__chip--split { background: linear-gradient(135deg, var(--swatch) var(--cut, 50%), var(--swatch-2) var(--cut, 50%)); }
+.room-group + .room-group { margin-top: var(--space-8); }
+/* rodzaj mebla i „Wszystkie (N)” w jednym wierszu nad rzędem kart */
+.room-group__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-4); }
+.room-group__head .room-group__title { margin: 0; font: var(--weight-display) clamp(1.5rem, 1.3rem + 0.9vw, 2rem)/1.2 var(--font-display); }
+.room-group__title a { text-decoration: none; }
+.room-group__title a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .room-group__title { margin-bottom: var(--space-4); }
 
 /* ---------- FAQ ---------- */
@@ -309,7 +344,7 @@ fieldset.field { border: 0; padding: 0; }
 .variant:has(input:checked) { border-color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }
 .variant input { accent-color: var(--color-accent); margin: 0; }
 .no-js .variant input { display: none; }
-.variant__chip { width: 1.75rem; height: 1.75rem; border-radius: 50%; flex: none; border: 1px solid rgb(0 0 0 / 0.2); background: linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%); }
+.variant__chip { width: 1.75rem; height: 1.75rem; border-radius: 50%; flex: none; border: 1px solid rgb(0 0 0 / 0.2); background: linear-gradient(135deg, var(--c1) var(--cut, 50%), var(--c2) var(--cut, 50%)); }
 .variant__text { display: grid; line-height: 1.35; }
 .variant__meta { font-size: var(--text-sm); color: var(--color-text-muted); }
 .summary__assembly { font-size: var(--text-sm); color: var(--color-text-muted); }
@@ -370,6 +405,10 @@ fieldset.field { border: 0; padding: 0; }
 .article-body th, .article-body td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: var(--border); vertical-align: top; }
 .article-body thead th { border-bottom: 2px solid var(--color-text); }
 .table-scroll { overflow-x: auto; max-width: 100%; }
+/* dane paczek na najwęższych telefonach: tabela przewija się w swojej ramce */
+.fold__scroll { max-width: 100%; overflow-x: auto; }
+.dims-layout > * { min-width: 0; }
+
 .table-scroll table { min-width: 34rem; }
 .key-takeaway { padding: var(--space-4) var(--space-5); background: var(--color-surface); }
 .toc { padding: var(--space-4) var(--space-5); border: var(--border); max-width: var(--measure); }

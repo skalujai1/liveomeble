@@ -1733,6 +1733,10 @@
  },
  {
   "f": "src/scripts/advisor.ts",
+  "s": "Asystent jest chwilowo niedostępny. Wybierz rodzaj mebla i kolory w ustawieniach poniżej."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
   "s": "pusta odpowiedź"
  },
  {

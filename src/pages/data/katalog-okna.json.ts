@@ -13,7 +13,7 @@
 //   products:    [{ id, c, code, name, kind, type, rooms, dims, size, info?, url, v: [{ label, hex, img, w, h, big }] }]
 import type { APIRoute } from 'astro';
 import { srcOf, TYPICAL_H, type PublicImage } from '../../lib/images';
-import { collections, finishById, num, products, rooms, types, type Product } from '../../lib/site';
+import { collections, finishDot, num, products, rooms, types, type Product } from '../../lib/site';
 import { FLY, flyCode, flyImage } from '../../lib/generator-fly';
 
 /** Kolejność rodzajów w katalogu: od szaf do kredensów. */
@@ -33,8 +33,11 @@ function imageOf(pub: PublicImage, want: number) {
   const w = Number(pickWidth(pub, want));
   return { src: srcOf(pub, want), w, h: Math.round((w * pub.h) / pub.w) };
 }
-const hexOf = (finish: { body?: string | null; front?: string | null }) =>
-  [...new Set([finish.body, finish.front].filter((x): x is string => !!x && finishById.has(x)).map(id => finishById.get(id)!.hex))];
+/** Kropka koloru jak na stronie (lib/site finishDot): [front, korpus] albo [front, dekor nóżek i blatu, '74%']; jeden kolor = [front]. */
+const hexOf = (finish: { front?: string | null; body?: string | null; accent?: string | null }) => {
+  const d = finishDot(finish);
+  return d.cut ? [d.a, d.b, d.cut] : d.a === d.b ? [d.a] : [d.a, d.b];
+};
 
 type Variant = { label: string; hex: string[]; img: string; w: number; h: number; big: string };
 type Item = {
@@ -49,7 +52,7 @@ const collectionName = new Map(collections.map(c => [c.slug, c.name]));
 const kindOf = (p: Product) => p.name.replace(collectionName.get(p.collection) ?? '', '').replace(p.sku, '').replace(/\s+/g, ' ').trim() || p.name;
 
 // FLY jest też w danych strony (tools/data/karty-dodatkowe.json), ale w generatorze ma własny opis (generator-fly.ts)
-const siteItems: Item[] = products.filter(p => p.collection !== FLY.slug).flatMap(p => {
+const siteItems: Item[] = products.filter(p => p.collection !== FLY.slug && !('accessory' in p && p.accessory)).flatMap(p => {
   const v: Variant[] = p.variants.flatMap(x => {
     const pub = x.images?.packshot as PublicImage | null | undefined;
     if (!pub || x.images?.packshotIsScene) return [];

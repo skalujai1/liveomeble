@@ -7,7 +7,7 @@
 import HeroPicture from './HeroPicture.astro';
 import Rich from './Rich.astro';
 import { collectionImage, collectionLine, isSharp, srcOf, srcsetOf } from '../lib/images';
-import { colorsCount, finishById, productCount, productsByCollection, url, type Collection } from '../lib/site';
+import { colorsCount, dotStyle, productCount, productsByCollection, url, type Collection } from '../lib/site';
 
 interface Props { collection: Collection; h1: string; alt: string }
 const { collection: c, h1, alt } = Astro.props;
@@ -17,9 +17,10 @@ const nat = wide?.pub && !isSharp(wide.pub) ? wide.pub : null;
 const line = wide ? [] : collectionLine(c);
 // Telefon dostaje to samo zdjęcie co desktop: środek kadru to meble (osobny pionowy kadr bywał wycinkiem bez mebli).
 const items = productsByCollection(c.slug);
-// "Kolekcja DANTE" → małe "Kolekcja" nad nazwą w skali plakatu (jedno H1)
-const [, prefix, name] = h1.match(/^(Kolekcja)\s+(.+)$/) ?? [null, null, h1];
-const dots = c.finishes.map(f => ({ label: f.label, a: finishById.get(f.front)?.hex ?? '#ccc', b: finishById.get(f.body ?? f.front)?.hex ?? '#ccc' }));
+// „Kolekcja DANTE” (po angielsku „DANTE collection”) → w skali plakatu sama nazwa, reszta H1 dla czytnika ekranu i wyszukiwarki
+const at = h1.indexOf(c.name);
+const [before, name, after] = at < 0 ? ['', h1, ''] : [h1.slice(0, at).trim(), c.name, h1.slice(at + c.name.length).trim()];
+const dots = c.finishes.map(f => ({ label: f.label, style: dotStyle(f) }));
 ---
 {wide ? (
 <section class:list={['collection-hero on-dark', { 'collection-hero--framed': nat }]} style={nat ? `--nat-w: ${nat.w}px; --nat-ar: ${nat.w} / ${nat.h}` : undefined} aria-labelledby="h1" data-overlay-hero>
@@ -27,10 +28,10 @@ const dots = c.finishes.map(f => ({ label: f.label, a: finishById.get(f.front)?.
     <HeroPicture wide={wide} {alt} class="collection-hero__pic" sizes={nat ? `(min-width: 60rem) min(56vw, ${nat.w}px), 100vw` : '100vw'} />
   </div>
   <div class="container collection-hero__copy">
-    <h1 class="collection-hero__title" id="h1">{prefix && <span class="visually-hidden">{prefix} </span>}<Rich text={name} /></h1>
+    <h1 class="collection-hero__title" id="h1">{before && <span class="visually-hidden">{before} </span>}<Rich text={name} />{after && <span class="visually-hidden"> {after}</span>}</h1>
     <p class="collection-hero__lead">{c.tagline}</p>
     <p class="collection-hero__meta">
-      <span class="collection-hero__dots" aria-hidden="true">{dots.map(d => <i style={`--c: ${d.a}; --c2: ${d.b}`}></i>)}</span>
+      <span class="collection-hero__dots" aria-hidden="true">{dots.map(d => <i style={d.style}></i>)}</span>
       <span>{dots.length === 1 ? dots[0].label : colorsCount(dots.length)}</span>
       <span aria-hidden="true">·</span><span>{productCount(items.length)}</span>
     </p>
@@ -43,12 +44,12 @@ const dots = c.finishes.map(f => ({ label: f.label, a: finishById.get(f.front)?.
 ) : (
 <section class="collection-hero collection-hero--line" aria-labelledby="h1">
   <div class="container collection-hero__copy">
-    <h1 class="collection-hero__title" id="h1">{prefix && <span class="visually-hidden">{prefix} </span>}<Rich text={name} /></h1>
+    <h1 class="collection-hero__title" id="h1">{before && <span class="visually-hidden">{before} </span>}<Rich text={name} />{after && <span class="visually-hidden"> {after}</span>}</h1>
     <div class="collection-hero__side">
       {c.isNew && <span class="badge collection-hero__badge">Nowość</span>}
       <p class="collection-hero__lead">{c.tagline}</p>
       <p class="collection-hero__meta">
-        <span class="collection-hero__dots" aria-hidden="true">{dots.map(d => <i style={`--c: ${d.a}; --c2: ${d.b}`}></i>)}</span>
+        <span class="collection-hero__dots" aria-hidden="true">{dots.map(d => <i style={d.style}></i>)}</span>
         <span>{dots.length === 1 ? dots[0].label : colorsCount(dots.length)}</span>
         <span aria-hidden="true">·</span><span>{productCount(items.length)}</span>
       </p>

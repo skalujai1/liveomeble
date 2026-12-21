@@ -28,7 +28,7 @@ import kontaktJson from '../content/pages/kontakt.json';
 import poradnikJson from '../content/pages/poradnik.json';
 import promocjeJson from '../content/pages/promocje.json';
 
-import { fill, listJoin, lowerFirst, plural } from './text';
+import { colorInText, fill, listJoin, lowerFirst, plural } from './text';
 import { discountPercent, formatPrice, priceFor } from './pricing.js';
 
 // ---------------------------------------------------------------------------
@@ -188,6 +188,22 @@ export const colorCount = (p: Product) => plural(site.plural.colors, p.variants.
 export const colorsCount = (n: number) => plural(site.plural.colors, n);
 export const productCount = (n: number) => plural(site.plural.products, n);
 
+/**
+ * Kropka koloru (front po lewej, korpus po prawej). Gdy front i korpus są z tego samego dekoru, a drugi dekor z nazwy koloru
+ * to blat, nóżki albo uchwyty („dąb evoke / czarny”), widać go w mniejszym wycinku: kropka nie udaje czarnego korpusu.
+ */
+export function finishDot(f: { front?: string | null; body?: string | null; accent?: string | null }): { a: string; b: string; cut: string | null } {
+  const hex = (id?: string | null) => (id && finishById.get(id)?.hex) || '#ccc';
+  const body = f.body ?? f.front;
+  const accent = f.accent && f.front === body && f.accent !== f.front && finishById.has(f.accent) ? f.accent : null;
+  return { a: hex(f.front), b: hex(accent ?? body), cut: accent ? '74%' : null };
+}
+/** Styl kropki dla kółek z `linear-gradient(135deg, var(--c) var(--cut, 50%), var(--c2) 0)`. */
+export const dotStyle = (f: Parameters<typeof finishDot>[0]) => {
+  const d = finishDot(f);
+  return `--c: ${d.a}; --c2: ${d.b}${d.cut ? `; --cut: ${d.cut}` : ''}`;
+};
+
 /** Kolory płyt wariantu (korpus, front, akcent) — do filtra „Kolor”. */
 export function variantBoardColors(v: Variant): string[] {
   const f = v.finish as Record<string, string | null | undefined>;
@@ -200,7 +216,7 @@ export function variantBoardColors(v: Variant): string[] {
 export const roomsList = (slugs: string[]) =>
   rooms.filter(r => slugs.includes(r.slug)).map(r => lowerFirst(r.name)).join(', ');
 export const finishLabels = (c: Collection) => c.finishes.map(f => f.label).join(', ');
-export const finishLabelsSentence = (c: Collection) => listJoin(c.finishes.map(f => lowerFirst(f.label)));
+export const finishLabelsSentence = (c: Collection) => listJoin(c.finishes.map(f => colorInText(f.label)));
 export const typePluralList = (typeIds: string[]) =>
   listJoin(types.filter(t => typeIds.includes(t.id)).map(t => lowerFirst(t.plural)));
 export const collectionNames = (slugs: string[]) =>

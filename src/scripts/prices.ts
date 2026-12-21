@@ -2,8 +2,8 @@
 // promocji przeglądarka sama wraca do ceny regularnej: przekreślona cena staje się ceną, znika linia Omnibus,
 // data końca i plakietka rabatu na karcie. Bez czytania układu, tylko podmiana tekstów i atrybutu hidden.
 
-export function initPrices(now = Date.now()) {
-  document.querySelectorAll<HTMLElement>('[data-price][data-promo-end]').forEach(el => {
+export function initPrices(root: ParentNode = document, now = Date.now()) {
+  root.querySelectorAll<HTMLElement>('[data-price][data-promo-end]').forEach(el => {
     const end = Date.parse(el.dataset.promoEnd ?? '');
     if (!(now >= end)) return;
     const regular = el.querySelector('[data-price-regular]')?.textContent;

@@ -38,15 +38,36 @@ function load(boot: Boot): Promise<void> {
     wait();
   });
   loading.then(
-    () => document.querySelectorAll('.assistant-launcher').forEach(b => b.remove()),
+    () => { document.querySelectorAll('.assistant-launcher').forEach(b => b.remove()); syncMini(); },
     () => { loading = null; },
   );
   return loading;
 }
 
+// Przycisk zwija się do samej ikony, żeby nie zasłaniał cen, przycisków i tekstu: po przewinięciu o pół ekranu, a na
+// stronie mebla od razu (tam jest osobny link „Zobacz ten mebel w swoim pokoju”). Najechanie albo fokus pokazuje nazwę.
+// Klasa na <html> dla naszego przycisku, atrybut na elemencie widżetu (jego style są w cieniu DOM).
+const root = document.documentElement;
+const syncMini = () => document.getElementById('liveo-assistant')?.toggleAttribute('data-mini', root.classList.contains('assistant-mini'));
+function initMini() {
+  const always = !!document.querySelector('[data-room-view]');
+  let from: number | null = null; // miejsce, w którym przycisk się pojawił (na stronach z hero dopiero pod nim)
+  let queued = false;
+  const update = () => {
+    queued = false;
+    if (root.classList.contains('at-hero')) from = null;
+    else from ??= scrollY;
+    root.classList.toggle('assistant-mini', always || (from !== null && scrollY - from > 360));
+    syncMini();
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
 export function initAssistant() {
+  initMini();
   const bootEl = document.querySelector('script[data-assistant-boot]');
-  if (!bootEl) return;
+  if (!bootEl) return; // wersja językowa: bez czatu, przyciski są linkami do strony doradcy
   const boot: Boot = JSON.parse(bootEl.textContent || '{}');
 
   const launcher = document.querySelector<HTMLButtonElement>('.assistant-launcher');

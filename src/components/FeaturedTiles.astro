@@ -6,11 +6,10 @@
 import Media from './Media.astro';
 import PriceBlock from './PriceBlock.astro';
 import { collectionImage, packshotFor, srcOf } from '../lib/images';
-import { collectionOf, colorCount, defaultVariant, dimsLong, discountPercent, finishById, priceAt, site, url, type Product } from '../lib/site';
+import { collectionOf, colorCount, defaultVariant, dimsLong, discountPercent, dotStyle, priceAt, site, url, type Product } from '../lib/site';
 
 interface Props { products: Product[] }
 const { products } = Astro.props;
-const hex = (id?: string | null) => (id && finishById.get(id)?.hex) || '#ccc';
 const tiles = products.map((p, i) => {
   const v = defaultVariant(p);
   const col = collectionOf(p);
@@ -18,7 +17,7 @@ const tiles = products.map((p, i) => {
     p, col, img: packshotFor(p, v), off: discountPercent(priceAt(p)),
     // zdjęcie kolekcji we wnętrzu: pokazuje się po najechaniu (ładowane dopiero wtedy, scripts/motion.ts initCardFlip)
     room: (() => { const r = collectionImage(col, 'wide'); return r?.pub ? srcOf(r.pub, 640) : null; })(),
-    dots: p.variants.slice(0, 6).map(x => ({ c1: hex(x.finish.front), c2: hex(x.finish.body ?? x.finish.front) })),
+    dots: p.variants.slice(0, 6).map(x => dotStyle(x.finish)),
   };
 });
 ---
@@ -32,7 +31,7 @@ const tiles = products.map((p, i) => {
         <PriceBlock product={p} />
         <p class="featured-tile__colors">
           <span class="featured-tile__dots" role="img" aria-label={`Kolory: ${p.variants.map(x => x.colorLabel).join(', ')}`}>
-            {dots.map(d => <i style={`--c: ${d.c1}; --c2: ${d.c2}`}></i>)}
+            {dots.map(d => <i style={d}></i>)}
           </span>
           <span>{colorCount(p)}{p.delivery72 && ` · ${site.labels.delivery72}`}</span>
         </p>

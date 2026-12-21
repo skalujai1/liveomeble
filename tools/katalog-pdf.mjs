@@ -220,7 +220,7 @@ plan.forEach((x, ci) => {
     pages.push(`<section class="page products">
       <header class="products__head">
         <p class="products__title">Kolekcja <span>${esc(c.name)}</span></p>
-        <p class="products__n">${list.length > PER_PAGE ? `Meble ${i + 1}–${i + chunk.length} z ${list.length}` : plural(list.length, 'mebel', 'meble', 'mebli')}</p>
+        <p class="products__n">${list.length > PER_PAGE ? (chunk.length === 1 ? `Mebel ${i + 1} z ${list.length}` : `Meble ${i + 1}–${i + chunk.length} z ${list.length}`) : plural(list.length, 'mebel', 'meble', 'mebli')}</p>
       </header>
       <div class="grid">${cards}${fill ? `<figure class="filler"><img src="${fill}" alt=""></figure>` : ''}</div>
       ${foot(n, `Kolekcja ${c.name}`, `Sugerowane ceny detaliczne brutto · stan na ${DATE_SHORT}`)}

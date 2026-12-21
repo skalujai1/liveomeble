@@ -12,7 +12,7 @@ import StoreFinder from './StoreFinder.astro';
 import AdvisorTour from './AdvisorTour.astro';
 import { ASSISTANT, CHAT_URL } from '../config';
 import { roomImage } from '../lib/images';
-import { boardFinishes, rooms } from '../lib/site';
+import { collections, dotStyle, rooms } from '../lib/site';
 import '../styles/advisor-app.css';
 // okno katalogu jak w generatorze („Dodaj mebel” w studiu)
 import '../styles/catalog-picker.css';
@@ -32,7 +32,8 @@ const boot = {
   embeddingsUrl: `${base}../data/text-embeddings.json`,
   chatUrl: CHAT_URL,
   rooms: Object.fromEntries(rooms.map(r => [r.assistantKey, { slug: r.slug, name: r.name, accusative: r.accusative, genitive: r.genitive }])),
-  finishHex: Object.fromEntries(boardFinishes.map(f => [f.label.toLocaleLowerCase('pl'), f.hex])),
+  // kółka kolorów kolekcji: etykieta w języku strony → styl kropki, taki sam jak na kartach mebli
+  finishDots: Object.fromEntries(collections.flatMap(c => c.finishes.map(f => [f.label, dotStyle(f)]))),
   ask: tool.ask,
   visual: tool.visual,
   product: tool.product,

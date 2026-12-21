@@ -5,6 +5,7 @@
 
 import type { ImageMetadata } from 'astro';
 import { collections, defaultVariant, productsSorted, type Collection, type Product, type Variant } from './site';
+import { colorInText } from './text';
 import hotspots from '../content/hotspots.json';
 
 /** Gotowe pliki WebP w public/: `${base}-${w}.webp` dla każdej szerokości z `widths`; w × h = oryginał. */
@@ -42,7 +43,7 @@ const ref = (pub: PublicImage | null | undefined, title: string, approximate = f
 /** Packshot wariantu; brak własnego zdjęcia → aranżacja z karty (poglądowo) albo null. */
 export function packshotFor(p: Product, v: Variant): ImageRef | null {
   const img = v.images?.packshot as PublicImage | null;
-  return ref(img, `${p.name}, ${v.colorLabel.toLocaleLowerCase('pl')}`, !!v.images?.packshotIsScene);
+  return ref(img, `${p.name}, ${colorInText(v.colorLabel)}`, !!v.images?.packshotIsScene);
 }
 
 /**

@@ -54,7 +54,7 @@ Najpewniej sprawdzisz to w domu: zaznacz obrys szafy na podłodze taśmą malars
 
 ## Drzwi przesuwne czy uchylne?
 
-| | Drzwi uchylne | Drzwi przesuwne |
+| Cecha | Drzwi uchylne | Drzwi przesuwne |
 |---|---|---|
 | Miejsce przed szafą | potrzebne na otwarte skrzydło | niepotrzebne |
 | Dostęp do wnętrza | całe wnętrze naraz | zwykle połowa naraz |

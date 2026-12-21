@@ -65,8 +65,20 @@
             "source": "collections.json",
             "multi": true
           },
-          {"id": "front", "param": "front", "label": "Kolor frontu", "source": "finishes.json (group = board), finish.front wariantów", "multi": true},
-          {"id": "korpus", "param": "korpus", "label": "Kolor korpusu (obudowy)", "source": "finishes.json (group = board), finish.body wariantów", "multi": true},
+          {
+            "id": "front",
+            "param": "front",
+            "label": "Kolor frontu",
+            "source": "finishes.json (group = board), finish.front wariantów",
+            "multi": true
+          },
+          {
+            "id": "korpus",
+            "param": "korpus",
+            "label": "Kolor korpusu (obudowy)",
+            "source": "finishes.json (group = board), finish.body wariantów",
+            "multi": true
+          },
           {
             "id": "dostawa",
             "param": "dostawa",
@@ -83,6 +95,14 @@
           {
             "value": "polecane",
             "label": "Polecane"
+          },
+          {
+            "value": "cena",
+            "label": "Cena: od najniższej"
+          },
+          {
+            "value": "cena-malejaco",
+            "label": "Cena: od najwyższej"
           },
           {
             "value": "szerokosc",
@@ -107,7 +127,7 @@
       },
       "pagination": {
         "more": "Pokaż kolejne meble",
-        "status": "Wyświetlono {shown} z {total}"
+        "shown": "Wyświetlono {shown} z {total}"
       }
     },
     {
@@ -134,7 +154,7 @@
       },
       {
         "q": "Gdzie sprawdzę cenę mebla?",
-        "a": "W salonie partnerskim. To on podaje cenę oraz koszt dostawy i montażu. Najbliższy salon znajdziesz na stronie [Gdzie kupić](/gdzie-kupic/)."
+        "a": "Przy meblu: pokazujemy cenę ze sklepu liveomeble.pl, razem z bieżącą promocją. Gdy widzisz „Cena wkrótce”, cenę poda salon partnerski, tak samo jak koszt dostawy i montażu. Najbliższy salon znajdziesz na stronie [Gdzie kupić](/gdzie-kupic/)."
       },
       {
         "q": "Które meble są dostępne w 72 godziny?",
