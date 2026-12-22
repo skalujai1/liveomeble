@@ -54,7 +54,7 @@ The surest way to check is at home: mark the outline of the wardrobe on the floo
 
 ## Sliding or hinged doors?
 
-| | Hinged doors | Sliding doors |
+| Feature | Hinged doors | Sliding doors |
 |---|---|---|
 | Space in front of the wardrobe | needed for the open door | not needed |
 | Access to the interior | the whole interior at once | usually half at a time |

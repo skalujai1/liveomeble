@@ -1,0 +1,33 @@
+{
+ "opis": "Poprawki bazy salonów (salony-liveo.xlsx), stosowane przez tools/data/generate.mjs. Województwa sprawdzone z granicami PRG i pinezką na mapie, współrzędne z położeniem kodu pocztowego. Do zgłoszenia Liveo: po poprawce w bazie wpis można usunąć.",
+ "miasta": {
+  "Koscian": "Kościan",
+  "Golub Dobrzyń": "Golub-Dobrzyń",
+  "Ostrowiec Świetokrzyski": "Ostrowiec Świętokrzyski",
+  "Janów Lub.": "Janów Lubelski",
+  "Sępólno Kr.": "Sępólno Krajeńskie",
+  "Gorzów Wlkp.": "Gorzów Wielkopolski",
+  "Sędziszów Młp.": "Sędziszów Małopolski",
+  "Tomaszów Maz.": "Tomaszów Mazowiecki"
+ },
+ "salony": {
+  "99": { "miasto": "Budzisław Kościelny", "voivodeship": "wielkopolskie" },
+  "319": { "miasto": "Piła", "voivodeship": "wielkopolskie" },
+  "6": { "miasto": "Puławy", "voivodeship": "lubelskie" },
+  "468": { "miasto": "Rawa Mazowiecka", "voivodeship": "łódzkie" },
+  "226": { "miasto": "Żywiec", "voivodeship": "śląskie" },
+  "235": { "miasto": "Zamość", "voivodeship": "lubelskie" },
+  "227": { "miasto": "Golub-Dobrzyń", "voivodeship": "kujawsko-pomorskie" },
+  "322": { "miasto": "Starokrzepice", "voivodeship": "śląskie" },
+  "303": { "miasto": "Kędzierzyn-Koźle", "voivodeship": "opolskie" },
+  "232": { "miasto": "Janów Lubelski", "voivodeship": "lubelskie" },
+  "356": { "miasto": "Miasteczko Śląskie", "voivodeship": "śląskie" },
+  "276": { "miasto": "Sadów", "voivodeship": "śląskie" },
+  "164": { "miasto": "Kazimierza Wielka", "lat": 50.2656, "lng": 20.4936, "powod": "Pinezka 106 km od miasta (współrzędne koło Kolbuszowej)." },
+  "435": { "miasto": "Tarnobrzeg", "lat": 50.573, "lng": 21.6794, "powod": "Pinezka 82 km od miasta." },
+  "399": { "miasto": "Jasło", "lat": 49.7455, "lng": 21.4725, "powod": "Pinezka 67 km od miasta." },
+  "454": { "miasto": "Kołobrzeg", "lat": 54.1757, "lng": 15.5834, "powod": "Pinezka 38 km od miasta (Koszalin)." },
+  "464": { "miasto": "Kościan", "lat": 52.0863, "lng": 16.645, "powod": "Pinezka przybliżona stała 37 km od miasta." },
+  "333": { "miasto": "Strzegowo", "lat": 52.8975, "lng": 20.2869, "powod": "Pinezka przybliżona stała 33 km od miasta." }
+ }
+}

@@ -83,9 +83,11 @@ const img = roomImage(r.slug, 'wide');
   <Section id="meble" title={fill(tpl.productsTitle, vars)}>
     {byType.map(g => (
       <div class="room-group">
-        <h3 class="room-group__title"><a href={`${url.category(g.t.slug)}?pokoj=${r.slug}`}>{g.t.plural}</a></h3>
+        <div class="room-group__head">
+          <h3 class="room-group__title"><a href={`${url.category(g.t.slug)}?pokoj=${r.slug}`}>{g.t.plural}</a></h3>
+          {g.items.length > ROW && <a class="link" href={`${url.category(g.t.slug)}?pokoj=${r.slug}`}>Wszystkie ({g.items.length})<span class="visually-hidden">: {lowerFirst(g.t.plural)} {r.locative}</span></a>}
+        </div>
         <ProductGrid products={g.items.slice(0, ROW)} headingLevel={4} class="product-grid--4" />
-        {g.items.length > ROW && <p class="room-group__more"><a class="link" href={`${url.category(g.t.slug)}?pokoj=${r.slug}`}>Wszystkie: {lowerFirst(g.t.plural)} {r.locative} ({g.items.length})</a></p>}
       </div>
     ))}
   </Section>
@@ -99,7 +101,7 @@ const img = roomImage(r.slug, 'wide');
         </li>
       ))}
     </ul>
-    {guide && <p class="section__more">Na blogu: <a href={url.guide(guide.data.slug)}>{guide.data.title}</a></p>}
+    {guide && <p class="section__more section__more--text">Na blogu: <a href={url.guide(guide.data.slug)}>{guide.data.title}</a></p>}
   </Section>
 
   <Section id="doradca" title={fill(tpl.advisor.title, vars)} class="section--band">

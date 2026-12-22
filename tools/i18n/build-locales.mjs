@@ -98,7 +98,7 @@ for (const lang of langs) {
   }
 
   // budowa (bez prebuild: dane i zdjęcia są już gotowe w kopii)
-  execFileSync(process.execPath, [join(W, 'node_modules/astro/bin/astro.mjs'), 'build', '--silent'], { cwd: W, stdio: 'inherit', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', LIVEO_PUBLIC: join(ROOT, 'public') } });
+  execFileSync(process.execPath, [join(W, 'node_modules/astro/bin/astro.mjs'), 'build', '--silent'], { cwd: W, stdio: 'inherit', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', LIVEO_PUBLIC: join(ROOT, 'public'), LIVEO_CACHE_DIR: join(W, '.pamiec') } });
 
   // dist kopii → dist/<lang>/: tylko strony (bez przekierowań ze starych adresów) i skrypty
   const from = join(W, 'dist'), to = join(DIST, lang);

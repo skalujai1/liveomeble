@@ -8,7 +8,8 @@
 // Bez analityki i ciasteczek; jedyne zapytania poza stroną idą do Workera. Klucz w localStorage, nigdy w konsoli.
 import { CHAT_URL } from '../config';
 import { estimateProgress, loadBar, rememberMs, setLoadBar, typicalMs } from '../lib/load-progress';
-import { openCatalogPicker, pieces, type CatalogData, type PickItem, type PickMode } from './catalog-picker';
+import { colorInText, lowerFirst } from '../lib/text';
+import { dotStyle, openCatalogPicker, pieces, type CatalogData, type PickItem, type PickMode } from './catalog-picker';
 
 type Opt = { v: string; label: string; loc?: string; gen?: string; in?: string; tag?: string; phrase?: string; ratio?: string; sw?: string[] };
 type Boot = {
@@ -110,7 +111,6 @@ const tab = {
   get(k: string) { try { return sessionStorage.getItem(k); } catch { return null; } },
   set(k: string, v: string) { try { sessionStorage.setItem(k, v); } catch { /* pamięć karty niedostępna */ } },
 };
-const lowerFirst = (s: string) => (s ? s[0].toLocaleLowerCase('pl') + s.slice(1) : s);
 const upperFirst = (s: string) => (s ? s[0].toLocaleUpperCase('pl') + s.slice(1) : s);
 const listJoin = (xs: string[], last = ' i ') => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')}${last}${xs[xs.length - 1]}`);
 const unique = <T>(xs: T[]) => [...new Set(xs)];
@@ -125,7 +125,7 @@ const slugify = (s: string) => s.toLocaleLowerCase('pl').normalize('NFD').replac
 /** Kolor na kaflu: część, która odróżnia warianty („Dąb cremona torro / antracyt mat” → „antracyt mat”). */
 const colourShort = (label: string) => { const i = label.lastIndexOf(' / '); return i > 0 ? label.slice(i + 3) : label; };
 /** „Dąb cremona torro / antracyt mat” → „dąb cremona torro i antracyt mat” */
-const colourText = (label: string) => lowerFirst(label.replace(/\s*\/\s*/g, ' i '));
+const colourText = (label: string) => colorInText(label).replace(/\s*\/\s*/g, ' i ');
 
 /** Zdjęcie mebla jako data URL (Worker dostaje obrazy w treści zapytania). */
 async function toDataUrl(src: string) {
@@ -391,7 +391,7 @@ export function initGenerator() {
       h('button', { class: 'gen-tile__open', type: 'button', 'data-slot': i, 'aria-label': `${it.name}, ${it.color}. Zmień w katalogu`, title: `${it.name} · ${it.color}`, onclick: () => openPicker({ slot: i, kind: 'slot' }) },
         h('span', { class: 'gen-tile__media' },
           h('img', { src: it.img, alt: '', width: it.w, height: it.h, decoding: 'async' }),
-          h('i', { class: 'gen-tile__dot', style: `--c1:${it.hex[0] ?? '#d6cfc5'};--c2:${it.hex[1] ?? it.hex[0] ?? '#d6cfc5'}` })),
+          h('i', { class: 'gen-tile__dot', style: dotStyle(it.hex) })),
         h('span', { class: 'gen-tile__text', 'aria-hidden': 'true' },
           h('span', { class: 'gen-tile__name' }, it.kind),
           h('span', { class: 'gen-tile__code' }, it.code))),

@@ -41,6 +41,11 @@ const more = [
       </button>
 
       <nav id="menu-glowne" class="site-nav" aria-label={nav.ariaLabel} data-menu>
+        {/* telefon: wyszukiwarka na samej górze menu (na komputerze lupa w pasku) */}
+        <button class="site-nav__search" type="button" popovertarget="naglowek-szukaj">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+          <span>Szukaj mebla albo salonu</span>
+        </button>
         <ul class="site-nav__list">
           <li class:list={['site-nav__item site-nav__item--mega', { 'is-active': inSection('/meble/') }]} data-mega-item>
             <a class="site-nav__link" href={url.products} aria-current={current(url.products)}>Meble</a>
@@ -132,8 +137,12 @@ const more = [
         <span class="visually-hidden">Szukaj mebla albo salonu</span>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
       </button>
-      <form id="naglowek-szukaj" class="site-header__finder" popover action={url.stores()} method="get" role="search" aria-label="Szukaj mebla albo salonu">
+      <form id="naglowek-szukaj" class="site-header__finder" popover action={url.stores()} method="get" role="search" aria-label="Szukaj mebla albo salonu" data-forms={JSON.stringify(site.plural.products)}>
         <label class="site-header__finder-label" for="naglowek-kod">Szukaj mebla albo salonu <kbd>Ctrl K</kbd></label>
+        <button class="site-header__finder-close" type="button" popovertarget="naglowek-szukaj" popovertargetaction="hide">
+          <span class="visually-hidden">Zamknij wyszukiwarkę</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
         <input id="naglowek-kod" name="kod" type="text" autocomplete="off" maxlength="60" placeholder="np. DT04, biała komoda, 35-060" autofocus />
         <button class="site-header__finder-btn" type="submit">
           <span class="visually-hidden">Szukaj</span>

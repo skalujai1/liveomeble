@@ -27,7 +27,7 @@ function writeForm(form: HTMLFormElement, f: Filters) {
   });
   // zaznaczona opcja schowana pod „Więcej”: rozwiń tę grupę, żeby wybór był widoczny
   form.querySelectorAll<HTMLDetailsElement>('details.filters__more').forEach(d => { if (d.querySelector('input:checked')) d.open = true; });
-  const sort = form.querySelector<HTMLSelectElement>('[data-listing-sort]');
+  const sort = form.elements.namedItem('sort') as HTMLSelectElement | null; // pole stoi nad kartami, poza formularzem (form=)
   if (sort && f.sort && [...sort.options].some(o => o.value === f.sort)) sort.value = f.sort;
 }
 
@@ -50,11 +50,72 @@ function finishOk(pairs: string | undefined, fronts: string[], bodies: string[])
   });
 }
 
+/** Cena z karty (z promocją); mebel bez ceny w sklepie idzie na koniec przy obu kierunkach. */
+const price = (el: HTMLElement) => (el.dataset.price ? Number(el.dataset.price) : null);
+const byPrice = (dir: 1 | -1) => (a: HTMLElement, b: HTMLElement) => {
+  const x = price(a), y = price(b);
+  return (x === null ? 1 : 0) - (y === null ? 1 : 0) || dir * ((x ?? 0) - (y ?? 0)) || SORTERS.polecane(a, b);
+};
 const SORTERS: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
   polecane: (a, b) => Number(a.dataset.order) - Number(b.dataset.order),
+  cena: byPrice(1),
+  'cena-malejaco': byPrice(-1),
   szerokosc: (a, b) => Number(a.dataset.width) - Number(b.dataset.width) || SORTERS.polecane(a, b),
   'szerokosc-malejaco': (a, b) => Number(b.dataset.width) - Number(a.dataset.width) || SORTERS.polecane(a, b),
 };
+
+type Base = { src: string; srcset: string; alt: string; href: string; price: Element | null; dataPrice: string | undefined; promo: string | undefined; off: string; second: boolean };
+const base = new WeakMap<HTMLElement, Base>();
+/**
+ * Filtr koloru: karta pokazuje ten kolor mebla, który pasuje do filtra (zdjęcie, cena i link), a nie zawsze pierwszy.
+ * Dane kolorów niosą <template data-look> w karcie (ProductCard). Bez filtra wraca kolor domyślny.
+ */
+function showLook(card: HTMLElement, f: Filters) {
+  const looks = card.querySelectorAll<HTMLTemplateElement>('template[data-look]');
+  if (!looks.length) return;
+  const fits = (pair: string | undefined) => finishOk(pair, f.multi.front, f.multi.korpus);
+  const look = fits(card.dataset.finishes?.split(' ')[0]) ? null : [...looks].find(t => fits(t.dataset.finish)) ?? null;
+  if ((card.dataset.shown ?? '') === (look?.dataset.look ?? '')) return;
+  const img = card.querySelector<HTMLImageElement>('.media__img');
+  const link = card.querySelector<HTMLAnchorElement>('.product-card__link');
+  const badge = card.querySelector<HTMLElement>('[data-promo-badge]');
+  if (!img || !link) return;
+  if (!base.has(card)) {
+    base.set(card, {
+      src: img.getAttribute('src')!, srcset: img.srcset, alt: img.alt, href: link.getAttribute('href')!, price: card.querySelector('.price'),
+      dataPrice: card.dataset.price, promo: card.dataset.promo, off: badge?.textContent ?? '', second: card.classList.contains('product-card--flip'),
+    });
+  }
+  const b = base.get(card)!;
+  const setPrice = (el: Element | null) => { const now = card.querySelector('.price'); if (el && now && now !== el) now.replaceWith(el); };
+  if (!look) {
+    img.srcset = b.srcset; img.src = b.src; img.alt = b.alt;
+    link.setAttribute('href', b.href);
+    setPrice(b.price);
+    if (b.dataPrice === undefined) delete card.dataset.price; else card.dataset.price = b.dataPrice;
+    card.dataset.promo = b.promo ?? '0';
+    if (badge) { badge.textContent = b.off; badge.hidden = b.promo !== '1'; }
+    delete card.dataset.shown;
+  } else {
+    const d = look.dataset, dir = b.src.slice(0, b.src.lastIndexOf('/') + 1);
+    const widths = (d.widths ?? '').split(',').map(Number);
+    img.srcset = widths.map(w => `${dir}${d.key}-${w}.webp ${w}w`).join(', ');
+    img.src = `${dir}${d.key}-${widths.reduce((x, w) => (Math.abs(w - 1000) < Math.abs(x - 1000) ? w : x), widths[0])}.webp`;
+    img.alt = d.alt ?? b.alt;
+    link.setAttribute('href', `${b.href.split('?')[0]}?kolor=${d.look}`);
+    const own = look.content.querySelector('.price')?.cloneNode(true) as HTMLElement | undefined;
+    setPrice(own ?? b.price);
+    if (d.price) card.dataset.price = d.price; else delete card.dataset.price;
+    card.dataset.promo = d.off ? '1' : '0';
+    if (badge) { badge.textContent = d.off ? `−${d.off}%` : ''; badge.hidden = !d.off; }
+    // promocja, która skończyła się po zbudowaniu strony: ceny poprawia skrypt PriceBlock.astro (bez importu, żeby ten plik
+    // dalej wklejał się w stronę, zob. src/lib/build-perf.mjs)
+    if (own) card.dispatchEvent(new CustomEvent('liveo:cena', { bubbles: true }));
+    card.dataset.shown = d.look;
+  }
+  // drugie ujęcie (otwarte drzwi) jest w kolorze domyślnym
+  card.classList.toggle('product-card--flip', b.second && !look);
+}
 
 const PR = new Intl.PluralRules('pl');
 
@@ -65,19 +126,46 @@ function setupListing(root: HTMLElement) {
   const empty = root.querySelector<HTMLElement>('[data-listing-empty]');
   const toggle = root.querySelector<HTMLButtonElement>('[data-listing-toggle]');
   const more = root.querySelector<HTMLButtonElement>('[data-listing-more]');
+  const status = root.querySelector<HTMLElement>('[data-listing-status]');
+  const active = root.querySelector<HTMLElement>('[data-listing-active]');
+  const submit = root.querySelector<HTMLButtonElement>('[data-listing-submit]');
   if (!form || !list) return;
   const items = [...list.querySelectorAll<HTMLElement>('[data-listing-item]')];
   const forms = JSON.parse(count?.dataset.forms ?? '{}');
+  const T = JSON.parse(root.dataset.texts ?? '{}') as { open: string; apply: string; remove: string; status: string };
+  const countText = (n: number) => (forms[PR.select(n)] ?? forms.many ?? '{n}').replace('{n}', String(n));
   root.classList.add('listing--js');
 
-  if (toggle) {
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(open));
-      form.classList.toggle('is-open', open);
-    });
-  }
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    form.classList.toggle('is-open', open);
+  };
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
+  // Wybrane filtry nad kartami: nazwa i krzyżyk; przy kolorach także „front” albo „korpus”, bo nazwa dekoru bywa ta sama.
+  const chips = (inputs: HTMLInputElement[]) => {
+    if (!active) return;
+    active.hidden = !inputs.length;
+    active.replaceChildren(...inputs.map(input => {
+      const name = input.closest('label')?.querySelector('span:last-child')?.textContent?.trim() ?? input.value;
+      const group = input.closest('fieldset')?.querySelector('legend')?.textContent?.trim();
+      const label = group && (input.name === 'front' || input.name === 'korpus') ? `${group}: ${name}` : name;
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'listing__chip';
+      chip.setAttribute('aria-label', T.remove.replace('{label}', label));
+      chip.append(label);
+      chip.insertAdjacentHTML('beforeend', '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>');
+      chip.addEventListener('click', () => {
+        const i = [...active.children].indexOf(chip);
+        input.checked = false;
+        apply(readForm(form));
+        // fokus zostaje na pasku: następny filtr albo licznik mebli
+        ((active.children[Math.min(i, active.children.length - 1)] ?? (toggle && toggle.offsetParent ? toggle : form.querySelector('input'))) as HTMLElement | null)?.focus({ preventScroll: true });
+      });
+      return chip;
+    }));
+  };
 
   // „Pokaż więcej”: lista pokazuje po PAGE pasujących mebli (wcześniej wszystkie naraz: 469 kart na /meble/).
   // Wszystkie karty zostają w kodzie strony; filtry i sortowanie działają na całym katalogu.
@@ -91,10 +179,11 @@ function setupListing(root: HTMLElement) {
       el.hidden = i >= limit;
       i++;
     }
-    if (more) {
-      const rest = matched.size - limit;
-      more.hidden = rest <= 0;
-      more.textContent = `Pokaż więcej (${rest > PAGE ? `${PAGE} z ${rest}` : rest})`;
+    const rest = matched.size > limit;
+    if (more) more.hidden = !rest;
+    if (status) {
+      status.hidden = matched.size <= PAGE;
+      status.textContent = T.status.replace('{shown}', String(Math.min(limit, matched.size))).replace('{total}', countText(matched.size));
     }
   };
   more?.addEventListener('click', () => {
@@ -109,18 +198,20 @@ function setupListing(root: HTMLElement) {
     matched = new Set();
     for (const el of items) {
       const ok = matches(el, f);
-      if (ok) { matched.add(el); shown++; }
+      if (ok) { matched.add(el); shown++; showLook(el, f); }
     }
     const sorter = SORTERS[f.sort] ?? SORTERS.polecane;
     const sorted = [...items].sort(sorter);
     if (sorted.some((el, i) => list.children[i] !== el)) list.append(...sorted);
     limit = PAGE;
     paint();
-    if (count) {
-      const tpl = forms[PR.select(shown)] ?? forms.many ?? '{n}';
-      const text = tpl.replace('{n}', String(shown));
-      if (count.textContent !== text) count.textContent = text;
-    }
+    const text = countText(shown);
+    if (count && count.textContent !== text) count.textContent = text;
+    if (submit) { submit.textContent = T.apply.replace('{count}', text); submit.disabled = !shown; }
+    const on = [...form.querySelectorAll<HTMLInputElement>('input[type=checkbox]:checked')];
+    chips(on);
+    const label = toggle?.querySelector('[data-listing-toggle-label]');
+    if (label) label.textContent = on.length ? `${T.open} (${on.length})` : T.open;
     if (empty) empty.hidden = shown > 0;
     if (updateUrl) {
       const sp = new URLSearchParams(location.search);
@@ -135,6 +226,7 @@ function setupListing(root: HTMLElement) {
   };
 
   paint();
+  if (submit) submit.textContent = T.apply.replace('{count}', countText(items.length));
   const fromUrl = readUrl();
   const hasParams = FILTER_KEYS.some(k => new URLSearchParams(location.search).has(k));
   if (hasParams) {
@@ -144,9 +236,14 @@ function setupListing(root: HTMLElement) {
   }
 
   form.addEventListener('change', () => apply(readForm(form)));
+  root.querySelector('[data-listing-sort]')?.addEventListener('change', () => apply(readForm(form)));
+  // „Pokaż N mebli” w panelu na telefonie: zwija filtry i wraca do początku listy
   form.addEventListener('submit', e => {
     e.preventDefault();
     apply(readForm(form));
+    setOpen(false);
+    toggle?.focus({ preventScroll: true });
+    root.scrollIntoView({ block: 'start' });
   });
   const clear = () => {
     form.reset();

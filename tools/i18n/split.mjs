@@ -19,7 +19,7 @@ const OUT = join(ROOT, 'tools/i18n/parts');
 const args = process.argv.slice(2);
 const WORDS = Number(args[args.indexOf('--words') + 1]) || 4500;
 const SKIP_FILES = /(resellers|postcodes)\.json$/;
-export const SKIP_KEYS = /^(@.*|_.*|comment|note|uwaga|group|status|source|jsonLd|schema|style|heroRoom|room|assistantKey|variant|autocomplete|inputmode|groupBy|param|showIf|id|slug|sku|ean|gtin|code|key|type|collection|layout|rooms|base|url|href|src|image|images|icon|lat|lng|lon|postcode|phone|email|www|nip|finish|body|front|accent|widths|w|h|d|startsAt|endsAt|date|updated|published)$/i;
+export const SKIP_KEYS = /^(@.*|_.*|comment|note|uwaga|group|status|source|jsonLd|schema|style|heroRoom|room|assistantKey|variant|autocomplete|inputmode|groupBy|param|showIf|id|slug|sku|ean|gtin|code|key|type|collection|layout|rooms|base|url|href|src|image|images|icon|lat|lng|lon|postcode|phone|email|www|nip|finish|body|front|accent|widths|w|h|d|features|startsAt|endsAt|date|updated|published)$/i;
 
 const LETTER = /[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]/;
 /** Tekst dla człowieka (nie klucz, adres, kod produktu). */

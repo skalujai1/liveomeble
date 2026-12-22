@@ -3,18 +3,18 @@
     "id": "antracyt-mat",
     "label": "Antracyt mat",
     "group": "board",
-    "hex": "#3d4044",
+    "hex": "#424241",
     "wood": false,
-    "light": 0.27,
+    "light": 0.28,
     "gloss": false
   },
   {
     "id": "beton",
     "label": "Beton",
     "group": "board",
-    "hex": "#9c9a94",
+    "hex": "#88858a",
     "wood": false,
-    "light": 0.64,
+    "light": 0.56,
     "gloss": false
   },
   {
@@ -75,18 +75,18 @@
     "id": "dab",
     "label": "Dąb",
     "group": "board",
-    "hex": "#b58f62",
+    "hex": "#a69583",
     "wood": true,
-    "light": 0.62,
+    "light": 0.63,
     "gloss": false
   },
   {
     "id": "dab-april",
     "label": "Dąb april",
     "group": "board",
-    "hex": "#bc965f",
+    "hex": "#835c3e",
     "wood": true,
-    "light": 0.64,
+    "light": 0.43,
     "gloss": false
   },
   {
@@ -111,25 +111,25 @@
     "id": "dab-castello",
     "label": "Dąb castello",
     "group": "board",
-    "hex": "#8d6c4e",
+    "hex": "#80614a",
     "wood": true,
-    "light": 0.48,
+    "light": 0.44,
     "gloss": false
   },
   {
     "id": "dab-craft-zloty",
     "label": "Dąb craft złoty",
     "group": "board",
-    "hex": "#c18f4f",
+    "hex": "#c0966a",
     "wood": true,
-    "light": 0.63,
+    "light": 0.65,
     "gloss": false
   },
   {
     "id": "dab-cremona",
     "label": "Dąb cremona",
     "group": "board",
-    "hex": "#b98f61",
+    "hex": "#a29383",
     "wood": true,
     "light": 0.62,
     "gloss": false
@@ -138,54 +138,54 @@
     "id": "dab-cremona-cotta",
     "label": "Dąb cremona cotta",
     "group": "board",
-    "hex": "#c49c6c",
+    "hex": "#bbafa2",
     "wood": true,
-    "light": 0.67,
+    "light": 0.72,
     "gloss": false
   },
   {
     "id": "dab-cremona-torro",
     "label": "Dąb cremona torro",
     "group": "board",
-    "hex": "#b4895c",
+    "hex": "#b79a77",
     "wood": true,
-    "light": 0.6,
+    "light": 0.65,
     "gloss": false
   },
   {
     "id": "dab-evoke",
     "label": "Dąb evoke",
     "group": "board",
-    "hex": "#c4a684",
+    "hex": "#b08b69",
     "wood": true,
-    "light": 0.7,
+    "light": 0.61,
     "gloss": false
   },
   {
     "id": "dab-grandson",
     "label": "Dąb grandson",
     "group": "board",
-    "hex": "#a8835a",
+    "hex": "#bb9062",
     "wood": true,
-    "light": 0.57,
+    "light": 0.63,
     "gloss": false
   },
   {
     "id": "dab-kamienny",
     "label": "Dąb kamienny",
     "group": "board",
-    "hex": "#a59584",
+    "hex": "#d0a577",
     "wood": true,
-    "light": 0.63,
+    "light": 0.71,
     "gloss": false
   },
   {
     "id": "dab-magia",
     "label": "Dąb magia",
     "group": "board",
-    "hex": "#b99b74",
+    "hex": "#4b3226",
     "wood": true,
-    "light": 0.66,
+    "light": 0.23,
     "gloss": false
   },
   {
@@ -210,16 +210,16 @@
     "id": "dab-milano",
     "label": "Dąb milano",
     "group": "board",
-    "hex": "#b79770",
+    "hex": "#744332",
     "wood": true,
-    "light": 0.64,
+    "light": 0.34,
     "gloss": false
   },
   {
     "id": "dab-nagano",
     "label": "Dąb nagano",
     "group": "board",
-    "hex": "#c49f72",
+    "hex": "#c79f79",
     "wood": true,
     "light": 0.68,
     "gloss": false
@@ -237,18 +237,18 @@
     "id": "dab-sonoma",
     "label": "Dąb sonoma",
     "group": "board",
-    "hex": "#c8a670",
+    "hex": "#bfa58d",
     "wood": true,
-    "light": 0.7,
+    "light": 0.69,
     "gloss": false
   },
   {
     "id": "dab-sonoma-truflowy",
     "label": "Dąb sonoma truflowy",
     "group": "board",
-    "hex": "#7c6047",
+    "hex": "#7b6a5c",
     "wood": true,
-    "light": 0.43,
+    "light": 0.46,
     "gloss": false
   },
   {
@@ -273,63 +273,54 @@
     "id": "kaszmir",
     "label": "Kaszmir",
     "group": "board",
-    "hex": "#cdbfad",
+    "hex": "#c9bdac",
     "wood": false,
-    "light": 0.78,
+    "light": 0.77,
     "gloss": false
   },
   {
     "id": "kaszmir-mat",
     "label": "Kaszmir mat",
     "group": "board",
-    "hex": "#cbbca8",
+    "hex": "#c7bbaa",
     "wood": false,
-    "light": 0.77,
-    "gloss": false
-  },
-  {
-    "id": "listwa-drewno-sosnowe",
-    "label": "Listwa drewno sosnowe",
-    "group": "board",
-    "hex": "#d3b184",
-    "wood": true,
-    "light": 0.74,
+    "light": 0.76,
     "gloss": false
   },
   {
     "id": "orzech",
     "label": "Orzech",
     "group": "board",
-    "hex": "#6b4a32",
+    "hex": "#6f4f3a",
     "wood": true,
-    "light": 0.35,
+    "light": 0.37,
     "gloss": false
   },
   {
     "id": "orzech-ciemny",
     "label": "Orzech ciemny",
     "group": "board",
-    "hex": "#4f3527",
+    "hex": "#46332b",
     "wood": true,
-    "light": 0.25,
+    "light": 0.23,
     "gloss": false
   },
   {
     "id": "orzech-opera",
     "label": "Orzech opera",
     "group": "board",
-    "hex": "#6c4c36",
+    "hex": "#613e31",
     "wood": true,
-    "light": 0.35,
+    "light": 0.3,
     "gloss": false
   },
   {
     "id": "orzech-opera-mat",
     "label": "Orzech opera mat",
     "group": "board",
-    "hex": "#6c4c36",
+    "hex": "#563628",
     "wood": true,
-    "light": 0.35,
+    "light": 0.26,
     "gloss": false
   },
   {
@@ -345,9 +336,9 @@
     "id": "szary-mat",
     "label": "Szary mat",
     "group": "board",
-    "hex": "#9b9b97",
+    "hex": "#6c6963",
     "wood": false,
-    "light": 0.64,
+    "light": 0.45,
     "gloss": false
   },
   {
@@ -363,9 +354,9 @@
     "id": "wenge",
     "label": "Wenge",
     "group": "board",
-    "hex": "#3d2b22",
+    "hex": "#35302d",
     "wood": true,
-    "light": 0.19,
+    "light": 0.2,
     "gloss": false
   },
   {
@@ -381,9 +372,9 @@
     "id": "zielony-mat",
     "label": "Zielony mat",
     "group": "board",
-    "hex": "#5e6a54",
+    "hex": "#2b3f32",
     "wood": false,
-    "light": 0.43,
+    "light": 0.25,
     "gloss": false
   }
 ]

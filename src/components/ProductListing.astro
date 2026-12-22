@@ -1,5 +1,6 @@
 ---
 // Lista mebli z filtrami (pomieszczenie, rodzaj, kolekcja, kolor frontu, kolor korpusu, dostawa w 72 h) i sortowaniem.
+// Nad kartami pasek: „Filtry” (telefon), liczba mebli i sortowanie; pod nim wybrane filtry do usunięcia jednym kliknięciem.
 // Bez JS: zwykły formularz GET i pełna lista w HTML. Z JS (scripts/listing.ts): filtrowanie bez przeładowania,
 // adres aktualizowany przez history.replaceState (canonical zostaje bez parametrów).
 import ProductCard from './ProductCard.astro';
@@ -45,6 +46,8 @@ const COLOR_KEYS = ['front', 'korpus'];
 const multi = ['pokoj', 'typ', 'kolekcja', 'front', 'korpus'].filter(x => !hide.includes(x) && options[x].length > 1);
 const dostawa = g('dostawa');
 const anyDelivery = products.some(p => p.delivery72);
+/** Teksty dla scripts/listing.ts (już w języku strony). */
+const texts = { open: f.open, apply: f.apply, remove: f.removeFilter, status: cfg.pagination!.shown };
 const total = productCount(products.length);
 // Zwarte filtry: długie grupy pokazują początek (kolory: najczęstsze), reszta pod „Więcej”.
 const VISIBLE: Record<string, number> = { front: 8, korpus: 8, kolekcja: 8 };
@@ -54,10 +57,22 @@ const split = (key: string) => {
   return all.length > n + 2 ? { head: all.slice(0, n), rest: all.slice(n) } : { head: all, rest: [] };
 };
 ---
-<div class="listing" id={id} data-listing data-action={action}>
-  <button class="btn btn--secondary listing__filters-toggle" type="button" aria-expanded="false" aria-controls={`${id}-filtry`} data-listing-toggle hidden>
-    {f.open}
-  </button>
+<div class="listing" id={id} data-listing data-action={action} data-texts={JSON.stringify(texts)}>
+  <div class="listing__bar">
+    <button class="btn btn--secondary listing__filters-toggle" type="button" aria-expanded="false" aria-controls={`${id}-filtry`} data-listing-toggle>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" /></svg>
+      <span data-listing-toggle-label>{f.open}</span>
+    </button>
+    <p class="listing__count" role="status" aria-live="polite" data-listing-count data-total={products.length} data-forms={JSON.stringify(site.plural.products)}>{total}</p>
+    {/* pole należy do formularza filtrów (form=), więc bez JS działa razem z nim */}
+    <label class="listing__sort">
+      <span class="listing__sort-label">{cfg.sort!.label}</span>
+      <select class="field__control" name="sort" form={`${id}-filtry`} data-listing-sort>
+        {cfg.sort!.options.map(o => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </label>
+    <div class="listing__active" role="group" aria-label={f.activeLabel} data-listing-active hidden></div>
+  </div>
   <form class="filters" id={`${id}-filtry`} action={action} method="get" data-listing-form aria-label={f.title}>
     <div class="filters__groups">
       {multi.map(key => (
@@ -105,23 +120,18 @@ const split = (key: string) => {
       )}
     </div>
     <div class="filters__footer">
-      <label class="field field--inline">
-        <span class="field__label">{cfg.sort!.label}</span>
-        <select class="field__control" name="sort" data-listing-sort>
-          {cfg.sort!.options.map(o => <option value={o.value}>{o.label}</option>)}
-        </select>
-      </label>
       <button class="btn btn--primary filters__submit" type="submit" data-listing-submit>Pokaż meble</button>
       <button class="btn btn--text" type="reset" data-listing-clear>{f.clear}</button>
     </div>
   </form>
 
-  <p class="listing__count" role="status" aria-live="polite" data-listing-count data-total={products.length} data-forms={JSON.stringify(site.plural.products)}>{total}</p>
-
   <ul class="product-grid" data-listing-list aria-label={cfg.title}>
-    {products.map((p, i) => <ProductCard product={p} headingLevel={headingLevel} order={i} />)}
+    {products.map((p, i) => <ProductCard product={p} headingLevel={headingLevel} order={i} looks />)}
   </ul>
-  <p class="listing__more"><button class="btn btn--secondary" type="button" data-listing-more hidden>Pokaż więcej</button></p>
+  <div class="listing__more">
+    <p class="listing__status" data-listing-status hidden></p>
+    <button class="btn btn--secondary" type="button" data-listing-more hidden>{cfg.pagination!.more}</button>
+  </div>
   <div class="listing__empty" data-listing-empty hidden>
     <p class="listing__empty-title"><strong>{cfg.empty!.title}</strong></p>
     <p>{cfg.empty!.text}</p>

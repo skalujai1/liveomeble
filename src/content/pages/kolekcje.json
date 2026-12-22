@@ -155,7 +155,9 @@
         "type": "finishes",
         "title": "Kolory kolekcji {name}",
         "lead": "Kolor zmienisz na stronie każdego mebla. Na ekranie kolory mogą się nieco różnić od rzeczywistych.",
-        "item": "{label}"
+        "item": "{label}",
+        "titleOne": "Kolor kolekcji {name}",
+        "leadOne": "Na ekranie kolor może się nieco różnić od rzeczywistego."
       },
       {
         "id": "szczegoly",
@@ -197,6 +199,14 @@
         "type": "collections",
         "title": "Może też Ci się spodobać",
         "rule": "maks. 3 kolekcje o wspólnym pomieszczeniu lub stylu, bez bieżącej"
+      },
+      {
+        "id": "doradca",
+        "type": "band",
+        "title": "Nie wiesz, który kolor wybrać?",
+        "text": "Wyślij zdjęcie pokoju, a doradca wnętrz podpowie kolor kolekcji {name} pasujący do podłogi i ścian.",
+        "titleOne": "Nie wiesz, czy pasuje do Twojego wnętrza?",
+        "textOne": "Wyślij zdjęcie pokoju, a doradca wnętrz wstawi w nie meble z kolekcji {name}."
       }
     ],
     "faq": {
@@ -204,11 +214,13 @@
       "items": [
         {
           "q": "Jakie meble są w kolekcji {name}?",
-          "a": "W kolekcji {name} są: {typePluralList}. Pełną listę z wymiarami i kolorami znajdziesz wyżej na tej stronie."
+          "a": "W kolekcji {name} są: {typePluralList}. Pełną listę z wymiarami i kolorami znajdziesz wyżej na tej stronie.",
+          "aNoDims": "W kolekcji {name} są: {typePluralList}. Pełną listę znajdziesz wyżej na tej stronie."
         },
         {
           "q": "W jakich kolorach jest kolekcja {name}?",
-          "a": "Kolekcja {name} jest dostępna w kolorach: {finishLabels}. Nie każdy mebel ma wszystkie kolory, sprawdzisz to na stronie mebla."
+          "a": "Kolekcja {name} jest dostępna w kolorach: {finishLabels}. Nie każdy mebel ma wszystkie kolory, sprawdzisz to na stronie mebla.",
+          "aOne": "Kolekcja {name} jest dostępna w jednym kolorze: {finishLabels}."
         },
         {
           "q": "Do jakich pomieszczeń pasuje kolekcja {name}?",

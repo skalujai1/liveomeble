@@ -6,8 +6,8 @@
 import Media from './Media.astro';
 import PriceBlock from './PriceBlock.astro';
 import { packshotFor, srcOf, type PublicImage } from '../lib/images';
-import { collectionOf, colorCount, defaultVariant, dimsLong, discountPercent, finishById, pages, priceAt, site, typeOf, url, type Product } from '../lib/site';
-import { fill } from '../lib/text';
+import { collectionOf, colorCount, defaultVariant, dimsLong, discountPercent, dotStyle, pages, priceAt, site, typeOf, url, type Product } from '../lib/site';
+import { colorInText, fill } from '../lib/text';
 
 interface Props {
   product: Product;
@@ -17,8 +17,10 @@ interface Props {
   /** Pozycja w kolejności „polecane”. */
   order?: number;
   sizes?: string;
+  /** Lista z filtrami: karta niesie dane pozostałych kolorów, żeby przy filtrze koloru pokazać ten, który pasuje. */
+  looks?: boolean;
 }
-const { product: p, code, headingLevel = 3, order = 0, sizes = '(min-width: 75rem) 18rem, (min-width: 48rem) 30vw, 46vw' } = Astro.props;
+const { product: p, code, headingLevel = 3, order = 0, looks = false, sizes = '(min-width: 75rem) 18rem, (min-width: 48rem) 30vw, 46vw' } = Astro.props;
 const v = (code && p.variants.find(x => x.code === code)) || defaultVariant(p);
 const price = priceAt(p, v.code);
 const off = price ? discountPercent(price) : 0;
@@ -27,15 +29,25 @@ const card = pages.meble.sections.find(s => s.id === 'lista')!.card!;
 const col = collectionOf(p);
 const alt = img?.approximate
   ? `${p.name}, aranżacja kolekcji ${col.name}`
-  : fill(card.imageAlt, { name: p.name, colorLabel: v.colorLabel.toLocaleLowerCase('pl') });
+  : fill(card.imageAlt, { name: p.name, colorLabel: colorInText(v.colorLabel) });
 // filtry koloru frontu i korpusu (scripts/listing.ts): pary „front|korpus” każdego wariantu, oba warunki w jednym wariancie
 const finishPairs = [...new Set(p.variants.map(x => `${x.finish.front}|${x.finish.body ?? x.finish.front}`))].join(' ');
 const H = `h${headingLevel}` as 'h3' | 'h4';
 // Kropki wariantów: kolor frontu (i korpusu) każdego wariantu (maks. 5), nazwy w tekście dla czytników ekranu.
-const hex = (id?: string | null) => (id && finishById.get(id)?.hex) || '#ccc';
-const variantDots = p.variants.slice(0, 5).map(x => ({ c1: hex(x.finish.front), c2: hex(x.finish.body ?? x.finish.front) }));
+const variantDots = p.variants.slice(0, 5).map(x => dotStyle(x.finish));
 const href = url.product(p.slug, v.code === defaultVariant(p).code ? undefined : v.code);
 // Drugi widok na najechanie: zdjęcie „otwarte” (_o) tego samego koloru; ładowane dopiero przy najechaniu (motion.ts).
+// Pozostałe kolory dla filtra (scripts/listing.ts showLook): klucz pliku zdjęcia, opis i cena, tylko gdy różni się od tej na karcie.
+const priceKey = (x: ReturnType<typeof priceAt>) => (x ? `${x.price}|${x.regular}|${x.lowest30}` : '');
+const others = !looks ? [] : p.variants.filter(x => x !== v).flatMap(x => {
+  const pub = packshotFor(p, x);
+  if (!pub?.pub || pub.approximate || !img?.pub || img.approximate) return [];
+  const pr = priceAt(p, x.code), cut = pr ? discountPercent(pr) : 0;
+  return [{
+    code: x.code, finish: `${x.finish.front}|${x.finish.body ?? x.finish.front}`, key: pub.pub.base.split('/').pop(), widths: pub.pub.widths.join(','),
+    alt: fill(card.imageAlt, { name: p.name, colorLabel: colorInText(x.colorLabel) }), price: pr?.price, off: cut, samePrice: priceKey(pr) === priceKey(price),
+  }];
+});
 const second = !img?.approximate ? ((v.gallery ?? []) as PublicImage[]).find(g => /_o$/.test(g.base)) : undefined;
 ---
 <li
@@ -75,8 +87,11 @@ const second = !img?.approximate ? ((v.gallery ?? []) as PublicImage[]).find(g =
   </p>
   <p class="product-card__foot">
     <span class="product-card__dots" role="img" aria-label={`Kolory: ${p.variants.map(x => x.colorLabel).join(', ')}`}>
-      {variantDots.map(d => <i style={`--c: ${d.c1}; --c2: ${d.c2}`}></i>)}
+      {variantDots.map(d => <i style={d}></i>)}
     </span>
     <span class="product-card__count">{colorCount(p)}</span>
   </p>
+  {others.map(o => (
+    <template data-look={o.code} data-finish={o.finish} data-key={o.key} data-widths={o.widths} data-alt={o.alt} data-price={o.price} data-off={o.off || undefined}>{!o.samePrice && <PriceBlock product={p} code={o.code} />}</template>
+  ))}
 </li>

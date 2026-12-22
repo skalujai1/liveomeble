@@ -30,7 +30,7 @@ const b2bImg = roomImage('sypialnia', 'wide', 1);
 
 const delivery = products.filter((p: any) => p.delivery72).length;
 const stats = [
-  { n: collections.length, label: plural({ one: 'kolekcja', few: 'kolekcje', many: 'kolekcji' }, collections.length).replace(/^\d+\s*/, '') },
+  { n: collections.length, label: plural({ one: '{n} kolekcja', few: '{n} kolekcje', many: '{n} kolekcji' }, collections.length).replace(/^\d+\s*/, '') },
   { n: products.length, label: plural({ one: 'mebel w katalogu', few: 'meble w katalogu', many: 'mebli w katalogu' }, products.length).replace(/^\d+\s*/, '') },
   { n: resellers.length, label: plural({ one: 'salon partnerski', few: 'salony partnerskie', many: 'salonów partnerskich' }, resellers.length).replace(/^\d+\s*/, '') },
   { n: delivery, label: plural({ one: 'mebel z dostawą w 72 h', few: 'meble z dostawą w 72 h', many: 'mebli z dostawą w 72 h' }, delivery).replace(/^\d+\s*/, '') },
@@ -58,9 +58,11 @@ const stats = [
   </header>
 
   <section class="about-stats" aria-label="Liveo w liczbach">
-    <ul class="container about-stats__list">
-      {stats.map(s => <li><b>{s.n}</b><span>{s.label}</span></li>)}
-    </ul>
+    <div class="container">
+      <ul class="about-stats__list">
+        {stats.map(s => <li><b>{s.n}</b><span>{s.label}</span></li>)}
+      </ul>
+    </div>
   </section>
 
   <section class="about-split container" aria-labelledby="o-nas-kolekcje">

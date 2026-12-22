@@ -15,7 +15,7 @@ const H = `h${headingLevel}` as 'h2' | 'h3';
   <div class="article-card__body">
     <p class="article-card__meta">{fill(card.meta, { readingTime: a.readingTime })}</p>
     <H class="article-card__title">{a.title}</H>
-    <p class="article-card__text">{truncateSentence(a.description, 130)}</p>
+    <p class="article-card__text">{truncateSentence(a.description, 160)}</p>
     <a class="article-card__link stretched-link" href={url.guide(a.slug)}>Czytaj artykuł<span class="visually-hidden">: {a.title}</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
   </div>
 </li>

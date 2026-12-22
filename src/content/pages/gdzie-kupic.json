@@ -54,7 +54,8 @@
       "type": "store-results",
       "title": "Najbliższe salony",
       "titleWithPlace": "Salony najbliżej: {place}",
-      "resultsAnnounce": "Znaleziono {count}.",
+      "resultsAnnounce": "W promieniu {km} km: {count}. Najbliższy jest {distance} km stąd.",
+      "resultsAnnounceNone": "W promieniu {km} km nie ma salonu Liveo. Najbliższy jest {distance} km stąd.",
       "resultsCount": "plural.stores",
       "item": {
         "distance": "{km} km w linii prostej",

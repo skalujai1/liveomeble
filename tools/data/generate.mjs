@@ -17,6 +17,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateData } from './validate.mjs';
 import { priceFor, warsawISO } from '../../src/lib/pricing.js';
+import { fixTypos, punctuation, structure } from './opisy.mjs';
+import { specRows } from './specyfikacja.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -33,19 +35,29 @@ const args = parseArgs(process.argv.slice(2));
 const OUT = resolve(ROOT, args.out || 'src/data');
 const KARTY = JSON.parse(readFileSync(join(ROOT, 'tools/data/karty-liveo.json'), 'utf8'));
 // Poprawki błędów w kartach Liveo (tools/data/korekty-kart.json: kod karty → poprawione pola z uzasadnieniem).
+// Kod, który jest w kilku kolekcjach (LA11), poprzedza nazwa kolekcji: „FERRO LA11”.
 // Poprawka, która nic już nie zmienia (karta poprawiona u źródła), daje ostrzeżenie: wtedy wpis można usunąć.
 const KOREKTY_PATH = join(ROOT, 'tools/data/korekty-kart.json');
 for (const [code, fix] of Object.entries(existsSync(KOREKTY_PATH) ? JSON.parse(readFileSync(KOREKTY_PATH, 'utf8')).poprawki : {})) {
-  const k = KARTY.products.find(x => x.code === code);
+  const k = KARTY.products.find(x => x.code === code || `${x.collection} ${x.code}` === code);
   if (!k) { console.warn(`korekty-kart.json: brak karty ${code}`); continue; }
   const before = JSON.stringify(k);
   if (fix.dims) k.dims = { ...k.dims, ...fix.dims };
   for (const [key, v] of Object.entries(fix.materials ?? {})) { if (v === null) delete k.materials[key]; else k.materials[key] = v; }
   for (const p of k.packages) Object.assign(p, fix.packages?.[p.ean] ?? {});
   if ('grossKg' in fix) k.grossKg = fix.grossKg;
+  for (const v of k.variants) if (fix.labels?.[v.label]) v.label = fix.labels[v.label];
+  if (fix.type) Object.assign(k, { type: fix.type, kind: fix.kind ?? k.kind, oldName: fix.oldName });
+  if (fix.description === null) for (const v of k.variants) v.description = null;
   for (const [from, to] of fix.descriptions ?? []) for (const v of k.variants) if (v.description) v.description = v.description.split(from).join(to);
   if (JSON.stringify(k) === before) console.warn(`korekty-kart.json: poprawka ${code} nic nie zmienia — karta już poprawiona?`);
 }
+// Literówki z kart (tools/data/literowki.json) i układ opisów (śródtytuły i punkty zlepione w karcie z tekstem: opisy.mjs)
+const LITEROWKI = JSON.parse(readFileSync(join(ROOT, 'tools/data/literowki.json'), 'utf8'));
+const COLLECTION_NAMES = [...new Set(KARTY.products.map(k => k.collection))];
+// Opisy mebli, których karta nie ma po polsku (VIGO), i opisy kolekcji (tools/data/opisy-mebli.json, opisy-kolekcji.json)
+const OPISY_MEBLI = JSON.parse(readFileSync(join(ROOT, 'tools/data/opisy-mebli.json'), 'utf8')).meble;
+const OPISY_KOLEKCJI = JSON.parse(readFileSync(join(ROOT, 'tools/data/opisy-kolekcji.json'), 'utf8')).kolekcje;
 const TODAY = args.today || KARTY.imported;
 const CENY_PATH = join(ROOT, 'tools/data/ceny-liveomeble.json');
 const CENY = existsSync(CENY_PATH) ? JSON.parse(readFileSync(CENY_PATH, 'utf8')) : null;
@@ -99,13 +111,12 @@ const EN_PL = [
   [/\bINSTALLATION INSTRUCTIONS\b/gi, 'INSTRUKCJA MONTAŻU'], [/\bINSTALLATION ACCESSORIES\b/gi, 'AKCESORIA MONTAŻOWE'],
 ];
 const toPl = v => EN_PL.reduce((s, [re, pl]) => s.replace(re, pl), String(v));
-/** Opis marketingowy po angielsku (karta VIGO) — lepiej bez opisu niż z obcojęzycznym. */
+/** Opis marketingowy po angielsku (karta VIGO): zamiast niego polski z opisy-mebli.json. */
 const isEnglish = s => /\b(the|and|with|is)\b/i.test(s || '');
-// literówki z kart (ALVARO, PANDORA, MARGO i stare „PEŁNY WYSÓW”): „PLASRYKOWA REGÓLOWANA”, „WIOROWA”, „HDF2,5”
-const TYPO = [[/plasrykow/gi, 'PLASTIKOW'], [/rególow/gi, 'REGULOW'], [/wysów/gi, 'WYSUW'], [/\bwiorow/gi, 'WIÓROW'], [/\bhdf(?=\d)/gi, 'HDF ']];
-const tidy = v => TYPO.reduce((s, [re, ok]) => s.replace(re, ok), toPl(v)).replace(/podświetlnia/gi, 'PODŚWIETLENIA').trim().replace(/\s+/g, ' ').replace(/(\d)\s*(MM|CM)\b/gi, (_, n, u) => `${n} ${u.toLowerCase()}`)
+// literówki z pól materiałów (literowki.json → materialy: „PLASRYKOWA REGÓLOWANA”, „WIOROWA”) i brak odstępu: „HDF2,5”
+const TYPO = [...LITEROWKI.materialy.map(([from, to]) => [new RegExp(from, 'gi'), to]), [/\bhdf(?=\d)/gi, 'HDF ']];
+const tidy = v => TYPO.reduce((s, [re, ok]) => s.replace(re, ok), toPl(v)).trim().replace(/\s+/g, ' ').replace(/(\d)\s*(MM|CM)\b/gi, (_, n, u) => `${n} ${u.toLowerCase()}`)
   .toLowerCase().replace(/\b(led|hdf|mdf|abs|pcv|pvc|rtv)\b/g, s => s.toUpperCase()).replace(/\s*\(\s*/g, ' (').replace(/\s+,/g, ',');
-const num = n => String(Math.round(n * 10) / 10).replace('.', ',');
 
 // ---------------------------------------------------------------------------
 // Pomieszczenia (stałe strony). Kuchnia: zestawy kuchenne TIFFANY.
@@ -157,20 +168,20 @@ const T = Object.fromEntries(TYPES.map(t => [t.id, t]));
 // ---------------------------------------------------------------------------
 // Dekory (kolory płyt) z kart. hex = kolor próbki w interfejsie (poglądowy, dobrany do zdjęć produktów).
 // ---------------------------------------------------------------------------
-const DECOR_HEX = {
-  'dąb cremona torro': '#b4895c', 'dąb cremona cotta': '#c49c6c', 'dąb cremona': '#b98f61', 'dąb evoke': '#c4a684',
-  'dąb grandson': '#a8835a', 'dąb april': '#bc965f', 'dąb kamienny': '#a59584', 'dąb craft złoty': '#c18f4f',
-  'dąb sonoma': '#c8a670', 'dąb sonoma truflowy': '#7c6047', 'dąb castello': '#8d6c4e', 'dąb nagano': '#c49f72',
-  'dąb milano': '#b79770', 'dąb magia': '#b99b74', 'dąb': '#b58f62',
-  // ALVARO, VENA, PANDORA, MARGO (karty z 15.12.2026; próbki ze zdjęć mebli)
+const DECOR_HEX = { // 21.12.2026: zmierzone na packshotach (największe skupisko koloru w oświetlonej części mebla)
+  'dąb cremona torro': '#b79a77', 'dąb cremona cotta': '#bbafa2', 'dąb cremona': '#a29383', 'dąb evoke': '#b08b69',
+  'dąb grandson': '#bb9062', 'dąb april': '#835c3e', 'dąb kamienny': '#d0a577', 'dąb craft złoty': '#c0966a',
+  'dąb sonoma': '#bfa58d', 'dąb sonoma truflowy': '#7b6a5c', 'dąb castello': '#80614a', 'dąb nagano': '#c79f79',
+  'dąb milano': '#744332', 'dąb magia': '#4b3226', 'dąb': '#a69583',
+  // ALVARO, VENA, PANDORA, MARGO (karty z 15.12.2026)
   'dąb mavelie': '#b7976d', 'dąb mavuella': '#c8ae86', 'dąb artisan': '#b08a5e', 'dąb barokowy': '#a0714e', 'dąb santana': '#a6937c', 'dąb tabacco': '#7b5b43',
   'wiąz jasny': '#bdb0a3', 'ribeck jasny': '#a9a6a0',
-  'orzech': '#6b4a32', 'orzech ciemny': '#4f3527', 'orzech opera': '#6c4c36', 'orzech opera mat': '#6c4c36', 'wenge': '#3d2b22',
+  'orzech': '#6f4f3a', 'orzech ciemny': '#46332b', 'orzech opera': '#613e31', 'orzech opera mat': '#563628', 'wenge': '#35302d',
   'listwa drewno sosnowe': '#d3b184',
-  'czarny': '#202020', 'czarny połysk': '#141414', 'grafit': '#3b3d40', 'antracyt mat': '#3d4044',
+  'czarny': '#202020', 'czarny połysk': '#141414', 'grafit': '#3b3d40', 'antracyt mat': '#424241',
   'biały': '#f1f0ec', 'biały mat': '#efede8', 'biały połysk': '#fafafa', 'biel alpejska połysk': '#f7f6f1',
-  'kaszmir': '#cdbfad', 'kaszmir mat': '#cbbca8', 'szary mat': '#9b9b97', 'szary połysk': '#a7a8a9',
-  'zielony mat': '#5e6a54', 'beton': '#9c9a94',
+  'kaszmir': '#c9bdac', 'kaszmir mat': '#c7bbaa', 'szary mat': '#6c6963', 'szary połysk': '#a7a8a9',
+  'zielony mat': '#2b3f32', 'beton': '#88858a',
 };
 const WOOD = /dąb|orzech|wenge|drewno|wiąz|ribeck/;
 function lightness(hex) {
@@ -180,6 +191,20 @@ function lightness(hex) {
 }
 const decorsUsed = new Set();
 const partsOf = label => (label || '').toLowerCase().split(' / ').filter(Boolean);
+// Drugi dekor w nazwie koloru to zwykle front („dąb mavelie / kaszmir”), ale w tych kolekcjach tylko detal: lamele, wstawki,
+// cokół, a w REMI blat. Fronty mają tam kolor korpusu, więc filtr „Kolor frontu” i doradca nie mogą brać detalu za front
+// („czarny” przy dębowych frontach ATE, „dąb evoke” przy białych REMI). Sprawdzone na packshotach 21.12.2026.
+const ACCENT_SECOND = new Set(['ATE', 'DORIAN', 'FERRO', 'KRIS', 'MARCO', 'MATI', 'NAOMI', 'NOEL', 'PRISCO', 'REMI', 'VERO', 'YORK']);
+// …i w pojedynczych kolorach: łóżka ARIS (czarne panele wezgłowia) i IRMA (wstawka w wezgłowiu)
+const ACCENT_LABEL = { ARIS: new Set(['dąb evoke / czarny']), IRMA: new Set(['biały / dąb magia']) };
+/** Dekory wariantu: korpus, front i detal (accent). */
+function finishOf(collName, label) {
+  const [body, second, third] = partsOf(label);
+  if (second && (ACCENT_SECOND.has(collName) || ACCENT_LABEL[collName]?.has(partsOf(label).join(' / ')))) {
+    return { body: decorId(body), front: decorId(body), accent: decorId(second) };
+  }
+  return { body: body ? decorId(body) : null, front: decorId(second ?? body ?? 'dąb'), accent: third ? decorId(third) : null };
+}
 
 // ---------------------------------------------------------------------------
 // Katalog z kart produktu
@@ -213,42 +238,9 @@ function mirrorText(raw) {
   const dims = /^wys/i.test(core) ? `wys. ${a} x szer. ${b} ${unit}` : `${a} x ${b} ${unit}`;
   return count && count !== '1' ? `${count} szt., ${dims}` : dims;
 }
-const MATERIAL_ROWS = [ // klucze z karty → wiersze specyfikacji
-  ['Korpus', m => [m.body, m.bodyFinish]],
-  ['Fronty', m => [m.front, m.frontFinish]],
-  ['Blat', m => [m.top, m.topFinish, m.topColor]],
-  ['Blat stołu / ławy', m => [!m.top && m.tableTop]],
-  ['Plecy (część widoczna)', m => [m.backFinish, m.backColor]],
-  ['Półki', m => [m.shelfQty && `${m.shelfQty} szt.`, m.shelf, m.shelfLoad && `obciążenie do ${num(m.shelfLoad)} kg`]],
-  ['Półki szklane', m => [m.glassShelfQty && `${m.glassShelfQty} szt.`, m.glassShelf, m.glassShelfMm, m.glassShelfLoad && `obciążenie do ${num(m.glassShelfLoad)} kg`]],
-  ['Przeszklenie frontu', m => [m.glassFront, m.glassFrontMm]],
-  ['Lustro', m => [m.mirror && mirrorText(m.mirror)]],
-  ['Wyposażenie szafy', m => [m.wardrobe]],
-  ['Szuflady', m => [m.drawers && `${m.drawers} szt.`, m.runners && `prowadnice ${tidy(m.runners)}`, m.drawerBottom && `dno: ${tidy(m.drawerBottom)}`]],
-  ['Uchwyty', m => [m.handle]],
-  ['Nóżki', m => [m.legs, m.legH && `wysokość ${String(m.legH).replace('.', ',')} cm`]],
-  ['Cokół', m => [m.plinth, m.plinthFinish]],
-  ['Oświetlenie LED', m => [m.light && (/OPCJ/i.test(m.light) ? 'w opcji' : /STANDARD/i.test(m.light) ? 'w standardzie' : m.light), m.lightType]],
-  ['Rama łóżka', m => [m.bedFrame]],
-  ['Pojemnik na pościel', m => [m.bedStorage]],
-  ['Stelaż', m => [m.slats, m.slatsMaterial, m.slatsType]],
-  ['Rozkładany', m => [m.extendable]],
-  ['Mechanizm rozkładania', m => [m.tableRunner]],
-];
-// Nawias zdejmujemy tylko, gdy obejmuje całą wartość; urwany w karcie („LED (barwa…: biała zimna”) domykamy.
-const clean = v => {
-  if (v == null || v === '') return null;
-  const s = tidy(v).replace(/^\(([^()]*)\)$/, '$1').replace(/\s*\($/, '').replace(/\s+:/g, ':').replace(/\s+\)/g, ')');
-  return (s.match(/\(/g) || []).length > (s.match(/\)/g) || []).length ? `${s})` : s;
-};
-function specsOf(m) {
-  const rows = [];
-  for (const [label, get] of MATERIAL_ROWS) {
-    const vals = [...new Set(get(m).map(clean).filter(v => v && !/^(nie|-|brak|false|true)$/i.test(v)))];
-    if (vals.length) rows.push({ label, value: cap(vals.join(', ')) });
-  }
-  return rows;
-}
+const specsOf = m => specRows(m, { tidy, mirror: mirrorText });
+/** Wiersze specyfikacji, których klient szuka po słowie („szafa z lustrem”): identyfikatory bez języka dla wyszukiwarki. */
+const FEATURE_ROWS = { 'Lustro': 'lustro', 'Oświetlenie LED': 'led', 'Pojemnik na pościel': 'pojemnik', 'Rozkładany': 'rozkladany' };
 
 /** Zdania o kolekcji z opisów marketingowych: o kolorach, stylu i całej serii — bez zdań o jednej bryle. */
 const PIECE = /(^|[\s,(])(szaf\S*|komod\S*|witryn\S*|kredens\S*|rega\S*|łó[żz]\S*|ło[żz]\S*|ław\S*|st[óo]ł\S*|półk\S*|biurk\S*|toaletk\S*|lustr\S*|mebel|mebla|bryła|bryłami|bryły|wieszak\S*|kontenerek)|sprawdzi się w (konfiguracji|kompozycji)|pojedynczy|szuflad|drzwi|wnęk|\bcm\b|\b[A-Z]{1,3}-?\d{1,2}\b/i;
@@ -290,6 +282,12 @@ for (const k of KARTY.products) {
   collMap.get(k.collection).push(k);
 }
 
+/** Opis mebla: bez literówek, ze śródtytułami w osobnych wierszach (opisy.mjs); bez opisu w karcie: opisy-mebli.json. */
+function descriptionOf(collName, code, raw) {
+  if (!raw || isEnglish(raw)) return OPISY_MEBLI[`${collName} ${code}`] ?? null;
+  return structure(punctuation(fixTypos(raw, LITEROWKI.opisy)), COLLECTION_NAMES);
+}
+
 const products = [];
 const decorId = d => { decorsUsed.add(d); return slugify(d); };
 for (const [collName, list] of collMap) {
@@ -301,6 +299,9 @@ for (const [collName, list] of collMap) {
     // ławostół: w karcie rodzaj „ławostół” albo stół z nazwy handlowej z rodzajem „ława” (ALVARO LA15)
     if (/[ŁL]AWOST[ÓO][ŁL]/.test(kind) || (k.type === 'stol' && /^[ŁL]AWA\b/.test(kind))) base = 'Ławostół';
     for (const [rx, forms] of ADJ) if (rx.test(kind) && k.type !== 'lozko') { base += ` ${forms[G[t.gender]]}`; break; }
+    // „PÓŁKI DO SZAFY”: wkłady do środka szafy, a nie półki wiszące. Nie ma ich w doradcy ani w kompletach (accessory).
+    const insert = k.type === 'polka' && /^PÓŁKI\b/.test(kind);
+    if (insert) base = 'Półki do szafy';
     let name;
     if (k.type === 'lozko') {
       const ver = k.bed.storage ? ' z pojemnikiem' : !k.bed.slats ? ' bez stelaża' : '';
@@ -322,7 +323,6 @@ for (const [collName, list] of collMap) {
 
     const seen = new Set();
     const variants = k.variants.map(v => {
-      const parts = partsOf(v.label);
       let code = slugify(v.label || 'standard');
       while (seen.has(code)) code += '-2';
       seen.add(code);
@@ -330,11 +330,11 @@ for (const [collName, list] of collMap) {
       const scene = v.arrangements.map(image).find(Boolean) ?? null;
       return {
         code, sku: v.symbol, ean: v.ean, colorLabel: v.label || 'Standard',
-        finish: { body: parts[0] ? decorId(parts[0]) : null, front: decorId(parts[1] ?? parts[0] ?? 'dąb'), accent: parts[2] ? decorId(parts[2]) : null },
+        finish: finishOf(collName, v.label),
         images: { packshot: photo ?? scene, packshotIsScene: !photo && !!scene },
         // dodatkowe zdjęcia z karty (do 3, pobrane lokalnie; karty dodatkowe do maxPhotos − 1); brakujące na serwerze Liveo pomijamy
         gallery: photosOf(v).slice(1, k.maxPhotos ?? 4).map(image).filter(Boolean),
-        description: v.description && !isEnglish(v.description) ? v.description : null,
+        description: descriptionOf(collName, k.code, v.description),
       };
     });
 
@@ -344,13 +344,14 @@ for (const [collName, list] of collMap) {
     const def = variants.find(v => v.images.packshot && !v.images.packshotIsScene) ?? variants.find(v => v.images.packshot) ?? variants[0];
     // wariant bez własnego zdjęcia i bez aranżacji (np. zestaw kuchenny w innym kolorze) → zdjęcie innego wariantu, poglądowo
     for (const v of variants) if (!v.images.packshot && def.images.packshot) v.images = { packshot: def.images.packshot, packshotIsScene: true };
+    const specs = specsOf(k.materials);
     products.push({
-      id: slugify(name), sku: k.model, slug: slugify(name), name, collection: collSlug, type: k.type,
+      id: slugOf(name, insert, t, collName, k), sku: k.model, slug: slugOf(name, insert, t, collName, k), name, collection: collSlug, type: k.type,
       kindLabel: cap(tidy(k.kind || t.name)), layout: k.layout || null, rooms,
       dims, weightKg: k.netKg != null ? Math.round(k.netKg * 100) / 100 : null, grossKg: k.grossKg ?? (grossKg ? Math.round(grossKg * 10) / 10 : null),
       variants: [def, ...variants.filter(v => v !== def)],
       description: def.description ?? variants.find(v => v.description)?.description ?? null,
-      specs: specsOf(k.materials),
+      specs, features: specs.map(r => FEATURE_ROWS[r.label]).filter(Boolean),
       delivery72: k.delivery72,
       assembly: /SAMODZIELN|SELF-ASSEMBLY/i.test(k.assembly || '') ? 'do samodzielnego montażu' : k.assembly ? tidy(k.assembly) : null,
       equipment: k.equipment ? tidy(k.equipment) : null,
@@ -367,9 +368,14 @@ for (const [collName, list] of collMap) {
       images: { packshot: def.images.packshot },
       // karta spoza Navireo bez wymiarów (FLY): na stronie „Wymiary sprawdzisz w salonie partnerskim” zamiast liczb
       ...(k.dimsPending ? { dimsPending: true } : {}),
+      ...(insert ? { accessory: true } : {}),
       isNew: false, bestseller: false, demo: false,
     });
   }
+}
+/** Adres z nazwy; poprawiona nazwa (półki do szafy, regał zamiast witryny) nie zmienia adresu, pod którym mebel już jest. */
+function slugOf(name, insert, type, collName, k) {
+  return slugify(insert ? `${type.name} ${collName} ${k.model}` : k.oldName ?? name);
 }
 // unikalne slugi (np. ta sama ława w dwóch kolekcjach ma różne nazwy, ale na wszelki wypadek)
 const slugs = new Map();
@@ -427,10 +433,10 @@ const collections = [...collMap.keys()].map(collName => {
   return {
     slug, name: collName,
     tagline: single ? `${T[items[0].type].name} w ${finishes.length} kolorach do ${joinPl(roomGen)}.` : `${cap(colorPhrase)}. ${n} ${meble} do ${joinPl(roomGen)}.`,
-    description: sentences.slice(0, 2).join(' ')
+    description: OPISY_KOLEKCJI[collName] ?? (sentences.slice(0, 2).join(' ')
       || (single
         ? `${items[0].name} w ${finishes.length} kolorach: ${joinPl(finishes.map(f => f.label.toLowerCase()))}. Do ${joinPl(collRooms.map(r => ROOMS.find(x => x.slug === r).genitive))}.`
-        : `Kolekcja ${collName} to ${n} ${meble} do ${joinPl(collRooms.map(r => ROOMS.find(x => x.slug === r).genitive))} w kolorach: ${joinPl(finishes.map(f => f.label.toLowerCase()))}.`),
+        : `Kolekcja ${collName} to ${n} ${meble} do ${joinPl(collRooms.map(r => ROOMS.find(x => x.slug === r).genitive))} w ${finishes.length === 1 ? 'kolorze' : 'kolorach'}: ${joinPl(finishes.map(f => f.label.toLowerCase()))}.`)),
     style: items.some(p => p.style === 'glamour') ? 'glamour' : 'nowoczesny',
     rooms: collRooms, heroRoom: mostCommon(arrangements.map(a => a.room)) ?? collRooms[0], finishes, arrangements,
     productCount: n, isNew: false, demo: false,
@@ -728,7 +734,16 @@ const postcodes = {
 // (443 w Polsce, 5 w Słowenii). Baza nie podaje kolekcji salonu — każdy dostaje wszystkie (ofertę potwierdza salon);
 // `offer` = rodzaj oferty z bazy (meble skrzyniowe, tapicerka), `approx` = pinezka przybliżona (opis w `note`).
 // ---------------------------------------------------------------------------
-const SALONY = JSON.parse(readFileSync(join(ROOT, 'tools/data/salony-liveo.json'), 'utf8')).stores;
+const KOREKTY_SALONOW = JSON.parse(readFileSync(join(ROOT, 'tools/data/korekty-salonow.json'), 'utf8'));
+const SALONY = JSON.parse(readFileSync(join(ROOT, 'tools/data/salony-liveo.json'), 'utf8')).stores.map(s => {
+  const city = KOREKTY_SALONOW.miasta[s.city] ?? s.city;
+  const fix = KOREKTY_SALONOW.salony[s.id];
+  if (!fix) return { ...s, city };
+  if (fix.miasto !== city) throw new Error(`korekty-salonow.json: salon ${s.id} to ${city}, a nie ${fix.miasto}`);
+  // poprawiona pinezka stoi w środku miejscowości, więc jest przybliżona
+  const pin = fix.lat ? { lat: fix.lat, lng: fix.lng, approx: true, note: s.note ?? 'Pinezka przybliżona (współrzędne w bazie wskazywały inne miejsce)' } : {};
+  return { ...s, city, ...(fix.voivodeship ? { voivodeship: fix.voivodeship } : {}), ...pin };
+});
 const collSlugs = collections.map(c => c.slug);
 const resellers = SALONY.map(s => ({
   id: `rs-${s.id}`,

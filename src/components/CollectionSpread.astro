@@ -5,7 +5,8 @@
 // Kolekcja bez zdjęć aranżacji (FLY): packshoty jej mebli w całości na lnie (collectionShot, fit contain).
 import Media from './Media.astro';
 import { collectionShot } from '../lib/images';
-import { colorsCount, finishById, finishLabels, productsByCollection, roomsList, url, type Collection } from '../lib/site';
+import { lowerFirst } from '../lib/text';
+import { colorsCount, dotStyle, finishLabels, productsByCollection, roomsList, url, type Collection } from '../lib/site';
 
 interface Props {
   collection: Collection;
@@ -18,12 +19,12 @@ const H = `h${headingLevel}` as 'h2' | 'h3';
 const items = productsByCollection(c.slug);
 const pieces = (n: number) => `${n} ${n === 1 ? 'mebel' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'meble' : 'mebli'}`;
 const altOf = (img: ReturnType<typeof collectionShot>, what: string) =>
-  img?.packshot ? img.title ?? `Kolekcja ${c.name}` : img?.approximate ? `Aranżacja poglądowa: ${img.title}` : `Kolekcja ${c.name}, ${what.toLocaleLowerCase('pl')}`;
+  img?.packshot ? img.title ?? `Kolekcja ${c.name}` : img?.approximate ? `Aranżacja poglądowa: ${img.title}` : `Kolekcja ${c.name}, ${lowerFirst(what)}`;
 const angle = collectionShot(c, 'angle');
 const tall = collectionShot(c, 'tall');
 const detail = collectionShot(c, 'detail');
 const fitOf = (img: ReturnType<typeof collectionShot>) => (img?.packshot ? 'contain' : 'cover');
-const dots = c.finishes.map(f => ({ label: f.label, a: finishById.get(f.front)?.hex ?? '#ccc', b: finishById.get(f.body ?? f.front)?.hex ?? '#ccc' }));
+const dots = c.finishes.map(f => ({ label: f.label, style: dotStyle(f) }));
 ---
 <article class:list={['spread', { 'spread--flip': flip }]} aria-labelledby={`rozkladowka-${c.slug}`}>
   <a class="spread__fig spread__fig--angle" href={url.collection(c.slug)} tabindex="-1" data-reveal>
@@ -41,7 +42,7 @@ const dots = c.finishes.map(f => ({ label: f.label, a: finishById.get(f.front)?.
       <div>
         <dt>Kolory</dt>
         <dd class="spread__dots" aria-label={finishLabels(c)}>
-          {dots.map(d => <i style={`--c: ${d.a}; --c2: ${d.b}`} title={d.label}></i>)}
+          {dots.map(d => <i style={d.style} title={d.label}></i>)}
           <span>{dots.length === 1 ? dots[0].label : colorsCount(dots.length)}</span>
         </dd>
       </div>

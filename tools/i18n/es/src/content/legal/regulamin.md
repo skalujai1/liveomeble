@@ -49,7 +49,7 @@ Esta versión en español es una traducción ofrecida para tu comodidad. La vers
 <h2 id="5-jak-traktowac-informacje-o-meblach">§ 5. ¿Cómo deben entenderse los datos sobre los muebles?</h2>
 
 1. La Web tiene fines informativos. **Liveo no vende muebles a través de la Web.** Los muebles se compran en tiendas asociadas; el contrato de compraventa lo celebras con la tienda asociada, que responde ante ti de la conformidad de los muebles con el contrato.
-2. La Web no indica precios de los muebles. El precio, la disponibilidad y el coste de la entrega y el montaje los facilita la tienda asociada. La información sobre los muebles de la Web no constituye una oferta en el sentido del Código Civil polaco (Kodeks cywilny) [do weryfikacji przez prawnika].
+2. Los precios de los muebles de la Web proceden de la tienda liveomeble.pl y pueden diferir de los precios de las tiendas asociadas. El precio final, la disponibilidad y el coste de la entrega y el montaje los facilita la tienda asociada. La información sobre los muebles de la Web no constituye una oferta en el sentido del Código Civil polaco (Kodeks cywilny) [do weryfikacji przez prawnika].
 3. La información sobre los muebles (medidas, materiales, colores, fotos) procede de las fichas de producto de Liveo.
 4. Los colores de los muebles en pantalla pueden diferir de los reales, ya que dependen de los ajustes de la pantalla y de la iluminación. Las medidas en centímetros son las medidas exteriores de los muebles [do uzupełnienia: tolerancias dimensionales admisibles, si Liveo quiere indicarlas].
 5. La lista de tiendas asociadas, sus direcciones, horarios y colecciones tienen carácter informativo. La distancia a una tienda se calcula de forma aproximada.

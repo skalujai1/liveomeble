@@ -2,30 +2,167 @@
   "opis": "Poprawki błędów w kartach produktu Liveo (eksport Navireo), stosowane przez tools/data/generate.mjs przed budową danych. Każda poprawka sprawdzona na rysunku technicznym, zdjęciu albo w sklepie liveomeble.pl. Do zgłoszenia Liveo: po poprawce w karcie wpis można usunąć (generator ostrzeże, gdy poprawka przestanie zmieniać dane).",
   "poprawki": {
     "VN10/140 P": {
-      "dims": { "w": 145.8, "h": 104.1, "d": 217.6 },
+      "dims": {
+        "w": 145.8,
+        "h": 104.1,
+        "d": 217.6
+      },
       "powod": "Szerokość i długość łóżka zamienione (w karcie szer. 217,7, gł. 145,8). Rysunek VN10: szer. 1458/1658 mm, dł. 2176 mm, wys. 1041 mm."
     },
     "VN10/160 P": {
-      "dims": { "w": 165.8, "h": 104.1, "d": 217.6 },
+      "dims": {
+        "w": 165.8,
+        "h": 104.1,
+        "d": 217.6
+      },
       "powod": "Szerokość i długość łóżka zamienione (w karcie szer. 217,7, gł. 165,8). Rysunek VN10: szer. 1458/1658 mm, dł. 2176 mm, wys. 1041 mm."
     },
     "LX08": {
-      "dims": { "w": 153, "h": 21.8, "d": 23.6 },
+      "dims": {
+        "w": 153,
+        "h": 21.8,
+        "d": 23.6
+      },
       "powod": "Półka ma w karcie wymiary toaletki LX09 (109,6 × 77,1 × 41,6). Rysunek LX08: 1530 × 218 × 236 mm; paczka 169 cm."
     },
     "LX09": {
-      "dims": { "w": 109, "h": 77.1, "d": 41.6 },
+      "dims": {
+        "w": 109,
+        "h": 77.1,
+        "d": 41.6
+      },
       "powod": "Toaletka ma w karcie wymiary półki LX08 (153 × 21,8 × 23,6). Rysunek LX09: 1090 × 771 × 416 mm, zdjęcie: toaletka z dwiema szufladami."
     },
     "AT09": {
-      "materials": { "legs": "4 KÓŁKA", "legH": null },
-      "descriptions": [["trzy szuflady", "dwie szuflady"]],
+      "materials": {
+        "legs": "4 KÓŁKA",
+        "legH": null
+      },
+      "descriptions": [
+        [
+          "trzy szuflady",
+          "dwie szuflady"
+        ]
+      ],
       "powod": "W karcie stopki 12 cm, a w opisie trzy szuflady. Rysunek AT09 i zdjęcie: 2 szuflady i 4 kółka; sklep liveomeble.pl: „mobilny kontenerek”."
     },
     "KB03": {
-      "packages": { "5902505050700": { "kg": 14.1 } },
+      "packages": {
+        "5902505050700": {
+          "kg": 14.1
+        }
+      },
       "grossKg": 44.5,
       "powod": "Paczka 90,5 × 7,3 × 50 cm z wagą 41,1 kg to 1,24 kg na litr, pozostałe paczki KUBO 0,34–0,50. Przy 14,1 kg (przestawione cyfry) wychodzi 0,43 kg/l i brutto 44,5 kg przy 43,15 kg netto, jak w reszcie kolekcji. Do potwierdzenia przez Liveo."
+    },
+    "ARIS AS09": {
+      "type": "regal",
+      "kind": "REGAŁ L/P",
+      "oldName": "Witryna ARIS AS09",
+      "powod": "Karta: „WITRYNA REGAŁ”, a w opisie i na zdjęciu regał z dwiema otwartymi wnękami, bez szkła. Adres strony zostaje (oldName)."
+    },
+    "FERRO LA11": {
+      "labels": {
+        "Dąb cremona": "Dąb cremona torro"
+      },
+      "powod": "Ta sama ława co MILTON LA11 (EAN 5902505062802), tam z pełną nazwą dekoru: dąb cremona torro, jak reszta kolekcji FERRO."
+    },
+    "S-LINE ST04": {
+      "description": null,
+      "powod": "W polu opisu jest link do sklepu zamiast opisu."
+    },
+    "AV06": {
+      "materials": {
+        "glassFrontMm": "4 mm"
+      },
+      "powod": "Grubość szyby przeciągnięta w arkuszu: AV05–AV08 mają po kolei 4, 5, 6 i 7 mm (tu 5). Zostaje 4 mm z pierwszej karty; do potwierdzenia z Liveo."
+    },
+    "AV07": {
+      "materials": {
+        "glassFrontMm": "4 mm"
+      },
+      "powod": "Grubość szyby przeciągnięta w arkuszu: AV05–AV08 mają po kolei 4, 5, 6 i 7 mm (tu 6). Zostaje 4 mm z pierwszej karty; do potwierdzenia z Liveo."
+    },
+    "AV08": {
+      "materials": {
+        "glassFrontMm": "4 mm"
+      },
+      "powod": "Grubość szyby przeciągnięta w arkuszu: AV05–AV08 mają po kolei 4, 5, 6 i 7 mm (tu 7). Zostaje 4 mm z pierwszej karty; do potwierdzenia z Liveo."
+    },
+    "VG02": {
+      "materials": {
+        "top": "16 MM CHIPBOARD"
+      },
+      "powod": "Grubość blatu przeciągnięta w arkuszu: VG01–VG09 mają po kolei od 16 do 24 mm (tu 17). Zostaje 16 mm z pierwszej karty; do potwierdzenia z Liveo."
+    },
+    "VG03": {
+      "materials": {
+        "top": "16 MM CHIPBOARD"
+      },
+      "powod": "Grubość blatu przeciągnięta w arkuszu: VG01–VG09 mają po kolei od 16 do 24 mm (tu 18). Zostaje 16 mm z pierwszej karty; do potwierdzenia z Liveo."
+    },
+    "VG04": {
+      "materials": {
+        "top": "16 MM CHIPBOARD"
+      },
+      "powod": "Grubość blatu przeciągnięta w arkuszu: VG01–VG09 mają po kolei od 16 do 24 mm (tu 19). Zostaje 16 mm z pierwszej karty; do potwierdzenia z Liveo."
+    },
+    "VG05": {
+      "materials": {
+        "top": "16 MM CHIPBOARD"
+      },
+      "powod": "Grubość blatu przeciągnięta w arkuszu: VG01–VG09 mają po kolei od 16 do 24 mm (tu 20). Zostaje 16 mm z pierwszej karty; do potwierdzenia z Liveo."
+    },
+    "VG06": {
+      "materials": {
+        "top": "16 MM CHIPBOARD"
+      },
+      "powod": "Grubość blatu przeciągnięta w arkuszu: VG01–VG09 mają po kolei od 16 do 24 mm (tu 21). Zostaje 16 mm z pierwszej karty; do potwierdzenia z Liveo."
+    },
+    "VG07": {
+      "materials": {
+        "top": "16 MM CHIPBOARD"
+      },
+      "powod": "Grubość blatu przeciągnięta w arkuszu: VG01–VG09 mają po kolei od 16 do 24 mm (tu 22). Zostaje 16 mm z pierwszej karty; do potwierdzenia z Liveo."
+    },
+    "VG08": {
+      "materials": {
+        "top": "16 MM CHIPBOARD"
+      },
+      "powod": "Grubość blatu przeciągnięta w arkuszu: VG01–VG09 mają po kolei od 16 do 24 mm (tu 23). Zostaje 16 mm z pierwszej karty; do potwierdzenia z Liveo."
+    },
+    "VG09": {
+      "materials": {
+        "top": "16 MM CHIPBOARD"
+      },
+      "powod": "Grubość blatu przeciągnięta w arkuszu: VG01–VG09 mają po kolei od 16 do 24 mm (tu 24). Zostaje 16 mm z pierwszej karty; do potwierdzenia z Liveo."
+    },
+    "ALVARO LA15": {
+      "descriptions": [
+        [
+          "VENA",
+          "ALVARO"
+        ]
+      ],
+      "powod": "Opis przepisany z karty VENA: w kolekcji ALVARO mówił o „kolekcji VENA”. Mebel jest wspólny dla obu kolekcji."
+    },
+    "ALVARO ST14": {
+      "descriptions": [
+        [
+          "VENA",
+          "ALVARO"
+        ]
+      ],
+      "powod": "Opis przepisany z karty VENA: w kolekcji ALVARO mówił o „kolekcji VENA”. Mebel jest wspólny dla obu kolekcji."
+    },
+    "DANTE DT23": {
+      "descriptions": [
+        [
+          " Kolorystyka: Dąb / Czarny mat / Złote akcenty",
+          ""
+        ]
+      ],
+      "powod": "Wiersz o jednym kolorze w opisie biurka, które ma pięć kolorów frontu (kolory pokazuje karta mebla)."
     }
   }
 }

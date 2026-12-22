@@ -756,6 +756,24 @@
     "source": "https://liveomeble.pl/brando/78-2850-brando-b-10-bialybeton-stol-kpl.html"
   },
   {
+    "id": "sklep-la11-dc-kpl-lawa-ferro-la11",
+    "label": "Promocja",
+    "kind": "fixedPrice",
+    "value": 329,
+    "scope": {
+      "skus": [
+        "LA11 DC KPL"
+      ],
+      "collections": [
+        "ferro"
+      ]
+    },
+    "startsAt": null,
+    "endsAt": null,
+    "lowest30": 323,
+    "source": "https://liveomeble.pl/lawy-i-stoly/1624-4212-la11-lawa-dab-cremona-torro.html"
+  },
+  {
     "id": "sklep-gt01-d-cz-d-kpl-szafka-rtv-g-te-gt01",
     "label": "Promocja",
     "kind": "fixedPrice",

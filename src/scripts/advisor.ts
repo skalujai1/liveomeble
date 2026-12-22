@@ -24,7 +24,7 @@ import {
 
 type Boot = {
   engineUrl: string; catalogUrl: string; embeddingsUrl: string; chatUrl: string; pickerUrl?: string; namesUrl?: string;
-  rooms: Record<string, Room>; finishHex: Record<string, string>;
+  rooms: Record<string, Room>; finishDots: Record<string, string>;
   visual?: Record<string, any>; product?: Record<string, string>; consent?: { required: string };
 };
 type Product = {
@@ -2135,14 +2135,12 @@ export function initAdvisor() {
   // komplety rysują się od nowa przy każdej zmianie filtrów: odśwież studio i przyciski „+”
   new MutationObserver(() => updateStudio()).observe(results, { childList: true });
 
-  /** Kółko koloru mebli; kolor dwóch płyt („Biały mat / dąb naturalny”) jako dwie połówki. */
+  /** Kółko koloru mebli; kolor dwóch płyt („Biały mat / dąb naturalny”) jako dwie części, jak na kartach mebli. */
   function finishChip(color: { label: string } | null) {
     if (!color) return null;
-    // kolory płyt w boot.finishHex są w języku strony, tak jak etykieta do wyświetlenia
+    // klucze boot.finishDots są w języku strony, tak jak etykieta do wyświetlenia
     const label = colorName(color.label);
-    const hex = label.split('/').map(s => boot.finishHex[s.trim().toLocaleLowerCase('pl')]).filter(Boolean);
-    const [a = '#d6cfc5', b = a] = hex;
-    return h('span', { class: 'advisor-finish' }, h('i', { style: `--c:${a};--c2:${b}` }), label);
+    return h('span', { class: 'advisor-finish' }, h('i', { style: boot.finishDots[label] ?? '--c: #d6cfc5' }), label);
   }
 
   function emptyState(text: string, action?: { label: string; run: () => void }) {
@@ -2305,6 +2303,8 @@ export function initAdvisor() {
         return applyAction(ai.action);
       }
     }
+    // Tryb lokalny rozumie tylko polskie słowa (recommender.js parseQuery)
+    if (LANG !== 'pl') return reply('Asystent jest chwilowo niedostępny. Wybierz rodzaj mebla i kolory w ustawieniach poniżej.');
     applyLocal(text);
   }
 
@@ -2319,6 +2319,7 @@ export function initAdvisor() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          lang: LANG,
           messages: S.ai.slice(-8),
           context: { catalog: catalogSummary(productsCache), state: { room: S.room, lastSet: main, hasPhoto: !!S.analysis, maxPrice: S.maxPrice } },
         }),
@@ -2371,6 +2372,7 @@ export function initAdvisor() {
     renderResults();
   }
 
+  const lowerFirst = (s: string) => s.charAt(0).toLocaleLowerCase('pl') + s.slice(1); // „szafki RTV”, nie „szafki rtv”
   const NO_PRICE = 'Ceny podaje salon partnerski, więc doradca nie dobiera mebli po cenie.';
   function applyLocal(text: string) {
     const q = parseQuery(text, { prices: hasPrices(productsCache) });
@@ -2381,14 +2383,14 @@ export function initAdvisor() {
     const done: string[] = [];
     if (q.room && boot.rooms[q.room] && availableRoom(q.room, productsCache)) {
       if (q.room !== S.room) { Object.assign(S, { room: q.room, type: '', main: null }); S.skip.clear(); }
-      done.push(boot.rooms[q.room].name.toLocaleLowerCase('pl'));
+      done.push(lowerFirst(boot.rooms[q.room].name));
     }
     if (q.type && TYPES[q.type]) {
       if (!S.room || !ROOMS[S.room].types.includes(q.type)) {
         const other = Object.keys(boot.rooms).find(k => ROOMS[k]?.types.includes(q.type) && availableRoom(k, productsCache));
-        if (other) { S.room = other; done.push(boot.rooms[other].name.toLocaleLowerCase('pl')); }
+        if (other) { S.room = other; done.push(lowerFirst(boot.rooms[other].name)); }
       }
-      if (S.room && ROOMS[S.room].types.includes(q.type)) { S.type = q.type; done.push(TYPES[q.type][1].toLocaleLowerCase('pl')); }
+      if (S.room && ROOMS[S.room].types.includes(q.type)) { S.type = q.type; done.push(lowerFirst(TYPES[q.type][1])); }
     }
     if (q.maxPrice) { S.maxPrice = q.maxPrice; S.main = null; done.push(`do ${formatPrice(q.maxPrice)} za mebel`); }
     if (q.budget && !q.maxPrice) { S.cheaper = true; S.main = null; done.push('najpierw tańsze'); }

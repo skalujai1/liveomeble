@@ -23,8 +23,16 @@ export function plural(forms: { one: string; few: string; many: string; other?: 
   return fill(forms[cat] ?? forms.many, { n });
 }
 
-/** Pierwsza litera mała, reszta bez zmian: „Szafka RTV” → „szafka RTV”. */
-export const lowerFirst = (s: string) => (s ? s[0].toLocaleLowerCase('pl') + s.slice(1) : s);
+/**
+ * Pierwsza litera mała, reszta bez zmian: „Szafka RTV” → „szafka RTV”. Skrót na początku zostaje („TV cabinets”),
+ * a po niemiecku nic się nie zmienia, bo rzeczowniki pisze się tam wielką literą.
+ */
+export const lowerFirst = (s: string) => (!s || LOCALE === 'de' || /^\p{Lu}{2}/u.test(s) ? s : s[0].toLocaleLowerCase('pl') + s.slice(1));
+
+// Nazwy własne dekorów, od których zaczyna się etykieta po angielsku („Evoke oak”): w środku zdania też wielką literą.
+const DECOR_NAME = /^(April|Artisan|Castello|Cremona|Evoke|Grandson|Magia|Mavelie|Mavuella|Milano|Nagano|Opera|Ribeck|Santana|Sonoma|Tabacco)\b/;
+/** Kolor w środku zdania: „dąb cremona torro”, „Eiche Cremona Torro”, „Cremona Torro oak”, „roble Cremona Torro”. */
+export const colorInText = (label: string) => (LOCALE === 'pl' ? label.toLocaleLowerCase('pl') : DECOR_NAME.test(label) ? label : lowerFirst(label));
 export const upperFirst = (s: string) => (s ? s[0].toLocaleUpperCase('pl') + s.slice(1) : s);
 
 /** „a, b i c” */
@@ -94,32 +102,42 @@ export function truncateSentence(text: string, max: number): string {
   return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:–—-]$/, '') + '…';
 }
 
+// Zasada serwisu: bez długich myślników. W śródtytule myślnik staje się dwukropkiem („Komoda Dante DT03: wyrafinowany styl”),
+// w zdaniu przecinkiem. Po niemiecku bez zmiany wielkości litery po dwukropku (rzeczowniki zostają wielką literą).
+const headingText = (s: string) => (LOCALE === 'de' ? s : s.replace(/\s[–—]\s+(\p{Lu})(?=\p{Ll})/u, (_, ch: string) => `: ${ch.toLocaleLowerCase('pl')}`))
+  .replace(/\s[–—]\s/g, ': ');
+const paragraphText = (s: string) => s.replace(/\s[–—]\s/g, ', ');
+/** Długi akapit z karty dzielimy po trzy zdania, żeby dało się go czytać na telefonie. */
+const splitParagraph = (s: string) => {
+  const ss = sentences(paragraphText(s)), out: string[] = [];
+  for (let i = 0; i < ss.length; i += 3) out.push(ss.slice(i, i + 3).join(' '));
+  return out;
+};
+
+export interface DescriptionSection { heading: string; paragraphs: string[]; items: string[] }
 /**
- * Opis mebla z karty Liveo → nagłówek + akapity. Karty kolekcji DANTE mają tytuł opisu sklejony z pierwszym
- * zdaniem („Komoda Dante DT03 – Wyrafinowany styl i praktyczność w jednym Odkryj wyjątkową…”): tytuł kończy się
- * małą literą, a zdanie zaczyna wielką bez kropki pomiędzy. Resztę dzielimy na akapity po trzy zdania.
+ * Opis mebla z karty Liveo → tytuł, akapity i części ze śródtytułami. Układ wierszy ustala tools/data/opisy.mjs:
+ * wiersz bez kropki na końcu to śródtytuł (pierwszy = tytuł opisu), „- …” to punkt listy, reszta to akapity.
+ * Opis w jednym wierszu to same akapity.
  */
-export function descriptionBlocks(text: string | undefined | null): { lead: string; paragraphs: string[] } {
-  let t = String(text ?? '').replace(/\s+/g, ' ').trim();
-  let lead = '';
-  // „Twojego”, „Ciebie”… to zwroty grzecznościowe w środku tytułu, nie początek zdania
-  let m = t.match(/^([^.!?]{3,60}? – [^.!?]{10,90}?[a-ząćęłńóśźż]) (?=[A-ZĄĆĘŁŃÓŚŹŻ])(?!Tw[oó]j|Ciebie |Wasz)/u);
-  if (LOCALE === 'de') {
-    // Po niemiecku rzeczowniki piszemy wielką literą, więc wielka litera nie oznacza tu nowego zdania. Tytuł kończy kropka:
-    // „Kommode Dante DT03 – raffinierter Stil und Praxistauglichkeit in einem. Entdecken Sie…”. Przed myślnikiem musi być
-    // kod produktu, a po nim bez zdania względnego, żeby zwykłe zdanie z myślnikiem nie zostało tytułem.
-    const d = t.match(/^([^.!?]{3,60}? – [^.!?]{10,90}?)\. (?=\p{Lu})/u);
-    m = d && /\p{Lu}{1,3}-?\d/u.test(d[1].split(' – ')[0]) && !/, (?:der|die|das|dem|den|wo) /.test(d[1]) ? d : null;
+export function descriptionBlocks(text: string | undefined | null): { lead: string; paragraphs: string[]; sections: DescriptionSection[] } {
+  const lines = String(text ?? '').split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const isHeading = (l: string) => lines.length > 1 && !l.startsWith('- ') && !/[.!?…]["”]?$/.test(l);
+  const lead = lines.length && isHeading(lines[0]) ? headingText(lines.shift()!) : '';
+  const paragraphs: string[] = [], sections: DescriptionSection[] = [];
+  for (const l of lines) {
+    const now = sections.at(-1);
+    if (l.startsWith('- ')) (now ? now.items : paragraphs).push(paragraphText(l.slice(2)));
+    else if (isHeading(l)) sections.push({ heading: headingText(l), paragraphs: [], items: [] });
+    else (now ? now.paragraphs : paragraphs).push(...splitParagraph(l));
   }
-  if (m) { lead = m[1]; t = t.slice(m[0].length); }
-  // Zasada serwisu: bez długich myślników. W tytule opisu myślnik staje się dwukropkiem, w zdaniach przecinkiem.
-  // Po niemiecku bez zmiany wielkości litery po dwukropku (rzeczowniki zostają wielką literą).
-  lead = LOCALE === 'de' ? lead.replace(/\s[–—]\s/g, ': ')
-    : lead.replace(/\s[–—]\s+(\p{Lu})(?=\p{Ll})/u, (_, ch: string) => `: ${ch.toLocaleLowerCase('pl')}`).replace(/\s[–—]\s/g, ': ');
-  const ss = sentences(t.replace(/\s[–—]\s/g, ', '));
-  const paragraphs: string[] = [];
-  for (let i = 0; i < ss.length; i += 3) paragraphs.push(ss.slice(i, i + 3).join(' '));
-  return { lead, paragraphs };
+  return { lead, paragraphs, sections };
+}
+
+/** Opis jako zwykły tekst bez śródtytułów (meta description, JSON-LD). */
+export function descriptionPlain(text: string | undefined | null): string {
+  const d = descriptionBlocks(text);
+  return [...d.paragraphs, ...d.sections.flatMap(x => x.paragraphs)].join(' ');
 }
 
 /** Pierwsze zdanie tekstu. */

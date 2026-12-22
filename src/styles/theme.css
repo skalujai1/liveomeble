@@ -59,6 +59,25 @@ strong, b { font-weight: var(--weight-bold); }
   border: 0; border-radius: var(--radius); background: none; font-weight: var(--weight-medium); white-space: nowrap;
 }
 .site-header__finder, .site-header__search { display: none; }
+/* Telefon: pole wyszukiwarki na górze menu otwiera ją na cały ekran (pole, pod nim wyniki) */
+.site-nav__search {
+  display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 3.25rem; margin-top: var(--space-2); padding: 0 1rem;
+  border: 1px solid var(--color-line-strong); background: #fff; color: var(--color-text-muted); font-size: 1rem; text-align: left; cursor: pointer;
+}
+.site-nav__search .ico { width: 1.25rem; height: 1.25rem; color: var(--color-text); }
+@media (max-width: 59.99rem) {
+  .site-header__finder:popover-open {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 0.75rem 0; position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
+    margin: 0; padding: 0.5rem var(--gutter) 2rem; border: 0; background: var(--color-bg); color: var(--color-text); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .site-header__finder-label { align-self: center; font-size: 1rem; font-weight: var(--weight-medium); }
+  .site-header__finder-label kbd { display: none; }
+  .site-header__finder-close { display: grid; place-items: center; width: 3rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; }
+  .site-header__finder input { width: 100%; height: 3.25rem; border: 1px solid var(--color-line-strong); background: #fff; padding: 0 1rem; font-size: 1rem; }
+  .site-header__finder-btn { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border: 0; background: var(--color-accent); color: var(--color-accent-contrast); }
+  .site-header__finder .site-search__list { max-height: none; }
+}
+@media (min-width: 60rem) { .site-nav__search, .site-header__finder-close { display: none; } }
 .site-header__where {
   order: 2; display: inline-flex; align-items: center; gap: 0.25rem; min-height: 2.75rem; padding: 0 0.375rem;
   text-decoration: none; font-weight: var(--weight-medium); font-size: var(--text-sm); white-space: nowrap;
@@ -256,6 +275,8 @@ main { padding-bottom: 0; }
 .section__lead { font-size: var(--text-base); line-height: 1.6; color: var(--color-text-muted); }
 .section__more { display: flex; justify-content: center; margin-top: var(--space-6); }
 .section__more a { font-weight: var(--weight-medium); }
+/* zdanie z linkiem („Więcej na blogu: …”) idzie do lewej jak tekst nad nim; flex zjadał spację przed linkiem */
+.section__more--text { display: block; }
 .page-home .section__more a, .section__more--btn a {
   display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.625rem;
   text-decoration: none; box-shadow: inset 0 0 0 1px var(--color-text); font-size: 0.9375rem;
@@ -573,28 +594,35 @@ select.field__control { appearance: none; background: #fff url("data:image/svg+x
 .assistant-launcher {
   --h: 52px;
   right: 24px; bottom: 24px; height: var(--h); padding: 0 22px 0 18px; gap: 10px;
-  background: none; color: #fff; isolation: isolate; font: var(--weight-medium) 15px/1 var(--font-sans); white-space: nowrap;
+  background: none; color: #fff; text-decoration: none; isolation: isolate; font: var(--weight-medium) 15px/1 var(--font-sans); white-space: nowrap;
   filter: drop-shadow(0 10px 18px rgb(42 36 32 / 0.28));
 }
 .assistant-launcher::before {
   content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-dark);
 
 }
+.assistant-launcher:hover { color: #fff; }
 .assistant-launcher:hover::before { background: var(--color-dark-hover); }
 .assistant-launcher__icon { width: 22px; height: 22px; fill: none; color: var(--color-brass); stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .assistant-launcher:focus-visible { outline-offset: 3px; }
 @media (max-width: 32.5rem) { .assistant-launcher { --h: 48px; right: 16px; bottom: 16px; font-size: 14.5px; } }
+/* Zwinięty do ikony (scripts/assistant.ts initMini); to samo w liveo-assistant.css :host([data-mini]) */
+.assistant-launcher { transition: padding 300ms var(--ease-out), gap 300ms var(--ease-out), opacity 400ms ease, visibility 400ms; }
+.assistant-launcher span { max-width: 12rem; overflow: hidden; line-height: 1.3; transition: max-width 300ms var(--ease-out), opacity 200ms ease; }
+.assistant-mini .assistant-launcher:not(:hover, :focus-visible) { gap: 0; padding: 0 calc((var(--h) - 22px) / 2); }
+.assistant-mini .assistant-launcher:not(:hover, :focus-visible) span { max-width: 0; opacity: 0; }
+/* otwarte filtry na telefonie: na dole ekranu jest przycisk „Pokaż N mebli” */
+@media (max-width: 63.99rem) { html:has(.listing--js .filters.is-open) :is(#liveo-assistant, .assistant-launcher) { opacity: 0; visibility: hidden; } }
 
 /* ---------- Lista mebli: filtry w bocznej kolumnie na desktopie ---------- */
 @media (min-width: 64rem) {
   .listing {
     grid-template-columns: 15.5rem minmax(0, 1fr); column-gap: 2.5rem; row-gap: var(--space-4); align-items: start;
-    grid-template-areas: "filters count" "filters grid" "filters more" "filters empty";
+    grid-template-areas: "filters bar" "filters grid" "filters more" "filters empty";
     /* nadmiar wysokości (długa kolumna filtrów) idzie do ostatniego wiersza, nie odsuwa siatki od licznika */
     grid-template-rows: auto auto auto 1fr;
   }
   .listing > .listing__more { grid-area: more; }
-  .listing > .listing__filters-toggle { display: none; }
   .listing > .filters {
     grid-area: filters; position: relative; /* bez sticky: nic nie jedzie z przewijaniem (docs/brief.md, rozdz. 8) */
     padding: 0 0.5rem 1rem 0; background: none; border-radius: 0; gap: var(--space-4);
@@ -603,7 +631,7 @@ select.field__control { appearance: none; background: #fff url("data:image/svg+x
   .listing .filters__group { padding-block: 1rem; box-shadow: inset 0 -1px 0 var(--color-line); }
   .listing .filters__group:first-child { padding-top: 0; }
   .listing .filters__footer { flex-direction: column; align-items: stretch; }
-  .listing > .listing__count { grid-area: count; }
+  .listing > .listing__bar { grid-area: bar; }
   .listing > .product-grid { grid-area: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
   .listing > .listing__empty { grid-area: empty; }
 }
@@ -1057,7 +1085,7 @@ select.field__control { appearance: none; background: #fff url("data:image/svg+x
 .advisor-match__room { display: grid; gap: 0.375rem; }
 .advisor-match__sep { width: 1.5rem; height: 1px; background: var(--color-line-strong); }
 .advisor-finish { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: var(--weight-medium); color: var(--color-text); }
-.advisor-finish i { flex: none; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: linear-gradient(135deg, var(--c) 50%, var(--c2, var(--c)) 50%); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15); }
+.advisor-finish i { flex: none; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: linear-gradient(135deg, var(--c) var(--cut, 50%), var(--c2, var(--c)) var(--cut, 50%)); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15); }
 .advisor-grid { margin: 0; padding: 0; list-style: none; }
 @media (min-width: 48rem) { .page-advisor .advisor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); } }
 @media (min-width: 64rem) { .page-advisor .advisor-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

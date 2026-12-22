@@ -146,8 +146,10 @@
 .is-active .t-stage--2 .t-tone .is-on { animation: t-select 0.35s ease 3.15s backwards; }
 
 /* krok 3: szare bryły na zdjęciu, przesunięcie, „Zobacz w swoim pokoju”, meble w kolorze dębu */
-.t-block { position: absolute; z-index: 2; background: rgb(118 118 118 / 0.38); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.75); }
-.t-block::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 0.7em; background: rgb(160 160 160 / 0.4); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6); transform: skewX(-38deg); transform-origin: bottom; opacity: 0; }
+/* Meble stoją na zdjęciu od razu jako meble (tak jest w narzędziu): cienka ramka i płaski wygląd, a po „Zobacz w swoim
+   pokoju” ramka znika i pojawia się cień */
+.t-block { position: absolute; z-index: 2; }
+.t-block::before { content: ""; position: absolute; z-index: 1; inset: -3px; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgb(31 25 21 / 0.25); opacity: 0; }
 .t-block--tall { left: 70%; width: 12%; bottom: 27%; height: 50%; }
 .t-block--low { left: 40%; width: 27%; bottom: 28%; height: 15%; }
 .t-block--shelf { left: 42.5%; width: 22%; top: 25%; height: 4.5%; }
@@ -181,11 +183,11 @@
 .is-active .t-stage--3 .t-block--tall { animation-delay: 0.2s; }
 .is-active .t-stage--3 .t-block--shelf { animation-delay: 0.6s; }
 .is-active .t-stage--3 .t-block--low { animation: t-drag 2.3s var(--ease-out) 0.4s both; }
-.is-active .t-stage--3 .t-block::before { animation: t-face 3.4s linear both; }
+.is-active .t-stage--3 .t-block::before { animation: t-outline 3.6s linear; }
 .is-active .t-stage--3 .t-cursor { animation: t-cursor 3.1s ease-in-out 0.3s both; }
 .is-active .t-stage--3 .t-cta { animation: t-rise-x 0.4s var(--ease-out) 2.35s backwards, t-press-x 0.3s ease 3.05s; }
 .is-active .t-stage--3 .t-flash { animation: t-flash 0.9s ease 3.25s both; }
-.is-active .t-stage--3 .t-furn { animation: t-fade 0.7s ease 3.4s backwards; }
+.is-active .t-stage--3 .t-furn { animation: t-settle 0.8s ease 3.35s backwards; }
 
 /* krok 4: kod pocztowy, pinezki na mapie, lista salonów */
 .t-map {
@@ -248,7 +250,8 @@
   42% { transform: translate(-22%, 0); }
   74%, 100% { opacity: 1; transform: none; }
 }
-@keyframes t-face { 0%, 8% { opacity: 0; } 18%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes t-outline { 0%, 88% { opacity: 0.95; } 100% { opacity: 0; } }
+@keyframes t-settle { from { box-shadow: 0 0 0 transparent; filter: saturate(0.8) brightness(1.08); } }
 @keyframes t-cursor {
   0% { opacity: 0; left: 82%; top: 96%; transform: none; }
   20% { opacity: 1; left: 47%; top: 66%; transform: none; }

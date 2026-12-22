@@ -5,7 +5,7 @@
 # kod województwa, powiat, kod powiatu, gmina, kod gminy, szerokość, długość, dokładność). Plik pobiera i przelicza
 # ręczny workflow .github/workflows/kody-pocztowe.yml. Jeden kod może obejmować kilka miejscowości: położenie to
 # mediana ich współrzędnych, nazwa to miejscowość najbliższa tej medianie (sama częstość dawała przypadkowe wsie).
-import collections, csv, datetime, json, statistics, sys
+import collections, csv, datetime, json, math, statistics, sys
 
 src, out = sys.argv[1], sys.argv[2]
 acc = {}
@@ -35,6 +35,34 @@ for code in sorted(acc):
     freq = collections.Counter(e['names'])
     name = min(range(len(e['names'])), key=lambda i: ((e['lat'][i] - lat) ** 2 + ((e['lng'][i] - lng) * 0.64) ** 2, -freq[e['names'][i]], i))
     codes[code] = [round(lat, 3), round(lng, 3), e['names'][name]]
+
+# Błędy GeoNames (zwykle literówka w kodzie, np. 42-300 = „Bielsko-Biała”, a to Myszków): kod, który leży ponad 45 km od
+# środka kodów o tych samych trzech cyfrach, odpada. Wyszukiwarka bierze wtedy przybliżony środek okręgu.
+RECZNE = {'42300': [50.575, 19.325, 'Myszków']}
+
+
+def km(a, b):
+    p1, p2 = math.radians(a[0]), math.radians(b[0])
+    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(b[1] - a[1]) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+
+
+def bez_bledow(codes):
+    groups = collections.defaultdict(list)
+    for code in codes:
+        groups[code[:3]].append(code)
+    bad = set()
+    for group in groups.values():
+        if len(group) < 4:
+            continue
+        mid = [statistics.median(codes[c][i] for c in group) for i in (0, 1)]
+        bad |= {c for c in group if km(codes[c], mid) > 45}
+    out = {c: v for c, v in codes.items() if c not in bad} | RECZNE
+    return dict(sorted(out.items())), sorted(bad)
+
+
+codes, odrzucone = bez_bledow(codes)
+print(f'odrzucone błędne położenia: {len(odrzucone)}: {", ".join(odrzucone)}')
 
 data = {
     'source': 'GeoNames (geonames.org), licencja CC BY 4.0',

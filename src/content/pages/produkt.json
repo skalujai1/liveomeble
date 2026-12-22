@@ -21,8 +21,12 @@
     ],
     "_notes": [
       "title: gdy {name} + kolor > 60 znaków, użyj titleLong; gdy nadal za długi — sam „{name} | Liveo”.",
-      "description: przycinamy na granicy zdania do 155 znaków; gdy opis jest za długi, pomijamy zdanie z kolorami."
-    ]
+      "description: wymiary + pierwsze zdanie opisu + kolory, do 155 znaków. Gdy się nie mieści: bez kolorów, potem wymiary + kolory, na końcu wymiary + „extra”. Mebel bez wymiarów w karcie: „noDims”."
+    ],
+    "colors": "Kolory: {colors}.",
+    "colorsOne": "Kolor: {colors}.",
+    "extra": "{colorCountText}, materiały, paczki i najbliższy salon z kolekcją {collectionName}.",
+    "noDims": "{name} w kolorze {colorLabels}. Zdjęcia i najbliższe salony z kolekcją {collectionName}."
   },
   "h1": "{name}",
   "sections": [
@@ -61,12 +65,13 @@
         "href": "#komplet"
       },
       "roomView": {
-        "title": "Zobacz ten mebel w\u00a0swoim pokoju",
+        "title": "Zobacz ten mebel w swoim pokoju",
         "text": "Dodaj zdjęcie pokoju, a AI wstawi w nie ten mebel w wybranym kolorze."
       },
       "delivery": "Dostawa w 72 godziny",
       "codes": "Symbol: {sku}",
-      "ean": "EAN: {ean}"
+      "ean": "EAN: {ean}",
+      "equipment": "instrukcja montażu i akcesoria montażowe"
     },
     {
       "id": "opis",
@@ -118,7 +123,13 @@
         "Wymiary (cm)",
         "Waga brutto",
         "EAN"
-      ]
+      ],
+      "packages": {
+        "one": "{n} paczka",
+        "few": "{n} paczki",
+        "many": "{n} paczek"
+      },
+      "packagesWeight": "{packages}, razem ok. {kg} kg"
     },
     {
       "id": "specyfikacja",
@@ -178,15 +189,18 @@
     "items": [
       {
         "q": "Jakie wymiary ma {name}?",
-        "a": "{name} ma wymiary: {dimsLong}.{weightSentence}"
+        "a": "{name} ma wymiary: {dimsLong}.{weightSentence}",
+        "showIf": "dims"
       },
       {
         "q": "W jakich kolorach jest {name}?",
-        "a": "{name} występuje w kolorach: {colorLabels}. Kolor wybierzesz na tej stronie."
+        "a": "{name} występuje w kolorach: {colorLabels}. Kolor wybierzesz na tej stronie.",
+        "aOne": "{name} jest w kolorze {colorLabels}."
       },
       {
         "q": "Ile kosztuje {name}?",
-        "a": "Liveo sprzedaje meble przez salony partnerskie i to one podają cenę, termin dostawy i koszt montażu. Najbliższy salon znajdziesz w sekcji „Gdzie kupić” na tej stronie."
+        "a": "Liveo sprzedaje meble przez salony partnerskie i to one podają cenę, termin dostawy i koszt montażu. Najbliższy salon znajdziesz w sekcji „Gdzie kupić” na tej stronie.",
+        "aPrice": "{name} kosztuje {priceText}. To cena ze sklepu liveomeble.pl. Cenę w salonie, termin dostawy i koszt montażu poda salon partnerski: najbliższy znajdziesz w sekcji „Gdzie kupić” na tej stronie."
       },
       {
         "q": "Czy mebel trzeba złożyć samodzielnie?",
@@ -202,6 +216,11 @@
         "q": "Jakie meble pasują do tego mebla?",
         "a": "Najlepiej pasują meble z kolekcji {collectionName} w tym samym kolorze: {siblingTypesList}."
       }
-    ]
+    ],
+    "priceTexts": {
+      "range": "od {min} do {max}, zależnie od koloru",
+      "promo": "{price} w promocji, a poza nią {regular}",
+      "promoUntil": "{price} w promocji do {lastDay}, a poza nią {regular}"
+    }
   }
 }

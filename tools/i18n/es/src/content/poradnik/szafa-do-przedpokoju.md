@@ -54,7 +54,7 @@ La forma más segura de comprobarlo es en casa: marca el contorno del armario en
 
 ## ¿Puertas correderas o abatibles?
 
-| | Puertas abatibles | Puertas correderas |
+| Característica | Puertas abatibles | Puertas correderas |
 |---|---|---|
 | Espacio delante del armario | necesario para la puerta abierta | no hace falta |
 | Acceso al interior | todo el interior a la vez | normalmente la mitad cada vez |

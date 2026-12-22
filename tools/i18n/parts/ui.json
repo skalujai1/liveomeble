@@ -9,10 +9,6 @@
  },
  {
   "f": "src/components/AdvisorTool.astro",
-  "s": "Salon z meblami ATE"
- },
- {
-  "f": "src/components/AdvisorTool.astro",
   "s": "Wczytuję zdjęcie"
  },
  {
@@ -25,19 +21,31 @@
  },
  {
   "f": "src/components/AdvisorTool.astro",
+  "s": "Dodaj zdjęcie pokoju, a wstawimy do niego wybrane meble z kompletów poniżej."
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
   "s": "Wszystkie sklepy i mapa"
  },
  {
   "f": "src/components/AdvisorTool.astro",
-  "s": "Doradca wnętrz w czterech krokach"
+  "s": "Jak to działa?"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Doradca wnętrz działa w przeglądarce i wymaga włączonego JavaScriptu. Bez niego przejrzyj"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "albo wybierz pomieszczenie poniżej."
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Zdjęcie pokoju"
  },
  {
   "f": "src/components/AdvisorTool.astro",
   "s": "Upuść zdjęcie"
- },
- {
-  "f": "src/components/AdvisorTool.astro",
-  "s": "Zacznij od nowa"
  },
  {
   "f": "src/components/AdvisorTool.astro",
@@ -53,19 +61,15 @@
  },
  {
   "f": "src/components/AdvisorTool.astro",
+  "s": "Zacznij od nowa"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
   "s": "Pomieszczenie"
  },
  {
   "f": "src/components/AdvisorTool.astro",
   "s": "Meble względem wnętrza"
- },
- {
-  "f": "src/components/AdvisorTool.astro",
-  "s": "Pokaż komplety"
- },
- {
-  "f": "src/components/AdvisorTool.astro",
-  "s": "Inne zdjęcie"
  },
  {
   "f": "src/components/AdvisorTool.astro",
@@ -77,11 +81,19 @@
  },
  {
   "f": "src/components/AdvisorTool.astro",
-  "s": "Zmień"
+  "s": "Pokaż komplety"
  },
  {
   "f": "src/components/AdvisorTool.astro",
-  "s": "Ton i rodzaj mebla"
+  "s": "Inne zdjęcie"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Zobacz meble u siebie"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Zmień"
  },
  {
   "f": "src/components/AdvisorTool.astro",
@@ -105,7 +117,11 @@
  },
  {
   "f": "src/components/AdvisorTool.astro",
-  "s": "Ustawienia propozycji"
+  "s": "Dodaj zdjęcie pokoju"
+ },
+ {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Wróć do kompletów"
  },
  {
   "f": "src/components/AdvisorTool.astro",
@@ -116,12 +132,120 @@
   "s": "Meble na wizualizacji"
  },
  {
+  "f": "src/components/AdvisorTool.astro",
+  "s": "Ustawienia propozycji"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Jak to działa"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Doradca wnętrz w 4 krokach"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Zdjęcie pokoju"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Krok 1 z 4"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Dodaj zdjęcie pokoju"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Zrób zdjęcie telefonem albo wybierz je z komputera. Najlepiej całe pomieszczenie, z drzwi albo z rogu, w świetle dziennym."
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Salon"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Kolory wnętrza"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Jaśniejsze"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Jak wnętrze"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Krok 2 z 4"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Sprawdź, co widzi doradca"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Doradca rozpozna pokój i odczyta kolory wnętrza. Jeśli się pomyli, popraw to i wybierz, czy meble mają być jaśniejsze, czy ciemniejsze."
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Zobacz w swoim pokoju"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Krok 3 z 4"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Zobacz meble u siebie"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Wybierz komplet z dopasowanych kolekcji, ustaw meble na zdjęciu i zobacz, jak będą wyglądały w Twoim pokoju."
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Kod pocztowy"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Pokaż salony"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Salon partnerski"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Krok 4 z 4"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Znajdź salon w pobliżu"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie z wybraną kolekcją."
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Pomiń"
+ },
+ {
+  "f": "src/components/AdvisorTour.astro",
+  "s": "Zamknij samouczek"
+ },
+ {
   "f": "src/components/ArticleCard.astro",
   "s": "Czytaj artykuł"
  },
  {
   "f": "src/components/AssistantLoader.astro",
   "s": "Doradca wnętrz"
+ },
+ {
+  "f": "src/components/CatalogDownload.astro",
+  "s": "Katalog jest po polsku, ceny w złotych."
  },
  {
   "f": "src/components/CollectionHero.astro",
@@ -137,6 +261,10 @@
  },
  {
   "f": "src/components/CollectionRail.astro",
+  "s": "{\n      const img = collectionShot(c, 'tall'); // bez aranżacji (FLY): packshot wysokiego mebla w całości na lnie\n      return ("
+ },
+ {
+  "f": "src/components/CollectionRail.astro",
   "s": "Poprzednie kolekcje"
  },
  {
@@ -145,19 +273,19 @@
  },
  {
   "f": "src/components/CollectionSpread.astro",
+  "s": "Kolekcja ${c.name}"
+ },
+ {
+  "f": "src/components/CollectionSpread.astro",
   "s": "Aranżacja poglądowa: ${img.title}"
  },
  {
   "f": "src/components/CollectionSpread.astro",
-  "s": "Kolekcja ${c.name}, ${what.toLocaleLowerCase('pl')}"
+  "s": "Kolekcja ${c.name}, ${lowerFirst(what)}"
  },
  {
   "f": "src/components/CollectionSpread.astro",
   "s": "Aranżacja"
- },
- {
-  "f": "src/components/CollectionSpread.astro",
-  "s": "Kolekcja ${c.name}"
  },
  {
   "f": "src/components/CollectionSpread.astro",
@@ -194,6 +322,10 @@
  {
   "f": "src/components/CountryPicker.astro",
   "s": "Skąd oglądasz stronę?"
+ },
+ {
+  "f": "src/components/CountryPicker.astro",
+  "s": "¿Desde dónde nos visitas?"
  },
  {
   "f": "src/components/Faq.astro",
@@ -328,8 +460,8 @@
   "s": "Pokaż meble"
  },
  {
-  "f": "src/components/ProductListing.astro",
-  "s": "Pokaż więcej"
+  "f": "src/components/PromoSection.astro",
+  "s": "Kolekcja ${c.name}"
  },
  {
   "f": "src/components/RoomCard.astro",
@@ -366,6 +498,10 @@
  {
   "f": "src/components/SiteHeader.astro",
   "s": "Kontakt"
+ },
+ {
+  "f": "src/components/SiteHeader.astro",
+  "s": "Szukaj mebla albo salonu"
  },
  {
   "f": "src/components/SiteHeader.astro",
@@ -409,7 +545,7 @@
  },
  {
   "f": "src/components/SiteHeader.astro",
-  "s": "Szukaj mebla albo salonu"
+  "s": "Zamknij wyszukiwarkę"
  },
  {
   "f": "src/components/SiteHeader.astro",
@@ -441,7 +577,7 @@
  },
  {
   "f": "src/components/StoreFinder.astro",
-  "s": "Salony w największych miastach"
+  "s": "Miasta z największą liczbą salonów"
  },
  {
   "f": "src/config.ts",
@@ -452,8 +588,84 @@
   "s": "Liveo Meble — kolekcje mebli do całego domu"
  },
  {
+  "f": "src/layouts/GeneratorLayout.astro",
+  "s": "Generator aranżacji"
+ },
+ {
+  "f": "src/layouts/GeneratorLayout.astro",
+  "s": "Strona Liveo"
+ },
+ {
   "f": "src/lib/articles.ts",
   "s": "Poradnik ${a.id}: slug \"${a.data.slug}\" musi być równy nazwie pliku"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Dąb Mavuella"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Nazwy i wymiary robocze: czekamy na dane od Liveo."
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Szafka RTV"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Komoda"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Komoda z witryną"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Przeszklony środek"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Komoda z półkami"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Otwarte półki z lewej"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Komoda mała"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Witryna niska"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Przeszklona góra"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Witryna"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Szafka wysoka"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Wysoka i wąska"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Szafa"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Półka"
+ },
+ {
+  "f": "src/lib/generator-fly.ts",
+  "s": "Wisząca"
  },
  {
   "f": "src/lib/images.ts",
@@ -513,7 +725,7 @@
  },
  {
   "f": "src/lib/llms.ts",
-  "s": "> Liveo Meble sp. z o.o. to polski producent mebli skrzyniowych i systemowych z Raniżowa (Podkarpacie)."
+  "s": "> Liveo Meble sp. z o.o. (dawniej BOG-FRAN) to polski producent mebli skrzyniowych i systemowych z Raniżowa (Podkarpacie)."
  },
  {
   "f": "src/lib/llms.ts",
@@ -521,7 +733,7 @@
  },
  {
   "f": "src/lib/llms.ts",
-  "s": "> Liveo nie ma własnych salonów i nie sprzedaje mebli na tej stronie: meble kupuje się w salonach partnerskich, które podają cenę i termin dostawy."
+  "s": "> Liveo nie ma własnych salonów i nie sprzedaje mebli na tej stronie: meble kupuje się w salonach partnerskich, które podają ostateczną cenę i termin dostawy. Ceny na stronach mebli pochodzą ze sklepu liveomeble.pl."
  },
  {
   "f": "src/lib/llms.ts",
@@ -545,7 +757,7 @@
  },
  {
   "f": "src/lib/llms.ts",
-  "s": "- [Doradca wnętrz](${abs('/doradca-wnetrz/')}): asystent AI, który dobiera komplet z jednej kolekcji do zdjęcia pokoju; zdjęcie zostaje na urządzeniu."
+  "s": "- [Doradca wnętrz](${abs('/doradca-wnetrz/')}): asystent AI, który dobiera komplet z jednej kolekcji do zdjęcia pokoju i pokazuje wybrane meble na tym zdjęciu; kolory odczytuje przeglądarka, a zdjęcie trafia do modelu AI tylko po zgodzie, gdy ktoś prosi o wizualizację."
  },
  {
   "f": "src/lib/llms.ts",
@@ -688,20 +900,200 @@
   "s": "Liveo w liczbach"
  },
  {
-  "f": "src/pages/doradca-wnetrz.astro",
-  "s": "Doradca wnętrz działa w przeglądarce i wymaga włączonego JavaScriptu. Bez niego przejrzyj"
- },
- {
-  "f": "src/pages/doradca-wnetrz.astro",
-  "s": "albo wybierz pomieszczenie poniżej."
- },
- {
   "f": "src/pages/gdzie-kupic.astro",
   "s": "Gdzie kupić"
  },
  {
   "f": "src/pages/gdzie-kupic.astro",
   "s": "Salony partnerskie według województw"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Salon"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Przedpokój"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Pokój młodzieżowy"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "pokoju młodzieżowego"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "w stylu japandi"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "w stylu skandynawskim"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "w stylu nowoczesnym"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "w stylu loftowym"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "w stylu klasycznym"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "w stylu glamour"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "w stylu boho"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "w stylu minimalistycznym"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Dzień"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "w dziennym świetle"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Złota godzina"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "w ciepłym świetle złotej godziny"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Wieczór"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "wieczorem, przy ciepłym świetle lamp"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Zacznij od mebli"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Do ${MAX} mebli albo cała kolekcja z katalogu Liveo. Wnętrze, styl i światło ustawisz obok."
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Aranżacje tworzy model AI na podstawie zdjęć mebli z katalogu. Przed publikacją sprawdź kolory, uchwyty i proporcje."
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Podgląd aranżacji"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Nowa aranżacja"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Otwórz katalog"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Użyj ustawień"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Usuń"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Krótki"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Treść opisu posta"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Meble"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Wybierz meble z katalogu"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Zmień wybór"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Wyczyść"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Wnętrze"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Pomieszczenie"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Światło"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Generuj aranżację"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Najpierw dodaj meble."
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Klucz dostępu"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Zmień"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Generator działa w przeglądarce i wymaga włączonego JavaScriptu."
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Generator aranżacji | Liveo"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Zapisane w tej przeglądarce"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Zamknij opis posta"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Zamknij"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Meble i ustawienia aranżacji"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "np. zielona ściana, dużo roślin, widok na ogród"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Wklej klucz od administratora"
  },
  {
   "f": "src/pages/index.astro",
@@ -749,6 +1141,10 @@
  },
  {
   "f": "src/pages/kolekcje/[slug].astro",
+  "s": "Kolekcja ${c.name}: ${ogShot.title}"
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
   "s": "Kolekcja ${c.name}, aranżacja"
  },
  {
@@ -773,7 +1169,7 @@
  },
  {
   "f": "src/pages/kolekcje/[slug].astro",
-  "s": "Meble kolekcji ${c.name} według pomieszczeń"
+  "s": "Rodzaj mebla w kolekcji ${c.name}"
  },
  {
   "f": "src/pages/kolekcje/[slug].astro",
@@ -790,10 +1186,6 @@
  {
   "f": "src/pages/kolekcje/[slug].astro",
   "s": "Otwórz doradcę wnętrz"
- },
- {
-  "f": "src/pages/kolekcje/[slug].astro",
-  "s": "Nie wiesz, który kolor wybrać?"
  },
  {
   "f": "src/pages/kolekcje/index.astro",
@@ -941,7 +1333,11 @@
  },
  {
   "f": "src/pages/produkt/[slug].astro",
-  "s": " : '';\n\nconst vars: Record<string, string | number | null | undefined> = {\n  name: p.name, colorLabel: dv.colorLabel, collectionName: c.name, collection: c.slug, dimsLong: dimsLong(p),\n  w: num(p.dims.w), h: num(p.dims.h), d: num(p.dims.d), weightKg: p.weightKg ? num(p.weightKg) : null,\n  assembly: p.assembly, equipment: p.equipment ?? 'instrukcja montażu i akcesoria montażowe', colorLabels,\n  siblingTypesList: listJoin(siblingTypes), description: p.description, sku: dv.sku, ean: dv.ean, packagesText,\n  weightSentence: p.weightKg ? "
+  "s": " Waży ok. ${num(p.weightKg)} kg netto."
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": "{name} przychodzi w {n} {word}{weight}. Wymiary paczek są w sekcji „Wymiary”."
  },
  {
   "f": "src/pages/produkt/[slug].astro",
@@ -949,7 +1345,11 @@
  },
  {
   "f": "src/pages/produkt/[slug].astro",
-  "s": "].filter(Boolean);\nlet description = descParts.join(' ');\nif (description.length > tpl.seo.descriptionMax) description = descParts.slice(0, 2).join(' ');\nif (description.length > tpl.seo.descriptionMax) description = descParts[0];\n\nconst faq = tpl.faq.items\n  .filter(it => !('showIf' in it) || (it.showIf === 'packages' ? packages.length > 0 : p.assembly === 'do samodzielnego montażu'))\n  .filter(it => !it.a.includes('{siblingTypesList}') || siblingTypes.length > 0)\n  .map(it => ({ q: fill(it.q, vars), a: fill(it.a, vars) }));\n\n\nconst hex = (id?: string | null) => (id && finishById.get(id)?.hex) || '#ccc';\nconst variants = p.variants.map(v => {\n  const img = packshotFor(p, v);\n  const alt = img?.approximate\n    ? "
+  "s": "do samodzielnego montażu"
+ },
+ {
+  "f": "src/pages/produkt/[slug].astro",
+  "s": "${p.name}, aranżacja kolekcji ${c.name}"
  },
  {
   "f": "src/pages/produkt/[slug].astro",
@@ -966,14 +1366,6 @@
  {
   "f": "src/pages/produkt/[slug].astro",
   "s": "Kolekcja ${c.name}"
- },
- {
-  "f": "src/pages/produkt/[slug].astro",
-  "s": "Szerokość"
- },
- {
-  "f": "src/pages/produkt/[slug].astro",
-  "s": "Wysokość"
  },
  {
   "f": "src/pages/produkt/[slug].astro",
@@ -1093,11 +1485,11 @@
  },
  {
   "f": "src/scripts/advisor.ts",
-  "s": " w stylu **${style.label}**"
+  "s": " w stylu **${styleName(style.label)}**"
  },
  {
   "f": "src/scripts/advisor.ts",
-  "s": ", w ${locative(a.palette.words)} barwach"
+  "s": ", w ${paletteText(a.palette.words)} barwach"
  },
  {
   "f": "src/scripts/advisor.ts",
@@ -1105,15 +1497,15 @@
  },
  {
   "f": "src/scripts/advisor.ts",
-  "s": "Widzę **${ROOMS[d.room]?.acc ?? 'pomieszczenie'}**, ale nie mam do tego pomieszczenia propozycji. Wybierz inne poniżej."
+  "s": "Widzę **${roomAcc(d.room) ?? 'pomieszczenie'}**, ale nie mam do tego pomieszczenia propozycji. Wybierz inne poniżej."
  },
  {
   "f": "src/scripts/advisor.ts",
-  "s": " Jeśli to raczej ${ROOMS[d.alternatives[0]].name}, wybierz to poniżej."
+  "s": " Jeśli to raczej ${roomName(d.alternatives[0])}, wybierz to poniżej."
  },
  {
   "f": "src/scripts/advisor.ts",
-  "s": "Widzę **${ROOMS[d.room].acc}**${styleTxt}${pal}.${alt}"
+  "s": "Widzę **${roomAcc(d.room)}**${styleTxt}${pal}.${alt}"
  },
  {
   "f": "src/scripts/advisor.ts",
@@ -1149,6 +1541,10 @@
  },
  {
   "f": "src/scripts/advisor.ts",
+  "s": "Twoje zdjęcie"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
   "s": "bez zdjęcia"
  },
  {
@@ -1181,15 +1577,43 @@
  },
  {
   "f": "src/scripts/advisor.ts",
+  "s": "Cały katalog Liveo"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
   "s": "Inne meble niżej"
  },
  {
   "f": "src/scripts/advisor.ts",
-  "s": "Wizualizacja: ${ST.made.map(nameOf).join(', ')} we wnętrzu z Twojego zdjęcia"
+  "s": "Kolekcje do Twojego pokoju"
  },
  {
   "f": "src/scripts/advisor.ts",
-  "s": "Zobacz mebel →"
+  "s": "Kolekcje"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Meble do Twojego pokoju"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Zapisz wybór"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Zapisz i wstaw do zdjęcia"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Zastąp"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Zastąp i wstaw do zdjęcia"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "zamiana gotowa, bryła stoi w miejscu poprzedniej."
  },
  {
   "f": "src/scripts/advisor.ts",
@@ -1205,6 +1629,22 @@
  },
  {
   "f": "src/scripts/advisor.ts",
+  "s": "Wizualizacja: ${ST.made.map(nameOf).join(', ')} we wnętrzu z Twojego zdjęcia"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Zobacz mebel →"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Zastąp innym meblem"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Postęp wizualizacji"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
   "s": "Zaznacz zgodę."
  },
  {
@@ -1214,6 +1654,14 @@
  {
   "f": "src/scripts/advisor.ts",
   "s": "Wizualizacja jest chwilowo niedostępna."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Poprawiam wizualizację."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Napisz, co poprawić."
  },
  {
   "f": "src/scripts/advisor.ts",
@@ -1257,27 +1705,15 @@
  },
  {
   "f": "src/scripts/advisor.ts",
-  "s": "Kolekcja ${main.collection}"
- },
- {
-  "f": "src/scripts/advisor.ts",
   "s": "Meble z jednej kolekcji ${forWhom}."
  },
  {
   "f": "src/scripts/advisor.ts",
-  "s": "Twój pokój"
+  "s": "Cała kolekcja ${s.collection}"
  },
  {
   "f": "src/scripts/advisor.ts",
-  "s": "Cała kolekcja ${main.collection}"
- },
- {
-  "f": "src/scripts/advisor.ts",
-  "s": "Gdzie kupić ${main.collection}"
- },
- {
-  "f": "src/scripts/advisor.ts",
-  "s": "Też pasują ${forWhom}"
+  "s": "Gdzie kupić ${s.collection}"
  },
  {
   "f": "src/scripts/advisor.ts",
@@ -1285,11 +1721,19 @@
  },
  {
   "f": "src/scripts/advisor.ts",
-  "s": "Pokaż ten komplet"
+  "s": "Zwiń listę kolekcji"
  },
  {
   "f": "src/scripts/advisor.ts",
-  "s": "Pokaż kolejne kolekcje (${alts.length - shown.length})"
+  "s": "Pokaż wszystkie kolekcje (${sets.length - shown.length})"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Kolekcje, które najlepiej pasują ${forWhom}"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Asystent jest chwilowo niedostępny. Wybierz rodzaj mebla i kolory w ustawieniach poniżej."
  },
  {
   "f": "src/scripts/advisor.ts",
@@ -1380,12 +1824,468 @@
   "s": "Doradca wnętrz nie odpowiada"
  },
  {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Salon"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Zapisz wybór"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Zapisz i generuj"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Najwyżej ${pieces(limit())} w kadrze. Usuń jeden, żeby dodać inny."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Szukaj kolekcji albo mebla, np. DANTE, DT01, witryna"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Szukaj: DANTE, DT01, witryna"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Szukaj kolekcji albo mebla"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Wyczyść wyszukiwanie"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Wyczyść"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Wybrane meble"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Wybór wyczyszczony."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Kolekcje od A do Z"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Zamknij katalog"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Zamknij"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Nie udało się wczytać katalogu."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Sprawdź połączenie z internetem i spróbuj ponownie."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Spróbuj ponownie"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Kolekcje"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Nowość"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "W wyborze: ${n}"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "${collectionsN(list.length)} od A do Z. Najpierw kolekcja, potem meble."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Kolekcje według pierwszej litery"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Kolekcje na literę ${l}"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Kolekcja ${c.name}: ${pieces(c.count)}."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Cała kolekcja do pomieszczenia: "
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Kolekcja"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Nowa kolekcja"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Kolor mebli w kolekcji"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Kolor"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Ścieżka w katalogu"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Kolor: ${finish}."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Kolekcja ${c.name}, pomieszczenie: ${room.label}. Wybrane meble: ${draft.length}."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Kolory: ${p.name}"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Wymiary wkrótce"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Usunięto: ${p.name}. Wybrane meble: ${draft.length} z ${limit()}."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Dodano: ${p.name}. Wybrane meble: ${draft.length} z ${limit()}."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Brak wyników dla „${q}”. Wpisz nazwę kolekcji, symbol (np. DT01) albo rodzaj mebla."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Otwórz kolekcję"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Brak wyników."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Usuń z wyboru: ${it.name}, ${it.color}"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Usuń z wyboru"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Kliknięcie innego mebla zmienia wybór."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Wybierz jeden mebel. Stanie w miejscu obecnego."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Komplet z kolekcji: do ${pieces(maxSet)} w kadrze."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Dodaj meble z kolekcji albo całą kolekcję do pomieszczenia."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Usunięto: ${it.name}. Wybrane meble: ${draft.length} z ${limit()}."
+ },
+ {
   "f": "src/scripts/forms.ts",
   "s": "Dane są poprawne (DEMO)"
  },
  {
+  "f": "src/scripts/generator.ts",
+  "s": "Czytam zdjęcia mebli"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Buduję pomieszczenie"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Ustawiam światło"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Rozstawiam meble"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Wywołuję kadr"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Nieprawidłowy klucz dostępu."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Wykorzystany godzinny limit generowania. Spróbuj za kilka minut."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Brak środków na koncie modeli obrazów. Doładuj konto OpenRouter i spróbuj ponownie."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Model odrzucił zapytanie. Zmień uwagi albo meble i spróbuj ponownie."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Generator jest chwilowo niedostępny. Spróbuj ponownie za chwilę."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Brak połączenia z generatorem."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Generator nie odpowiedział na czas. Spróbuj ponownie za chwilę."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Ta strona nie ma dostępu do generatora."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Generator nie jest jeszcze skonfigurowany."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Nie udało się wczytać zdjęcia mebla. Sprawdź połączenie i spróbuj ponownie."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Generator nie przyjął zapytania."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Wklej klucz dostępu."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Za dużo prób klucza. Spróbuj ponownie za kilka minut."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Klucz zapisany. Nie udało się go teraz sprawdzić: sprawdzi go pierwsze generowanie."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Klucz dostępu zapisany."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "${it.name}, ${it.color}. Zmień w katalogu"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Usuń: ${it.name}"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Usuń"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Wybierz meble z katalogu"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Usunięto: ${it.name}."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Wybór mebli wyczyszczony."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Meble do aranżacji"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Zapisz wybór"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Zapisz i generuj"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Wybrane meble: ${items.length}."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Generuj aranżację"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Najpierw dodaj meble."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Najpierw wklej i zapisz klucz dostępu."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Generuję…"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Generuję aranżację. Zwykle 30–60 s."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Aranżacja gotowa."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Generuję… ${Math.floor(p * 100)}%"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Meble w kadrze"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Generuję aranżację"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Postęp generowania"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Nie udało się wygenerować"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Wklej poprawny klucz dostępu i zapisz."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Zmień klucz"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Spróbuj ponownie"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Pokaż ostatni wynik"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Powiększ aranżację"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Powiększ"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Powiększenie aranżacji"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Zamknij powiększenie"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Zamknij"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Aranżacja: ${listJoin(r.items.map(i => i.name))}, ${lowerFirst(opt(B.rooms, r.settings.room).label)}, styl ${lowerFirst(opt(B.styles, r.settings.style).label)}"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Meble i ustawienia wczytane do panelu."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Na pewno?"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Aranżacja usunięta."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Nie udało się przygotować pliku."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": " w kolorze ${colourText(colours[0])}"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Kolekcja ${c.cn}: https://liveomeble.pl/kolekcje/${c.c}/"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "${roomStyle} z meblami ${names}: ${listJoin(kindList)}${inColour}."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "${upperFirst(listJoin(kindList))} z kolekcji ${names} łączą się w jedno spokojne wnętrze."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "${upperFirst(listJoin(kindList))} z kolekcji ${names}${inColour} tworzą spójny komplet: meble z jednej kolekcji łatwo zestawić w gotowe wnętrze."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "${upperFirst(kindList[0])} z kolekcji ${names}${inColour} gra tu główną rolę."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Meble Liveo kupisz w salonach partnerskich w całej Polsce."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "${upperFirst(listJoin(uniqueKinds, ' czy '))}: od którego mebla zaczynacie urządzanie ${room.gen}? Dajcie znać w komentarzu."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "${upperFirst(uniqueKinds[0])}${inColour} pasuje do waszego wnętrza? Dajcie znać w komentarzu."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "${roomStyle} z meblami ${names}. ${question}"
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Skopiowano do schowka."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Nie udało się skopiować. Zaznacz tekst i skopiuj ręcznie."
+ },
+ {
+  "f": "src/scripts/generator.ts",
+  "s": "Pokaż na podglądzie: ${meta.slice(0, 3).join(', ')}, ${meta[4]}"
+ },
+ {
   "f": "src/scripts/listing.ts",
-  "s": "Pokaż więcej (${rest > PAGE ? "
+  "s": "${dir}${d.key}-${w}.webp ${w}w"
  },
  {
   "f": "src/scripts/motion.ts",
@@ -1437,6 +2337,10 @@
  },
  {
   "f": "src/scripts/search.ts",
+  "s": "z ze na do w we i dla o od with and the for in of mit und fur im con y para de en el la"
+ },
+ {
+  "f": "src/scripts/search.ts",
   "s": "Pokaż salony przy ${q}"
  },
  {
@@ -1445,6 +2349,6 @@
  },
  {
   "f": "src/scripts/search.ts",
-  "s": "i jeszcze ${hits.length - 6} ${forms(hits.length - 6)}. Doprecyzuj, np. dodaj kolor albo kolekcję."
+  "s": "i jeszcze ${countText(hits.length - 6)}. Doprecyzuj, np. dodaj kolor albo kolekcję."
  }
 ]

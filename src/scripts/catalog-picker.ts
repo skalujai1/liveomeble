@@ -123,7 +123,8 @@ const I = {
   set: '<rect x="3.5" y="9" width="7" height="11"/><rect x="13.5" y="13" width="7" height="7"/><path d="M13.5 4.5h7M17 1v7"/>',
 };
 /** Kółko koloru: jedna płyta albo dwie (korpus / front) jako połówki. */
-const dotStyle = (hex: string[]) => `--c1:${hex[0] ?? '#d6cfc5'};--c2:${hex[1] ?? hex[0] ?? '#d6cfc5'}`;
+/** Kropka koloru: [front, korpus] albo [front, dekor nóżek i blatu, '74%'] (pages/data/katalog-okna.json.ts). */
+export const dotStyle = (hex: string[]) => `--c1:${hex[0] ?? '#d6cfc5'};--c2:${hex[1] ?? hex[0] ?? '#d6cfc5'}${hex[2] ? `;--cut:${hex[2]}` : ''}`;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let openNow = false;

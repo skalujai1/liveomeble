@@ -81,6 +81,9 @@ const POST_URLS = Object.fromEntries([
 
 export default defineConfig({
   site: 'https://liveomeble.pl',
+  // Każda wersja językowa ma własną pamięć podręczną (tools/i18n/build-locales.mjs): wspólna mieszałaby wpisy bloga
+  // i regulamin między językami, gdy budują się naraz.
+  cacheDir: process.env.LIVEO_CACHE_DIR || './node_modules/.astro',
   redirects: Object.fromEntries(Object.entries({ ...OLD_URLS, ...POST_URLS }).map(([from, to]) => [from, { status: 301, destination: to }])),
   output: 'static',
   trailingSlash: 'always',

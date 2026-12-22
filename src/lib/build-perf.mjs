@@ -14,6 +14,8 @@
 //    nie wystarczał: Chrome nie zawsze oznacza żądanie skryptu modułowego jako preload. Wklejony skrypt modułowy działa
 //    tak samo (odroczony, w kolejności dokumentu). Wersje językowe: tools/i18n/build-locales.mjs poprawia jego napisy
 //    jak w plikach .js.
+// 3. Polskie strony: twarda spacja po jednoliterowych a, i, o, u, w, z w całym tekście („ściany z telewizorem” nie zostawia
+//    „z” na końcu wiersza). Rich.astro robił to tylko w części tekstów, karty, nagłówki i opisy zostawały bez tego.
 //
 // LIVEO_NO_PRUNE=1 wyłącza krok 1 (porównanie stylów przed/po: tools/check/css-prune-diff.mjs).
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -107,6 +109,16 @@ function inlineScript(outDir, src) {
   return inlineCache.get(src);
 }
 
+/**
+ * Sierotki w gotowym HTML polskiej strony. Zmienia tylko tekst między znacznikami: skrypty, style, pola, tytuł karty
+ * przeglądarki, kod i listy wyboru zostają bez zmian, tak samo jak atrybuty.
+ */
+export function bindShortWords(html) {
+  if (!/<html\b[^>]*\blang="pl"/i.test(html)) return html;
+  return html.replace(/<!--[\s\S]*?-->|<(script|style|textarea|title|pre|code|select|template)\b[\s\S]*?<\/\1>|<[^>]*>|[^<]+/gi,
+    m => (m[0] === '<' ? m : m.replace(/(?<=^|[\s(„])([aiouwzAIOUWZ])[ \n]+(?=\S|$)/g, '$1\u00a0')));
+}
+
 function tuneHtml(html, vocab, prune, outDir) {
   const styles = [];
   // tekst strony bez samych arkuszy: klasy z HTML, skryptów inline i danych JSON w stronie
@@ -137,7 +149,7 @@ function tuneHtml(html, vocab, prune, outDir) {
   const fresh = [...new Set(srcs)].filter(s => !out.includes(`rel="modulepreload" href="${s}"`));
   const head = out.indexOf('</head>');
   if (fresh.length && head > 0) out = out.slice(0, head) + fresh.map(s => `<link rel="modulepreload" href="${s}">`).join('') + out.slice(head);
-  return { html: out, styles };
+  return { html: bindShortWords(out), styles };
 }
 
 /** Przetwarza wszystkie strony HTML w katalogu wyjściowym. */

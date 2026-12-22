@@ -2,7 +2,10 @@
 // Leniwe ładowanie widżetu „Doradca wnętrz” (liveo-assistant/widget, kopiowany do public/liveo-assistant/).
 // Skrypt widżetu NIE jest pobierany przy ładowaniu strony: dopiero po kliknięciu przycisku
 // albo gdy przeglądarka jest bezczynna (ASSISTANT.idleLoadDelayMs po zdarzeniu load).
+// Widżet mówi tylko po polsku, więc w wersjach językowych przycisk jest zwykłym linkiem do strony doradcy,
+// która jest przetłumaczona i robi to samo (zdjęcie, komplety, wizualizacja, salony).
 import { ASSISTANT, CHAT_URL } from '../config';
+import { LOCALE } from '../i18n/locale.js';
 
 const cfg = {
   chatUrl: CHAT_URL,
@@ -20,12 +23,19 @@ const boot = {
   config: cfg,
 };
 ---
-<button class="assistant-launcher" type="button" data-open-assistant="launcher" aria-haspopup="dialog" hidden>
-  <!-- Ten sam kształt i ikona co przycisk widżetu (liveo-assistant.css .launcher) — podmiana jest niezauważalna. -->
-  <svg class="assistant-launcher__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M4 18v2M20 18v2" /></svg>
-  <span>Doradca wnętrz</span>
-</button>
-<script type="application/json" is:inline data-assistant-boot set:html={JSON.stringify(boot).replace(/</g, '\\u003c')} />
+{/* Ten sam kształt i ikona co przycisk widżetu (liveo-assistant.css .launcher), więc podmiana jest niezauważalna. */}
+{LOCALE === 'pl' ? (<>
+  <button class="assistant-launcher" type="button" data-open-assistant="launcher" aria-haspopup="dialog" hidden>
+    <svg class="assistant-launcher__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M4 18v2M20 18v2" /></svg>
+    <span>Doradca wnętrz</span>
+  </button>
+  <script type="application/json" is:inline data-assistant-boot set:html={JSON.stringify(boot).replace(/</g, '\\u003c')} />
+</>) : (
+  <a class="assistant-launcher" href={ASSISTANT.advisorUrl} data-open-assistant="launcher">
+    <svg class="assistant-launcher__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M4 18v2M20 18v2" /></svg>
+    <span>Doradca wnętrz</span>
+  </a>
+)}
 <script>
   import { initAssistant } from '../scripts/assistant';
   initAssistant();

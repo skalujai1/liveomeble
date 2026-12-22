@@ -57,6 +57,14 @@ test('worker: odpowiedź modelu trafia do widżetu, klucz tylko w nagłówku do 
   const sys = calls[0].body.messages.filter(m => m.role === 'system').map(m => m.content).join('\n');
   assert.match(sys, /WIEDZA:/); assert.match(sys, /OLMO: komoda/); assert.match(sys, /Pomieszczenie: sypialnia/);
 });
+test('worker: język odpowiedzi z pola lang (wersje /en/, /de/, /es/), inaczej po polsku', async () => {
+  const calls = mockOpenRouter(() => ok('{"reply":"OK","action":null}'));
+  for (const lang of [undefined, 'de', 'en', 'es', 'xx', 'toString', 7]) await worker.fetch(req({ ...MSG, lang }), ENV, {});
+  const rules = calls.map(c => c.body.messages[0].content);
+  for (const i of [0, 4, 5, 6]) { assert.match(rules[i], /Piszesz po polsku/); assert.equal(rules[i], rules[0]); }
+  assert.match(rules[1], /Piszesz po niemiecku/); assert.match(rules[2], /Piszesz po angielsku/); assert.match(rules[3], /Piszesz po hiszpańsku/);
+  for (const i of [1, 2, 3]) { assert.doesNotMatch(rules[i], /po polsku/); assert.match(rules[i], /"furnitureType"/); assert.match(rules[i], /polu "reply" jest po /); }
+});
 test('worker: 429 i 500 → kolejne modele z łańcucha', async () => {
   const calls = mockOpenRouter((b, n) => n === 1 ? new Response('', { status: 429 }) : n === 2 ? new Response('', { status: 500 }) : ok('{"reply":"OK","action":null}'));
   const data = await (await worker.fetch(req(MSG), ENV, {})).json();

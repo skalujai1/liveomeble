@@ -4,8 +4,10 @@
 type Item = { n: string; u: string; i: string; d: string; m: string; k: string; s?: string; c?: string };
 
 const POSTCODE = /^\d{2}-?\d{3}$/;
-const norm = (s: string) => s.toLocaleLowerCase('pl').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
-const forms = (n: number) => (n === 1 ? 'mebel' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'meble' : 'mebli');
+const norm = (s: string) => s.toLocaleLowerCase('pl').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/ß/g, 'ss');
+// słowa, które nic nie wnoszą do szukania („szafa z lustrem”), także w pozostałych językach strony
+const SKIP = new Set('z ze na do w we i dla o od with and the for in of mit und fur im con y para de en el la'.split(' '));
+const PR = new Intl.PluralRules('pl');
 
 export function initSearch() {
   const form = document.getElementById('naglowek-szukaj') as (HTMLFormElement & { showPopover?: () => void }) | null;
@@ -13,6 +15,9 @@ export function initSearch() {
   const box = form?.querySelector<HTMLElement>('[data-search-results]');
   const status = form?.querySelector<HTMLElement>('[data-search-status]');
   if (!form || !input || !box || !status) return;
+
+  const forms = JSON.parse(form.dataset.forms ?? '{}') as Record<string, string>;
+  const countText = (n: number) => (forms[PR.select(n)] ?? forms.many ?? '{n}').replace('{n}', String(n));
 
   let items: Item[] | null = null;
   let loading: Promise<void> | null = null;
@@ -39,10 +44,17 @@ export function initSearch() {
     if (!items) { void load().then(() => { if (input.value.trim() === q) render(); }); return; }
     // polska odmiana: „biała” ma trafić w „Biały”, „komody” w „Komoda”: dłuższe słowa (bez cyfr) szukamy bez ostatniej
     // litery; kolejność: najpierw meble, których nazwa zawiera całe wpisane słowo („szafa” przed „szafka”, „DT04” przed „DT01”)
-    const raw = norm(q).split(/\s+/).filter(Boolean);
-    const stems = raw.map(t => (t.length >= 4 && !/\d/.test(t) ? t.slice(0, -1) : t));
+    // gdy dokładniej nic nie pasuje, drugie podejście ucina dwie litery („lustrami” w „lustro”)
+    const all = norm(q).split(/\s+/).filter(Boolean);
+    const words = all.filter(t => !SKIP.has(t));
+    const raw = words.length ? words : all;
+    const cut = (n: number) => raw.map(t => (t.length >= 3 + n && !/\d/.test(t) ? t.slice(0, -n) : t));
+    const match = (stems: string[]) => items!.filter(it => stems.every(t => it.s!.includes(t)));
+    let stems = cut(1);
+    let found = match(stems);
+    for (const n of [2, 3]) if (!found.length) { stems = cut(n); found = match(stems); }
     const word = (hay: string, t: string) => ` ${hay} `.includes(` ${t} `);
-    const hits = items.filter(it => stems.every(t => it.s!.includes(t)))
+    const hits = found
       .map(it => {
         const name = norm(it.n);
         const score = raw.reduce((sum, t, i) => sum + (word(name, t) ? 4 : name.includes(t) ? 2 : it.c!.includes(stems[i]) ? 3 : it.s!.includes(t) ? 1 : 0), 0);
@@ -51,7 +63,7 @@ export function initSearch() {
       .filter((x, _i, all) => !/\d/.test(q) || x.score >= Math.max(...all.map(y => y.score)) || x.score >= 2)
       .sort((a, b) => b.score - a.score)
       .map(x => x.it);
-    status.textContent = hits.length ? `${hits.length} ${forms(hits.length)}` : '';
+    status.textContent = hits.length ? countText(hits.length) : '';
     if (!hits.length) {
       box.append(el('p', 'site-search__empty', `Brak mebli dla „${q}”. Wpisz nazwę kolekcji, rodzaj albo symbol, np. DT04, albo kod pocztowy.`));
       return;
@@ -70,7 +82,7 @@ export function initSearch() {
       ul.append(li);
     }
     box.append(ul);
-    if (hits.length > 6) box.append(el('p', 'site-search__more', `i jeszcze ${hits.length - 6} ${forms(hits.length - 6)}. Doprecyzuj, np. dodaj kolor albo kolekcję.`));
+    if (hits.length > 6) box.append(el('p', 'site-search__more', `i jeszcze ${countText(hits.length - 6)}. Doprecyzuj, np. dodaj kolor albo kolekcję.`));
   };
 
   let t = 0;
