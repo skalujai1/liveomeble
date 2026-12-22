@@ -76,6 +76,8 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 .menu-open #liveo-assistant, .menu-open .assistant-launcher { opacity: 0; visibility: hidden; }
 
 /* ---------- Kurtyna kolekcji (hero strony głównej) ---------- */
+/* pan-y: palec w bok zmienia slajd, a nie cofa do poprzedniej strony; tak samo zdjęcia na karcie mebla */
+.hero-curtain, [data-gallery-item] .media { touch-action: pan-y pinch-zoom; }
 .hero-curtain {
   position: relative; height: 100svh; min-height: 36rem; max-height: 72rem; overflow: hidden;
   color: #fff; background: var(--color-bg); /* jasne tło pod odsłoną zdjęcia (wcześniej brąz przy pierwszym wejściu) */
@@ -1192,7 +1194,7 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .site-search__text small { font-size: 0.8125rem; color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .site-search__empty, .site-search__more { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-text-muted); }
 .site-search__more { padding-top: 0.25rem; }
-.site-search__postcode { width: 100%; min-height: 2.75rem; border: 0; background: var(--color-surface); color: var(--color-text); font-weight: var(--weight-medium); text-align: left; padding: 0 1rem; cursor: pointer; }
+.site-search__postcode { display: flex; align-items: center; width: 100%; min-height: 2.75rem; text-decoration: none; font-size: 0.9375rem; border: 0; background: var(--color-surface); color: var(--color-text); font-weight: var(--weight-medium); text-align: left; padding: 0 1rem; cursor: pointer; }
 .site-search__postcode:hover { background: color-mix(in srgb, var(--color-surface) 85%, var(--color-text) 8%); }
 
 /* Listy mebli: „Pokaż więcej” pod siatką (po 24 meble) */
@@ -1647,7 +1649,12 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .zoom { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: clamp(3.5rem, 6vh, 5rem) clamp(1rem, 6vw, 6rem); border: 0; background: var(--color-surface); color: var(--color-text); overflow: hidden; }
 .zoom[open] { display: grid; place-items: center; }
 .zoom::backdrop { background: var(--color-surface); }
-.zoom__img { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; mix-blend-mode: multiply; cursor: zoom-out; }
+.zoom__img { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; mix-blend-mode: multiply; cursor: zoom-in; }
+/* przybliżenie: zdjęcie do 2,5 raza szersze niż ekran (nie większe niż oryginał), kadr przesuwa palec albo mysz */
+.zoom.is-big { place-items: start; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.zoom.is-big .zoom__img { width: min(250vw, max(100%, var(--w, 100%))); max-width: none; max-height: none; margin: auto; cursor: zoom-out; }
+.zoom.is-big .zoom__close { position: fixed; z-index: 2; }
+.zoom.is-big :is(.zoom__nav, .zoom__count) { display: none; }
 :is(.zoom__close, .zoom__nav) { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; background: var(--color-bg); color: var(--color-text); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
 :is(.zoom__close, .zoom__nav):hover { background: var(--color-text); color: var(--color-bg); }
 :is(.zoom__close, .zoom__nav) .ico { width: 1.25rem; height: 1.25rem; }
@@ -1656,7 +1663,7 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .zoom__nav--prev { left: 1rem; }
 .zoom__nav--next { right: 1rem; }
 .zoom__nav[hidden] { display: none; }
-.zoom__count { position: absolute; left: 0; right: 0; bottom: 1.25rem; margin: 0; text-align: center; font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+.zoom__count { position: absolute; left: 0; right: 0; bottom: 1.25rem; display: grid; gap: 0.25rem; margin: 0; padding-inline: 4.5rem; pointer-events: none; text-align: center; font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
 @media (max-width: 40rem) { .zoom { padding-inline: 0.5rem; } .zoom__nav { top: auto; bottom: 0.75rem; translate: none; } }
 
 /* --- filtry listy: kolory frontu i korpusu jako próbka z nazwą, długie grupy zwinięte --- */

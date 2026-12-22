@@ -38872,6 +38872,9 @@
           {
             "base": "/katalog/40f9d044c7-im16_b-dm_big",
             "widths": [
+              160,
+              320,
+              480,
               1000,
               1315
             ],
@@ -39056,6 +39059,9 @@
           {
             "base": "/katalog/40f9d044c7-im16_b-dm_big",
             "widths": [
+              160,
+              320,
+              480,
               1000,
               1315
             ],
@@ -39223,7 +39229,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/06acb75ca6-im16_b-b_big",
+            "base": "/katalog/40f9d044c7-im16_b-dm_big",
             "widths": [
               160,
               320,
@@ -39238,8 +39244,11 @@
         },
         "gallery": [
           {
-            "base": "/katalog/40f9d044c7-im16_b-dm_big",
+            "base": "/katalog/06acb75ca6-im16_b-b_big",
             "widths": [
+              160,
+              320,
+              480,
               1000,
               1315
             ],
@@ -39330,7 +39339,7 @@
     "style": "nowoczesny",
     "images": {
       "packshot": {
-        "base": "/katalog/06acb75ca6-im16_b-b_big",
+        "base": "/katalog/40f9d044c7-im16_b-dm_big",
         "widths": [
           160,
           320,
@@ -39378,7 +39387,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/a8955d9196-im16-sp_b-b-o_big",
+            "base": "/katalog/7a7ffc4430-im16-sp_b-dm-o_big",
             "widths": [
               160,
               320,
@@ -39393,8 +39402,23 @@
         },
         "gallery": [
           {
-            "base": "/katalog/7a7ffc4430-im16-sp_b-dm-o_big",
+            "base": "/katalog/40f9d044c7-im16_b-dm_big",
             "widths": [
+              160,
+              320,
+              480,
+              1000,
+              1315
+            ],
+            "w": 1315,
+            "h": 745
+          },
+          {
+            "base": "/katalog/a8955d9196-im16-sp_b-b-o_big",
+            "widths": [
+              160,
+              320,
+              480,
               1000,
               1315
             ],
@@ -39407,15 +39431,6 @@
               160,
               320,
               480,
-              1000,
-              1315
-            ],
-            "w": 1315,
-            "h": 745
-          },
-          {
-            "base": "/katalog/40f9d044c7-im16_b-dm_big",
-            "widths": [
               1000,
               1315
             ],
@@ -39518,7 +39533,7 @@
     "style": "nowoczesny",
     "images": {
       "packshot": {
-        "base": "/katalog/a8955d9196-im16-sp_b-b-o_big",
+        "base": "/katalog/7a7ffc4430-im16-sp_b-dm-o_big",
         "widths": [
           160,
           320,
@@ -39566,7 +39581,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/06acb75ca6-im16_b-b_big",
+            "base": "/katalog/40f9d044c7-im16_b-dm_big",
             "widths": [
               160,
               320,
@@ -39581,8 +39596,11 @@
         },
         "gallery": [
           {
-            "base": "/katalog/40f9d044c7-im16_b-dm_big",
+            "base": "/katalog/06acb75ca6-im16_b-b_big",
             "widths": [
+              160,
+              320,
+              480,
               1000,
               1315
             ],
@@ -39673,7 +39691,7 @@
     "style": "nowoczesny",
     "images": {
       "packshot": {
-        "base": "/katalog/06acb75ca6-im16_b-b_big",
+        "base": "/katalog/40f9d044c7-im16_b-dm_big",
         "widths": [
           160,
           320,
@@ -39721,7 +39739,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/a8955d9196-im16-sp_b-b-o_big",
+            "base": "/katalog/7a7ffc4430-im16-sp_b-dm-o_big",
             "widths": [
               160,
               320,
@@ -39736,8 +39754,23 @@
         },
         "gallery": [
           {
-            "base": "/katalog/7a7ffc4430-im16-sp_b-dm-o_big",
+            "base": "/katalog/40f9d044c7-im16_b-dm_big",
             "widths": [
+              160,
+              320,
+              480,
+              1000,
+              1315
+            ],
+            "w": 1315,
+            "h": 745
+          },
+          {
+            "base": "/katalog/a8955d9196-im16-sp_b-b-o_big",
+            "widths": [
+              160,
+              320,
+              480,
               1000,
               1315
             ],
@@ -39750,15 +39783,6 @@
               160,
               320,
               480,
-              1000,
-              1315
-            ],
-            "w": 1315,
-            "h": 745
-          },
-          {
-            "base": "/katalog/40f9d044c7-im16_b-dm_big",
-            "widths": [
               1000,
               1315
             ],
@@ -39861,7 +39885,7 @@
     "style": "nowoczesny",
     "images": {
       "packshot": {
-        "base": "/katalog/a8955d9196-im16-sp_b-b-o_big",
+        "base": "/katalog/7a7ffc4430-im16-sp_b-dm-o_big",
         "widths": [
           160,
           320,
@@ -39909,7 +39933,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/06acb75ca6-im16_b-b_big",
+            "base": "/katalog/40f9d044c7-im16_b-dm_big",
             "widths": [
               160,
               320,
@@ -39924,8 +39948,11 @@
         },
         "gallery": [
           {
-            "base": "/katalog/40f9d044c7-im16_b-dm_big",
+            "base": "/katalog/06acb75ca6-im16_b-b_big",
             "widths": [
+              160,
+              320,
+              480,
               1000,
               1315
             ],
@@ -40016,7 +40043,7 @@
     "style": "nowoczesny",
     "images": {
       "packshot": {
-        "base": "/katalog/06acb75ca6-im16_b-b_big",
+        "base": "/katalog/40f9d044c7-im16_b-dm_big",
         "widths": [
           160,
           320,
@@ -40064,7 +40091,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/a8955d9196-im16-sp_b-b-o_big",
+            "base": "/katalog/7a7ffc4430-im16-sp_b-dm-o_big",
             "widths": [
               160,
               320,
@@ -40079,8 +40106,23 @@
         },
         "gallery": [
           {
-            "base": "/katalog/7a7ffc4430-im16-sp_b-dm-o_big",
+            "base": "/katalog/40f9d044c7-im16_b-dm_big",
             "widths": [
+              160,
+              320,
+              480,
+              1000,
+              1315
+            ],
+            "w": 1315,
+            "h": 745
+          },
+          {
+            "base": "/katalog/a8955d9196-im16-sp_b-b-o_big",
+            "widths": [
+              160,
+              320,
+              480,
               1000,
               1315
             ],
@@ -40093,15 +40135,6 @@
               160,
               320,
               480,
-              1000,
-              1315
-            ],
-            "w": 1315,
-            "h": 745
-          },
-          {
-            "base": "/katalog/40f9d044c7-im16_b-dm_big",
-            "widths": [
               1000,
               1315
             ],
@@ -40204,7 +40237,7 @@
     "style": "nowoczesny",
     "images": {
       "packshot": {
-        "base": "/katalog/a8955d9196-im16-sp_b-b-o_big",
+        "base": "/katalog/7a7ffc4430-im16-sp_b-dm-o_big",
         "widths": [
           160,
           320,
@@ -60800,7 +60833,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/c1cd8ed052-ml10_antracyt_a",
+            "base": "/katalog/d072801a1a-ml10_szary_a",
             "widths": [
               160,
               320,
@@ -60815,22 +60848,13 @@
         },
         "gallery": [
           {
-            "base": "/katalog/d186124cc8-ml10_antracyt_b",
+            "base": "/katalog/3461217bb7-ml10_szary_b",
             "widths": [
               1000,
               1497
             ],
             "w": 1497,
             "h": 562
-          },
-          {
-            "base": "/katalog/4e98c7169f-ml10_antracyt_c",
-            "widths": [
-              1000,
-              1388
-            ],
-            "w": 1388,
-            "h": 586
           }
         ],
         "description": "Półka wisząca MILTON ML10 to nowoczesny mebel, który harmonijnie łączy funkcjonalność z elegancją. Wykonana w dekorze dąb cremona torro, posiada dwa poziomy, oferując praktyczną przestrzeń do przechowywania lub eksponowania książek, dekoracji czy drobnych przedmiotów codziennego użytku. Charakterystycznym elementem półki jest ozdobny panel łączący, dostępny w kilku matowych wariantach kolorystycznych, który nadaje całości nowoczesnego wyrazu i tworzy ciekawy kontrast z ciepłym dekorem drewna. To subtelne połączenie materiałów i barw sprawia, że mebel świetnie odnajduje się w różnorodnych aranżacjach – od minimalistycznych po bardziej klasyczne. Dzięki swojej prostej, ale wyrazistej formie, MILTON ML10 doskonale sprawdzi się w salonie, jadalni, sypialni czy domowym biurze – wszędzie tam, gdzie liczy się estetyka, porządek i funkcjonalność.",

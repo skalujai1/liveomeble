@@ -19,8 +19,8 @@
       "type": "store-finder",
       "lead": "Liveo nie ma sklepów firmowych. Meble sprzedają salony partnerskie w całej Polsce. Wpisz kod pocztowy, a pokażemy najbliższe.",
       "form": {
-        "postcodeLabel": "Kod pocztowy",
-        "postcodeHint": "np. 35-060",
+        "postcodeLabel": "Kod pocztowy albo miasto",
+        "postcodeHint": "np. 35-060 albo Rzeszów",
         "postcodeAutocomplete": "postal-code",
         "collectionLabel": "Kolekcja",
         "collectionAll": "Wszystkie kolekcje",
@@ -40,7 +40,8 @@
         ]
       },
       "errors": {
-        "invalid": "Wpisz kod pocztowy w formacie 00-000, np. 35-060.",
+        "invalid": "Wpisz kod pocztowy z myślnikiem, np. 35-060, albo nazwę miasta.",
+        "unknownCity": "Nie znamy tej miejscowości albo jest kilka o tej nazwie. Wpisz kod pocztowy, a pokażemy najbliższe salony.",
         "unknown": "Nie rozpoznajemy tego kodu. Sprawdź, czy jest poprawny.",
         "geoDenied": "Nie mamy dostępu do lokalizacji. Wpisz kod pocztowy, to działa tak samo dobrze.",
         "geoUnavailable": "Nie udało się ustalić lokalizacji. Wpisz kod pocztowy.",

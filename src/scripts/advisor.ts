@@ -1531,7 +1531,7 @@ export function initAdvisor() {
   // ----- przeciąganie: miniatura z listy albo kafel z paska na zdjęcie, bryła po zdjęciu (mysz, dotyk, rysik) -------
   // `lift`: mebel chwycony na gotowej wizualizacji (obszar bryły albo kropka). Palcem podnosi się dopiero po przytrzymaniu
   // (`wait`, HOLD_MS; pierścień `ring` pod palcem pokazuje, ile jeszcze), bo zwykły ruch palca po zdjęciu przewija stronę.
-  type Drag = { p: Product; before: Snap; t0: number; tight?: boolean; kind: 'token' | 'box' | 'offer'; src: HTMLElement | null; touch: boolean; added?: boolean; lift?: boolean; wait?: boolean; link?: boolean; hold?: number; ring?: HTMLElement | null; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; start: Box | null; over: boolean; held?: boolean };
+  type Drag = { p: Product; before: Snap; t0: number; tight?: boolean; calm?: number; kind: 'token' | 'box' | 'offer'; src: HTMLElement | null; touch: boolean; added?: boolean; lift?: boolean; wait?: boolean; link?: boolean; hold?: number; ring?: HTMLElement | null; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; start: Box | null; over: boolean; held?: boolean };
   let drag: Drag | null = null;
   let moveRaf = 0;
   /** Ruch rysuje się raz na klatkę: ekrany 120 Hz i myszy 1000 Hz wysyłają kilka zdarzeń na klatkę. */
@@ -1638,6 +1638,7 @@ export function initAdvisor() {
       select(d.p.url);
       studio.classList.add('is-from-list');
       // zdjęcie samo wjeżdża na ekran; po chwili, bo szybkie machnięcie w górę po pasku to przewijanie strony (endDrag)
+      d.calm = performance.now() + 900;
       window.setTimeout(() => { if (drag === d) bringPhoto(); }, d.touch ? 180 : 0);
       (d.kind === 'offer' ? d.src : tokenOf(d.p)?.closest('li'))?.classList.add('is-lifted');
       d.ghost = document.body.appendChild(h('div', { class: 'advisor-studio__ghost', 'aria-hidden': 'true' }, h('img', { src: d.p.img, alt: '', draggable: 'false' })));
@@ -1678,7 +1679,8 @@ export function initAdvisor() {
     // przy krawędzi okna strona przewija się sama, ale tylko tyle, ile brakuje do całego zdjęcia: wcześniej uciekała
     // spod palca także wtedy, gdy zdjęcie było całe widoczne, i mebel znikał z ekranu
     const edge = 96, f = stFrame.getBoundingClientRect(), band = viewBand(), over = band.top + 8 - f.top, under = f.bottom + 8 - band.bottom;
-    scrollV = over > 0 && d.y < band.top + edge ? -Math.min(over, Math.ceil(Math.min(edge, band.top + edge - d.y) / 5))
+    // (nie w trakcie wjazdu zdjęcia: krok przy krawędzi przerywałby płynne przewijanie z bringPhoto w połowie)
+    scrollV = performance.now() < (d.calm ?? 0) ? 0 : over > 0 && d.y < band.top + edge ? -Math.min(over, Math.ceil(Math.min(edge, band.top + edge - d.y) / 5))
       : under > 0 && d.y > band.bottom - edge ? Math.min(under, Math.ceil(Math.min(edge, d.y - band.bottom + edge) / 5)) : 0;
     if (scrollV && !scrollRaf) scrollRaf = requestAnimationFrame(function step() {
       if (!drag?.on || !scrollV) { scrollRaf = 0; return; }

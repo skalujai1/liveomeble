@@ -38,6 +38,30 @@ export function lookupPostcode(code, postcodes) {
   return { lat: hit.lat, lng: hit.lng, region: hit.region, prefix, precision: postcodes.precision || 'prefix-2' };
 }
 
+const plain = s => String(s).toLocaleLowerCase('pl').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, ' ').trim();
+
+/**
+ * Nazwa miasta → położenie: „Rzeszów”, „rzeszow”, „bielsko biała”; początek nazwy (od 4 liter) tylko wtedy, gdy pasuje
+ * do jednego miasta. `list`: miejscowości (/data/miasta.json) albo salony (kilka wpisów miasta = ich środek).
+ * @param {string} text
+ * @param {{ city: string, lat: number, lng: number }[]} list
+ * @returns {{ lat: number, lng: number, city: string } | null}
+ */
+export function lookupCity(text, list) {
+  const q = plain(text);
+  if (q.length < 2 || !Array.isArray(list)) return null;
+  const cities = new Map();
+  for (const s of list) {
+    if (!s.city || !Number.isFinite(s.lat) || !Number.isFinite(s.lng)) continue;
+    const e = cities.get(s.city) ?? { key: plain(s.city), city: s.city, lat: 0, lng: 0, n: 0 };
+    e.lat += s.lat; e.lng += s.lng; e.n++;
+    cities.set(s.city, e);
+  }
+  const all = [...cities.values()], near = q.length < 4 ? [] : all.filter(c => c.key.startsWith(q));
+  const hit = all.find(c => c.key === q) ?? (near.length === 1 ? near[0] : null);
+  return hit ? { lat: hit.lat / hit.n, lng: hit.lng / hit.n, city: hit.city } : null;
+}
+
 /**
  * Dokładne położenie kodu z pliku okręgu ({ kody: { "130": [lat, lng, "Miejscowość"] } }: klucz to trzy ostatnie
  * cyfry kodu). Kodu nie ma w bazie: najbliższy numerycznie kod z tymi samymi trzema pierwszymi cyframi (ten sam urząd

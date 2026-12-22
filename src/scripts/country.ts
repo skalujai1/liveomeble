@@ -18,7 +18,8 @@ export function initCountry() {
       const a = links.get(l);
       if (a && l !== here) location.assign(a.href + location.search + location.hash);
     };
-    links.forEach((a, l) => a.addEventListener('click', () => save(l)));
+    // flaga zostawia filtry, kolor mebla i kod pocztowy z adresu
+    links.forEach((a, l) => a.addEventListener('click', () => { save(l); if (l !== here) a.href = a.pathname + location.search + location.hash; }));
 
     const saved = read();
     if (saved && links.has(saved)) { if (saved !== here) go(saved); return; }

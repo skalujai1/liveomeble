@@ -190,7 +190,14 @@ for (const p of karty.products) {
 }
 
 // ── 4. zdjęcia ze sklepu dla wariantów bez zdjęć na serwerach Liveo (MARGO) ──────────────────────────────────
-const photos = {};
+// zdjęcia innego koloru w karcie, poprawione ręcznie (sprawdzone na zdjęciach 22.12.2026; do zgłoszenia Liveo): szara półka
+// ML10 miała zdjęcia antracytowej, a łóżka IM16 w kolorze „Biały / dąb magia” zaczynały od zdjęcia całego białego łóżka
+const IRMA = 'https://upload.liveomeble.pl/img/irma-bialy/IM16', bed = ['_B-DM_big.jpg', '_B-B_big.jpg'].map(f => IRMA + f);
+const chest = ['-SP_B-DM-o_big.jpg', '_B-DM_big.jpg', '-SP_B-B-o_big.jpg', '_B-B_big.jpg'].map(f => IRMA + f);
+const photos = {
+  'ML10 D/C/T/SZ KPL': ['a', 'b'].map(x => `https://upload.liveomeble.pl/img/milton/ML10_szary_${x}.jpg`),
+  ...Object.fromEntries([140, 160, 180].flatMap(w => [[`IM16/${w} BI/MAG KPL.`, bed], [`IM16/${w} S.P. KPL.`, chest]])),
+};
 const same = (a, b) => ascii(a || '').trim() === ascii(b || '').trim();
 const ENT = { quot: '"', amp: '&', lt: '<', gt: '>', apos: "'" };
 const unescape = s => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => e[0] === '#'

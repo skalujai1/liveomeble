@@ -366,6 +366,8 @@ fieldset.field { border: 0; padding: 0; }
 .store-finder__geo .field__hint { flex-basis: 100%; }
 .store-finder__status:empty { display: none; }
 .store-finder__results { display: grid; gap: var(--space-4); }
+.store-finder__title { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
+.store-finder__title:focus { outline: 0; }
 .store-finder__note { padding: var(--space-3) var(--space-4); background: var(--color-surface); }
 /* meble z wizualizacji doradcy: salon z wszystkimi kolekcjami albo który mebel gdzie */
 .store-finder__pieces { display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--color-surface); box-shadow: inset 3px 0 0 var(--color-brass); }

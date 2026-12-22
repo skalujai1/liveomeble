@@ -3,8 +3,8 @@
 // pobieramy w całości (/data/*.json), a odległości liczy src/lib/locator.js.
 
 import { REGION_API } from '../config';
-import { INTL } from '../i18n/locale.js';
-import { lookupPostcode, lookupPostcodeExact, nearestResellers, normalizePostcode } from '../lib/locator.js';
+import { INTL, LOCALE } from '../i18n/locale.js';
+import { lookupCity, lookupPostcode, lookupPostcodeExact, nearestResellers, normalizePostcode } from '../lib/locator.js';
 import { rememberPostcode } from '../lib/postcode-guess';
 
 type Store = {
@@ -42,6 +42,10 @@ const loadCodes = (prefix: string) => {
   if (!codesCache.has(prefix)) codesCache.set(prefix, fetch(`/data/kody/${prefix}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null));
   return codesCache.get(prefix)!;
 };
+/** Miejscowości z bazy kodów (ok. 30 kB): dopiero gdy ktoś wpisze nazwę zamiast kodu. Bez pliku zostają miasta z salonami. */
+let citiesPromise: Promise<{ city: string; lat: number; lng: number }[]> | null = null;
+const loadCities = () => (citiesPromise ??= fetch('/data/miasta.json').then(r => r.json())
+  .then((l: [string, number, number][]) => l.map(([city, lat, lng]) => ({ city, lat, lng }))).catch(() => { citiesPromise = null; return []; }));
 let dataPromise: Promise<{ stores: Store[]; postcodes: any }> | null = null;
 const loadData = () =>
   (dataPromise ??= Promise.all([
@@ -194,7 +198,26 @@ function setupFinder(root: HTMLElement) {
     return [...pinned, ...stores.filter(s => !pinned.includes(s))];
   };
 
-  const search = async (point: { lat: number; lng: number }, place: string, collection: string) => {
+  /** Ostatnie miejsce (kod, miasto albo lokalizacja z przeglądarki): zmiana kolekcji szuka od niego jeszcze raz. */
+  let last: { point: { lat: number; lng: number }; place: string; kod: string } | null = null;
+  const syncAddress = (kod: string) => {
+    if (!syncUrl) return;
+    const sp = new URLSearchParams(location.search);
+    if (kod) sp.set('kod', kod); else sp.delete('kod');
+    if (select.value) sp.set('kolekcja', select.value); else sp.delete('kolekcja');
+    const qs = sp.toString();
+    history.replaceState(history.state, '', `${location.pathname}${qs ? `?${qs}` : ''}`);
+  };
+  /** Na telefonie wyniki są pod formularzem, poza ekranem: bez przewinięcia wyglądało, jakby przycisk nic nie robił. */
+  const reveal = (focus: boolean) => {
+    const top = title.getBoundingClientRect().top;
+    // wąski ekran zawsze: przeglądarka mogła właśnie dojeżdżać do pola, w którym ktoś pisał
+    if (innerWidth < 960 || top < 80 || top > innerHeight * 0.5) title.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (focus) title.focus({ preventScroll: true });
+  };
+
+  const search = async (point: { lat: number; lng: number }, place: string, collection: string, kod = '') => {
+    last = { point, place, kod };
     let data;
     try {
       data = await loadData();
@@ -236,8 +259,7 @@ function setupFinder(root: HTMLElement) {
     if (moreLink) {
       const u = new URL(moreLink.href, location.href);
       if (collection) u.searchParams.set('kolekcja', collection);
-      const code = normalizePostcode(input.value);
-      if (code) u.searchParams.set('kod', code);
+      if (kod) u.searchParams.set('kod', kod); else u.searchParams.delete('kod');
       moreLink.href = u.pathname + u.search;
     }
     // lista pokazuje wszystkie salony od najbliższego, więc w komunikacie liczy się okolica, a nie cała baza
@@ -246,41 +268,53 @@ function setupFinder(root: HTMLElement) {
     if (all.length) say(fill(n ? t.resultsAnnounce : t.resultsAnnounceNone, { km: NEARBY_KM, distance: km(nearest), count: fill(t.stores[PR.select(n) as 'one'] ?? t.stores.many, { n }) }));
   };
 
+  /** Błąd zabiera też wyniki poprzedniego szukania: inaczej pod komunikatem stały salony z innego miasta. */
+  const fail = (msg: string) => {
+    showError(msg);
+    results.hidden = true;
+    last = null;
+    say('');
+    input.focus();
+  };
+  // pięć cyfr bez myślnika w obcej wersji strony to kod niemiecki albo hiszpański (10115 to Berlin, nie okolice Olsztyna)
+  const readCode = (v: string) => (LOCALE !== 'pl' && /^\s*\d{5}\s*$/.test(v) ? null : normalizePostcode(v));
+  /** Kod pocztowy albo miasto z pola. Zwraca true, gdy są wyniki. */
   const runPostcode = async () => {
-    const code = normalizePostcode(input.value);
+    const code = readCode(input.value);
     if (code) rememberPostcode(code); // po zgodzie w cookies: ten sam kod w polu pod wizualizacją doradcy
+    if (!code && !/\p{L}{2}/u.test(input.value)) return fail(t.errors.invalid), false;
+    let data;
+    try { data = await loadData(); } catch { say(t.errors.geoUnavailable); return false; }
     if (!code) {
-      showError(t.errors.invalid);
-      input.focus();
-      return;
+      const town = lookupCity(input.value, data.stores) ?? lookupCity(input.value, await loadCities());
+      if (!town) return fail(t.errors.unknownCity), false;
+      showError(null);
+      input.value = town.city;
+      syncAddress(town.city);
+      await search(town, town.city, select.value, town.city);
+      return true;
     }
     input.value = code;
-    let data;
-    try { data = await loadData(); } catch { say(t.errors.geoUnavailable); return; }
     const hit = lookupPostcode(code, data.postcodes);
-    if (!hit) {
-      showError(t.errors.unknown);
-      input.focus();
-      return;
-    }
+    if (!hit) return fail(t.errors.unknown), false;
     showError(null);
     // dokładne położenie miejscowości z kodu (plik okręgu); bez niego środek okręgu jak dawniej
     const exact = lookupPostcodeExact(code, await loadCodes(code.slice(0, 2)));
-    if (syncUrl) {
-      const sp = new URLSearchParams(location.search);
-      sp.set('kod', code);
-      if (select.value) sp.set('kolekcja', select.value); else sp.delete('kolekcja');
-      history.replaceState(history.state, '', `${location.pathname}?${sp}`);
-    }
-    await search(exact ?? hit, exact?.place ? `${code} (${exact.place})` : `${code} (${hit.region})`, select.value);
+    syncAddress(code);
+    await search(exact ?? hit, exact?.place ? `${code} (${exact.place})` : `${code} (${hit.region})`, select.value, code);
+    return true;
   };
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    runPostcode();
+    void runPostcode().then(ok => { if (ok) reveal(true); });
   });
-  input.addEventListener('input', () => { if (!error.hidden && normalizePostcode(input.value)) showError(null); });
-  select.addEventListener('change', () => { if (!results.hidden) (normalizePostcode(input.value) ? runPostcode() : null); });
+  input.addEventListener('input', () => { if (!error.hidden) showError(null); });
+  select.addEventListener('change', () => {
+    if (results.hidden || !last) return;
+    syncAddress(last.kod);
+    void search(last.point, last.place, select.value, last.kod);
+  });
   moreBtn.addEventListener('click', () => renderMore(select.value));
 
   geoBtn?.addEventListener('click', () => {
@@ -290,7 +324,9 @@ function setupFinder(root: HTMLElement) {
     navigator.geolocation.getCurrentPosition(
       pos => {
         geoBtn.disabled = false;
-        search({ lat: pos.coords.latitude, lng: pos.coords.longitude }, t.myLocation, select.value);
+        input.value = '';
+        syncAddress(''); // w adresie nie zostaje kod z poprzedniego szukania
+        void search({ lat: pos.coords.latitude, lng: pos.coords.longitude }, t.myLocation, select.value).then(() => reveal(true));
       },
       err => {
         geoBtn.disabled = false;
@@ -307,7 +343,9 @@ function setupFinder(root: HTMLElement) {
   const presetCode = sp.get('kod');
   if (syncUrl && presetCode) {
     input.value = presetCode;
-    runPostcode();
+    // wejście z wyszukiwarki albo z miasta: od razu wyniki; po odświeżeniu i „Wstecz” przeglądarka sama wraca na miejsce
+    const fresh = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'navigate';
+    void runPostcode().then(ok => { if (ok && fresh) reveal(false); });
   }
   if (syncUrl && (presetCode || presetCollection)) {
     const robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');

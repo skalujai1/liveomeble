@@ -541,7 +541,8 @@
  "src/scripts/search.ts": {
   "Pokaż salony przy ${q}": "Möbelhäuser in der Nähe von ${q} anzeigen",
   "Brak mebli dla „${q}”. Wpisz nazwę kolekcji, rodzaj albo symbol, np. DT04, albo kod pocztowy.": "Keine Möbel für „${q}“. Geben Sie einen Kollektionsnamen, eine Möbelart oder eine Artikelnummer ein, z. B. DT04, oder eine Postleitzahl.",
-  "i jeszcze ${countText(hits.length - 6)}. Doprecyzuj, np. dodaj kolor albo kolekcję.": "und weitere ${countText(hits.length - 6)}. Grenzen Sie die Suche ein, z. B. mit einer Farbe oder Kollektion."
+  "Pokaż salony: ${c}": "Möbelhäuser anzeigen: ${c}",
+  "Pokaż wszystkie: ${countText(hits.length)}": "Alle anzeigen: ${countText(hits.length)}"
  },
  "src/content/pages/poradnik.json": {
   "Opublikowano: {date}": "Veröffentlicht am {date}",
@@ -747,7 +748,9 @@
  "src/scripts/product.ts": {
   "Zamknij powiększenie": "Vergrößerung schließen",
   "Poprzednie zdjęcie": "Vorheriges Foto",
-  "Następne zdjęcie": "Nächstes Foto"
+  "Następne zdjęcie": "Nächstes Foto",
+  "Dotknij zdjęcia, żeby je przybliżyć": "Zum Vergrößern auf das Foto tippen",
+  "Kliknij zdjęcie, żeby je przybliżyć": "Zum Vergrößern auf das Foto klicken"
  },
  "src/scripts/store-finder.ts": {
   ", Słowenia": ", Slowenien"

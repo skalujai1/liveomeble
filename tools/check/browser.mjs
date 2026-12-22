@@ -284,6 +284,36 @@ for (const width of WIDTHS) {
   await ctx.close();
 }
 
+// 7. Salony, powiększenie zdjęcia i wyszukiwarka na telefonie: wynik widać na ekranie po dotknięciu, strzałka i „Wstecz” działają
+{
+  const { ctx, page, errors } = await open('/gdzie-kupic/', 360);
+  await ctx.route(u => !u.href.startsWith(BASE), r => r.abort());
+  const clean = () => page.evaluate(() => { document.querySelectorAll('.country-picker, .consent').forEach(e => e.remove()); });
+  await clean();
+  const field = page.locator('[data-sf-postcode]').first(), title = page.locator('[data-sf-title]').first();
+  for (const [q, want] of [['35-060', '35-060'], ['krakow', 'Kraków']]) {
+    await field.fill(q);
+    await page.locator('.store-finder__submit').first().click();
+    await page.waitForTimeout(1500);
+    const at = await title.evaluate(e => ({ y: e.getBoundingClientRect().top, t: e.textContent, vh: innerHeight }));
+    if (!at.t.includes(want) || at.y < 0 || at.y > at.vh * 0.6) fail('gdzie kupić @360', `po wpisaniu „${q}” wyników nie widać na ekranie (${at.t}, y=${Math.round(at.y)})`);
+  }
+  await page.goto(`${BASE}/produkt/komoda-milton-ml02/`);
+  await clean();
+  await page.locator('[data-gallery-item]:not([hidden]) .media').first().click();
+  const zoom = page.locator('.zoom'), count = page.locator('.zoom__count > span').first();
+  const c0 = await count.textContent();
+  await page.locator('.zoom__nav--next').click();
+  if (await count.textContent() === c0) fail('karta mebla @360', 'strzałka w powiększeniu nie zmienia zdjęcia');
+  await page.locator('.zoom__img').click();
+  if (!(await zoom.evaluate(e => e.classList.contains('is-big') && document.elementFromPoint(innerWidth - 40, 40)?.closest('.zoom__close')))) fail('karta mebla @360', 'zdjęcie się nie przybliża albo zasłania przycisk zamknięcia');
+  await page.goBack().catch(() => {});
+  await page.waitForTimeout(400);
+  if (await zoom.isVisible() || !page.url().includes('/produkt/komoda-milton-ml02/')) fail('karta mebla @360', '„Wstecz” przy powiększonym zdjęciu nie zamyka go albo wychodzi ze strony mebla');
+  errors.forEach(e => fail('salony i karta mebla @360', `błąd JS: ${e}`));
+  await ctx.close();
+}
+
 await browser.close();
 server.close();
 

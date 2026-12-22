@@ -170,7 +170,7 @@ function setupListing(root: HTMLElement) {
   // „Pokaż więcej”: lista pokazuje po PAGE pasujących mebli (wcześniej wszystkie naraz: 469 kart na /meble/).
   // Wszystkie karty zostają w kodzie strony; filtry i sortowanie działają na całym katalogu.
   const PAGE = 24;
-  let limit = PAGE;
+  let limit = Number(history.state?.limit) || PAGE; // po odświeżeniu i „Wstecz” wraca tyle kart, ile było rozwiniętych
   let matched = new Set<HTMLElement>(items);
   const paint = () => {
     let i = 0;
@@ -189,6 +189,7 @@ function setupListing(root: HTMLElement) {
   more?.addEventListener('click', () => {
     const first = [...list.children].filter(el => matched.has(el as HTMLElement))[limit] as HTMLElement | undefined;
     limit += PAGE;
+    history.replaceState({ ...history.state, limit }, '');
     paint();
     first?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
   });
@@ -203,7 +204,7 @@ function setupListing(root: HTMLElement) {
     const sorter = SORTERS[f.sort] ?? SORTERS.polecane;
     const sorted = [...items].sort(sorter);
     if (sorted.some((el, i) => list.children[i] !== el)) list.append(...sorted);
-    limit = PAGE;
+    if (updateUrl) limit = PAGE;
     paint();
     const text = countText(shown);
     if (count && count.textContent !== text) count.textContent = text;
@@ -220,7 +221,7 @@ function setupListing(root: HTMLElement) {
       if (f.dostawa) sp.set('dostawa', '72h');
       if (f.sort && f.sort !== 'polecane') sp.set('sort', f.sort);
       const qs = sp.toString().replace(/%2C/g, ',');
-      history.replaceState(history.state, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
+      history.replaceState({ ...history.state, limit }, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
       markNoindex(!!qs);
     }
   };

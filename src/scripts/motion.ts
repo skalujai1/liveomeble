@@ -253,11 +253,11 @@ function initHero() {
       if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); dots[i].focus(); }
     });
     // przesunięcie palcem na telefonie
-    let x0 = 0;
-    hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    let x0 = 0, y0 = 0;
+    hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     hero.addEventListener('touchend', e => {
-      const dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(i + (dx < 0 ? 1 : -1));
     }, { passive: true });
 
     // wejście na stronę ma własną, spokojną animację „ostrość” zamiast odsłony ze szczeliny (decyzje Michała 24 i 25.11:

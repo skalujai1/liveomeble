@@ -26,6 +26,20 @@ export function initProductPage() {
     fadeIn(main);
   });
 
+  /** Przesunięcie palcem w bok: 1 = następne, -1 = poprzednie. Ruch w górę i w dół to dalej przewijanie strony. */
+  const swipe = (el: HTMLElement, go: (dir: 1 | -1, e: TouchEvent) => void) => {
+    let x = 0, y = 0, one = false;
+    el.addEventListener('touchstart', e => { one = e.touches.length === 1; x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+      if (one && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1, e);
+    }, { passive: true });
+  };
+  root.querySelectorAll<HTMLElement>('[data-gallery-item]').forEach(item => swipe(item, dir => {
+    const thumbs = [...root.querySelectorAll<HTMLAnchorElement>(`[data-gallery-thumbs][data-variant="${item.dataset.variant}"] a`)];
+    if (thumbs.length > 1) thumbs[(Math.max(0, thumbs.findIndex(a => a.hasAttribute('aria-current'))) + dir + thumbs.length) % thumbs.length].click();
+  }));
+
   // Powiększenie: zdjęcie główne otwiera się na cały ekran (natywny <dialog>: Esc i fokus obsługuje przeglądarka).
   // Strzałki i klawisze ←/→ przechodzą po zdjęciach wybranego koloru (miniatury pod zdjęciem głównym).
   let dlg: HTMLDialogElement | null = null;
@@ -43,17 +57,33 @@ export function initProductPage() {
       dlg.innerHTML = '<button class="zoom__close" type="button" data-zoom-close aria-label="Zamknij powiększenie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'
         + '<button class="zoom__nav zoom__nav--prev" type="button" data-zoom-step="-1" aria-label="Poprzednie zdjęcie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>'
         + '<button class="zoom__nav zoom__nav--next" type="button" data-zoom-step="1" aria-label="Następne zdjęcie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'
-        + '<p class="zoom__count" aria-live="polite"></p>';
+        + '<p class="zoom__count"><span aria-live="polite"></span><span class="zoom__tip"></span></p>';
       // obraz tworzony w skrypcie (bez pustego <img> w kodzie), wstawiony między strzałki
       const el = document.createElement('img');
       el.className = 'zoom__img';
       dlg.querySelector('.zoom__nav--next')!.before(el);
       document.body.append(dlg);
+      swipe(dlg, dir => { if (!dlg!.classList.contains('is-big')) dlg!.querySelector<HTMLElement>(`[data-zoom-step="${dir}"]:not([hidden])`)?.click(); });
+      dlg.querySelector('.zoom__tip')!.textContent = matchMedia('(hover: none)').matches ? 'Dotknij zdjęcia, żeby je przybliżyć' : 'Kliknij zdjęcie, żeby je przybliżyć';
+      // „Wstecz” (także gest na telefonie) zamyka powiększenie, a nie stronę mebla
+      dlg.addEventListener('close', () => { if (history.state?.zoom) history.back(); });
+      addEventListener('popstate', () => { if (dlg!.open) dlg!.close(); });
     }
     const d = dlg;
     const img = d.querySelector<HTMLImageElement>('.zoom__img')!;
-    const count = d.querySelector<HTMLElement>('.zoom__count')!;
+    const count = d.querySelector<HTMLElement>('.zoom__count > span')!;
+    /** Przybliżenie do pełnej rozdzielczości: dotknięte miejsce zostaje pod palcem, palec przesuwa kadr, mysz prowadzi go sama. */
+    const big = (on: boolean, e?: MouseEvent) => {
+      const r = img.getBoundingClientRect(), fx = e ? (e.clientX - r.left) / r.width : 0.5, fy = e ? (e.clientY - r.top) / r.height : 0.5;
+      img.style.setProperty('--w', `${img.naturalWidth}px`);
+      d.classList.toggle('is-big', on);
+      if (on) d.scrollTo(img.offsetLeft + fx * img.offsetWidth - d.clientWidth / 2, img.offsetTop + fy * img.offsetHeight - d.clientHeight / 2);
+    };
+    d.onpointermove = e => {
+      if (e.pointerType === 'mouse' && d.classList.contains('is-big')) d.scrollTo((d.scrollWidth - d.clientWidth) * e.clientX / innerWidth, (d.scrollHeight - d.clientHeight) * e.clientY / innerHeight);
+    };
     const show = (n: number) => {
+      big(false);
       i = (n + shots.length) % shots.length;
       img.src = shots[i].src;
       img.alt = shots[i].alt;
@@ -65,6 +95,7 @@ export function initProductPage() {
       const t = e.target as Element;
       const step = t.closest<HTMLElement>('[data-zoom-step]');
       if (step) show(i + Number(step.dataset.zoomStep));
+      else if (t === img) big(!d.classList.contains('is-big'), e);
       else if (t === d || t.closest('[data-zoom-close]')) d.close();
     };
     d.onkeydown = e => {
@@ -73,6 +104,7 @@ export function initProductPage() {
       if (e.key === 'ArrowLeft') show(i - 1);
     };
     show(i);
+    history.pushState({ ...history.state, zoom: true }, '');
     d.showModal();
   };
   root.addEventListener('click', e => {

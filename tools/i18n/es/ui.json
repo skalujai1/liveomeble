@@ -541,7 +541,8 @@
  "src/scripts/search.ts": {
   "Pokaż salony przy ${q}": "Ver tiendas cerca de ${q}",
   "Brak mebli dla „${q}”. Wpisz nazwę kolekcji, rodzaj albo symbol, np. DT04, albo kod pocztowy.": "No hay muebles para «${q}». Escribe el nombre de una colección, un tipo o una referencia, p. ej. DT04, o un código postal.",
-  "i jeszcze ${countText(hits.length - 6)}. Doprecyzuj, np. dodaj kolor albo kolekcję.": "y otros ${countText(hits.length - 6)}. Concreta un poco, p. ej. añade un color o una colección."
+  "Pokaż salony: ${c}": "Ver tiendas: ${c}",
+  "Pokaż wszystkie: ${countText(hits.length)}": "Ver todos: ${countText(hits.length)}"
  },
  "src/content/pages/poradnik.json": {
   "Opublikowano: {date}": "Publicado: {date}",
@@ -747,7 +748,9 @@
  "src/scripts/product.ts": {
   "Zamknij powiększenie": "Cerrar la ampliación",
   "Poprzednie zdjęcie": "Foto anterior",
-  "Następne zdjęcie": "Foto siguiente"
+  "Następne zdjęcie": "Foto siguiente",
+  "Dotknij zdjęcia, żeby je przybliżyć": "Toca la foto para ampliarla",
+  "Kliknij zdjęcie, żeby je przybliżyć": "Haz clic en la foto para ampliarla"
  },
  "src/scripts/store-finder.ts": {
   ", Słowenia": ", Eslovenia"

@@ -173,3 +173,13 @@ describe('lookupPostcodeExact', () => {
     assert.ok(near[0].distanceKm < 15, `${near[0].name}: ${near[0].distanceKm} km`);
   });
 });
+
+test('lookupCity: miasto bez względu na wielkość liter i polskie znaki, nieznane i wieloznaczne → null', () => {
+  const { lookupCity } = locatorExact;
+  for (const q of ['Rzeszów', 'rzeszow', ' RZESZÓW ']) assert.equal(lookupCity(q, resellers)?.city, 'Rzeszów', q);
+  assert.ok(haversineKm(lookupCity('warszawa', resellers), WAW) < 15);
+  for (const q of ['', 'K', 'Atlantyda', '35-060']) assert.equal(lookupCity(q, resellers), null, q);
+  const two = [{ city: 'Nowy Sącz', lat: 1, lng: 1 }, { city: 'Nowy Targ', lat: 2, lng: 2 }];
+  assert.equal(lookupCity('nowy', two), null);
+  assert.equal(lookupCity('nowy t', two)?.city, 'Nowy Targ');
+});

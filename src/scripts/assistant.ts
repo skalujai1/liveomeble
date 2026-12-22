@@ -50,7 +50,8 @@ function load(boot: Boot): Promise<void> {
 const root = document.documentElement;
 const syncMini = () => document.getElementById('liveo-assistant')?.toggleAttribute('data-mini', root.classList.contains('assistant-mini'));
 function initMini() {
-  const always = !!document.querySelector('[data-room-view]');
+  // „Gdzie kupić”: pełny przycisk zasłaniał na telefonie środek „Pokaż salony” i to on dostawał dotknięcie
+  const always = !!document.querySelector('[data-room-view], [data-store-finder][data-sync-url]');
   let from: number | null = null; // miejsce, w którym przycisk się pojawił (na stronach z hero dopiero pod nim)
   let queued = false;
   const update = () => {

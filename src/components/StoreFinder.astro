@@ -61,9 +61,8 @@ const quickCities = [...byCity.values()].sort((a, b) => b.n - a.n || a.city.loca
         id={`${id}-kod`}
         name="kod"
         type="text"
-        inputmode="numeric"
         autocomplete={form.postcodeAutocomplete}
-        maxlength="8"
+        maxlength="40"
         placeholder={form.postcodeHint}
         aria-describedby={`${id}-kod-blad`}
         required

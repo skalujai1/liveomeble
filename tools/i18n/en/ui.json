@@ -542,7 +542,8 @@
  "src/scripts/search.ts": {
   "Pokaż salony przy ${q}": "View showrooms near ${q}",
   "Brak mebli dla „${q}”. Wpisz nazwę kolekcji, rodzaj albo symbol, np. DT04, albo kod pocztowy.": "No furniture found for “${q}”. Enter a collection name, furniture type or product code, e.g. DT04, or a postcode.",
-  "i jeszcze ${countText(hits.length - 6)}. Doprecyzuj, np. dodaj kolor albo kolekcję.": "and another ${countText(hits.length - 6)}. Narrow it down, e.g. add a colour or collection."
+  "Pokaż salony: ${c}": "View showrooms: ${c}",
+  "Pokaż wszystkie: ${countText(hits.length)}": "Show all: ${countText(hits.length)}"
  },
  "src/content/pages/poradnik.json": {
   "Opublikowano: {date}": "Published: {date}",
@@ -750,7 +751,9 @@
  "src/scripts/product.ts": {
   "Zamknij powiększenie": "Close the enlarged photo",
   "Poprzednie zdjęcie": "Previous photo",
-  "Następne zdjęcie": "Next photo"
+  "Następne zdjęcie": "Next photo",
+  "Dotknij zdjęcia, żeby je przybliżyć": "Tap the photo to zoom in",
+  "Kliknij zdjęcie, żeby je przybliżyć": "Click the photo to zoom in"
  },
  "src/scripts/store-finder.ts": {
   ", Słowenia": ", Slovenia"
