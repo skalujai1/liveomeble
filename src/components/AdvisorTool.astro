@@ -266,6 +266,11 @@ const ghost = [
                   <span>{tool.visual.dropHere}</span>
                 </p>
                 <p class="advisor-studio__status" data-studio-status role="status" hidden></p>
+                {/* cofa ostatnią zmianę układu (przesunięcie, obrót, usunięcie, wielkość); pojawia się po pierwszej zmianie */}
+                <button class="advisor-studio__back" type="button" data-studio-back title={tool.visual.undoMoveTitle} hidden>
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+                  <span>{tool.visual.undoMove}</span>
+                </button>
               </div>
             </div>
           </div>

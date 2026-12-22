@@ -622,6 +622,37 @@ export function initAdvisor() {
     prev: null as { result: string; spots: Spot[] } | null,
     sig: '', // ustawienie brył, z którego powstała wizualizacja (sigNow); inne ustawienie tych samych mebli = „Wstaw w nowym miejscu”
   };
+  // ----- cofanie zmian na zdjęciu (przycisk na kadrze, Ctrl+Z): lista mebli, ich miejsca i obrót, suwak wielkości -----
+  type Snap = { picked: Product[]; boxes: Record<string, Box>; scale: number };
+  const stBack = $<HTMLButtonElement>('[data-studio-back]');
+  const hist: Snap[] = [];
+  let histKey = '', histT = 0;
+  const snapNow = (): Snap => ({ picked: [...ST.picked], boxes: { ...ST.boxes }, scale: ST.scale });
+  const paintBackMove = () => { stBack.hidden = !hist.length || ST.busy || (!!ST.result && !ST.showOriginal); };
+  /** Zapamiętuje stan sprzed zmiany. Seria tej samej zmiany (`key`: suwak, strzałki) to jeden krok cofania. */
+  function mark(key = '', before = snapNow()) {
+    const now = performance.now();
+    if (!key || key !== histKey || now - histT > 1200) { hist.push(before); if (hist.length > 30) hist.shift(); }
+    histKey = key; histT = now;
+    paintBackMove();
+  }
+  function undoMove() {
+    if (stBack.hidden || drag) return;
+    histKey = '';
+    Object.assign(ST, hist.pop());
+    if (!ST.boxes[sel]) sel = '';
+    hintFor = '';
+    updateStudio();
+    stLive.textContent = V.saidUndone || '';
+  }
+  stBack.addEventListener('click', () => { undoMove(); if (stBack.hidden) stGo.focus({ preventScroll: true }); });
+  studio.closest('[data-panel]')!.addEventListener('keydown', e => {
+    const k = e as KeyboardEvent, el = k.target as HTMLElement;
+    if (!(k.ctrlKey || k.metaKey) || k.shiftKey || k.altKey || k.key.toLowerCase() !== 'z' || stBack.hidden) return;
+    if (el.matches('textarea, input:not([type="range"], [type="checkbox"], [type="radio"])')) return; // w polu tekstowym cofa się tekst
+    e.preventDefault();
+    undoMove();
+  });
   const nameOf = (p: Product) => LOC.get(p.id ?? '')?.[0] || p.model || p.name;
   /** Kolor do wyświetlenia (w języku strony); do Workera idzie etykieta z katalogu (p.color.label). */
   const colorName = (label: string) => colorLoc.get(label) ?? label;
@@ -772,6 +803,7 @@ export function initAdvisor() {
   function togglePick(p: Product) {
     const i = ST.picked.findIndex(x => x.url === p.url);
     if (i >= 0 && want?.url === p.url) { want = null; paintWant(); } // usunięty ręcznie: nie wraca przy następnym zdjęciu
+    if (i >= 0 || ST.picked.length < MAX_PICK) mark();
     if (i >= 0) { ST.picked.splice(i, 1); delete ST.boxes[p.url]; }
     else if (ST.picked.length < MAX_PICK) ST.picked.push(p);
     updateStudio();
@@ -815,6 +847,7 @@ export function initAdvisor() {
   /** Zapis z okna: nowa lista mebli (bryły zostają przy meblach, które zostały), „Zapisz i wstaw” od razu generuje. */
   function applyPicked(items: PickItem[], go: boolean, keep: Product[]) {
     const next = [...keep, ...items.map(fromPick)].slice(0, MAX_PICK);
+    mark();
     const urls = new Set(next.map(p => p.url));
     for (const p of ST.picked) {
       if (urls.has(p.url)) continue;
@@ -885,6 +918,7 @@ export function initAdvisor() {
   function replacePiece(old: Product, next: Product, go: boolean) {
     if (ST.busy || !ST.picked.some(q => q.url === old.url)) return;
     const was = ST.boxes[old.url], vw = viewNow();
+    mark();
     // elementy bryły powstaną od nowa (nowy podgląd mebla, nowe podpisy), także przy tym samym meblu w innym kolorze
     for (const u of [old.url, next.url]) {
       const el = boxEls.get(u);
@@ -918,7 +952,7 @@ export function initAdvisor() {
   function updateStudio() {
     for (const p of ST.picked) void cutOf(p.imgBig || p.img, p.type); // zdjęcie mebla gotowe, zanim stanie na zdjęciu klienta
     if (!S.photo || !visUrl) { studio.hidden = true; return; }
-    if (ST.forPhoto !== S.photo) Object.assign(ST, { picked: want ? [want] : [], boxes: {}, cam: undefined, scale: 100, result: null, spots: [], made: [], forPhoto: S.photo, showOriginal: false, prev: null, sig: '' }), coachOff.clear();
+    if (ST.forPhoto !== S.photo) Object.assign(ST, { picked: want ? [want] : [], boxes: {}, cam: undefined, scale: 100, result: null, spots: [], made: [], forPhoto: S.photo, showOriginal: false, prev: null, sig: '' }), coachOff.clear(), hist.length = 0;
     studio.hidden = false;
     ensurePhotoSize();
     askCamera();
@@ -963,6 +997,7 @@ export function initAdvisor() {
     stDownload.hidden = !ST.result || ST.busy;
     stFix.hidden = !ST.result || ST.showOriginal || ST.busy;
     stUndo.hidden = !ST.prev;
+    paintBackMove();
     if (ST.result) stDownload.href = ST.result;
     paintCoach();
     paintScale();
@@ -1183,6 +1218,7 @@ export function initAdvisor() {
   function setScale(v: number) {
     const next = clampN(Math.round(v / 5) * 5, SCALE_LIMITS[0], SCALE_LIMITS[1]);
     if (next === ST.scale) return paintScale();
+    mark('scale');
     const before = viewNow();
     ST.scale = next;
     rebase(before);
@@ -1264,8 +1300,11 @@ export function initAdvisor() {
     const num = h('b', { class: 'advisor-studio__chip-n' });
     const name = h('span', { class: 'advisor-studio__chip-name' });
     const size = h('span', { class: 'advisor-studio__chip-size' });
-    // obrót: suwak 0–360° pod zdjęciem; przycisk na etykiecie wybiera bryłę i przenosi do suwaka
-    const rot = h('button', { class: 'advisor-studio__chip-btn', type: 'button', onclick: () => { select(p.url); turnFor = p.url; paintTurn(); stTurnInput.focus(); }, hidden: onWall(baseBox(p)) }, icon(ROTATE_ICON)) as HTMLButtonElement;
+    // obrót na zdjęciu: dotknięcie obraca o 45°, pociągnięcie przycisku w bok płynnie (spin); dokładny kąt daje suwak pod zdjęciem
+    const rot = h('button', {
+      class: 'advisor-studio__chip-btn is-turn', type: 'button', hidden: onWall(baseBox(p)), onpointerdown: (e: PointerEvent) => spin(e, p),
+      onclick: () => { if (performance.now() - spunAt > 300) rotate(p, 45); },
+    }, icon(ROTATE_ICON)) as HTMLButtonElement;
     // zamiana: okno katalogu na jeden mebel, nowy staje w miejscu tego (tylko tam, gdzie jest okno katalogu)
     const swap = h('button', { class: 'advisor-studio__chip-btn', type: 'button', 'data-swap': '', onclick: (e: MouseEvent) => void openReplace(p, e.currentTarget as HTMLElement), hidden: !pickerOn }, icon(SWAP_ICON)) as HTMLButtonElement;
     const del = h('button', { class: 'advisor-studio__chip-btn', type: 'button', onclick: () => unplace(p) }, icon(CLOSE_ICON)) as HTMLButtonElement;
@@ -1326,6 +1365,7 @@ export function initAdvisor() {
       const tone = (f: number) => `rgb(${cut.rgb.map(v => Math.round(f > 1 ? 255 - (255 - v) / f : v * f)).join(' ')})`;
       for (const [k, f] of [['front', 1], ['top', 1.35], ['side', 0.78]] as const) el.svg.style.setProperty(`--lv-${k}`, tone(f));
       if (boxEls.get(p.url) === el) paintBoxes();
+      queueMove(); // miniatura pod palcem znika, gdy zamiast niej jest już mebel
     });
   }
   /** Bryły wybranych mebli na zdjęciu klienta (nie na gotowej wizualizacji). Elementy powstają raz na mebel, potem są
@@ -1348,7 +1388,7 @@ export function initAdvisor() {
    *  z perspektywy (wymiary z katalogu), z miękkim cieniem na podłodze. Linia pod meblem pokazuje, że jest wybrany, a
    *  obrys bryły pojawia się tylko na czas obracania (widać, dokąd patrzy front). Zwraca obrys na zdjęciu albo null:
    *  mebel bokiem, tyłem albo bez packshotu zostaje bryłą. */
-  function paintPicture(el: BoxEl, vw: View, box: Box, s: NonNullable<ReturnType<typeof shapes>>) {
+  function paintPicture(el: BoxEl, vw: View, box: Box, s: NonNullable<ReturnType<typeof shapes>>, min: number) {
     const st = el.cut ? standee(vw, box) : null, on = !!st?.front;
     el.svg.classList.toggle('is-pictured', on);
     el.svg.classList.toggle('is-tinted', !!el.cut);
@@ -1364,7 +1404,9 @@ export function initAdvisor() {
     el.edges.replaceChildren(...s.faces.map(f => sv('polygon', { class: 'advisor-studio__edge', points: pts(f) })));
     el.tags.replaceChildren();
     el.mark.replaceChildren();
-    el.hit.setAttribute('d', `M${x.toFixed(1)},${y.toFixed(1)}h${w.toFixed(1)}v${hh.toFixed(1)}h${(-w).toFixed(1)}Z`);
+    // pole chwytu nie mniejsze niż 48 px na ekranie (niska szafka na telefonie miała 40 px)
+    const px = Math.max(0, (min - w) / 2), py = Math.max(0, (min - hh) / 2);
+    el.hit.setAttribute('d', `M${(x - px).toFixed(1)},${(y - py).toFixed(1)}h${(w + 2 * px).toFixed(1)}v${(hh + 2 * py).toFixed(1)}h${(-w - 2 * px).toFixed(1)}Z`);
     return { x0: x, y0: y, x1: x + w, y1: st.y, cx: st.x };
   }
   /** Rysuje meble w perspektywie zdjęcia: zdjęcie mebla albo bryła (ściany, krawędzie, numer na froncie), etykieta nad nim (bez nachodzenia). */
@@ -1387,13 +1429,15 @@ export function initAdvisor() {
       el.g.setAttribute('tabindex', busy ? '-1' : '0');
       el.g.setAttribute('aria-label', `${n}. ${nameOf(p)}, ${sizeOf(box)}, ${turnName(box.turn)}: ${V.boxMove || ''}`);
       el.svg.classList.toggle('is-selected', sel === p.url);
-      el.svg.classList.toggle('is-dragging', !!drag?.on && drag.p.url === p.url);
+      const held = !!drag?.on && drag.p.url === p.url;
+      el.svg.classList.toggle('is-dragging', held);
+      el.chip.classList.toggle('is-held', held);
       el.chip.classList.toggle('is-selected', sel === p.url);
       if (fresh === p.url) { el.svg.classList.add('is-new'); el.chip.classList.add('is-new'); }
       if (!s) { el.svg.style.display = 'none'; el.chip.hidden = true; continue; }
       el.svg.style.display = '';
       el.svg.classList.toggle('is-turning', turning === p.url);
-      row.lay = paintPicture(el, vw, box, s);
+      row.lay = paintPicture(el, vw, box, s, 48 * k);
       if (!row.lay) {
       row.lay = { ...s.bbox, cx: s.top ? s.top[0] : (s.bbox.x0 + s.bbox.x1) / 2 };
       // bryła: ściany z jasną obwódką (czytelne na ciemnym zdjęciu), ciemne krawędzie na wierzchu, numer na froncie;
@@ -1433,8 +1477,10 @@ export function initAdvisor() {
     [...rows].filter(r => r.s).sort((a, b) => b.s!.dist - a.s!.dist).forEach((r, i) => { r.el.svg.style.zIndex = String(i + 1); });
     // etykieta nad bryłą (przy górnej krawędzi zdjęcia pod nią); bliższa bryła ma pierwszeństwo, następne nie nachodzą
     const W = c.width, H = c.height, taken: { x: number; y: number; w: number; h: number }[] = [];
-    for (const { el, lay } of [...rows].filter(r => r.s && r.lay).sort((a, b) => a.s!.dist - b.s!.dist)) {
-      el.chip.hidden = false;
+    for (const { p, el, lay } of [...rows].filter(r => r.s && r.lay).sort((a, b) => a.s!.dist - b.s!.dist)) {
+      // w trakcie przeciągania widać tylko etykietę mebla w ręku: reszta nie zasłania pokoju i nie skacze przed palcem
+      el.chip.hidden = !!drag?.on && drag.p.url !== p.url;
+      if (el.chip.hidden) continue;
       const cw = el.chip.offsetWidth, chh = el.chip.offsetHeight, gap = 8;
       const cx = lay!.cx / k, y0 = lay!.y0 / k, y1 = lay!.y1 / k;
       const left = clampN(cx - cw / 2, 4, W - cw - 4);
@@ -1458,8 +1504,9 @@ export function initAdvisor() {
     if (url) turnFor = url;
     paintTurn();
     for (const [u, el] of boxEls) { el.svg.classList.toggle('is-selected', u === url); el.chip.classList.toggle('is-selected', u === url); }
+    paintBoxes(); // etykieta wybranego mebla jest szersza (wymiary, przyciski), pozostałe to sam numer albo nazwa
   }
-  stFrame.addEventListener('pointerdown', e => { if (!(e.target as Element).closest('.advisor-studio__box, .advisor-studio__chip, .advisor-studio__coach')) select(''); });
+  stFrame.addEventListener('pointerdown', e => { if (!(e.target as Element).closest('.advisor-studio__box, .advisor-studio__chip, .advisor-studio__coach, .advisor-studio__back')) select(''); });
   document.addEventListener('focusin', e => { if (sel && !(e.target as Element).closest?.('[data-studio-boxes]')) select(''); });
   /** Podpis przy bryle: z kim się styka albo jaki ma odstęp od sąsiada w jednej linii (cm). */
   function relation(vw: View, p: Product) {
@@ -1484,8 +1531,26 @@ export function initAdvisor() {
   // ----- przeciąganie: miniatura z listy albo kafel z paska na zdjęcie, bryła po zdjęciu (mysz, dotyk, rysik) -------
   // `lift`: mebel chwycony na gotowej wizualizacji (obszar bryły albo kropka). Palcem podnosi się dopiero po przytrzymaniu
   // (`wait`, HOLD_MS; pierścień `ring` pod palcem pokazuje, ile jeszcze), bo zwykły ruch palca po zdjęciu przewija stronę.
-  type Drag = { p: Product; kind: 'token' | 'box' | 'offer'; src: HTMLElement | null; touch: boolean; added?: boolean; lift?: boolean; wait?: boolean; link?: boolean; hold?: number; ring?: HTMLElement | null; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; start: Box | null; over: boolean; held?: boolean };
+  type Drag = { p: Product; before: Snap; t0: number; tight?: boolean; kind: 'token' | 'box' | 'offer'; src: HTMLElement | null; touch: boolean; added?: boolean; lift?: boolean; wait?: boolean; link?: boolean; hold?: number; ring?: HTMLElement | null; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; start: Box | null; over: boolean; held?: boolean };
   let drag: Drag | null = null;
+  let moveRaf = 0;
+  /** Ruch rysuje się raz na klatkę: ekrany 120 Hz i myszy 1000 Hz wysyłają kilka zdarzeń na klatkę. */
+  const queueMove = () => { if (drag?.on && !moveRaf) moveRaf = requestAnimationFrame(() => { moveRaf = 0; if (drag?.on) moveDrag(); }); };
+  /** Pas okna, w którym widać zdjęcie: od dołu nagłówka do przyklejonego przycisku na dole ekranu (telefon). */
+  function viewBand() {
+    const foot = coachWide.matches ? null : stGo.closest('.adv-foot')?.getBoundingClientRect(), head = document.querySelector<HTMLElement>('.site-header');
+    return {
+      top: Math.max(head?.getBoundingClientRect().bottom ?? 0, head?.offsetHeight ?? 0), // schowany nagłówek wraca przy przewijaniu w górę
+      bottom: foot && foot.top < innerHeight && foot.bottom >= innerHeight - 1 ? foot.top : innerHeight,
+    };
+  }
+  /** Zdjęcie całe w oknie (za wysokie: jego dół, czyli podłoga). Dla mebla chwyconego z listy albo paska i po dotknięciu miniatury. */
+  function bringPhoto() {
+    const f = stFrame.getBoundingClientRect(), b = viewBand(), gap = 8;
+    const by = f.height > b.bottom - b.top - 2 * gap || f.bottom > b.bottom - gap ? f.bottom - b.bottom + gap : Math.min(0, f.top - b.top - gap);
+    if (Math.abs(by) > 4) scrollBy({ top: by, behavior: reducedMotion() ? 'instant' : 'smooth' });
+  }
+  const onDragKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && drag) { e.preventDefault(); e.stopPropagation(); endDrag(false); } };
   let dragEnd = { url: '', t: 0 }, scrollV = 0, scrollRaf = 0;
   const HOLD_MS = 380; // tyle samo trwa rysowanie pierścienia (editorial.css: studio-hold)
   const liftTipText = () => (touchUI() && V.liftTipTouch) || V.liftTip || '';
@@ -1510,7 +1575,8 @@ export function initAdvisor() {
     e.preventDefault(); // bez zaznaczania tekstu i bez przeciągania samego obrazka przez przeglądarkę
     if (kind === 'box' && !lift) { select(p.url); boxEls.get(p.url)?.g.focus({ preventScroll: true }); }
     const start = ST.boxes[p.url] ? { ...ST.boxes[p.url] } : null, touch = e.pointerType === 'touch', src = e.currentTarget as HTMLElement | null;
-    drag = { p, kind, src: src?.closest('li') ?? null, touch, lift, wait: lift && touch, link: lift && src?.tagName === 'A', id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false, ghost: null, start, over: false };
+    if (kind !== 'box') void cutOf(p.imgBig || p.img, p.type); // wycinanie zaczyna się, zanim mebel dojedzie nad zdjęcie
+    drag = { p, kind, before: snapNow(), t0: performance.now(), src: src?.closest('li') ?? null, touch, lift, wait: lift && touch, link: lift && src?.tagName === 'A', id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false, ghost: null, start, over: false };
     if (drag.wait) {
       drag.ring = document.body.appendChild(h('span', { class: 'advisor-studio__hold', 'aria-hidden': 'true', style: `transform:translate(${e.clientX}px,${e.clientY}px)` },
         svgEl('<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="21" pathLength="1"/></svg>')));
@@ -1528,10 +1594,13 @@ export function initAdvisor() {
     addEventListener('pointermove', onDragMove, { passive: false });
     addEventListener('pointerup', onDragEnd);
     addEventListener('pointercancel', onDragEnd);
+    addEventListener('keydown', onDragKey, true);
+    addEventListener('scroll', queueMove, { passive: true }); // strona jedzie pod palcem: mebel dalej stoi pod palcem
   }
   function onDragMove(e: PointerEvent) {
     const d = drag;
     if (!d || e.pointerId !== d.id) return;
+    if (e.pointerType === 'mouse' && !e.buttons) return endDrag(true); // przycisk puszczony poza oknem przeglądarki
     if (!d.on) {
       const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
       if (d.wait) { // palec jeszcze nie przytrzymał mebla: ruch to przewijanie strony, nie przeciąganie
@@ -1540,13 +1609,13 @@ export function initAdvisor() {
         return;
       }
       if (Math.hypot(dx, dy) < (d.kind === 'box' ? 4 : 6)) return; // drobny ruch przy kliknięciu to jeszcze nie przeciąganie
-      // palec na pasku: ruch w bok przewija pasek (touch-action: pan-x), mebel jedzie dopiero przy ruchu w górę albo w dół
-      if (d.kind === 'offer' && d.touch && Math.abs(dy) <= Math.abs(dx)) return;
+      // palec na pasku: ruch w bok przewija pasek, w dół stronę (touch-action), a w górę, w stronę zdjęcia, podnosi mebel
+      if (d.kind === 'offer' && d.touch && -dy <= Math.abs(dx)) return;
       beginDrag(d);
     }
     e.preventDefault();
     d.x = e.clientX; d.y = e.clientY;
-    moveDrag();
+    queueMove();
   }
   /** Początek przeciągania: kadr pokazuje zdjęcie klienta z bryłami (także gdy mebel chwycono na gotowej wizualizacji). */
   function beginDrag(d: Drag) {
@@ -1566,9 +1635,17 @@ export function initAdvisor() {
     if (d.kind !== 'box') {
       // mebel z paska jest wybrany na czas przeciągania (bryła rysuje się tylko dla wybranych); upuszczony obok zdjęcia wraca
       if (d.kind === 'offer' && !ST.picked.some(x => x.url === d.p.url)) { ST.picked.push(d.p); d.added = true; }
+      select(d.p.url);
       studio.classList.add('is-from-list');
+      // zdjęcie samo wjeżdża na ekran; po chwili, bo szybkie machnięcie w górę po pasku to przewijanie strony (endDrag)
+      window.setTimeout(() => { if (drag === d) bringPhoto(); }, d.touch ? 180 : 0);
       (d.kind === 'offer' ? d.src : tokenOf(d.p)?.closest('li'))?.classList.add('is-lifted');
       d.ghost = document.body.appendChild(h('div', { class: 'advisor-studio__ghost', 'aria-hidden': 'true' }, h('img', { src: d.p.img, alt: '', draggable: 'false' })));
+      void cutOf(d.p.imgBig || d.p.img, d.p.type).then(cut => {
+        if (!cut || !d.ghost) return;
+        d.ghost.classList.add('is-cut'); // w ręku sam mebel, bez białego kwadratu
+        d.ghost.querySelector('img')!.src = cut.src;
+      });
     }
   }
   /** Bryła pod palcem: z listy spodem w punkcie palca, po zdjęciu o tyle, o ile przesunął się palec; przy sąsiedzie dosuwa się.
@@ -1577,27 +1654,32 @@ export function initAdvisor() {
     const d = drag;
     if (!d || (d.kind === 'box' && !d.start)) return;
     const c = contentRect(), dim = photoSize();
-    const inside = d.x >= c.left && d.x <= c.left + c.width && d.y >= c.top && d.y <= c.top + c.height;
+    const pad = d.touch ? 28 : 0; // palcem trudno trafić w krawędź: tuż obok zdjęcia mebel też na nim staje
+    const inside = d.x >= c.left - pad && d.x <= c.left + c.width + pad && d.y >= c.top - pad && d.y <= c.top + c.height + pad;
     if (dim && c.width) {
       const vw = view(dim.w, dim.h, effCam()), k = dim.w / c.width;
       const from = d.start ?? baseBox(d.p), wall = onWall(from), others = othersOf(d.p);
       const put = (u: number, v: number) => (wall ? placeOnWall(vw, from, u, v, others) : placeBase(vw, from, u, v));
       const b0 = d.kind === 'box' ? (wall ? wallPointOf(vw, from) : basePoint(vw, from)) : null;
       const raw = d.kind === 'box' ? (b0 ? put(b0[0] + (d.x - d.x0) * k, b0[1] + (d.y - d.y0) * k) : moveBy(vw, from, (d.x - d.x0) * k, (d.y - d.y0) * k))
-        : inside ? put((d.x - c.left) * k, (d.y - c.top) * k) : null;
+        : inside ? put(clampN(d.x - c.left, 0, c.width) * k, clampN(d.y - c.top, 0, c.height) * k) : null;
       if (raw) { const s = settle(vw, d.p, raw, d.held); ST.boxes[d.p.url] = s.box; d.held = !!s.wall; }
       else if (d.start) ST.boxes[d.p.url] = d.start; // miniatura poza zdjęciem: bryła wraca na swoje miejsce
       else delete ST.boxes[d.p.url];
       d.over = !!raw;
       renderBoxes();
-      hint(d.p, raw ? relation(vw, d.p) : '', true);
+      const rel = raw ? relation(vw, d.p) : '', tight = !!raw && (!!d.held || (!!rel && rel.startsWith((V.touching || '').split('{')[0])));
+      hint(d.p, rel, true);
+      if (d.touch && tight && !d.tight) navigator.vibrate?.(8); // dosunął się do ściany albo do sąsiada
+      d.tight = tight;
     }
     studio.classList.toggle('is-over', d.kind !== 'box' && inside);
-    if (d.ghost) { d.ghost.style.transform = `translate(${d.x}px, ${d.y}px)`; d.ghost.hidden = d.over; }
-    // przy krawędzi okna strona przewija się sama: na telefonie zdjęcie i lista mebli nie mieszczą się naraz
-    // górna strefa liczy się od dołu przyklejonego nagłówka (pod nim palca nie widać), inaczej strona ledwo pełzła
-    const edge = 96, top = Math.max(0, document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0) + edge;
-    scrollV = d.y < top ? -Math.ceil(Math.min(edge, top - d.y) / 5) : d.y > innerHeight - edge ? Math.ceil((d.y - innerHeight + edge) / 5) : 0;
+    if (d.ghost) { d.ghost.style.transform = `translate(${d.x}px, ${d.y}px)`; d.ghost.hidden = d.over && !boxEls.get(d.p.url)?.svg.classList.contains('is-loading'); }
+    // przy krawędzi okna strona przewija się sama, ale tylko tyle, ile brakuje do całego zdjęcia: wcześniej uciekała
+    // spod palca także wtedy, gdy zdjęcie było całe widoczne, i mebel znikał z ekranu
+    const edge = 96, f = stFrame.getBoundingClientRect(), band = viewBand(), over = band.top + 8 - f.top, under = f.bottom + 8 - band.bottom;
+    scrollV = over > 0 && d.y < band.top + edge ? -Math.min(over, Math.ceil(Math.min(edge, band.top + edge - d.y) / 5))
+      : under > 0 && d.y > band.bottom - edge ? Math.min(under, Math.ceil(Math.min(edge, d.y - band.bottom + edge) / 5)) : 0;
     if (scrollV && !scrollRaf) scrollRaf = requestAnimationFrame(function step() {
       if (!drag?.on || !scrollV) { scrollRaf = 0; return; }
       scrollBy({ top: scrollV, behavior: 'instant' }); // „instant”: przy scroll-behavior: smooth (base.css) każda klatka zaczynała animację od nowa i strona stała
@@ -1612,6 +1694,7 @@ export function initAdvisor() {
   function endDrag(up: boolean) {
     const d = drag;
     if (!d) return;
+    if (moveRaf) { cancelAnimationFrame(moveRaf); moveRaf = 0; if (up && d.on) moveDrag(); } // ostatni ruch przed puszczeniem
     drag = null;
     clearTimeout(d.hold);
     d.ring?.remove();
@@ -1619,6 +1702,8 @@ export function initAdvisor() {
     removeEventListener('pointermove', onDragMove);
     removeEventListener('pointerup', onDragEnd);
     removeEventListener('pointercancel', onDragEnd);
+    removeEventListener('keydown', onDragKey, true);
+    removeEventListener('scroll', queueMove);
     cancelAnimationFrame(scrollRaf);
     scrollRaf = 0; scrollV = 0;
     studio.classList.remove('is-placing', 'is-over', 'is-from-list');
@@ -1632,6 +1717,7 @@ export function initAdvisor() {
     dragEnd = { url: d.p.url, t: performance.now() }; // klik, który kończy to przeciąganie, nie stawia bryły drugi raz
     const vw = viewNow();
     if (up && d.over && ST.boxes[d.p.url] && ST.picked.some(x => x.url === d.p.url) && vw) {
+      mark('', d.before);
       turnFor = d.p.url;
       select(d.p.url); // upuszczony mebel jest wybrany: suwak obrotu dotyczy jego (półka i lustro: bez suwaka)
       const rel = relation(vw, d.p);
@@ -1642,7 +1728,10 @@ export function initAdvisor() {
       if (d.start) ST.boxes[d.p.url] = d.start; // upuszczenie obok zdjęcia albo przerwany dotyk: bez zmian
       else delete ST.boxes[d.p.url];
       if (d.added) ST.picked = ST.picked.filter(x => x.url !== d.p.url);
+      if (!ST.boxes[d.p.url] && sel === d.p.url) sel = '';
       hint(d.p, '');
+      // krótkie machnięcie w górę po pasku mebli: tak przewija się stronę, więc strona jedzie dalej
+      if (up && d.touch && d.kind === 'offer' && performance.now() - d.t0 < 280) scrollBy({ top: (d.y0 - d.y) * 2.5, behavior: 'smooth' });
     }
     updateStudio();
   }
@@ -1651,6 +1740,7 @@ export function initAdvisor() {
     if ((dragEnd.url === p.url && performance.now() - dragEnd.t < 400) || ST.busy) return; // klik zaraz po upuszczeniu tej miniatury to koniec przeciągania
     const vw = viewNow();
     if (!ST.boxes[p.url] && vw) {
+      mark();
       ST.boxes[p.url] = freeSpot(vw, baseBox(p), othersOf(p));
       fresh = p.url;
       turnFor = p.url;
@@ -1661,7 +1751,7 @@ export function initAdvisor() {
     if (ST.result) ST.showOriginal = true;
     select(p.url);
     updateStudio();
-    stFrame.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
+    bringPhoto();
     boxEls.get(p.url)?.g.focus({ preventScroll: true });
   }
   /** Klawiatura na bryle: strzałki przesuwają o 1 % zdjęcia (z Shift o 5 %), R obraca, Delete i Backspace zdejmują. */
@@ -1678,6 +1768,7 @@ export function initAdvisor() {
     const raw = wp ? placeOnWall(vw, box, wp[0] + du, wp[1] + dv, othersOf(p)) : keepInFrame(vw, moveBy(vw, box, du, dv));
     const snapped = settle(vw, p, raw).box;
     // przyciąganie nie cofa ruchu z klawiatury: dosuniętą bryłę da się odsunąć o 1 %
+    mark(`key ${p.url}`);
     const along = (b: Box) => (b.ax - box.ax) * mv[0] + (b.ay - box.ay) * mv[1];
     ST.boxes[p.url] = along(snapped) >= along(raw) / 2 ? snapped : raw;
     const rel = relation(vw, p);
@@ -1694,6 +1785,29 @@ export function initAdvisor() {
     setTurn(p, box.turn + step, true);
     saveState();
   }
+  let spunAt = -1e4;
+  /** Przycisk obrotu na etykiecie pociągnięty w bok: mebel obraca się na żywo, piksel to stopień (co 5°). */
+  function spin(e: PointerEvent, p: Product) {
+    const box = ST.boxes[p.url], btn = e.currentTarget as HTMLElement;
+    if (!box || ST.busy || drag || e.button !== 0 || !e.isPrimary) return;
+    const x0 = e.clientX, from = box.turn;
+    let on = false;
+    btn.setPointerCapture(e.pointerId);
+    const move = (m: PointerEvent) => {
+      if (!on && Math.abs(m.clientX - x0) < 6) return;
+      on = true;
+      setTurn(p, Math.round((from + m.clientX - x0) / 5) * 5);
+    };
+    const end = () => {
+      btn.removeEventListener('pointermove', move);
+      btn.removeEventListener('pointerup', end);
+      btn.removeEventListener('pointercancel', end);
+      if (on) { spunAt = performance.now(); saveState(); }
+    };
+    btn.addEventListener('pointermove', move);
+    btn.addEventListener('pointerup', end);
+    btn.addEventListener('pointercancel', end);
+  }
   let turning = '', turnT = 0;
   /** Obrót bryły o dowolny kąt (suwak 0–360°): przy kątach prostych (±4°) przyciąga do nich, a wtedy dosuwa się do ściany
    *  i do sąsiadów; przy innych kątach mebel stoi swobodnie. Mebel wiszący obraca się sam według ściany, na której wisi. */
@@ -1704,6 +1818,7 @@ export function initAdvisor() {
     const right = [0, 90, -90, 180].find(r => Math.abs(normTurn(t - r)) <= 4);
     if (right !== undefined) t = right;
     if (t !== box.turn) {
+      mark(`turn ${p.url}`);
       const next = { ...box, turn: t };
       ST.boxes[p.url] = right !== undefined ? settle(vw, p, next).box : next;
       coachDone();
@@ -1714,7 +1829,7 @@ export function initAdvisor() {
     clearTimeout(turnT);
     turnT = window.setTimeout(() => { turning = ''; paintBoxes(); }, 1400);
     const rel = relation(vw, p);
-    hint(p, rel, !announce);
+    hint(p, rel || `${(normTurn(ST.boxes[p.url].turn) + 360) % 360}°`, false);
     paintBoxes();
     if (announce) say(p, fmt(V.saidTurned, { turn: turnName(ST.boxes[p.url].turn) }), rel);
   }
@@ -1736,6 +1851,7 @@ export function initAdvisor() {
   stTurnSteps.forEach(b => b.addEventListener('click', () => { const p = turnProduct(); if (p) rotate(p, Number(b.dataset.studioTurnStep)); }));
   function unplace(p: Product) {
     say(p, V.saidRemoved);
+    mark();
     delete ST.boxes[p.url];
     if (sel === p.url) sel = '';
     updateStudio();

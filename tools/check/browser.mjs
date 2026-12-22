@@ -220,6 +220,26 @@ for (const width of WIDTHS) {
   });
   if (!cut?.png) fail('doradca @360', 'mebel na zdjęciu klienta nie pokazuje się jako wycięte zdjęcie mebla');
   else if (!cut.inside) fail('doradca @360', 'zdjęcie mebla wychodzi poza kadr zdjęcia klienta');
+  // mebel w ręku tuż przy nagłówku i tuż nad dolnym przyciskiem: strona stoi, dopóki widać całe zdjęcie; „Cofnij” oddaje miejsce
+  const place = () => page.evaluate(() => JSON.stringify(JSON.parse(sessionStorage.getItem('lv-advisor-state')).studio.boxes));
+  const undo = page.locator('[data-studio-back]');
+  await page.evaluate(() => scrollTo({ top: scrollY + document.querySelector('[data-studio-frame]').getBoundingClientRect().top - document.querySelector('.site-header').offsetHeight - 12, behavior: 'instant' }));
+  await page.waitForTimeout(400);
+  const hit = await page.locator('.advisor-studio__hit').evaluate(e => { const b = e.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height, sy: scrollY, vh: innerHeight }; });
+  if (Math.min(hit.w, hit.h) < 47) fail('doradca @360', `pole chwytu mebla ma ${Math.round(hit.w)}×${Math.round(hit.h)} px (minimum 48)`);
+  const before = await place();
+  for (const y of [90, hit.vh - 20]) {
+    await touch('touchStart', hit.x, hit.y);
+    for (let k = 1; k <= 10; k++) { await touch('touchMove', hit.x + 2 * k, hit.y + (y - hit.y) * k / 10); await page.waitForTimeout(20); }
+    await page.waitForTimeout(500);
+    if (Math.abs(await page.evaluate(() => scrollY) - hit.sy) > 2) fail('doradca @360', `strona ucieka spod palca podczas przesuwania mebla (palec na y=${Math.round(y)})`);
+    await touch('touchEnd');
+    await page.waitForTimeout(300);
+    if (await place() === before) fail('doradca @360', 'mebel przeciągnięty palcem po zdjęciu nie zmienił miejsca');
+    await undo.click();
+    await page.waitForTimeout(200);
+    if (await place() !== before) fail('doradca @360', '„Cofnij” nie oddaje poprzedniego miejsca mebla');
+  }
   const l = await mid(list);
   await swipe([[l.x + 60, l.y], [l.x - 120, l.y]]);
   if (!(await list.evaluate(e => e.scrollLeft) > 0)) fail('doradca @360', 'ruch palcem w bok nie przewija paska mebli');

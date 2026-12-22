@@ -182,9 +182,15 @@ export function elevationFor(type) {
   return type === 'polka' ? 135 : type === 'lustro' ? 100 : 0;
 }
 
+/** Najdalej, jak mebel odjeżdża w głąb zdjęcia, gdy nie znamy ścian (cm). Bez tego ruch palca o 2 cm w górę robił z szafki
+ *  zabawkę szerokości 11 px: przy horyzoncie podłoga ciągnie się w nieskończoność, a pokój ma kilka metrów. */
+export const MAX_DEPTH_CM = 700;
 /** Granica kotwicy: punkt podłogi musi leżeć pod horyzontem (inaczej byłby „w nieskończoności”). */
 export function anchorRange(V) {
-  return { minY: Math.min(97, (V.yh / V.height) * 100 + 2.5), maxY: 104, minX: -4, maxX: 104 };
+  const w = V.cam.walls, known = !!(w?.back || w?.left || w?.right);
+  // bez odczytanych ścian: wiersz zdjęcia, w którym podłoga jest MAX_DEPTH_CM od aparatu
+  const far = known ? 0 : V.cy + V.f * Math.tan(Math.atan(V.ch / MAX_DEPTH_CM) - V.pitch);
+  return { minY: Math.min(97, (Math.max(V.yh + 0.025 * V.height, far) / V.height) * 100), maxY: 104, minX: -4, maxX: 104 };
 }
 /** Kotwica przycięta do zakresu zdjęcia i do podłogi pod horyzontem. */
 export function clampAnchor(V, box) {

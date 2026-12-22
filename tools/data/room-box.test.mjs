@@ -494,3 +494,15 @@ test('zamiana mebla: tył w tej samej linii, bok przy sąsiedzie, ława środkie
   const side2 = rb.swapInPlace(V, side, { w: 80, h: 80, d: 60 }, []);
   near(boxWorld(V, side2).x - 30, boxWorld(V, side).x - 20, 2, 'tył przy lewej ścianie');
 });
+
+test('głębokość bez odczytanych ścian: mebel ciągnięty w górę zdjęcia nie odjeżdża dalej niż MAX_DEPTH_CM', () => {
+  const box = { ax: 50, ay: 80, turn: 0, w: 150, h: 55, d: 40, e: 0 };
+  for (const c of [rb.DEFAULT_CAMERA, { horizon: 30, height: 150, fov: 80, vp: 50 }, { horizon: 40, height: 135, fov: 78, vp: -150 }]) {
+    const V0 = rb.view(1200, 900, c), top = rb.moveBy(V0, box, 0, -900), o = rb.boxWorld(V0, top);
+    near(Math.hypot(o.x, o.z), rb.MAX_DEPTH_CM, 15, JSON.stringify(c));
+  }
+  // przy odczytanych ścianach granicą jest ściana (insideRoom), nie stała odległość
+  const W = rb.view(1200, 900, { ...rb.DEFAULT_CAMERA, walls: { back: [50, 52], left: null, right: null } });
+  const o = rb.boxWorld(W, rb.moveBy(W, box, 0, -900));
+  assert.ok(Math.hypot(o.x, o.z) > rb.MAX_DEPTH_CM);
+});
