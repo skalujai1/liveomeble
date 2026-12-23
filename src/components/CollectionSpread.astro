@@ -31,7 +31,7 @@ const dots = c.finishes.map(f => ({ label: f.label, style: dotStyle(f) }));
     <Media image={angle} alt={altOf(angle, 'Aranżacja')} fit={fitOf(angle)} widths={[1280, 2400]} sizes="(min-width: 64rem) 62vw, 100vw" ratio="3 / 2" placeholderLabel={`Kolekcja ${c.name}`} />
   </a>
   <figure class="spread__fig spread__fig--tall" data-reveal style="--d: 120ms">
-    <Media image={tall} alt={altOf(tall, 'Aranżacja')} fit={fitOf(tall)} widths={[1280]} sizes="(min-width: 64rem) 30vw, 50vw" ratio="4 / 5" placeholderLabel={`Kolekcja ${c.name}`} />
+    <Media image={tall} alt={tall?.packshot ? altOf(tall, 'Aranżacja') : ''} fit={fitOf(tall)} widths={[1280]} sizes="(min-width: 64rem) 30vw, 50vw" ratio="4 / 5" placeholderLabel={`Kolekcja ${c.name}`} />
   </figure>
   <div class="spread__text" data-reveal style="--d: 60ms">
     <H class="spread__name" id={`rozkladowka-${c.slug}`}><span class="visually-hidden">Kolekcja </span>{c.name}</H>

@@ -35,6 +35,8 @@ const spill = pub && fit === 'cover' && rw && rh ? (pub.w / pub.h) / (rw / rh) :
 const shrink = pub && fit === 'contain' && rw && rh ? Math.min(1, (pub.w / pub.h) / (rw / rh)) : 1;
 const scale = spill > 1.05 ? spill : shrink < 0.95 ? shrink : 1;
 const sized = scale !== 1 ? sizes.split(',').map(s => s.trim().replace(/\S+$/, len => `calc(${len} * ${scale.toFixed(2)})`)).join(', ') : sizes;
+// Telefon o potrójnej gęstości: 2,1 piksela pliku na punkt ekranu wystarcza, a pełne 3 podwajały wagę zdjęć (kafel 167 px brał plik 1000 px).
+const lean = /vw/.test(sized) ? `(max-width: 40rem) and (min-resolution: 2.5dppx) calc(${sized.split(',').pop()!.trim()} * 0.7), ${sized}` : sized;
 ---
 <div class:list={['media', `media--${fit}`, { 'media--placeholder': !image, 'media--approx': image?.approximate }, cls]} style={`--media-ratio: ${ratio}`}>
   {pub ? (
@@ -42,7 +44,7 @@ const sized = scale !== 1 ? sizes.split(',').map(s => s.trim().replace(/\S+$/, l
       class:list={['media__img', { 'media__img--native': native }]}
       src={srcOf(pub, Math.max(...widths.filter(w => w <= 1400)))}
       srcset={srcsetOf(pub)}
-      sizes={sized}
+      sizes={lean}
       width={pub.w}
       height={pub.h}
       {alt}

@@ -51,7 +51,7 @@ if (wide.pub) {
   // Pełny zestaw czeka w data-hd-srcset i podmienia go skrypt po wczytaniu strony (motion.ts → initHeroHd); przeglądarka
   // trzyma lżejszy obraz na ekranie, dopóki ostry się nie wczyta, więc nic nie miga. Przez pierwsze sekundy kadr bywa
   // lekko miękki: świadomy wyjątek od zasady „żadne zdjęcie nie jest rozciągane ponad swój plik” (9.12), tylko na start.
-  const lightest = Math.min(...onPhone.widths);
+  const lightest = onPhone.widths.find(w => w >= 1280) ?? Math.max(...onPhone.widths);
   // Ostry zestaw dla telefonu kończy się na 1920 px: kadr na telefonie ma ok. 1370 px szerokości CSS przy gęstości 1,75,
   // więc przeglądarka brała 3200 px (ok. 480 KB) dla zdjęcia, z którego widać tylko środek. 1920 px to nadal więcej
   // pikseli niż widoczny wycinek ekranu (PageSpeed: dostarczanie obrazów, 18.12.2026).
@@ -63,7 +63,7 @@ if (wide.pub) {
   const formats: [string, string][] = [...(hasAvif(onPhone) && hasAvif(wide.pub) ? [['avif', 'image/avif'] as [string, string]] : []), ['webp', 'image/webp']];
   const light = priority && onPhone.widths.length > 1;
   for (const [ext, type] of formats) {
-    if (phone || light) sources.push({ media: MOBILE, type, srcset: light ? set(onPhone, [lightest], ext) : set(onPhone, onPhone.widths, ext), hd: light ? set(onPhone, phoneHd, ext) : undefined, sizes: phone ? fill(phone) : sizes === '100vw' ? fill(wide.pub) : sizes });
+    if (phone || onPhone.widths.length > 1) sources.push({ media: MOBILE, type, srcset: set(onPhone, light ? [lightest] : phoneHd, ext), hd: light ? set(onPhone, phoneHd, ext) : undefined, sizes: phone ? fill(phone) : sizes === '100vw' ? fill(wide.pub) : sizes });
     sources.push({ type, srcset: set(wide.pub, wide.pub.widths, ext), sizes: sizes === '100vw' ? fill(wide.pub) : sizes });
   }
   fallback = srcOf(wide.pub, 1280);

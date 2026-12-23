@@ -40,7 +40,7 @@ prawdziwe salony partnerskie z liveomeble.pl. Pliki w tym katalogu generuje `nod
 | `rooms.json` | 7 pomieszczeń (z kuchnią) |
 | `promotions.json` | promocje ze sklepu liveomeble.pl (`fixedPrice` na indeks wariantu i kolekcję, Omnibus ze sklepu) |
 | `postcodes.json` | prefiks kodu (2 cyfry) → przybliżony środek okręgu |
-| `resellers.json` | 448 salonów z bazy xlsx (443 w Polsce, 5 w Słowenii): adres, województwo, `offer` (meble skrzyniowe / tapicerka), `approx` + `note` (pinezka przybliżona) |
+| `resellers.json` | 446 salonów z bazy xlsx po korektach z `korekty-salonow.json` (441 w Polsce, 5 w Słowenii): adres, województwo, `offer` (meble skrzyniowe / tapicerka), `approx` + `note` (pinezka przybliżona) |
 | `meta.json` | data importu, źródło, liczności |
 
 ## Logika (src/lib)

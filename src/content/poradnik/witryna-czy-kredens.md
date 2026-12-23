@@ -20,7 +20,7 @@ links:
   room: "jadalnia"
 faq:
   - q: "Co lepsze do jadalni: witryna czy kredens?"
-    a: "Kredens, jeśli potrzebujesz pojemnego schowka i blatu blisko stołu. Witryna, jeśli chcesz pokazać szkło i porcelanę, a masz mało podłogi. W 17 kolekcjach Liveo są oba meble, więc możesz postawić je obok siebie."
+    a: "Kredens, jeśli potrzebujesz pojemnego schowka i blatu blisko stołu. Witryna, jeśli chcesz pokazać szkło i porcelanę, a masz mało podłogi. W wielu kolekcjach Liveo są oba meble, więc możesz postawić je obok siebie."
   - q: "Witryna czy regał na książki?"
     a: "Na dużo książek lepszy jest regał albo witryna z półkami z płyty, bo szklane półki mają w meblach Liveo obciążenie tylko do 2,5–3 kg. Półka z płyty uniesie zwykle do 5 kg, więc ciężkie albumy rozłóż na kilka półek. Za szkłem witryny książki mniej się kurzą."
   - q: "Ile można położyć na szklanej półce w witrynie?"
@@ -48,7 +48,7 @@ Witryna czy kredens? To pytanie wraca przy urządzaniu prawie każdej jadalni i 
 
 Witryna jest wysoka i wąska, ma przeszklone drzwi i służy przede wszystkim do pokazywania. Kredens jest niższy i szerszy, więcej chowa za pełnymi drzwiami i ma blat. Regał ma otwarte półki, czasem z zamkniętą szafką.
 
-W sklepach te granice się zacierają. W katalogu Liveo 19 z 20 kredensów ma przeszkloną część frontu, a witryna niska ma proporcje zbliżone do kredensu. Dlatego patrz nie tylko na nazwę, ale też na proporcje, ilość szkła i to, co kryje się za pełnymi drzwiami.
+W sklepach te granice się zacierają. W katalogu Liveo prawie wszystkie kredensy mają przeszkloną część frontu, a witryna niska ma proporcje zbliżone do kredensu. Dlatego patrz nie tylko na nazwę, ale też na proporcje, ilość szkła i to, co kryje się za pełnymi drzwiami.
 
 | Cecha | Witryna | Kredens | Regał |
 |---|---|---|---|
@@ -60,15 +60,15 @@ W sklepach te granice się zacierają. W katalogu Liveo 19 z 20 kredensów ma pr
 
 ## Jakie wymiary mają witryna, kredens i regał?
 
-Wszystkie trzy mają podobną głębokość, ok. 40 cm. Różnią się wysokością i szerokością, czyli tym, ile zajmują ściany i podłogi. W katalogu Liveo jest 71 witryn, 20 kredensów i 18 [regałów](/meble/regaly/). Ich wymiary wyglądają tak:
+Wszystkie trzy mają podobną głębokość, ok. 40 cm. Różnią się wysokością i szerokością, czyli tym, ile zajmują ściany i podłogi. Tak wyglądają wymiary witryn, kredensów i [regałów](/meble/regaly/) w katalogu Liveo:
 
-| Mebel (liczba modeli) | Szerokość | Wysokość | Głębokość |
+| Mebel | Szerokość | Wysokość | Głębokość |
 |---|---|---|---|
-| Witryna wysoka (52) | 47,5–93 cm | 191,4–200,4 cm | 37–41,5 cm |
-| Witryna niska (18) | 83–128 cm | 127,4–160,5 cm | 38,5–40,5 cm |
-| Kredens wysoki (12) | 90–128 cm | 130–147 cm | 39–40 cm |
-| Kredens niski (8) | 144,4–159,5 cm | 84–104,6 cm | 39,5–41,5 cm |
-| Regał (18) | 54,5–71,5 cm | 192–198 cm | 38,5–40 cm |
+| Witryna wysoka | 47,5–93 cm | 191,4–200,4 cm | 37–41,5 cm |
+| Witryna niska | 83–128 cm | 127,4–160,5 cm | 38,5–40,5 cm |
+| Kredens wysoki | 90–128 cm | 130–147 cm | 39–40 cm |
+| Kredens niski | 144,4–159,5 cm | 84–104,6 cm | 39,5–41,5 cm |
+| Regał | 54,5–71,5 cm | 192–198 cm | 38,5–40 cm |
 
 Z tabeli wynika prosty wniosek. Wąska witryna o szerokości 55 cm zajmuje ok. 0,2 m² podłogi, a niski kredens o szerokości 150 cm ok. 0,6 m², czyli prawie trzy razy więcej. W zamian kredens daje blat na wysokości ok. 85–105 cm, na którym postawisz lampę albo półmisek podczas obiadu.
 
@@ -82,7 +82,7 @@ Decyduje nośność półek. W kartach produktu Liveo szklane półki w witrynac
 
 Książki też ustawiaj na półkach z płyty. Za szkłem witryny mniej się kurzą, a na otwartym regale są pod ręką.
 
-Na sztućce i obrusy potrzebujesz szuflad, a te w kredensach nie są regułą. W katalogu Liveo szuflady ma 3 z 20 kredensów, na przykład [kredens NAOMI NA04](/produkt/kredens-naomi-na04/) z trzema szufladami. Jeśli wybrany kredens ich nie ma, dobierz do niego komodę z tej samej kolekcji.
+Na sztućce i obrusy potrzebujesz szuflad, a te w kredensach nie są regułą. W katalogu Liveo szuflady ma tylko kilka kredensów, na przykład [kredens NAOMI NA04](/produkt/kredens-naomi-na04/) z trzema szufladami. Jeśli wybrany kredens ich nie ma, dobierz do niego komodę z tej samej kolekcji.
 
 W witrynach Liveo front ma zwykle szkło hartowane o grubości 4–5 mm. Takie szkło po stłuczeniu rozpada się na drobne, tępe kawałki. Szkło przyciemniane, grafitowe albo brązowe, mniej odsłania zawartość, więc wybacza mniej równo ustawione rzeczy. Podświetlenie LED jest w większości witryn Liveo dostępne w opcji.
 
@@ -134,7 +134,7 @@ Użyj kołków dobranych do rodzaju ściany: inne są do betonu i cegły, inne d
 
 ### Co lepsze do jadalni: witryna czy kredens?
 
-Kredens, jeśli potrzebujesz pojemnego schowka i blatu blisko stołu. Witryna, jeśli chcesz pokazać szkło i porcelanę, a masz mało podłogi. W 17 kolekcjach Liveo są oba meble, więc możesz postawić je obok siebie.
+Kredens, jeśli potrzebujesz pojemnego schowka i blatu blisko stołu. Witryna, jeśli chcesz pokazać szkło i porcelanę, a masz mało podłogi. W wielu kolekcjach Liveo są oba meble, więc możesz postawić je obok siebie.
 
 ### Witryna czy regał na książki?
 

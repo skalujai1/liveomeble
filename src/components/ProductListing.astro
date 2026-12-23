@@ -1,10 +1,11 @@
 ---
-// Lista mebli z filtrami (pomieszczenie, rodzaj, kolekcja, kolor frontu, kolor korpusu, dostawa w 72 h) i sortowaniem.
+// Lista mebli z filtrami (szerokość, pomieszczenie, rodzaj, kolekcja, kolor frontu, kolor korpusu, dostawa w 72 h;
+// przy łóżkach rozmiar materaca i pojemnik) i sortowaniem. Liczba przy opcji: ile mebli z tej listy ją ma.
 // Nad kartami pasek: „Filtry” (telefon), liczba mebli i sortowanie; pod nim wybrane filtry do usunięcia jednym kliknięciem.
 // Bez JS: zwykły formularz GET i pełna lista w HTML. Z JS (scripts/listing.ts): filtrowanie bez przeładowania,
 // adres aktualizowany przez history.replaceState (canonical zostaje bez parametrów).
 import ProductCard from './ProductCard.astro';
-import { boardFinishes, collectionsAZ, pages, productCount, rooms, site, types, type Product } from '../lib/site';
+import { boardFinishes, collectionsAZ, discountPercent, pages, priceAt, productCount, rooms, site, types, url, type Product } from '../lib/site';
 import { fill } from '../lib/text';
 
 interface Props {
@@ -24,30 +25,33 @@ const g = (gid: string) => f.groups.find(x => x.id === gid)!;
 // Opcje tylko z wartościami, które występują na tej liście (bez pustych wyników „na start”).
 // Kolory frontu i korpusu osobno (19.12, prośba Liveo), od najczęstszych: próbka i nazwa obok.
 type V = Product['variants'][number];
+type Option = { value: string; label: string; n: number };
+// Lista promocji: filtr koloru nie może pokazać mebla w kolorze bez obniżki.
+const variantsOf = (p: Product) => (action !== url.promotions ? p.variants : p.variants.filter(v => { const x = priceAt(p, v.code); return !!x && discountPercent(x) > 0; }));
+const count = (test: (p: Product) => boolean) => products.filter(test).length;
 function colorOptions(pick: (v: V) => string | null | undefined) {
   const n = new Map<string, number>();
-  for (const p of products) for (const id of new Set(p.variants.map(pick).filter(Boolean) as string[])) n.set(id, (n.get(id) ?? 0) + 1);
-  return boardFinishes.filter(b => n.has(b.id)).sort((a, b) => n.get(b.id)! - n.get(a.id)! || a.label.localeCompare(b.label, 'pl')).map(b => ({ value: b.id, label: b.label }));
+  for (const p of products) for (const id of new Set(variantsOf(p).map(pick).filter(Boolean) as string[])) n.set(id, (n.get(id) ?? 0) + 1);
+  return boardFinishes.filter(b => n.has(b.id)).sort((a, b) => n.get(b.id)! - n.get(a.id)! || a.label.localeCompare(b.label, 'pl')).map(b => ({ value: b.id, label: b.label, n: n.get(b.id)! }));
 }
-const has = {
-  pokoj: new Set(products.flatMap(p => p.rooms)),
-  typ: new Set(products.map(p => types.find(t => t.id === p.type)!.slug)),
-  kolekcja: new Set(products.map(p => p.collection)),
-};
-const options: Record<string, { value: string; label: string }[]> = {
-  pokoj: rooms.filter(r => has.pokoj.has(r.slug)).map(r => ({ value: r.slug, label: r.name })),
-  typ: types.filter(t => has.typ.has(t.slug)).map(t => ({ value: t.slug, label: t.plural })),
-  kolekcja: collectionsAZ.filter(c => has.kolekcja.has(c.slug)).map(c => ({ value: c.slug, label: c.name })),
+const beds = products.every(p => p.bed);
+const sizes = beds ? [...new Set(products.map(p => p.bed!.size).filter(s => s !== null))].sort((a, b) => a - b) : [];
+const options: Record<string, Option[]> = {
+  rozmiar: sizes.map(s => ({ value: String(s), label: `${s} cm`, n: count(p => p.bed!.size === s) })),
+  pokoj: rooms.map(r => ({ value: r.slug, label: r.name, n: count(p => p.rooms.includes(r.slug)) })).filter(o => o.n),
+  typ: types.map(t => ({ value: t.slug, label: t.plural, n: count(p => p.type === t.id) })).filter(o => o.n),
+  kolekcja: collectionsAZ.map(c => ({ value: c.slug, label: c.name, n: count(p => p.collection === c.slug) })).filter(o => o.n),
   front: colorOptions(v => v.finish.front),
   korpus: colorOptions(v => v.finish.body ?? v.finish.front),
 };
 const swatch = Object.fromEntries(boardFinishes.map(b => [b.id, b.hex]));
 const COLOR_KEYS = ['front', 'korpus'];
-const multi = ['pokoj', 'typ', 'kolekcja', 'front', 'korpus'].filter(x => !hide.includes(x) && options[x].length > 1);
-const dostawa = g('dostawa');
-const anyDelivery = products.some(p => p.delivery72);
+const multi = ['rozmiar', 'pokoj', 'typ', 'kolekcja', 'front', 'korpus'].filter(x => !hide.includes(x) && options[x].length > 1);
+const storage = beds ? count(p => p.bed!.storage) : 0;
+const delivery = count(p => p.delivery72);
+const [widthBefore, widthAfter] = g('szer').label.split('{n}');
 /** Teksty dla scripts/listing.ts (już w języku strony). */
-const texts = { open: f.open, apply: f.apply, remove: f.removeFilter, status: cfg.pagination!.shown };
+const texts = { open: f.open, apply: f.apply, remove: f.removeFilter, clear: f.clear, width: g('szer').label, status: cfg.pagination!.shown };
 const total = productCount(products.length);
 // Zwarte filtry: długie grupy pokazują początek (kolory: najczęstsze), reszta pod „Więcej”.
 const VISIBLE: Record<string, number> = { front: 8, korpus: 8, kolekcja: 8 };
@@ -75,6 +79,15 @@ const split = (key: string) => {
   </div>
   <form class="filters" id={`${id}-filtry`} action={action} method="get" data-listing-form aria-label={f.title}>
     <div class="filters__groups">
+      <div class="filters__group">
+        <label class="filters__width"><span>{widthBefore}</span> <input class="field__control" type="text" inputmode="numeric" name={g('szer').param} maxlength="6" autocomplete="off" /> <span>{widthAfter}</span></label>
+        {storage > 0 && (
+          <label class="check check--toggle">
+            <input type="checkbox" name={g('pojemnik').param} value={g('pojemnik').value} />
+            <span>{g('pojemnik').label} <small>{storage}</small></span>
+          </label>
+        )}
+      </div>
       {multi.map(key => (
         <fieldset class="filters__group" data-filter={key}>
           <legend class="filters__legend">{g(key).label}</legend>
@@ -88,12 +101,12 @@ const split = (key: string) => {
                       <label class="check check--color">
                         <input type="checkbox" name={g(key).param} value={o.value} />
                         <span class="swatch" style={`--swatch: ${swatch[o.value]}`} aria-hidden="true"></span>
-                        <span>{o.label}</span>
+                        <span>{o.label} <small>{o.n}</small></span>
                       </label>
                     ) : (
                       <label class="check">
                         <input type="checkbox" name={g(key).param} value={o.value} />
-                        <span>{o.label}</span>
+                        <span>{o.label} <small>{o.n}</small></span>
                       </label>
                     )}
                   </li>
@@ -110,11 +123,11 @@ const split = (key: string) => {
           })}
         </fieldset>
       ))}
-      {anyDelivery && (
+      {delivery > 0 && (
         <div class="filters__group filters__group--inline">
           <label class="check check--toggle">
-            <input type="checkbox" name={dostawa.param} value={dostawa.value} />
-            <span>{dostawa.label}</span>
+            <input type="checkbox" name={g('dostawa').param} value={g('dostawa').value} />
+            <span>{g('dostawa').label} <small>{delivery}</small></span>
           </label>
         </div>
       )}
@@ -126,7 +139,7 @@ const split = (key: string) => {
   </form>
 
   <ul class="product-grid" data-listing-list aria-label={cfg.title}>
-    {products.map((p, i) => <ProductCard product={p} headingLevel={headingLevel} order={i} looks />)}
+    {products.map((p, i) => <ProductCard product={p} headingLevel={headingLevel} order={i} looks variants={variantsOf(p)} />)}
   </ul>
   <div class="listing__more">
     <p class="listing__status" data-listing-status hidden></p>

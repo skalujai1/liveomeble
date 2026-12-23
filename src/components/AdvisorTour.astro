@@ -23,6 +23,8 @@ const pin = '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5
       <button class="adv-tour__x" type="button" data-tour-close aria-label="Zamknij samouczek"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" set:html={x} /></button>
     </header>
 
+    {/* fokus zostaje na „Dalej”: treść nowego kroku słychać stąd (scripts/advisor-tour.ts) */}
+    <p class="visually-hidden" role="status" data-tour-live></p>
     <div class="adv-tour__slides">
       <section class="adv-tour__slide is-active" data-tour-slide="0" aria-labelledby="adv-tour-s1">
         <div class="t-stage t-stage--1" aria-hidden="true">

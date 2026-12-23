@@ -19,7 +19,8 @@ key = lambda name, addr: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD', 
 old_ids = {}
 if os.path.exists(OUT):
     for s in json.load(open(OUT, encoding='utf-8'))['stores']:
-        old_ids[key(s['name'], f"{s['street']}, {s['postcode']} {s['city']}")] = s['id']
+        # dwa takie same wpisy (421 i 421b): pierwszy zachowuje swoje id, drugi dostanie je z „b” niżej
+        old_ids.setdefault(key(s['name'], f"{s['street']}, {s['postcode']} {s['city']}"), s['id'])
 
 ws = openpyxl.load_workbook(SRC, data_only=True).worksheets[0]
 rows = ws.iter_rows(values_only=True)

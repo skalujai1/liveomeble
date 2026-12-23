@@ -126,15 +126,23 @@ export function arrangementByName(name: string, title = ''): ImageRef | null {
   return null;
 }
 
+const bare = (s: string) => decodeURIComponent(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+/** Aranżacje, na których są meble tej kolekcji. Karty IRMA podają też zdjęcia G-TE (wspólny stół i ława): plik bez nazwy
+ *  kolekcji, który ma w danych także inna kolekcja, należy do tamtej. */
+function ownArrangements(c: Collection) {
+  return (c.arrangements as (PublicImage & { room: string; url: string })[]).filter(a => bare(a.url).includes(bare(c.name))
+    || !collections.some(x => x !== c && (x.arrangements as { url: string }[]).some(y => y.url === a.url)));
+}
+
 /** Wszystkie aranżacje kolekcji (galeria na stronie kolekcji). */
 export function collectionImages(c: Collection): ImageRef[] {
-  return (c.arrangements as (PublicImage & { room: string })[]).map(a => ref(a, `Kolekcja ${c.name} w aranżacji`)!);
+  return ownArrangements(c).map(a => ref(a, `Kolekcja ${c.name} w aranżacji`)!);
 }
 
 /** Aranżacja pomieszczenia: zdjęcie z kart, na którym jest to pomieszczenie (kolejne `index` — inne kolekcje). */
 export function roomImage(roomSlug: string, _frame: 'wide' | 'tall' = 'wide', index = 0): ImageRef | null {
   // duże kadry (nagłówki, pasy na pełną szerokość): tylko zdjęcia od 1600 px; mniejsze dopiero, gdy innych nie ma
-  const of = (onlySharp: boolean) => collections.flatMap(c => (c.arrangements as (PublicImage & { room: string })[])
+  const of = (onlySharp: boolean) => collections.flatMap(c => ownArrangements(c)
     .filter(a => a.room === roomSlug && (!onlySharp || (isSharp(a) && !a.ai))).slice(0, 1).map(a => ({ a, c })));
   const sharp = of(true);
   const hits = sharp.length ? sharp : of(false);

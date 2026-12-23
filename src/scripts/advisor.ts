@@ -1,7 +1,8 @@
 // Pełny doradca wnętrz (/doradca-wnetrz/): cztery kroki — zdjęcie, pokój i kolory, komplety, gdzie kupić.
 // Dobór mebli i rozumienie poleceń: te same moduły co mały czat (liveo-assistant/widget/recommender.js).
 // Analiza zdjęcia (engine.js: MobileCLIP + paleta barw) ładuje się dopiero przy pierwszym zdjęciu,
-// z kopii widżetu w /liveo-assistant/widget/ (tools/sync-assistant.mjs). Zdjęcie nie opuszcza przeglądarki.
+// z kopii widżetu w /liveo-assistant/widget/ (tools/sync-assistant.mjs) i działa w przeglądarce. Poza nią zdjęcie wychodzi
+// tylko przez sendPhoto: za zgodą, gdy w studiu jest już mebel (perspektywa pokoju), i do wizualizacji.
 // Czat przekazuje tu zdjęcie, analizę i komplet przez sessionStorage „lv-advisor” (liveo-assistant.js, handoff()).
 // Strona mebla przekazuje mebel i kolor w adresie (?mebel=<id z katalogu>): mebel czeka na zdjęcie pokoju i trafia prosto do studia.
 import {
@@ -16,6 +17,7 @@ import { estimateProgress, loadBar, rememberMs, setLoadBar, typicalMs } from '..
 import { normalizePostcode } from '../lib/locator.js';
 import { guessPostcode, postcodeConsent, rememberPostcode } from '../lib/postcode-guess';
 import { cutout } from '../lib/cutout.js';
+import { stepHistory } from '../lib/step-history.js';
 import {
   DEFAULT_CAMERA, SCALE_LIMITS, TOUCH_CM, WALL_HOLD_CM, basePoint, clampAnchor, cleanCamera, cropBack, describeBox, dimsFor, elevationFor, frameFor, freeSpot,
   freeStanding, guideSvg, insideRoom, keepInFrame, keepTouching, moveBy, nearestInLine, normTurn, placeAt, placeBase, placeOnWall, scaledCamera, shapes, snap, standee, swapInPlace, toFrame, toWall, view,
@@ -104,7 +106,7 @@ export function initAdvisor() {
   const isTouch = matchMedia('(pointer: coarse)').matches;
 
   const S = {
-    step: 0, reached: 0, busy: false,
+    step: 0, reached: 0,
     photo: null as string | null,
     analysis: null as any,
     room: null as string | null,
@@ -187,6 +189,21 @@ export function initAdvisor() {
   // Wstecz: krok do tyłu. W trakcie wizualizacji (stop != null) ten sam przycisk i przycisk przy pasku postępu ją przerywają.
   const backBtn = $<HTMLButtonElement>('[data-adv-back]');
   let stop: AbortController | null = null;
+  // Jeden znacznik bieżącego zdjęcia i przebiegu. Nowe zdjęcie i „Zacznij od nowa” zaczynają nowy przebieg (newRun), więc
+  // spóźniona analiza (run) i zapytania ze zdjęciem (net) niczego już nie zmieniają. Cofnięta zgoda przerywa same wysyłki (cutNet).
+  let picks = 0, run = 0, net = new AbortController();
+  function cutNet() {
+    stop?.abort();
+    stop = null;
+    net.abort();
+    net = new AbortController();
+    camAsked = '';
+  }
+  function newRun(n = ++picks) {
+    run = n;
+    cutNet();
+    status('');
+  }
   function paintBack() {
     backBtn.hidden = S.step === 0 && !stop;
     backBtn.classList.toggle('is-stop', !!stop);
@@ -194,13 +211,24 @@ export function initAdvisor() {
   }
   backBtn.addEventListener('click', () => {
     if (stop) { stop.abort(); return; }
-    const i = Math.max(0, S.step - 1);
+    openStep(Math.max(0, S.step - 1));
+  });
+  // „Wstecz” w przeglądarce (na telefonie gest) cofa o krok; po „Zacznij od nowa” dalsze kroki są zamknięte
+  const steps = stepHistory(window, () => S.step, k => {
+    const dialog = document.querySelector<HTMLDialogElement>('dialog[open]'); // otwarte okno katalogu: „Wstecz” zamyka tylko je
+    if (dialog) { dialog.close(); steps.follow(); return; }
+    stop?.abort();
+    openStep(canOpen(k) ? k : 0);
+  });
+  function openStep(i: number) {
     go(i);
     if (i === 2) renderResults();
-  });
+  }
 
+  /** `focus: false`: krok ustawia strona (wejście z linku, odtworzony stan), nie klient. */
   function go(step: number, { focus = true } = {}) {
     S.step = step;
+    if (focus) steps.follow(); else steps.settle();
     paintBack();
     queueMicrotask(saveState);
     S.reached = Math.max(S.reached, step);
@@ -240,16 +268,11 @@ export function initAdvisor() {
   }
 
   tabs.forEach((t, i) => t.addEventListener('click', () => {
-    if (!canOpen(i) || i === S.step) return;
-    go(i);
-    if (i === 2) renderResults();
+    if (canOpen(i) && i !== S.step) openStep(i);
   }));
   root.addEventListener('click', e => {
     const el = (e.target as Element).closest<HTMLElement>('[data-go]');
-    if (!el) return;
-    const i = Number(el.dataset.go);
-    go(i);
-    if (i === 2) renderResults();
+    if (el) openStep(Number(el.dataset.go));
   });
 
   // ----- krok 1: zdjęcie albo pomieszczenie ---------------------------------------------
@@ -265,13 +288,31 @@ export function initAdvisor() {
   }
   // Zgoda na przetwarzanie zdjęcia jest w polu zdjęcia; bez niej nie otwieramy wyboru pliku (polityka: #wizualizacja-ai)
   const consentBox = $<HTMLInputElement>('[data-consent-photo]');
-  const needConsent = () => {
+  let waiting: File | null = null; // zdjęcie upuszczone albo wklejone przed zgodą: rusza po jej zaznaczeniu
+  /** Cała treść zgody w oknie, nad przyklejonym paskiem przycisków (sam focus przewijał tylko tyle, żeby pole było pod nim). */
+  const showConsent = (box: HTMLInputElement) => {
+    box.closest('.advisor-consent')!.scrollIntoView({ block: 'nearest' });
+    box.focus({ preventScroll: true });
+  };
+  const needConsent = (file?: File) => {
     if (consentBox.checked) return false;
+    if (file) waiting = file;
     showDropError(boot.consent?.required || 'Zaznacz zgodę na przetwarzanie zdjęcia.', { consent: true });
-    consentBox.focus();
+    showConsent(consentBox);
     return true;
   };
-  consentBox.addEventListener('change', () => { if (consentBox.checked) { dropError.hidden = true; clearTimeout(dropErrorTimer); } });
+  consentBox.addEventListener('change', () => {
+    if (consentBox.checked) {
+      dropError.hidden = true;
+      clearTimeout(dropErrorTimer);
+      if (waiting) void onPhoto(waiting);
+    } else {
+      waiting = null;
+      cutNet();
+    }
+    updateStudio();
+    saveState(); // wycofana zgoda nie wraca po odświeżeniu, także bez zdjęcia
+  });
   $$('[data-pick="camera"]').forEach(b => b.addEventListener('click', () => { if (!needConsent()) cameraInput.click(); }));
   $$('[data-pick="file"]').forEach(b => b.addEventListener('click', () => { if (!needConsent()) fileInput.click(); }));
   for (const input of [fileInput, cameraInput]) {
@@ -282,14 +323,28 @@ export function initAdvisor() {
     });
   }
   let depth = 0;
-  const hasFiles = (e: DragEvent) => [...(e.dataTransfer?.types || [])].includes('Files');
+  let ownDrag = false; // obrazek przeciągany z tej strony (np. zdjęcie mebla) przeglądarka też zgłasza jako plik
+  document.addEventListener('dragstart', () => { ownDrag = true; });
+  document.addEventListener('dragend', () => { ownDrag = false; });
+  const hasFiles = (e: DragEvent) => !ownDrag && [...(e.dataTransfer?.types || [])].includes('Files');
+  const isPhoto = (f: File) => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name);
+  const NOT_PHOTO = 'To nie jest zdjęcie. Wybierz plik JPG, PNG albo WEBP.';
   drop.addEventListener('dragenter', e => { if (hasFiles(e)) { depth++; drop.classList.add('is-over'); } });
   drop.addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; drop.classList.remove('is-over'); } });
-  drop.addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
-  drop.addEventListener('drop', e => {
-    e.preventDefault(); depth = 0; drop.classList.remove('is-over');
-    const file = [...(e.dataTransfer?.files || [])][0];
-    if (file) onPhoto(file);
+  // Plik upuszczony gdziekolwiek na stronie to zdjęcie pokoju: bez tego przeglądarka otwiera go zamiast doradcy.
+  document.addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+  document.addEventListener('drop', e => {
+    depth = 0;
+    drop.classList.remove('is-over');
+    if (e.defaultPrevented || !hasFiles(e)) return;
+    e.preventDefault();
+    const file = e.dataTransfer?.files[0];
+    if (!file) return;
+    if (S.step !== 0) {
+      if (!isPhoto(file)) { status(NOT_PHOTO, 'error'); return; }
+      go(0); // tam są zgoda i komunikaty o zdjęciu
+    }
+    void onPhoto(file);
   });
   document.addEventListener('paste', e => {
     if (S.step !== 0) return;
@@ -325,12 +380,13 @@ export function initAdvisor() {
   }
 
   async function onPhoto(file: File) {
-    if (S.busy || needConsent()) return;
-    if (!file.type.startsWith('image/') && !/\.(heic|heif)$/i.test(file.name)) {
-      showDropError('To nie jest zdjęcie. Wybierz plik JPG, PNG albo WEBP.');
-      return;
-    }
-    S.busy = true;
+    if (!isPhoto(file)) { showDropError(NOT_PHOTO); return; }
+    if (needConsent(file)) return;
+    waiting = null;
+    // Numer próby, nie blokada: liczy się ostatnio wybrane zdjęcie. Przebieg zaczyna się dopiero, gdy plik da się otworzyć,
+    // więc zły plik nie przerywa analizy ani wizualizacji poprzedniego zdjęcia.
+    const my = ++picks;
+    let slow = 0;
     dropError.hidden = true;
     drop.setAttribute('aria-busy', 'true');
     try {
@@ -348,6 +404,8 @@ export function initAdvisor() {
         showDropError('Nie udało się otworzyć tego zdjęcia. Jeśli to plik HEIC z iPhone’a, zapisz go jako JPG albo zrób zrzut ekranu zdjęcia.');
         return;
       }
+      if (my < run) return;
+      newRun(my);
       Object.assign(S, { photo: canvas.toDataURL('image/jpeg', 0.82), analysis: null, room: null, tone: 0, type: '', main: null });
       S.skip.clear();
       S.reached = 1; // nowe zdjęcie: komplety trzeba wyliczyć od nowa
@@ -359,33 +417,45 @@ export function initAdvisor() {
       const note = (text: string) => { items[1].querySelector('.advisor-progress__note')!.textContent = text; };
       mark(0);
       await sleep(300);
+      if (my !== run) return;
       mark(1);
       engine ??= new m.VisionEngine({ embeddingsUrl: boot.embeddingsUrl });
-      if (!engine.ready) note(' · pierwsze uruchomienie, pobieram model');
+      note(engine.ready ? '' : ' · pierwsze uruchomienie, pobieram model');
       engine.onProgress = (v: number) => note(v < 1 ? ` · pobieram model ${Math.round(v * 100)}%` : '');
+      // wolne łącze: pokój można wybrać samemu, analiza trwa dalej w tle
+      slow = window.setTimeout(() => {
+        if (my !== run) return;
+        seenLead.textContent = 'Analiza trwa dłużej niż zwykle. Możesz poczekać albo wybrać pomieszczenie poniżej.';
+        seenForm.hidden = false;
+        syncControls();
+      }, 15000);
       let analysis: any;
       try {
         [analysis] = await Promise.all([engine.analyze(canvas), catalog()]);
       } catch (err) {
         console.error('[Liveo]', err);
+        if (my !== run) return;
         progress.hidden = true;
         seenLead.textContent = 'Nie udało się teraz przeanalizować zdjęcia. Sprawdź połączenie z internetem i spróbuj ponownie albo wybierz pomieszczenie poniżej.';
         seenForm.hidden = false;
+        syncControls();
         return;
-      } finally {
-        note('');
       }
+      if (my !== run) return;
+      clearTimeout(slow);
+      note('');
       mark(2);
       await sleep(400);
+      if (my !== run) return;
       mark(3);
       S.analysis = analysis;
       const d = analysis.decision;
-      if (d.type === 'room') S.room = d.room;
+      if (d.type === 'room') S.room ??= d.room; // pokój wybrany w trakcie długiej analizy zostaje
       renderSeen();
-      if (want) await openStudioWithWant();
+      if (want && S.step === 1) await openStudioWithWant();
     } finally {
-      S.busy = false;
-      drop.removeAttribute('aria-busy');
+      clearTimeout(slow);
+      if (my === picks) drop.removeAttribute('aria-busy');
     }
   }
 
@@ -420,11 +490,14 @@ export function initAdvisor() {
     seenForm.hidden = analyzing;
     if (analyzing) {
       seenLead.textContent = 'Analizuję zdjęcie w Twojej przeglądarce…';
+      syncControls(); // pokój z poprzedniego zdjęcia nie zostaje zaznaczony
       return;
     }
     const products = productsCache;
     let lead = '';
-    if (!a) {
+    if (!a && S.photo) {
+      lead = 'Nie mam pewności, jakie to pomieszczenie. Wybierz je poniżej.';
+    } else if (!a) {
       lead = 'Bez zdjęcia doradca dobiera meble w uniwersalnej, jasnej kolorystyce. Zdjęcie możesz dodać w każdej chwili.';
     } else {
       const d = a.decision;
@@ -433,13 +506,9 @@ export function initAdvisor() {
       const pal = a.palette ? `, w ${paletteText(a.palette.words)} barwach` : '';
       switch (d.type) {
         case 'room':
-          if (d.room === 'kuchnia' && boot.rooms.jadalnia) {
-            // Kuchni nie ma na liście pomieszczeń; stoły i kredensy z jadalni pasują do kuchni z częścią jadalną.
-            lead = `Widzę **kuchnię**${styleTxt}${pal}. Do kuchni z częścią jadalną pasują meble z jadalni, czyli stoły i kredensy, więc zaznaczyłem jadalnię.`;
-            S.room = 'jadalnia';
-          } else if (!boot.rooms[d.room] || (products.length && !availableRoom(d.room, products))) {
+          if (!boot.rooms[d.room] || (products.length && !availableRoom(d.room, products))) {
             lead = `Widzę **${roomAcc(d.room) ?? 'pomieszczenie'}**, ale nie mam do tego pomieszczenia propozycji. Wybierz inne poniżej.`;
-            S.room = null;
+            if (S.room === d.room) S.room = null;
           } else {
             const alt = d.confidence < 0.6 && d.alternatives?.[0] && boot.rooms[d.alternatives[0]] ? ` Jeśli to raczej ${roomName(d.alternatives[0])}, wybierz to poniżej.` : '';
             lead = `Widzę **${roomAcc(d.room)}**${styleTxt}${pal}.${alt}`;
@@ -471,7 +540,7 @@ export function initAdvisor() {
     syncControls();
   }
 
-  $('[data-force-room]').addEventListener('click', () => { problem.hidden = true; seenForm.hidden = false; });
+  $('[data-force-room]').addEventListener('click', () => { problem.hidden = true; seenForm.hidden = false; syncControls(); });
   $$<HTMLInputElement>('[data-room-radio]').forEach(r => r.addEventListener('change', () => {
     S.room = r.value; S.type = ''; S.main = null; S.skip.clear();
     syncControls();
@@ -482,7 +551,12 @@ export function initAdvisor() {
     if (S.step === 2) renderResults();
   }));
   showSetsBtn.addEventListener('click', () => {
-    if (!S.room) return;
+    if (!S.room) { // wysokie zdjęcie na telefonie: lista pomieszczeń jest pod ekranem
+      const first = $<HTMLInputElement>('[data-room-radio]');
+      first.closest('fieldset')!.scrollIntoView({ block: 'center' });
+      first.focus({ preventScroll: true, focusVisible: true } as FocusOptions);
+      return;
+    }
     S.main = null;
     S.reached = Math.max(S.reached, 2);
     go(2);
@@ -496,13 +570,14 @@ export function initAdvisor() {
     const keep = fType.value;
     fType.replaceChildren(h('option', { value: '' }, 'Cały komplet'), ...types.map(t => h('option', { value: t }, TYPES[t][1])));
     fType.value = types.includes(S.type) ? S.type : types.includes(keep) && keep === S.type ? keep : '';
-    if (!types.includes(S.type)) S.type = '';
+    if (productsCache.length && !types.includes(S.type)) S.type = ''; // bez katalogu (odtwarzanie stanu) rodzaju nie da się ocenić
   }
 
   function syncControls() {
     $$<HTMLInputElement>('[data-room-radio]').forEach(r => { r.checked = r.value === S.room; });
     $$<HTMLInputElement>('[data-tone-radio]').forEach(r => { r.checked = Number(r.value) === S.tone; });
-    showSetsBtn.disabled = !S.room;
+    showSetsBtn.disabled = !S.room && seenForm.hidden; // w czasie analizy i przy zdjęciu bez wnętrza listy pomieszczeń nie widać
+    showSetsBtn.textContent = S.room || seenForm.hidden ? 'Pokaż komplety' : 'Wybierz pomieszczenie';
     if (S.room) fRoom.value = S.room;
     if (S.maxPrice && ![...fBudget.options].some(o => o.value === String(S.maxPrice))) {
       fBudget.append(h('option', { value: S.maxPrice }, `do ${formatPrice(S.maxPrice)}`));
@@ -511,6 +586,7 @@ export function initAdvisor() {
     fCheaper.checked = S.cheaper;
     fillTypes();
     tabs.forEach((t, i) => { t.disabled = !canOpen(i); });
+    saveState();
   }
 
   fRoom.addEventListener('change', () => { S.room = fRoom.value; S.type = ''; S.main = null; S.skip.clear(); renderResults(); });
@@ -556,8 +632,8 @@ export function initAdvisor() {
 
   // ----- studio wizualizacji: zdjęcie klienta na górze, do 3 mebli dodanych plusem, kropki z nazwą i linkiem ---------
   // Worker /wizualizacja → OpenRouter (model obrazów, potem model, który zaznacza, gdzie stoją meble).
-  // Zdjęcie wysyłamy wyłącznie po kliknięciu „Wstaw do zdjęcia” i przy zaznaczonej zgodzie. Przy tej samej zgodzie
-  // Worker raz na zdjęcie odczytuje z niego ustawienia aparatu (/wizualizacja/kamera), żeby bryły mebli stały w perspektywie.
+  // Zdjęcie wychodzi tylko przy zaznaczonej zgodzie (sendPhoto): po wybraniu pierwszego mebla Worker raz na zdjęcie odczytuje
+  // z niego ustawienia aparatu (/wizualizacja/kamera), żeby bryły mebli stały w perspektywie, a po „Wstaw do zdjęcia” wstawia meble.
   // Meble przeciągnięte na zdjęcie to szare bryły w prawdziwej wielkości (src/lib/room-box.js): rosną i maleją z głębią,
   // obracają się do ściany, dosuwają do sąsiadów; model obrazów dostaje kopię zdjęcia z bryłami i ich obrys w procentach.
   const MAX_PICK = 3;
@@ -593,10 +669,11 @@ export function initAdvisor() {
   const stCoach = $('[data-studio-coach]');
   const stCoachTitle = $('[data-studio-coach-title]');
   const stCoachSub = $('[data-studio-coach-sub]');
-  // Na komputerze podpowiedź leży na górze zdjęcia (pas pod kadrem ma stałą wysokość, kadr się nie zmienia), na telefonie pod kadrem
+  // Na komputerze podpowiedź leży u góry ściany (pas pod kadrem ma stałą wysokość, kadr się nie zmienia), nie w kadrze:
+  // przy pionowym zdjęciu byłaby wąską kolumną przez całe zdjęcie. Na telefonie pod kadrem
   const coachHome = stCoach.parentElement as HTMLElement;
   const coachWide = matchMedia('(min-width: 64rem)');
-  const placeCoach = () => { if (coachWide.matches) stFrame.append(stCoach); else coachHome.prepend(stCoach); };
+  const placeCoach = () => { if (coachWide.matches) stFrame.closest('.adv-wall')!.append(stCoach); else coachHome.prepend(stCoach); };
   coachWide.addEventListener('change', placeCoach);
   placeCoach();
   const stLive = $('[data-studio-live]');
@@ -623,34 +700,46 @@ export function initAdvisor() {
     sig: '', // ustawienie brył, z którego powstała wizualizacja (sigNow); inne ustawienie tych samych mebli = „Wstaw w nowym miejscu”
   };
   // ----- cofanie zmian na zdjęciu (przycisk na kadrze, Ctrl+Z): lista mebli, ich miejsca i obrót, suwak wielkości -----
-  type Snap = { picked: Product[]; boxes: Record<string, Box>; scale: number };
+  type Snap = { picked: Product[]; boxes: Record<string, Box>; scale: number; cam: Cam | null | undefined };
   const stBack = $<HTMLButtonElement>('[data-studio-back]');
   const hist: Snap[] = [];
   let histKey = '', histT = 0;
-  const snapNow = (): Snap => ({ picked: [...ST.picked], boxes: { ...ST.boxes }, scale: ST.scale });
+  const snapNow = (): Snap => ({ picked: [...ST.picked], boxes: { ...ST.boxes }, scale: ST.scale, cam: ST.cam });
+  /** Układ z `was`. Odczyt kamery zostaje: bryły ustawione przed nim przechodzą do nowego widoku tak samo jak w chwili odczytu. */
+  function restore(was: Snap) {
+    const { cam } = ST;
+    Object.assign(ST, was);
+    const before = viewNow();
+    ST.cam = cam;
+    if (was.cam !== cam) rebase(before);
+  }
   const paintBackMove = () => { stBack.hidden = !hist.length || ST.busy || (!!ST.result && !ST.showOriginal); };
   /** Zapamiętuje stan sprzed zmiany. Seria tej samej zmiany (`key`: suwak, strzałki) to jeden krok cofania. */
   function mark(key = '', before = snapNow()) {
     const now = performance.now();
     if (!key || key !== histKey || now - histT > 1200) { hist.push(before); if (hist.length > 30) hist.shift(); }
     histKey = key; histT = now;
+    tapMove = '';
     paintBackMove();
+    closeNote();
   }
   function undoMove() {
     if (stBack.hidden || drag) return;
+    closeNote();
     histKey = '';
-    Object.assign(ST, hist.pop());
+    restore(hist.pop()!);
     if (!ST.boxes[sel]) sel = '';
     hintFor = '';
     updateStudio();
     stLive.textContent = V.saidUndone || '';
   }
   stBack.addEventListener('click', () => { undoMove(); if (stBack.hidden) stGo.focus({ preventScroll: true }); });
-  studio.closest('[data-panel]')!.addEventListener('keydown', e => {
-    const k = e as KeyboardEvent, el = k.target as HTMLElement;
-    if (!(k.ctrlKey || k.metaKey) || k.shiftKey || k.altKey || k.key.toLowerCase() !== 'z' || stBack.hidden) return;
-    if (el.matches('textarea, input:not([type="range"], [type="checkbox"], [type="radio"])')) return; // w polu tekstowym cofa się tekst
-    e.preventDefault();
+  // na całym dokumencie: po dodaniu albo usunięciu mebla fokus bywa poza studiem (przycisk z fokusem rysuje się od nowa)
+  document.addEventListener('keydown', k => {
+    const el = k.composedPath()[0] as HTMLElement;
+    if (!(k.ctrlKey || k.metaKey) || k.shiftKey || k.altKey || k.key.toLowerCase() !== 'z' || !stBack.getClientRects().length || document.querySelector('dialog[open]')) return;
+    if (el.matches?.('textarea, input:not([type="range"], [type="checkbox"], [type="radio"])')) return; // w polu tekstowym cofa się tekst
+    k.preventDefault();
     undoMove();
   });
   const nameOf = (p: Product) => LOC.get(p.id ?? '')?.[0] || p.model || p.name;
@@ -736,12 +825,18 @@ export function initAdvisor() {
       // kafel z paska pod zdjęciem też da się pociągnąć na zdjęcie (na telefonie lista wybranych mebli jest poza ekranem);
       // klik zaraz po upuszczeniu to koniec przeciągania, nie zdjęcie mebla z listy
       onpointerdown: (e: PointerEvent) => startDrag(e, p, 'offer'),
-      onclick: () => { if (!(dragEnd.url === p.url && performance.now() - dragEnd.t < 400)) togglePick(p); },
+      onclick: () => { if (!(dragEnd.url === p.url && performance.now() - dragEnd.t < 400)) tapOffer(p); },
     },
       h('span', { class: 'advisor-offer__pic' }, h('img', { src: p.img, alt: '', width: 120, height: 120, loading: 'lazy', decoding: 'async', draggable: 'false' })),
       h('span', { class: 'advisor-offer__name' }, nameOf(p)),
       mark));
   };
+  /** Dotknięty kafel zostaje pod palcem, choć podpowiedź nad paskiem (telefon) właśnie się pojawia albo znika. */
+  function tapOffer(p: Product) {
+    const y = stOfferList.getBoundingClientRect().top;
+    togglePick(p);
+    scrollBy({ top: stOfferList.getBoundingClientRect().top - y, behavior: 'instant' });
+  }
   /** Ostatni kafel paska: cały katalog Liveo (okno jak w generatorze), bez danych okna przewinięcie do kolekcji niżej. */
   const offerMore = () => h('li', null, pickerOn
     ? h('button', { class: 'advisor-offer advisor-offer--more', type: 'button', disabled: ST.busy, onclick: (e: MouseEvent) => void openPicker(e.currentTarget as HTMLElement) },
@@ -797,8 +892,8 @@ export function initAdvisor() {
     stOfferList.replaceChildren(...tiles);
   }
   function focusOffer() {
-    stOffer.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    stOfferList.querySelector<HTMLButtonElement>('.advisor-offer[aria-pressed="false"]:not(:disabled)')?.focus({ preventScroll: true });
+    (stOffer.hidden ? results : stOffer).scrollIntoView({ block: 'nearest' });
+    stOfferList.querySelector<HTMLButtonElement>('.advisor-offer:is(.advisor-offer--set, [aria-pressed="false"]):not(:disabled)')?.focus({ preventScroll: true, focusVisible: true } as FocusOptions); // ramka także po kliknięciu myszą: widać, co dalej
   }
   function togglePick(p: Product) {
     const i = ST.picked.findIndex(x => x.url === p.url);
@@ -816,7 +911,7 @@ export function initAdvisor() {
     if (!r.ok) throw new Error(String(r.status));
     return r.json() as Promise<CatalogData>;
   }).catch(err => { pickerData = null; throw err; }));
-  const slugOfUrl = (u: string | null | undefined) => String(u || '').split('/').filter(Boolean).pop() || '';
+  const slugOfUrl = (u: string | null | undefined) => String(u || '').split(/[?#]/)[0].split('/').filter(Boolean).pop() || ''; // adres mebla niesie kolor: ?kolor=
   /** Ten sam packshot w innym rozmiarze („…_a-480.webp”, „…_a-1000.webp”): wariant koloru bez względu na język etykiety. */
   const imgKey = (u: string | null | undefined) => String(u || '').replace(/-\d+\.webp$/, '');
   /** Mebel doradcy → pozycja okna (ten sam mebel w tym samym kolorze); null, gdy okno go nie zna. */
@@ -906,7 +1001,7 @@ export function initAdvisor() {
         labels: { save: V.replaceSave || 'Zastąp', saveAndGo: V.replaceGo || 'Zastąp i wstaw do zdjęcia' },
         opener,
         onSave: (items, info) => { if (items[0]) replacePiece(old, fromPick(items[0]), info.go); },
-        returnFocus: saved => (saved && swapped && !ST.busy ? boxEls.get(swapped)?.g : null) ?? (opener.isConnected ? opener : stGo),
+        returnFocus: saved => (ST.busy ? null : boxEls.get(saved && swapped ? swapped : old.url)?.g) ?? stGo, // przycisk zamiany jest tylko na etykiecie wybranego mebla
       });
     } catch { /* bez okna (np. brak sieci): bryła zostaje bez zmian */ } finally {
       opener.removeAttribute('aria-busy');
@@ -957,7 +1052,15 @@ export function initAdvisor() {
     ensurePhotoSize();
     askCamera();
     stHint.textContent = (want && ST.picked.some(x => x.url === want!.url) && !ST.result && W.studioHint) || stHintText;
+    // przed bryłami: ich etykiety omijają „Cofnij” i podpowiedź
+    paintBackMove();
+    paintCoach();
     paintStage();
+    // listy rysują się od nowa razem z przyciskiem, który miał fokus: klawiatura zostaje na przycisku o tym samym numerze
+    // (mysz i palec nie, bo fokus na liście odznaczyłby właśnie upuszczony mebel)
+    const held = document.activeElement as HTMLElement | null;
+    const list = held?.matches(':focus-visible') ? [stOfferList, stPicked].find(l => l.contains(held)) : undefined;
+    const nth = list ? [...list.querySelectorAll('button')].indexOf(held as HTMLButtonElement) : 0;
     // zawsze trzy miejsca o stałej wysokości: dodanie mebla wypełnia miejsce, panel nie rośnie;
     // miniaturę mebla można przeciągnąć na zdjęcie (albo kliknąć: bryła staje na wolnym miejscu i można ją przesunąć)
     // na telefonie lista jest daleko pod zdjęciem i przeciągnąć się nie da: dotknięcie całego wiersza stawia bryłę na zdjęciu
@@ -987,22 +1090,28 @@ export function initAdvisor() {
       },
         h('span', { class: 'advisor-studio__slot', 'aria-hidden': 'true' }, '+'), h('span', null, V.empty || 'Dodaj mebel')))));
     renderOffer();
-    stConsent.hidden = consentBox.checked;
-    stGo.disabled = ST.busy || !ST.picked.length;
-    const again = moved();
-    stGo.textContent = `${(again && V.goAgain) || V.go || 'Wstaw do zdjęcia'}${ST.picked.length ? ` (${ST.picked.length})` : ''}`;
-    stGo.classList.toggle('is-nudge', again); // przycisk raz się odzywa, gdy mebel zmienił miejsce
+    if (list) {
+      const all = [...list.querySelectorAll('button')], on = (b: HTMLButtonElement) => !b.disabled;
+      (all.slice(nth).find(on) ?? all.slice(0, nth).reverse().find(on))?.focus({ preventScroll: true });
+    }
+    stConsent.hidden = stConsentCheck.checked = consentBox.checked;
     stToggle.hidden = !ST.result || ST.busy;
     stToggle.textContent = ST.showOriginal ? V.showResult || 'Pokaż wizualizację' : V.showOriginal || 'Pokaż moje zdjęcie';
     stDownload.hidden = !ST.result || ST.busy;
     stFix.hidden = !ST.result || ST.showOriginal || ST.busy;
     stUndo.hidden = !ST.prev;
-    paintBackMove();
     if (ST.result) stDownload.href = ST.result;
-    paintCoach();
     paintScale();
     paintAddButtons();
+    paintGo();
     saveState();
+  }
+  /** Główny przycisk: po każdej zmianie układu (także suwakiem i strzałkami, stąd wywołanie w saveState). */
+  function paintGo() {
+    const again = moved(), n = ST.picked.length;
+    stGo.disabled = ST.busy;
+    stGo.textContent = n ? `${(again && V.goAgain) || V.go || 'Wstaw do zdjęcia'} (${n})` : 'Wybierz meble';
+    stGo.classList.toggle('is-nudge', again); // przycisk raz się odzywa, gdy mebel zmienił miejsce
   }
   /** Kadr studia: zdjęcie albo wizualizacja, kropki na wizualizacji, bryły wybranych mebli na zdjęciu klienta. */
   // ----- gdzie kupić te meble: zaraz pod wizualizacją kod pocztowy → strona salonów z kolekcją z wizualizacji ------
@@ -1077,11 +1186,16 @@ export function initAdvisor() {
       class: `advisor-studio__area${sp.r ? '' : ' is-dot'}`, 'aria-hidden': 'true', title: liftTipText(), onpointerdown: grab(p),
       style: sp.r ? `left:${sp.r[0]}%;top:${sp.r[1]}%;width:${sp.r[2] - sp.r[0]}%;height:${sp.r[3] - sp.r[1]}%` : `left:${sp.x}%;top:${sp.y}%`,
     })), ...shown.map(({ sp, p, lift }) => {
-      return h('li', { class: `advisor-studio__spot${sp.x > 55 ? ' is-left' : ''}`, style: `--x:${sp.x}%;--y:${sp.y}%` },
+      return h('li', { class: `advisor-studio__spot${sp.x > 55 ? ' is-left' : ''}`, style: `--x:${sp.x}%;--y:${sp.y}%`, onpointerenter: (e: PointerEvent) => fitCard(e.currentTarget as HTMLElement), onfocusin: (e: FocusEvent) => fitCard(e.currentTarget as HTMLElement) },
         h('a', {
           href: p.url, 'aria-label': `${sp.n}. ${nameOf(p)}`, draggable: 'false', onpointerdown: lift ? grab(p) : null,
-          // klik, który kończy przeciąganie zaczęte na kropce, nie otwiera strony mebla
-          onclick: (e: MouseEvent) => { if (dragEnd.url === p.url && performance.now() - dragEnd.t < 400) e.preventDefault(); },
+          // klik, który kończy przeciąganie zaczęte na kropce, nie otwiera strony mebla; pierwsze dotknięcie palcem pokazuje
+          // kartę mebla, dopiero następne (karty albo kropki) otwiera stronę. Klawiatura (detail 0) otwiera ją od razu
+          onclick: (e: MouseEvent) => {
+            const li = (e.currentTarget as HTMLElement).closest('li')!, first = touchUI() && e.detail > 0 && !li.classList.contains('is-open');
+            if (first || (dragEnd.url === p.url && performance.now() - dragEnd.t < 400)) e.preventDefault();
+            if (first) li.classList.add('is-open');
+          },
         },
           h('span', { class: 'advisor-studio__dot', 'aria-hidden': 'true' }, String(sp.n)),
           // karta jak przy kropkach na stronie głównej: zdjęcie mebla, nazwa, wymiary, link
@@ -1094,6 +1208,14 @@ export function initAdvisor() {
     }));
     renderBoxes();
   }
+  /** Karta mebla przy kropce przesuwa się tak, żeby cała była w kadrze (na telefonie ucinała ją krawędź zdjęcia). */
+  function fitCard(li: HTMLElement) {
+    const card = li.querySelector<HTMLElement>('.advisor-studio__label')!;
+    card.style.translate = '';
+    const r = card.getBoundingClientRect(), f = stFrame.getBoundingClientRect();
+    card.style.translate = `${clampN(r.left, f.left + 6, f.right - r.width - 6) - r.left}px calc(-50% + ${clampN(r.top, f.top + 6, f.bottom - r.height - 6) - r.top}px)`;
+  }
+  document.addEventListener('pointerdown', e => stSpots.querySelectorAll('.is-open').forEach(li => { if (!li.contains(e.target as Node)) li.classList.remove('is-open'); }));
   /** Pasek pod zdjęciem: co można zrobić (przeciągnąć z listy albo przesunąć bryłę) i że to opcjonalne. */
   function paintCoach() {
     if (coachT) return; // poprzednia podpowiedź właśnie gaśnie: następna po niej
@@ -1110,7 +1232,8 @@ export function initAdvisor() {
     }
     stCoach.hidden = !show;
   }
-  /** Podpowiedź zrobiła swoje (pierwsze przesunięcie bryły, pierwszy mebel podniesiony z wizualizacji) albo „×”: gaśnie. */
+  /** Podpowiedź zrobiła swoje (pierwsze przesunięcie bryły, pierwszy mebel podniesiony z wizualizacji) albo „×”: gaśnie.
+   *  Obrót jej nie gasi: na telefonie leży nad suwakami i znikając, wysunęłaby suwak spod palca. */
   function coachDone(fade = true, mode: CoachMode = 'boxes') {
     if (!mode || coachOff.has(mode)) return;
     coachOff.add(mode);
@@ -1172,24 +1295,29 @@ export function initAdvisor() {
     img.onerror = () => { sizing = ''; };
     img.src = src;
   }
-  /** Raz na zdjęcie i tylko przy zgodzie na przetwarzanie zdjęcia: odpowiedź dla starszego zdjęcia przepada.
+  /** Jedyna droga zdjęcia do Workera. Bez aktualnej zgody nic nie wychodzi; nowe zdjęcie, „Zacznij od nowa” i cofnięcie zgody
+   *  przerywają zapytania w drodze (cutNet), więc `signal` trzeba wziąć przed pierwszym await. */
+  function sendPhoto(path: string, body: object, signal: AbortSignal): Promise<Response> {
+    if (!consentBox.checked) return Promise.reject(new DOMException('brak zgody', 'AbortError'));
+    return fetch(visUrl + path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, consent: true }), signal,
+    });
+  }
+  /** Raz na zdjęcie, tylko przy zgodzie i dopiero, gdy klient wybrał mebel do wstawienia: tyle mówi treść zgody.
    *  Nie w trakcie odtwarzania stanu karty: zapisana kamera wraca razem z bryłami. */
   function askCamera() {
     const photo = S.photo;
-    if (!photo || !visUrl || restoring || !consentBox.checked || ST.cam !== undefined || camAsked === photo) return;
+    if (!photo || !visUrl || restoring || !consentBox.checked || !ST.picked.length || ST.cam !== undefined || camAsked === photo) return;
     camAsked = photo;
+    const { signal } = net;
     void (async () => {
       let cam: Cam | null = null;
       try {
-        const res = await fetch(`${visUrl}/kamera`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ image: await shrink(photo, 1024), consent: true }),
-        });
+        const res = await sendPhoto('/kamera', { image: await shrink(photo, 1024) }, signal);
         const data = await res.json().catch(() => ({}));
         if (res.ok && data?.camera && typeof data.camera === 'object') cam = cleanCamera(data.camera);
-      } catch { /* bez odpowiedzi: typowe ustawienia i suwak wielkości */ }
-      if (S.photo !== photo || ST.forPhoto !== photo || ST.cam !== undefined) return;
+      } catch { return; } // zerwane zapytanie (sieć, wyjście na stronę mebla): typowe ustawienia, następne wejście zapyta jeszcze raz
+      if (signal.aborted || ST.forPhoto !== photo || ST.cam !== undefined) return;
       const before = viewNow();
       ST.cam = cam;
       rebase(before);
@@ -1232,6 +1360,19 @@ export function initAdvisor() {
     stScaleOut.textContent = `${ST.scale}%`;
     stScaleSteps.forEach(b => { const up = Number(b.dataset.studioScaleStep) > 0; b.disabled = up ? ST.scale >= SCALE_LIMITS[1] : ST.scale <= SCALE_LIMITS[0]; });
   }
+  // palec zaczął na suwaku, ale przewija stronę: przeglądarka zdążyła zmienić wartość, więc wraca układ sprzed dotknięcia
+  for (const el of [stScaleInput, stTurnInput]) {
+    let was: Snap | null = null, old: Snap[] = [];
+    el.addEventListener('pointerdown', () => { was = snapNow(); old = [...hist]; histKey = ''; });
+    el.addEventListener('pointercancel', () => {
+      if (!was) return;
+      restore(was);
+      hist.splice(0, hist.length, ...old);
+      was = null;
+      histKey = hintFor = '';
+      updateStudio();
+    });
+  }
   stScaleInput.addEventListener('input', () => setScale(Number(stScaleInput.value)));
   stScaleInput.addEventListener('change', () => saveState());
   stScaleSteps.forEach(b => b.addEventListener('click', () => { setScale(ST.scale + Number(b.dataset.studioScaleStep)); saveState(); }));
@@ -1269,7 +1410,7 @@ export function initAdvisor() {
     if (!onWall(b)) b = keepInFrame(vw, b);
     if (isFree(p) && !onWall(b)) return { box: insideRoom(vw, b, othersOf(p)), wall: null };
     const s1 = snap(vw, b, snapTargets(p, b), SNAP_CM).box;
-    if (onWall(s1)) return { box: s1, wall: null };
+    if (onWall(s1)) return { box: keepInFrame(vw, s1, othersOf(p)), wall: null };
     const t = toWall(vw, s1, othersOf(p), hold ? WALL_HOLD_CM : undefined);
     return t.wall ? t : { box: insideRoom(vw, t.box, othersOf(p)), wall: null };
   };
@@ -1316,9 +1457,9 @@ export function initAdvisor() {
     return { svg, g, faces, edges, tags, mark, pic, hit, chip, num, name, size, rot, swap, del, hint, cut: null, cutSrc: '', shadow: `url(#${id})` };
   }
   /** Mebel wycięty z białego tła zdjęcia katalogowego (raz na zdjęcie): sam mebel jako obraz i jego średni kolor.
-   *  null, gdy zdjęcie nie jest packshotem na bieli (kuchnia w aranżacji) albo nie da się go odczytać: wtedy zostaje bryła. */
+   *  null, gdy zdjęcie nie jest packshotem na bieli (kuchnia w aranżacji): zostaje bryła. undefined, gdy się nie wczytało. */
   type Cut = { src: string; w: number; h: number; rgb: number[] };
-  const cuts = new Map<string, Promise<Cut | null>>();
+  const cuts = new Map<string, Promise<Cut | null | undefined>>();
   const HOLE_TYPES = new Set(['stol', 'lawa', 'biurko', 'toaletka']); // meble na nogach: prześwit pod blatem to tło
   function cutOf(src: string, type: string) {
     let job = cuts.get(src);
@@ -1343,7 +1484,7 @@ export function initAdvisor() {
         cv.width = w; cv.height = hh; // sam mebel, bez pustych marginesów zdjęcia
         cx.putImageData(data, -r.x0, -r.y0);
         return { src: cv.toDataURL('image/png'), w, h: hh, rgb: r.rgb };
-      } catch { return null; }
+      } catch { cuts.delete(src); }
     })());
     return job;
   }
@@ -1355,9 +1496,12 @@ export function initAdvisor() {
     el.cutSrc = src;
     el.cut = null;
     el.svg.classList.add('is-loading');
-    void cutOf(src, p.type).then(cut => {
+    let tries = 5;
+    void cutOf(src, p.type).then(function ready(cut) {
       if (el.cutSrc !== src) return;
       el.svg.classList.remove('is-loading');
+      // chwilowy brak sieci: na razie stoi bryła, a zdjęcie mebla próbuje się wczytać jeszcze kilka razy
+      if (cut === undefined && tries-- && el.svg.isConnected) window.setTimeout(() => void cutOf(src, p.type).then(ready), 3000);
       if (!cut) return;
       el.cut = cut;
       el.pic.setAttribute('href', cut.src);
@@ -1476,7 +1620,8 @@ export function initAdvisor() {
     // bliższa bryła zasłania dalszą
     [...rows].filter(r => r.s).sort((a, b) => b.s!.dist - a.s!.dist).forEach((r, i) => { r.el.svg.style.zIndex = String(i + 1); });
     // etykieta nad bryłą (przy górnej krawędzi zdjęcia pod nią); bliższa bryła ma pierwszeństwo, następne nie nachodzą
-    const W = c.width, H = c.height, taken: { x: number; y: number; w: number; h: number }[] = [];
+    const W = c.width, H = c.height, taken = [stBack, stCoach].filter(el => !el.hidden).map(el => el.getBoundingClientRect())
+      .map(r => ({ x: r.left - c.left, y: r.top - c.top, w: r.width, h: r.height }));
     for (const { p, el, lay } of [...rows].filter(r => r.s && r.lay).sort((a, b) => a.s!.dist - b.s!.dist)) {
       // w trakcie przeciągania widać tylko etykietę mebla w ręku: reszta nie zasłania pokoju i nie skacze przed palcem
       el.chip.hidden = !!drag?.on && drag.p.url !== p.url;
@@ -1485,9 +1630,11 @@ export function initAdvisor() {
       const cx = lay!.cx / k, y0 = lay!.y0 / k, y1 = lay!.y1 / k;
       const left = clampN(cx - cw / 2, 4, W - cw - 4);
       let top = y0 - chh - gap, below = false;
-      if (top < 4) { below = true; top = y1 + gap + chh <= H - 4 ? y1 + gap : y0 + gap; }
+      const fits = y1 + gap + chh <= H - 4; // pod meblem jest miejsce: spychana etykieta nie kładzie się na nim (niskiej półki nie dałoby się chwycić)
+      if (top < 4) { below = true; top = fits ? y1 + gap : y0 + gap; }
+      const avoid = fits ? [...taken, { x: lay!.x0 / k, y: y0, w: (lay!.x1 - lay!.x0) / k, h: y1 - y0 + 4 }] : taken;
       for (let i = 0; i < 4; i++) {
-        const hit = taken.find(r => left < r.x + r.w + 4 && left + cw + 4 > r.x && top < r.y + r.h + 4 && top + chh + 4 > r.y);
+        const hit = avoid.find(r => left < r.x + r.w + 4 && left + cw + 4 > r.x && top < r.y + r.h + 4 && top + chh + 4 > r.y);
         if (!hit) break;
         top = below ? hit.y + hit.h + 4 : hit.y - chh - 4;
         if (top < 4) { below = true; top = hit.y + hit.h + 4; }
@@ -1506,7 +1653,36 @@ export function initAdvisor() {
     for (const [u, el] of boxEls) { el.svg.classList.toggle('is-selected', u === url); el.chip.classList.toggle('is-selected', u === url); }
     paintBoxes(); // etykieta wybranego mebla jest szersza (wymiary, przyciski), pozostałe to sam numer albo nazwa
   }
-  stFrame.addEventListener('pointerdown', e => { if (!(e.target as Element).closest('.advisor-studio__box, .advisor-studio__chip, .advisor-studio__coach, .advisor-studio__back')) select(''); });
+  // Mebel wybrany zwykłym dotknięciem (nie przeciągnięty) przechodzi w miejsce dotknięte potem na pustej części zdjęcia:
+  // to samo co przeciąganie, dla kogoś, kto przeciągać nie może. Ruch palca to przewijanie strony i nic nie zmienia.
+  let tapMove = '', aim: { p: Product; x: number; y: number } | null = null;
+  stFrame.addEventListener('pointerdown', e => {
+    closeNote();
+    aim = null;
+    if ((e.target as Element).closest('.advisor-studio__box, .advisor-studio__chip, button')) return;
+    const p = sel && sel === tapMove && boxEls.has(sel) && !ST.busy && e.button === 0 && e.isPrimary ? ST.picked.find(q => q.url === sel) : null;
+    if (p) aim = { p, x: e.clientX, y: e.clientY }; else select('');
+  });
+  stFrame.addEventListener('pointercancel', () => { aim = null; });
+  stFrame.addEventListener('pointerup', e => {
+    const a = aim, vw = viewNow(), c = contentRect(), box = a && ST.boxes[a.p.url];
+    aim = null;
+    if (!a || !box || !vw || !c.width || Math.hypot(e.clientX - a.x, e.clientY - a.y) >= 10) return;
+    const k = vw.width / c.width, u = clampN(a.x - c.left, 0, c.width) * k, v = clampN(a.y - c.top, 0, c.height) * k;
+    mark();
+    ST.boxes[a.p.url] = settle(vw, a.p, onWall(box) ? placeOnWall(vw, box, u, v, othersOf(a.p)) : placeBase(vw, box, u, v)).box;
+    afterMove(vw, a.p);
+    boxEls.get(a.p.url)?.g.focus({ preventScroll: true });
+  });
+  /** Po przesunięciu bez przeciągania (strzałki, wskazane miejsce): podpis z odstępem, komunikat, zapis. */
+  function afterMove(vw: View, p: Product) {
+    const rel = relation(vw, p);
+    hint(p, rel);
+    paintBoxes();
+    coachDone();
+    say(p, V.saidMoved, rel);
+    saveState();
+  }
   document.addEventListener('focusin', e => { if (sel && !(e.target as Element).closest?.('[data-studio-boxes]')) select(''); });
   /** Podpis przy bryle: z kim się styka albo jaki ma odstęp od sąsiada w jednej linii (cm). */
   function relation(vw: View, p: Product) {
@@ -1531,7 +1707,8 @@ export function initAdvisor() {
   // ----- przeciąganie: miniatura z listy albo kafel z paska na zdjęcie, bryła po zdjęciu (mysz, dotyk, rysik) -------
   // `lift`: mebel chwycony na gotowej wizualizacji (obszar bryły albo kropka). Palcem podnosi się dopiero po przytrzymaniu
   // (`wait`, HOLD_MS; pierścień `ring` pod palcem pokazuje, ile jeszcze), bo zwykły ruch palca po zdjęciu przewija stronę.
-  type Drag = { p: Product; before: Snap; t0: number; tight?: boolean; calm?: number; kind: 'token' | 'box' | 'offer'; src: HTMLElement | null; touch: boolean; added?: boolean; lift?: boolean; wait?: boolean; link?: boolean; hold?: number; ring?: HTMLElement | null; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; start: Box | null; over: boolean; held?: boolean };
+  // Tak samo kafel z paska (OFFER_HOLD_MS): zwykły ruch przewija pasek albo stronę. `px`, `py`: róg zdjęcia w chwili chwytu.
+  type Drag = { p: Product; before: Snap; wasResult?: boolean; px: number; py: number; tight?: boolean; calm?: number; kind: 'token' | 'box' | 'offer'; src: HTMLElement | null; touch: boolean; added?: boolean; lift?: boolean; wait?: boolean; link?: boolean; hold?: number; ring?: HTMLElement | null; id: number; x0: number; y0: number; x: number; y: number; on: boolean; ghost: HTMLElement | null; start: Box | null; over: boolean; held?: boolean };
   let drag: Drag | null = null;
   let moveRaf = 0;
   /** Ruch rysuje się raz na klatkę: ekrany 120 Hz i myszy 1000 Hz wysyłają kilka zdarzeń na klatkę. */
@@ -1547,17 +1724,21 @@ export function initAdvisor() {
   /** Zdjęcie całe w oknie (za wysokie: jego dół, czyli podłoga). Dla mebla chwyconego z listy albo paska i po dotknięciu miniatury. */
   function bringPhoto() {
     const f = stFrame.getBoundingClientRect(), b = viewBand(), gap = 8;
-    const by = f.height > b.bottom - b.top - 2 * gap || f.bottom > b.bottom - gap ? f.bottom - b.bottom + gap : Math.min(0, f.top - b.top - gap);
+    const top = coachWide.matches && !stCoach.hidden ? Math.min(f.top, stCoach.getBoundingClientRect().top) : f.top; // podpowiedź na komputerze zaczyna się nad zdjęciem
+    const by = f.bottom - top > b.bottom - b.top - 2 * gap || f.bottom > b.bottom - gap ? f.bottom - b.bottom + gap : Math.min(0, top - b.top - gap);
     if (Math.abs(by) > 4) scrollBy({ top: by, behavior: reducedMotion() ? 'instant' : 'smooth' });
   }
   const onDragKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && drag) { e.preventDefault(); e.stopPropagation(); endDrag(false); } };
   let dragEnd = { url: '', t: 0 }, scrollV = 0, scrollRaf = 0;
   const HOLD_MS = 380; // tyle samo trwa rysowanie pierścienia (editorial.css: studio-hold)
+  const OFFER_HOLD_MS = 250;
   const liftTipText = () => (touchUI() && V.liftTipTouch) || V.liftTip || '';
   // Strona nie przewija się, gdy palec trzyma mebel: touch-action: none nie wszędzie działa na elementach wewnątrz SVG,
-  // a mebel z wizualizacji nie ma go wcale (do przytrzymania palec ma przewijać stronę).
-  stFrame.addEventListener('touchmove', e => { if (drag && !drag.wait && e.cancelable) e.preventDefault(); }, { passive: false });
-  stSpots.addEventListener('contextmenu', e => { if (drag) e.preventDefault(); }); // długie dotknięcie kropki: bez menu linku
+  // a mebel z wizualizacji i kafel z paska nie mają go wcale (do przytrzymania palec ma przewijać stronę).
+  for (const el of [stFrame, stOfferList]) {
+    el.addEventListener('touchmove', e => { if (drag && !drag.wait && e.cancelable) e.preventDefault(); }, { passive: false });
+    el.addEventListener('contextmenu', e => { if (drag) e.preventDefault(); }); // długie dotknięcie: bez menu linku i obrazka
+  }
   /** Dymek przy palcu po zwykłym dotknięciu mebla na wizualizacji: jak go przesunąć. */
   function liftTip(x: number, y: number) {
     const f = stFrame.getBoundingClientRect();
@@ -1574,22 +1755,24 @@ export function initAdvisor() {
     if (kind === 'token' && e.pointerType === 'touch') return;
     e.preventDefault(); // bez zaznaczania tekstu i bez przeciągania samego obrazka przez przeglądarkę
     if (kind === 'box' && !lift) { select(p.url); boxEls.get(p.url)?.g.focus({ preventScroll: true }); }
-    const start = ST.boxes[p.url] ? { ...ST.boxes[p.url] } : null, touch = e.pointerType === 'touch', src = e.currentTarget as HTMLElement | null;
+    tapMove = '';
+    const start = ST.boxes[p.url] ? { ...ST.boxes[p.url] } : null, touch = e.pointerType === 'touch', src = e.currentTarget as HTMLElement | null, at = contentRect();
     if (kind !== 'box') void cutOf(p.imgBig || p.img, p.type); // wycinanie zaczyna się, zanim mebel dojedzie nad zdjęcie
-    drag = { p, kind, before: snapNow(), t0: performance.now(), src: src?.closest('li') ?? null, touch, lift, wait: lift && touch, link: lift && src?.tagName === 'A', id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false, ghost: null, start, over: false };
+    drag = { p, kind, before: snapNow(), px: at.left, py: at.top, src: src?.closest('li') ?? null, touch, lift, wait: touch && (lift || kind === 'offer'), link: lift && src?.tagName === 'A', id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false, ghost: null, start, over: false };
     if (drag.wait) {
-      drag.ring = document.body.appendChild(h('span', { class: 'advisor-studio__hold', 'aria-hidden': 'true', style: `transform:translate(${e.clientX}px,${e.clientY}px)` },
+      if (lift) drag.ring = document.body.appendChild(h('span', { class: 'advisor-studio__hold', 'aria-hidden': 'true', style: `transform:translate(${e.clientX}px,${e.clientY}px)` },
         svgEl('<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="21" pathLength="1"/></svg>')));
       drag.hold = window.setTimeout(() => {
         const d = drag;
         if (!d?.wait) return;
-        d.wait = false;
-        d.x0 = d.x; d.y0 = d.y; // mebel jedzie od miejsca, w którym palec go podniósł
-        d.ring?.classList.add('is-armed');
+        const c = contentRect();
+        Object.assign(d, { wait: false, x0: d.x, y0: d.y, px: c.left, py: c.top }); // mebel jedzie od miejsca, w którym palec go podniósł
         navigator.vibrate?.(12);
+        if (!d.lift) { d.src?.classList.add('is-armed'); return; } // kafel czeka na pierwszy ruch: puszczony bez niego jest zwykłym dotknięciem
+        d.ring?.classList.add('is-armed');
         beginDrag(d);
         moveDrag();
-      }, HOLD_MS);
+      }, lift ? HOLD_MS : OFFER_HOLD_MS);
     }
     addEventListener('pointermove', onDragMove, { passive: false });
     addEventListener('pointerup', onDragEnd);
@@ -1609,8 +1792,6 @@ export function initAdvisor() {
         return;
       }
       if (Math.hypot(dx, dy) < (d.kind === 'box' ? 4 : 6)) return; // drobny ruch przy kliknięciu to jeszcze nie przeciąganie
-      // palec na pasku: ruch w bok przewija pasek, w dół stronę (touch-action), a w górę, w stronę zdjęcia, podnosi mebel
-      if (d.kind === 'offer' && d.touch && -dy <= Math.abs(dx)) return;
       beginDrag(d);
     }
     e.preventDefault();
@@ -1620,8 +1801,9 @@ export function initAdvisor() {
   /** Początek przeciągania: kadr pokazuje zdjęcie klienta z bryłami (także gdy mebel chwycono na gotowej wizualizacji). */
   function beginDrag(d: Drag) {
     d.on = true;
+    d.wasResult = !!ST.result && !ST.showOriginal;
     if (d.lift) { stSpots.classList.add('is-lifting'); coachDone(true, 'lift'); }
-    if (ST.result && !ST.showOriginal) { ST.showOriginal = true; paintStage(); } // bryły stawiamy na zdjęciu klienta
+    if (d.wasResult) { ST.showOriginal = true; paintStage(); } // bryły stawiamy na zdjęciu klienta
     if (d.lift) {
       const vw = viewNow(), c = contentRect();
       if (!d.start && vw && c.width) { // mebel, który model ustawił sam: jego bryła staje spodem pod palcem
@@ -1637,9 +1819,8 @@ export function initAdvisor() {
       if (d.kind === 'offer' && !ST.picked.some(x => x.url === d.p.url)) { ST.picked.push(d.p); d.added = true; }
       select(d.p.url);
       studio.classList.add('is-from-list');
-      // zdjęcie samo wjeżdża na ekran; po chwili, bo szybkie machnięcie w górę po pasku to przewijanie strony (endDrag)
       d.calm = performance.now() + 900;
-      window.setTimeout(() => { if (drag === d) bringPhoto(); }, d.touch ? 180 : 0);
+      bringPhoto(); // zdjęcie samo wjeżdża na ekran
       (d.kind === 'offer' ? d.src : tokenOf(d.p)?.closest('li'))?.classList.add('is-lifted');
       d.ghost = document.body.appendChild(h('div', { class: 'advisor-studio__ghost', 'aria-hidden': 'true' }, h('img', { src: d.p.img, alt: '', draggable: 'false' })));
       void cutOf(d.p.imgBig || d.p.img, d.p.type).then(cut => {
@@ -1662,7 +1843,9 @@ export function initAdvisor() {
       const from = d.start ?? baseBox(d.p), wall = onWall(from), others = othersOf(d.p);
       const put = (u: number, v: number) => (wall ? placeOnWall(vw, from, u, v, others) : placeBase(vw, from, u, v));
       const b0 = d.kind === 'box' ? (wall ? wallPointOf(vw, from) : basePoint(vw, from)) : null;
-      const raw = d.kind === 'box' ? (b0 ? put(b0[0] + (d.x - d.x0) * k, b0[1] + (d.y - d.y0) * k) : moveBy(vw, from, (d.x - d.x0) * k, (d.y - d.y0) * k))
+      // droga palca po zdjęciu, nie po oknie: strona może się w tym czasie przewinąć
+      const du = (d.x - d.x0 - c.left + d.px) * k, dv = (d.y - d.y0 - c.top + d.py) * k;
+      const raw = d.kind === 'box' ? (b0 ? put(b0[0] + du, b0[1] + dv) : moveBy(vw, from, du, dv))
         : inside ? put(clampN(d.x - c.left, 0, c.width) * k, clampN(d.y - c.top, 0, c.height) * k) : null;
       if (raw) { const s = settle(vw, d.p, raw, d.held); ST.boxes[d.p.url] = s.box; d.held = !!s.wall; }
       else if (d.start) ST.boxes[d.p.url] = d.start; // miniatura poza zdjęciem: bryła wraca na swoje miejsce
@@ -1711,9 +1894,12 @@ export function initAdvisor() {
     studio.classList.remove('is-placing', 'is-over', 'is-from-list');
     document.documentElement.classList.remove('is-dragging-furniture');
     d.ghost?.remove();
-    d.src?.classList.remove('is-lifted');
+    d.src?.classList.remove('is-lifted', 'is-armed');
     if (!d.on) { // zwykłe kliknięcie: miniatura ma onclick, bryła została wybrana; mebel na wizualizacji mówi, jak go przesunąć
       if (d.lift && up && !d.link) liftTip(d.x, d.y);
+      if (d.kind === 'box' && !d.lift && up) tapMove = d.p.url;
+      // po dłuższym przytrzymaniu przeglądarka nie wysyła kliknięcia, a kafel ma się wybrać tak samo
+      if (d.kind === 'offer' && d.touch && up && !d.wait) { dragEnd = { url: d.p.url, t: performance.now() }; tapOffer(d.p); }
       return;
     }
     dragEnd = { url: d.p.url, t: performance.now() }; // klik, który kończy to przeciąganie, nie stawia bryły drugi raz
@@ -1727,13 +1913,11 @@ export function initAdvisor() {
       say(d.p, d.start ? V.saidMoved : V.saidPlaced, rel);
       hint(d.p, rel);
     } else {
-      if (d.start) ST.boxes[d.p.url] = d.start; // upuszczenie obok zdjęcia albo przerwany dotyk: bez zmian
-      else delete ST.boxes[d.p.url];
-      if (d.added) ST.picked = ST.picked.filter(x => x.url !== d.p.url);
+      // upuszczenie obok zdjęcia, Esc albo przerwany dotyk: wszystko jak przed chwytem, z wizualizacją na ekranie włącznie
+      restore(d.before);
+      if (d.wasResult) ST.showOriginal = false;
       if (!ST.boxes[d.p.url] && sel === d.p.url) sel = '';
       hint(d.p, '');
-      // krótkie machnięcie w górę po pasku mebli: tak przewija się stronę, więc strona jedzie dalej
-      if (up && d.touch && d.kind === 'offer' && performance.now() - d.t0 < 280) scrollBy({ top: (d.y0 - d.y) * 2.5, behavior: 'smooth' });
     }
     updateStudio();
   }
@@ -1753,6 +1937,7 @@ export function initAdvisor() {
     if (ST.result) ST.showOriginal = true;
     select(p.url);
     updateStudio();
+    tapMove = p.url;
     bringPhoto();
     boxEls.get(p.url)?.g.focus({ preventScroll: true });
   }
@@ -1767,18 +1952,17 @@ export function initAdvisor() {
     if (!mv) return;
     e.preventDefault();
     const du = (mv[0] / 100) * vw.width, dv = (mv[1] / 100) * vw.height, wp = onWall(box) ? wallPointOf(vw, box) : null;
-    const raw = wp ? placeOnWall(vw, box, wp[0] + du, wp[1] + dv, othersOf(p)) : keepInFrame(vw, moveBy(vw, box, du, dv));
+    const others = othersOf(p);
+    const raw = wp ? keepInFrame(vw, placeOnWall(vw, box, wp[0] + du, wp[1] + dv, others), others) : insideRoom(vw, keepInFrame(vw, moveBy(vw, box, du, dv)), others);
     const snapped = settle(vw, p, raw).box;
     // przyciąganie nie cofa ruchu z klawiatury: dosuniętą bryłę da się odsunąć o 1 %
-    mark(`key ${p.url}`);
     const along = (b: Box) => (b.ax - box.ax) * mv[0] + (b.ay - box.ay) * mv[1];
-    ST.boxes[p.url] = along(snapped) >= along(raw) / 2 ? snapped : raw;
-    const rel = relation(vw, p);
-    hint(p, rel);
-    paintBoxes();
-    coachDone();
-    say(p, V.saidMoved, rel);
-    saveState();
+    const next = along(snapped) >= along(raw) / 2 ? snapped : raw;
+    // przy ścianie albo krawędzi zdjęcia mebel stoi w miejscu (różnica to samo zaokrąglenie): bez kroku „Cofnij”
+    if (Math.hypot(next.ax - box.ax, next.ay - box.ay) < 0.2 && next.turn === box.turn && next.e === box.e) return;
+    mark(`key ${p.url}`);
+    ST.boxes[p.url] = next;
+    afterMove(vw, p);
   }
   /** Obrót bryły o krok (R, Shift+R, przyciski przy suwaku). */
   function rotate(p: Product, step: number) {
@@ -1811,8 +1995,10 @@ export function initAdvisor() {
     btn.addEventListener('pointercancel', end);
   }
   let turning = '', turnT = 0;
+  let turned: { box: Box; from: Box } | null = null; // ostatni obrót: jego wynik i miejsce sprzed serii obrotów
   /** Obrót bryły o dowolny kąt (suwak 0–360°): przy kątach prostych (±4°) przyciąga do nich, a wtedy dosuwa się do ściany
-   *  i do sąsiadów; przy innych kątach mebel stoi swobodnie. Mebel wiszący obraca się sam według ściany, na której wisi. */
+   *  i do sąsiadów; przy innych kątach mebel stoi swobodnie, tyle że odsunięty od ściany, żeby róg w nią nie wchodził.
+   *  Każdy kolejny kąt liczy się od miejsca sprzed serii, więc po powrocie do 0° mebel znów stoi pod ścianą. Mebel wiszący obraca się sam według ściany, na której wisi. */
   function setTurn(p: Product, deg: number, announce = false) {
     const box = ST.boxes[p.url], vw = viewNow();
     if (!box || !vw || ST.busy || onWall(box)) return;
@@ -1821,9 +2007,9 @@ export function initAdvisor() {
     if (right !== undefined) t = right;
     if (t !== box.turn) {
       mark(`turn ${p.url}`);
-      const next = { ...box, turn: t };
-      ST.boxes[p.url] = right !== undefined ? settle(vw, p, next).box : next;
-      coachDone();
+      const from = turned?.box === box ? turned.from : box, next = { ...from, turn: t };
+      ST.boxes[p.url] = right !== undefined ? settle(vw, p, next).box : insideRoom(vw, keepInFrame(vw, next), othersOf(p));
+      turned = { box: ST.boxes[p.url], from };
     }
     turnFor = p.url;
     // na czas obracania na zdjęciu mebla widać obrys bryły: zdjęcie pokazuje mebel od frontu, obrys to, dokąd front patrzy
@@ -1926,12 +2112,21 @@ export function initAdvisor() {
       return src;
     }
   }
-  const toDataUrl = async (src: string) => {
-    const res = await fetch(src);
-    if (!res.ok) throw new Error('img');
+  const toDataUrl = async (src: string, signal: AbortSignal) => {
+    const res = await fetch(src, { signal });
+    if (!res.ok) throw fail();
     const blob = await res.blob();
     return await new Promise<string>((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = bad; r.readAsDataURL(blob); });
   };
+  /** Mebel dla modelu obrazów. */
+  const itemOf = async (p: Product, signal: AbortSignal) => ({
+    image: await toDataUrl(p.imgBig || p.img, signal), // packshot 1000 px: przy miniaturze 480 px model gubił detale (uchwyty, frezy), wizualizacje były gorsze
+    name: nameOf(p),
+    dims: p.dims || '',
+    // wykończenie (np. „Orzech ciemny / dąb milano”): model nie bierze odblasku na blacie za biały kolor
+    ...(p.color?.label ? { finish: p.color.label } : {}),
+  });
+  /** Karta na zdjęciu: pasek wizualizacji albo komunikat, który znika po dotknięciu zdjęcia, zmianie układu lub „×” (closeNote). */
   const status = (text: string, kind: 'loading' | 'error' | '' = '') => {
     stStatus.hidden = !text;
     stStatus.className = `advisor-studio__status${kind ? ` is-${kind}` : ''}`;
@@ -1939,63 +2134,43 @@ export function initAdvisor() {
     stStatus.replaceChildren(...(kind === 'loading'
       ? [h('span', { class: 'advisor-studio__status-text' }, text), loadBar(V.progressLabel || 'Postęp wizualizacji'),
         h('button', { class: 'advisor-studio__stop', type: 'button', onclick: () => stop?.abort() }, 'Przerwij')]
-      : [text]));
+      : [text, h('button', {
+        class: 'advisor-studio__coach-x', type: 'button', 'aria-label': V.noteClose || 'Zamknij komunikat',
+        onclick: () => { closeNote(); stGo.focus({ preventScroll: true }); },
+      }, icon(CLOSE_ICON))]));
     studio.classList.toggle('is-busy', kind === 'loading');
   };
+  function closeNote() { if (!stStatus.hidden && !stStatus.classList.contains('is-loading')) status(''); }
 
-  async function generate() {
-    if (ST.busy || !S.photo || !ST.picked.length) return;
-    if (!consentBox.checked) { status(V.consentNeeded || 'Zaznacz zgodę.', 'error'); stConsentCheck.focus(); return; }
-    const picked = [...ST.picked], photoSrc = S.photo;
-    const boxes = picked.map(p => ST.boxes[p.url] ?? null), cam = effCam();
-    const ctrl = stop = new AbortController(), wasOriginal = ST.showOriginal;
+  // błąd z gotowym zdaniem dla klienta; każdy inny (sieć, przeglądarka) pokazujemy jako kłopot z połączeniem
+  const fail = (key = 'default') => Object.assign(new Error(V.errors?.[key] || V.errors?.default || 'Wizualizacja jest chwilowo niedostępna.'), { ours: true });
+  const askBeforeLeaving = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = true; };
+  /** Wspólna droga wizualizacji i poprawki (płatne zapytanie, ok. pół minuty): pasek, „Przerwij”, limit czasu, komunikaty.
+   *  `body` składa zapytanie, `done` przyjmuje gotowy obraz w kadrze zdjęcia. */
+  async function visualize(loading: string, wasOriginal: boolean, body: (signal: AbortSignal) => Promise<{ fr: Frame; data: object }>, done: (image: string) => void) {
+    const { signal: sent } = net, ctrl = stop = new AbortController();
+    let late = false, made = false;
+    const limit = window.setTimeout(() => { late = true; ctrl.abort(); }, 270_000); // Worker czeka do 240 s, reszta na wysłanie zdjęć z telefonu
+    addEventListener('beforeunload', askBeforeLeaving); // tylko na ten czas: stały słuchacz wyłącza szybki powrót strzałką (bfcache)
     paintBack();
     ST.busy = true;
-    ST.showOriginal = true; // w trakcie: oryginał pod przyciemnieniem
     updateStudio();
-    status(V.loading || 'Wstawiam meble do Twojego zdjęcia.', 'loading');
-    studio.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    status(loading, 'loading');
     // procent szacowany z czasu (model nie podaje postępu): typowy czas to mediana ostatnich wizualizacji w tej przeglądarce
     const t0 = performance.now(), typ = typicalMs('doradca', 30000);
     const bar = () => stStatus.querySelector('.load-bar');
     const tick = window.setInterval(() => setLoadBar(bar(), estimateProgress(performance.now() - t0, typ)), 200);
     try {
-      // kadr w proporcjach, które przyjmuje model: inne zdjęcie dostaje marginesy, a wynik przycinamy z powrotem
-      const photo = await loadImg(photoSrc);
-      const fr = frameFor(photo.naturalWidth, photo.naturalHeight);
-      const vw = view(fr.w, fr.h, cam);
-      // obrys brył w procentach zdjęcia (wynik przycinamy do kadru zdjęcia): kropki mebli z bryłą stają w ich obrębie
-      const regions = boxes.map(b => (b ? describeBox(vw, b) : null));
-      // bryły: obrys na zdjęciu w procentach kadru i kierunek frontu; mebel bez bryły model ustawia sam
-      const items = await Promise.all(picked.map(async (p, i) => {
-        const box = boxes[i] ? toFrame(describeBox(vw, boxes[i]!), fr) : null;
-        return {
-          image: await toDataUrl(p.imgBig || p.img), // packshot 1000 px: przy miniaturze 480 px model gubił detale (uchwyty, frezy), wizualizacje były gorsze
-          name: nameOf(p),
-          dims: p.dims || '',
-          // wykończenie (np. „Orzech ciemny / dąb milano”): model nie bierze odblasku na blacie za biały kolor
-          ...(p.color?.label ? { finish: p.color.label } : {}),
-          ...(box ? { box } : {}),
-        };
-      }));
-      const room = fr.x || fr.y ? framed(photo, fr).toDataURL('image/jpeg', 0.9) : photoSrc;
-      // podgląd mebla w bryle tylko dla półek i luster (testy 20–21.12: półki w rozmiarze bryły, ława z podglądem za mała)
-      const pics = picked.map((p, i) => (boxes[i] && PIC_TYPES.has(p.type) ? items[i].image : null));
-      const guide = items.some(it => it.box) ? await guideImage(photo, fr, cam, boxes, pics) : null;
-      const res = await fetch(visUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        // profil jakości: ten sam model obrazów co na stronie Liveo także w kopii na skaluj.ai (bez szybkiego demo tej domeny)
-        body: JSON.stringify({ room, ...(guide ? { guide: guide.src } : {}), ...(guide?.pics ? { guidePics: true } : {}), items, aspect: fr.aspect, consent: true, profile: 'quality' }),
-        signal: ctrl.signal,
-      });
+      const { fr, data: query } = await body(ctrl.signal);
+      // profil jakości: ten sam model obrazów co na stronie Liveo także w kopii na skaluj.ai (bez szybkiego demo tej domeny)
+      const res = await sendPhoto('', { ...query, aspect: fr.aspect, profile: 'quality' }, ctrl.signal);
       const data = await res.json().catch(() => ({}));
       if (!res.ok || typeof data.image !== 'string') {
         if (data.detail) console.warn('[Liveo] wizualizacja:', data.detail);
-        const msg = V.errors?.[data.error] || V.errors?.default || 'Wizualizacja jest chwilowo niedostępna.';
-        throw new Error(data.detail ? `${msg} (${data.detail})` : msg);
+        throw fail(data.error);
       }
       const image = await cropToPhoto(data.image, fr);
+      await loadImg(image).catch(() => { throw fail(); }); // pusty albo ucięty obraz
       ctrl.signal.throwIfAborted();
       stop = null; // wynik już jest: nie ma czego przerywać
       paintBack();
@@ -2003,23 +2178,73 @@ export function initAdvisor() {
       rememberMs('doradca', performance.now() - t0);
       setLoadBar(bar(), 1);
       await sleep(350); // pełny pasek widać chwilę, zanim pokaże się wynik
-      // kropki tylko tam, gdzie lokalizator widzi mebel na gotowym obrazie (nie w miejscu bryły, gdy model postawił mebel gdzie indziej)
-      Object.assign(ST, { result: image, spots: [], made: picked, showOriginal: false, prev: null, sig: sigNow() });
-      coachOff.delete('again');
+      sent.throwIfAborted();
       status('');
-      track('wizualizacja_ai', { mebli: picked.length, bryly: items.filter(it => it.box).length });
-      void loadSpots(image, picked, regions); // kropki po chwili, obraz już widać
+      done(image);
+      made = true;
     } catch (err) {
+      const cancelled = sent.aborted || (ctrl.signal.aborted && !late);
       // przerwane przez klienta: wraca układ sprzed startu (meble na zdjęciu), bez komunikatu o błędzie
-      ST.showOriginal = ctrl.signal.aborted ? wasOriginal || !ST.result : !ST.result;
-      if (ctrl.signal.aborted) status(''); else status((err as Error).message || 'Wizualizacja jest chwilowo niedostępna.', 'error');
+      ST.showOriginal = (cancelled && wasOriginal) || !ST.result;
+      if (cancelled) status('');
+      else {
+        console.warn('[Liveo] wizualizacja:', err);
+        status((late ? fail('timeout') : (err as { ours?: boolean }).ours ? err as Error : fail('network')).message, 'error');
+      }
     } finally {
+      clearTimeout(limit);
       clearInterval(tick);
+      removeEventListener('beforeunload', askBeforeLeaving);
       stop = null;
       paintBack();
       ST.busy = false;
       updateStudio();
+      if (made) stLive.textContent = stImg.alt;
+      // przycisk, który miał fokus, na czas wizualizacji zgasł. Nie pole poprawki: na telefonie wysunęłoby klawiaturę na obraz
+      if (document.activeElement === document.body) (made ? stToggle : stGo).focus({ preventScroll: true });
     }
+  }
+  /** Bez aktualnej zgody ani wizualizacja, ani poprawka nie ruszają; pole zgody jest wtedy w pulpicie. */
+  const noConsent = () => {
+    if (consentBox.checked) return false;
+    status(V.consentNeeded || 'Zaznacz zgodę.', 'error');
+    showConsent(stConsentCheck);
+    return true;
+  };
+
+  async function generate() {
+    if (ST.busy || !S.photo || !ST.picked.length || noConsent()) return;
+    const picked = [...ST.picked], photoSrc = S.photo;
+    const boxes = picked.map(p => ST.boxes[p.url] ?? null), cam = effCam();
+    const wasOriginal = ST.showOriginal;
+    let regions: Region[] = [];
+    ST.showOriginal = true; // w trakcie: oryginał pod przyciemnieniem
+    const work = visualize(V.loading || 'Wstawiam meble do Twojego zdjęcia.', wasOriginal, async signal => {
+      // kadr w proporcjach, które przyjmuje model: inne zdjęcie dostaje marginesy, a wynik przycinamy z powrotem
+      const photo = await loadImg(photoSrc);
+      const fr = frameFor(photo.naturalWidth, photo.naturalHeight);
+      const vw = view(fr.w, fr.h, cam);
+      // obrys brył w procentach zdjęcia (wynik przycinamy do kadru zdjęcia): kropki mebli z bryłą stają w ich obrębie
+      regions = boxes.map(b => (b ? describeBox(vw, b) : null));
+      // bryły: obrys na zdjęciu w procentach kadru i kierunek frontu; mebel bez bryły model ustawia sam
+      const items = await Promise.all(picked.map(async (p, i) => {
+        const box = boxes[i] ? toFrame(describeBox(vw, boxes[i]!), fr) : null;
+        return { ...await itemOf(p, signal), ...(box ? { box } : {}) };
+      }));
+      const room = fr.x || fr.y ? framed(photo, fr).toDataURL('image/jpeg', 0.9) : photoSrc;
+      // podgląd mebla w bryle tylko dla półek i luster (testy 20–21.12: półki w rozmiarze bryły, ława z podglądem za mała)
+      const pics = picked.map((p, i) => (boxes[i] && PIC_TYPES.has(p.type) ? items[i].image : null));
+      const guide = items.some(it => it.box) ? await guideImage(photo, fr, cam, boxes, pics) : null;
+      return { fr, data: { room, ...(guide ? { guide: guide.src } : {}), ...(guide?.pics ? { guidePics: true } : {}), items } };
+    }, image => {
+      // kropki tylko tam, gdzie lokalizator widzi mebel na gotowym obrazie (nie w miejscu bryły, gdy model postawił mebel gdzie indziej)
+      Object.assign(ST, { result: image, spots: [], made: picked, showOriginal: false, prev: null, sig: sigNow() });
+      coachOff.delete('again');
+      track('wizualizacja_ai', { mebli: picked.length, bryly: boxes.filter(Boolean).length });
+      void loadSpots(image, picked, regions); // kropki po chwili, obraz już widać
+    });
+    studio.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    await work;
   }
   /** `r`: obrys bryły mebla w % zdjęcia [x0, y0, x1, y1] (za ten obszar można chwycić mebel na wizualizacji). */
   type Spot = { n: number; x: number; y: number; r?: number[] };
@@ -2043,70 +2268,30 @@ export function initAdvisor() {
   async function loadSpots(image: string, picked: Product[], regions: Region[] = []) {
     let located: Spot[] = [];
     try {
-      const res = await fetch(`${visUrl}/kropki`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ image, names: picked.map(nameOf), consent: true }),
-      });
+      const res = await sendPhoto('/kropki', { image, names: picked.map(nameOf) }, net.signal);
       const data = await res.json().catch(() => ({}));
       if (Array.isArray(data.spots)) located = data.spots;
-    } catch { /* bez lokalizatora: kropki mebli z bryłą i tak staną na bryłach */ }
+    } catch { /* bez lokalizatora albo bez zgody: kropki mebli z bryłą i tak staną na bryłach */ }
+    const spots = spotsInBoxes(located, regions, picked.length);
+    if (ST.prev?.result === image) ST.prev.spots = spots; // poprawka była szybsza: kropki wrócą z „Cofnij poprawkę”
     if (ST.result !== image) return; // w międzyczasie nowa wizualizacja
-    ST.spots = spotsInBoxes(located, regions, picked.length);
+    ST.spots = spots;
     updateStudio();
   }
   /** Poprawka klienta na gotowej wizualizacji: wynik wraca do modelu z jednym zdaniem; zmienia się tylko to (Worker: fix). */
   async function refine(text: string) {
-    if (ST.busy || !ST.result || !ST.made.length) return;
-    const before = { result: ST.result, spots: ST.spots }, picked = [...ST.made];
-    const ctrl = stop = new AbortController();
-    paintBack();
-    ST.busy = true;
-    updateStudio();
-    status(V.fixLoading || 'Poprawiam wizualizację.', 'loading');
-    const t0 = performance.now(), typ = typicalMs('doradca', 30000);
-    const bar = () => stStatus.querySelector('.load-bar');
-    const tick = window.setInterval(() => setLoadBar(bar(), estimateProgress(performance.now() - t0, typ)), 200);
-    try {
-      const shot = await loadImg(before.result);
+    if (ST.busy || !ST.result || !ST.made.length || noConsent()) return;
+    const before = ST.result, picked = [...ST.made];
+    await visualize(V.fixLoading || 'Poprawiam wizualizację.', false, async signal => {
+      const shot = await loadImg(before);
       const fr = frameFor(shot.naturalWidth, shot.naturalHeight);
-      const room = fr.x || fr.y ? framed(shot, fr).toDataURL('image/jpeg', 0.9) : before.result;
-      const items = await Promise.all(picked.map(async p => ({
-        image: await toDataUrl(p.imgBig || p.img), name: nameOf(p), dims: p.dims || '', ...(p.color?.label ? { finish: p.color.label } : {}),
-      })));
-      const res = await fetch(visUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ room, items, aspect: fr.aspect, consent: true, profile: 'quality', fix: text }),
-        signal: ctrl.signal,
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || typeof data.image !== 'string') {
-        if (data.detail) console.warn('[Liveo] poprawka:', data.detail);
-        const msg = V.errors?.[data.error] || V.errors?.default || 'Wizualizacja jest chwilowo niedostępna.';
-        throw new Error(data.detail ? `${msg} (${data.detail})` : msg);
-      }
-      const image = await cropToPhoto(data.image, fr);
-      ctrl.signal.throwIfAborted();
-      stop = null;
-      paintBack();
-      clearInterval(tick);
-      rememberMs('doradca', performance.now() - t0);
-      setLoadBar(bar(), 1);
-      await sleep(350);
-      Object.assign(ST, { result: image, spots: [], showOriginal: false, prev: before });
+      const room = fr.x || fr.y ? framed(shot, fr).toDataURL('image/jpeg', 0.9) : before;
+      return { fr, data: { room, items: await Promise.all(picked.map(p => itemOf(p, signal))), fix: text } };
+    }, image => {
+      Object.assign(ST, { result: image, spots: [], showOriginal: false, prev: { result: before, spots: ST.spots } });
       stFixInput.value = '';
-      status('');
       void loadSpots(image, picked); // meble mogły się przesunąć: kropki tylko tam, gdzie lokalizator je widzi
-    } catch (err) {
-      if (ctrl.signal.aborted) status(''); else status((err as Error).message || 'Wizualizacja jest chwilowo niedostępna.', 'error');
-    } finally {
-      clearInterval(tick);
-      stop = null;
-      paintBack();
-      ST.busy = false;
-      updateStudio();
-    }
+    });
   }
   stFix.addEventListener('submit', e => {
     e.preventDefault();
@@ -2121,11 +2306,11 @@ export function initAdvisor() {
     updateStudio();
     stFixInput.focus();
   });
-  stGo.addEventListener('click', () => void generate());
+  stGo.addEventListener('click', () => { if (ST.picked.length) void generate(); else focusOffer(); });
   stConsentCheck.addEventListener('change', () => {
     consentBox.checked = stConsentCheck.checked; // ta sama zgoda co w polu zdjęcia
-    if (stConsentCheck.checked && !stStatus.classList.contains('is-loading')) status('');
-    updateStudio();
+    closeNote();
+    consentBox.dispatchEvent(new Event('change'));
   });
   stToggle.addEventListener('click', () => {
     ST.showOriginal = !ST.showOriginal;
@@ -2297,24 +2482,30 @@ export function initAdvisor() {
   }));
 
   async function onAsk(text: string) {
-    try { await catalog(); } catch { /* renderResults pokaże komunikat */ }
-    if (boot.chatUrl) {
-      const ai = await askAI(text);
-      if (ai) {
-        reply(ai.reply, true);
-        return applyAction(ai.action);
+    if (askForm.getAttribute('aria-busy') === 'true') return; // jedno pytanie naraz: każde jest płatne
+    askForm.setAttribute('aria-busy', 'true');
+    reply('Szukam…');
+    try {
+      try { await catalog(); } catch { /* renderResults pokaże komunikat */ }
+      if (boot.chatUrl) {
+        const ai = await askAI(text);
+        if (ai) {
+          reply(ai.reply, true);
+          return applyAction(ai.action);
+        }
       }
+      // Tryb lokalny rozumie tylko polskie słowa (recommender.js parseQuery)
+      if (LANG !== 'pl') return reply('Asystent jest chwilowo niedostępny. Wybierz rodzaj mebla i kolory w ustawieniach poniżej.');
+      applyLocal(text);
+    } finally {
+      askForm.removeAttribute('aria-busy');
     }
-    // Tryb lokalny rozumie tylko polskie słowa (recommender.js parseQuery)
-    if (LANG !== 'pl') return reply('Asystent jest chwilowo niedostępny. Wybierz rodzaj mebla i kolory w ustawieniach poniżej.');
-    applyLocal(text);
   }
 
   async function askAI(text: string): Promise<{ reply: string; action: any } | null> {
     S.ai.push({ role: 'user', content: text.slice(0, 1000) });
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 30000);
-    askForm.setAttribute('aria-busy', 'true');
     try {
       const main = S.main ? `${S.main}` : null;
       const res = await fetch(boot.chatUrl, {
@@ -2338,7 +2529,6 @@ export function initAdvisor() {
       return null;
     } finally {
       clearTimeout(timer);
-      askForm.removeAttribute('aria-busy');
     }
   }
 
@@ -2441,6 +2631,7 @@ export function initAdvisor() {
   let resultSmall: { from: string; to: string } | null = null;
   function saveState() {
     if (restoring) return;
+    paintGo();
     try {
       if (!S.photo && !S.room) { sessionStorage.removeItem(STATE_KEY); return; }
       if (ST.result && resultSmall?.from !== ST.result) {
@@ -2450,7 +2641,8 @@ export function initAdvisor() {
       const state = {
         v: 1, step: S.step, reached: S.reached, photo: S.photo, analysis: S.analysis, room: S.room, tone: S.tone, type: S.type, main: S.main,
         consent: consentBox.checked,
-        studio: {
+        // studio jeszcze z poprzedniego zdjęcia (nowe jest w analizie): nie zapisujemy go przy nowym
+        studio: ST.forPhoto !== S.photo ? null : {
           picked: ST.picked, boxes: ST.boxes, cam: ST.cam, scale: ST.scale, made: ST.made, spots: ST.spots, sig: ST.sig,
           result: resultSmall?.from === ST.result ? resultSmall.to : null,
         },
@@ -2469,6 +2661,7 @@ export function initAdvisor() {
     try { st = JSON.parse(sessionStorage.getItem(STATE_KEY) || 'null'); } catch { /* */ }
     if (st?.v !== 1 || (!st.photo && !st.room)) return false;
     restoring = true;
+    const my = run;
     Object.assign(S, {
       photo: typeof st.photo === 'string' && st.photo.startsWith('data:image/') ? st.photo : null,
       analysis: st.analysis || null, room: boot.rooms[st.room] ? st.room : null, tone: Number(st.tone) || 0,
@@ -2480,7 +2673,7 @@ export function initAdvisor() {
     go(step, { focus: false });
     if (S.room) await renderResults();
     const t = st.studio || {};
-    if (S.photo && Array.isArray(t.picked)) {
+    if (my === run && S.photo && Array.isArray(t.picked)) { // w czasie wczytywania katalogu klient mógł już dodać inne zdjęcie
       const picked: Product[] = t.picked.slice(0, MAX_PICK);
       const cam: Cam | null | undefined = t.cam === null ? null : t.cam && typeof t.cam === 'object' ? cleanCamera(t.cam) : undefined;
       const scale = clampN(Number(t.scale) || 100, SCALE_LIMITS[0], SCALE_LIMITS[1]);
@@ -2530,17 +2723,12 @@ export function initAdvisor() {
     link.href = want.url;
     $('[data-pick-meta]').textContent = [colorOf(want), dimsOf(want)].filter(Boolean).join(' · ');
   }
-  const dropWantParam = () => {
-    const u = new URL(location.href);
-    if (!u.searchParams.has('mebel')) return;
-    u.searchParams.delete('mebel');
-    history.replaceState(history.state, '', u.pathname + u.search + u.hash);
-  };
-  $('[data-pick-remove]').addEventListener('click', () => { want = null; paintWant(); dropWantParam(); });
+  $('[data-pick-remove]').addEventListener('click', () => { want = null; paintWant(); steps.useParams(); });
 
   /** Zdjęcie już jest: pokój z analizy albo z mebla, komplet z jego kolekcji jako pierwszy, mebel w studiu. */
   async function openStudioWithWant({ focus = true } = {}): Promise<boolean> {
     if (!want || !S.photo || !visUrl) return false;
+    const my = run;
     const kind = S.analysis?.decision?.type;
     // zdjęcie, które nie pokazuje pokoju (ulica, łazienka, sam mebel): zostajemy przy komunikacie z kroku 2
     if (S.analysis && kind !== 'room' && kind !== 'ask') return false;
@@ -2553,19 +2741,26 @@ export function initAdvisor() {
     S.reached = Math.max(S.reached, 2);
     go(2, { focus });
     await renderResults();
+    if (my !== run) return true; // w międzyczasie inne zdjęcie: mebel wejdzie do studia po jego analizie
     // studio zna już to zdjęcie (np. po powrocie do doradcy z kolejnym meblem): mebel dochodzi na koniec listy,
     // żeby numery wcześniejszych mebli zgadzały się z kropkami na gotowej wizualizacji; przy komplecie trzech ustępuje ostatni
     if (ST.forPhoto === S.photo && !ST.picked.some(x => x.url === want!.url)) {
-      if (ST.picked.length >= MAX_PICK) { const out = ST.picked.pop(); if (out) delete ST.boxes[out.url]; }
+      mark(); // „Cofnij” oddaje mebel, który ustąpił miejsca
+      const out = ST.picked.length >= MAX_PICK ? ST.picked.pop() : undefined;
+      if (out) {
+        delete ST.boxes[out.url];
+        status(fmt(V.swappedOut, { out: nameOf(out), in: nameOf(want) }));
+      }
       ST.picked.push(want);
     }
     updateStudio();
-    dropWantParam(); // mebel jest w studiu i w pamięci karty: odświeżenie strony nie dokłada go drugi raz
+    steps.useParams(); // mebel jest w studiu i w pamięci karty: odświeżenie strony nie dokłada go drugi raz
     studio.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     return true;
   }
 
   async function startWithWant(id: string) {
+    const my = run;
     paintWant(true); // od razu układ „wybrany mebel”, bez mignięcia przykładowego wnętrza
     const restored = await restoreState(); // zdjęcie pokoju z tej karty przeglądarki, jeśli już było
     try {
@@ -2573,24 +2768,25 @@ export function initAdvisor() {
       want = data.products.find(p => p.id === id) ?? null;
     } catch { want = null; }
     paintWant();
-    if (!want) { dropWantParam(); return; }
+    if (!want) { steps.useParams(); return; }
     track('doradca_mebel_z_karty', { mebel: want.model || want.name });
+    if (my !== run) return; // klient zdążył dodać zdjęcie: mebel wejdzie do studia po jego analizie
     if (await openStudioWithWant({ focus: false })) return;
     if (restored || S.step !== 0) go(0, { focus: false }); // brak zdjęcia pokoju: zaczynamy od jego dodania
   }
 
   // ----- od nowa --------------------------------------------------------------------
   $$('[data-restart]').forEach(b => b.addEventListener('click', () => {
+    newRun();
     Object.assign(S, { reached: 0, photo: null, analysis: null, room: null, tone: 0, maxPrice: null, cheaper: false, type: '', main: null, open: null, alts: 2 });
     S.skip.clear();
     results.replaceChildren();
     askReply.hidden = true;
     renderSeen();
-    history.replaceState(null, '', location.pathname + location.hash);
     want = null;
+    steps.useParams();
     paintWant();
     Object.assign(ST, { picked: [], boxes: {}, cam: undefined, scale: 100, made: [], spots: [], result: null, forPhoto: '' });
-    camAsked = '';
     updateStudio();
     try { sessionStorage.removeItem(STATE_KEY); } catch { /* */ }
     go(0);
@@ -2603,6 +2799,7 @@ export function initAdvisor() {
     sessionStorage.removeItem(HANDOFF_KEY);
   } catch { /* tryb prywatny */ }
   const roomParam = roomKeyFromParam(new URLSearchParams(location.search).get('pokoj'));
+  if (handoff || roomParam) steps.useParams(); // odświeżenie strony odtwarza stan karty, zamiast zaczynać pokój od nowa
   if (handoff?.v === 1 && (handoff.analysis || handoff.room)) {
     Object.assign(S, {
       photo: typeof handoff.photo === 'string' && handoff.photo.startsWith('data:image/') ? handoff.photo : null,

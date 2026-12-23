@@ -172,7 +172,7 @@
     ],
     "company": "LIVEO Meble sp. z o.o. · ul. Borki 5, 36-130 Raniżów · tel. +48 17 58 18 000 · biuro@liveomeble.pl",
     "copyright": "© {year} Liveo Meble sp. z o.o. (dawniej BOG-FRAN)",
-    "demoNotice": "Wersja robocza strony. Katalog pochodzi z kart produktu Liveo, salony partnerskie z liveomeble.pl. Ceny ze sklepu liveomeble.pl.",
+    "demoNotice": "Wersja robocza strony. Katalog, salony partnerskie i ceny pochodzą z danych Liveo.",
     "contact": {
       "address": "ul. Borki 5, 36-130 Raniżów",
       "phone": "+48 17 58 18 000",
@@ -236,7 +236,7 @@
   "catalog": {
     "kicker": "Katalog mebli · {edition}",
     "title": "Cała oferta Liveo w jednym katalogu",
-    "lead": "Aranżacje, wymiary, kolory i ceny wszystkich mebli. Do przejrzenia na kanapie, także bez internetu.",
+    "lead": "Aranżacje, wymiary, kolory i ceny mebli. Do przejrzenia na kanapie, także bez internetu.",
     "download": "Pobierz katalog",
     "meta": "PDF · {size}",
     "open": "Otwórz w przeglądarce",
@@ -351,7 +351,7 @@
     "email": "Wpisz adres e-mail w formacie nazwa@domena.pl.",
     "phone": "Wpisz numer telefonu, same cyfry, np. 600 100 200.",
     "postcode": "Wpisz kod pocztowy w formacie 00-000, np. 35-060.",
-    "nip": "Wpisz 10 cyfr NIP, bez kresek.",
+    "nip": "Sprawdź NIP: powinien mieć 10 cyfr i poprawną cyfrę kontrolną.",
     "tooLong": "Tekst jest za długi. Maksymalnie {max} znaków.",
     "sending": "Wysyłamy…",
     "error": "Nie udało się wysłać. Spróbuj ponownie za chwilę albo napisz na adres {email}.",
@@ -361,7 +361,7 @@
   "cookies": {
     "_note": "Baner pokazujemy TYLKO, jeśli strona używa plików cookie lub podobnych technologii wymagających zgody (np. analityka). Bez nich — brak banera, tylko informacja w polityce prywatności.",
     "title": "Pliki cookie",
-    "text": "Używamy plików cookie niezbędnych do działania strony. Za Twoją zgodą użyjemy też Google Analytics, żeby wiedzieć, które strony są przydatne i ile osób szuka salonów.",
+    "text": "Używamy plików cookie niezbędnych do działania strony. Za Twoją zgodą użyjemy też Google Analytics, żeby wiedzieć, które strony są przydatne i ile osób szuka salonów. Zapamiętamy wtedy też Twój kod pocztowy, a gdy go nie znamy, podpowiemy go na podstawie przybliżonej lokalizacji z adresu IP.",
     "accept": "Zgadzam się na statystyki",
     "reject": "Tylko niezbędne",
     "settings": "Ustawienia",

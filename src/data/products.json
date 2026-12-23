@@ -874,7 +874,7 @@
     "id": "witryna-alvaro-av06",
     "sku": "AV06",
     "slug": "witryna-alvaro-av06",
-    "name": "Witryna ALVARO AV06",
+    "name": "Witryna lewa ALVARO AV06",
     "collection": "alvaro",
     "type": "witryna",
     "kindLabel": "Witryna lewa",
@@ -1050,7 +1050,7 @@
     "id": "witryna-alvaro-av07",
     "sku": "AV07",
     "slug": "witryna-alvaro-av07",
-    "name": "Witryna ALVARO AV07",
+    "name": "Witryna prawa ALVARO AV07",
     "collection": "alvaro",
     "type": "witryna",
     "kindLabel": "Witryna prawa",
@@ -1404,7 +1404,7 @@
     "id": "szafa-alvaro-av09",
     "sku": "AV09",
     "slug": "szafa-alvaro-av09",
-    "name": "Szafa ALVARO AV09",
+    "name": "Szafa lewa ALVARO AV09",
     "collection": "alvaro",
     "type": "szafa",
     "kindLabel": "Szafa lewa",
@@ -1566,7 +1566,7 @@
     "id": "szafa-alvaro-av10",
     "sku": "AV10",
     "slug": "szafa-alvaro-av10",
-    "name": "Szafa ALVARO AV10",
+    "name": "Szafa prawa ALVARO AV10",
     "collection": "alvaro",
     "type": "szafa",
     "kindLabel": "Szafa prawa",
@@ -2668,11 +2668,11 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Duża komoda ARIS AS03 świetnie sprawdzi się w przestronnym salonie, ale też w sypialni czy pokoju gościnnym. To propozycja, która swoimi rozmiarami oferuje sporo miejsca do przechowywania. W wyposażeniu komody znajdę się szereg szuflad oraz zamykana szafka, która wewnątrz posiada dwie wnęki. Jej szeroki blat pozwoli na wyeksponowanie pamiątek, zdjęć lub innych przedmiotów. Komoda świetnie pasuje do przestrzeni utrzymanych w nowoczesnym stylu. Swoją uwagę przykuwa dzięki modnemu połączeniu kolorystycznemu. Czarne fronty w połysku w zestawieniu z dekorem drewna wzbogaconym efektem lameli nadają wnętrzu elegancji. Natomiast wysokie czarne nóżki w połączeniu z czarnymi uchwytami powodują, że komoda jest dekoracją samą w sobie. Komoda idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Duża komoda ARIS AS03 świetnie sprawdzi się w przestronnym salonie, ale też w sypialni czy pokoju gościnnym. To propozycja, która swoimi rozmiarami oferuje sporo miejsca do przechowywania. W wyposażeniu komody znajdzie się szereg szuflad oraz zamykana szafka, która wewnątrz posiada dwie wnęki. Jej szeroki blat pozwoli na wyeksponowanie pamiątek, zdjęć lub innych przedmiotów. Komoda świetnie pasuje do przestrzeni utrzymanych w nowoczesnym stylu. Swoją uwagę przykuwa dzięki modnemu połączeniu kolorystycznemu. Czarne fronty w połysku w zestawieniu z dekorem drewna wzbogaconym efektem lameli nadają wnętrzu elegancji. Natomiast wysokie czarne nóżki w połączeniu z czarnymi uchwytami powodują, że komoda jest dekoracją samą w sobie. Komoda idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 1059
       }
     ],
-    "description": "Duża komoda ARIS AS03 świetnie sprawdzi się w przestronnym salonie, ale też w sypialni czy pokoju gościnnym. To propozycja, która swoimi rozmiarami oferuje sporo miejsca do przechowywania. W wyposażeniu komody znajdę się szereg szuflad oraz zamykana szafka, która wewnątrz posiada dwie wnęki. Jej szeroki blat pozwoli na wyeksponowanie pamiątek, zdjęć lub innych przedmiotów. Komoda świetnie pasuje do przestrzeni utrzymanych w nowoczesnym stylu. Swoją uwagę przykuwa dzięki modnemu połączeniu kolorystycznemu. Czarne fronty w połysku w zestawieniu z dekorem drewna wzbogaconym efektem lameli nadają wnętrzu elegancji. Natomiast wysokie czarne nóżki w połączeniu z czarnymi uchwytami powodują, że komoda jest dekoracją samą w sobie. Komoda idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Duża komoda ARIS AS03 świetnie sprawdzi się w przestronnym salonie, ale też w sypialni czy pokoju gościnnym. To propozycja, która swoimi rozmiarami oferuje sporo miejsca do przechowywania. W wyposażeniu komody znajdzie się szereg szuflad oraz zamykana szafka, która wewnątrz posiada dwie wnęki. Jej szeroki blat pozwoli na wyeksponowanie pamiątek, zdjęć lub innych przedmiotów. Komoda świetnie pasuje do przestrzeni utrzymanych w nowoczesnym stylu. Swoją uwagę przykuwa dzięki modnemu połączeniu kolorystycznemu. Czarne fronty w połysku w zestawieniu z dekorem drewna wzbogaconym efektem lameli nadają wnętrzu elegancji. Natomiast wysokie czarne nóżki w połączeniu z czarnymi uchwytami powodują, że komoda jest dekoracją samą w sobie. Komoda idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -3204,7 +3204,7 @@
     "id": "witryna-aris-as07",
     "sku": "AS07",
     "slug": "witryna-aris-as07",
-    "name": "Witryna ARIS AS07",
+    "name": "Witryna lewa ARIS AS07",
     "collection": "aris",
     "type": "witryna",
     "kindLabel": "Witryna l",
@@ -3360,7 +3360,7 @@
     "id": "witryna-aris-as08",
     "sku": "AS08",
     "slug": "witryna-aris-as08",
-    "name": "Witryna ARIS AS08",
+    "name": "Witryna prawa ARIS AS08",
     "collection": "aris",
     "type": "witryna",
     "kindLabel": "Witryna p",
@@ -4805,11 +4805,11 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Szafka nocna ARIS AS15 to mebel o bardzo efektownym wyglądzie, który idealne dopełnieni sypialnię. Dzięki swoim niewielkim kształtom nada wnętrzu uroku i funkcjonalności. Szuflada znajdująca się w dolnej części szafki to idealnie miejsce do przechowywania drobiazgów, a otwarta wnęka pomieści ulubioną książkę czy tablet. Jej układ jest uniwersalny, można zdecydować jak zmontować szafkę. Niepozorna, ale bardzo funkcjonalna szafka udekoruje Twoją sypialnię. Swoją uwagę przykuwa dzięki modnemu połączeniu kolorystycznemu. Czarne fronty w połysku w zestawieniu z dekorem drewna wzbogacone efektem lameli nadają wnętrzu elegancji. Natomiast wysokie czarne nóżki w połączeniu z czarnymi uchwytami powodują, że szafka jest dekoracją samą w sobie. Szafka idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Szafka nocna ARIS AS15 to mebel o bardzo efektownym wyglądzie, który idealnie dopełni sypialnię. Dzięki swoim niewielkim kształtom nada wnętrzu uroku i funkcjonalności. Szuflada znajdująca się w dolnej części szafki to idealnie miejsce do przechowywania drobiazgów, a otwarta wnęka pomieści ulubioną książkę czy tablet. Jej układ jest uniwersalny, można zdecydować jak zmontować szafkę. Niepozorna, ale bardzo funkcjonalna szafka udekoruje Twoją sypialnię. Swoją uwagę przykuwa dzięki modnemu połączeniu kolorystycznemu. Czarne fronty w połysku w zestawieniu z dekorem drewna wzbogacone efektem lameli nadają wnętrzu elegancji. Natomiast wysokie czarne nóżki w połączeniu z czarnymi uchwytami powodują, że szafka jest dekoracją samą w sobie. Szafka idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 349
       }
     ],
-    "description": "Szafka nocna ARIS AS15 to mebel o bardzo efektownym wyglądzie, który idealne dopełnieni sypialnię. Dzięki swoim niewielkim kształtom nada wnętrzu uroku i funkcjonalności. Szuflada znajdująca się w dolnej części szafki to idealnie miejsce do przechowywania drobiazgów, a otwarta wnęka pomieści ulubioną książkę czy tablet. Jej układ jest uniwersalny, można zdecydować jak zmontować szafkę. Niepozorna, ale bardzo funkcjonalna szafka udekoruje Twoją sypialnię. Swoją uwagę przykuwa dzięki modnemu połączeniu kolorystycznemu. Czarne fronty w połysku w zestawieniu z dekorem drewna wzbogacone efektem lameli nadają wnętrzu elegancji. Natomiast wysokie czarne nóżki w połączeniu z czarnymi uchwytami powodują, że szafka jest dekoracją samą w sobie. Szafka idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Szafka nocna ARIS AS15 to mebel o bardzo efektownym wyglądzie, który idealnie dopełni sypialnię. Dzięki swoim niewielkim kształtom nada wnętrzu uroku i funkcjonalności. Szuflada znajdująca się w dolnej części szafki to idealnie miejsce do przechowywania drobiazgów, a otwarta wnęka pomieści ulubioną książkę czy tablet. Jej układ jest uniwersalny, można zdecydować jak zmontować szafkę. Niepozorna, ale bardzo funkcjonalna szafka udekoruje Twoją sypialnię. Swoją uwagę przykuwa dzięki modnemu połączeniu kolorystycznemu. Czarne fronty w połysku w zestawieniu z dekorem drewna wzbogacone efektem lameli nadają wnętrzu elegancji. Natomiast wysokie czarne nóżki w połączeniu z czarnymi uchwytami powodują, że szafka jest dekoracją samą w sobie. Szafka idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -5081,11 +5081,11 @@
             "h": 994
           }
         ],
-        "description": "Stół rozkładany ST04 to ponadczasowy i elegancki mebel, który swoim wyglądem idealnie wpiszę się w dzisiejsze standardy aranżacji wnętrz. To element nie tylko służący do podania i zjedzenia pysznego posiłku w gronie najbliższych. To również ozdoba kuchni czy jadalni, ale także domowego biura. Stół nierozłożony mierzy 160 cm szerokości. Dzięki wkładce możesz go rozłożyć do 200 cm. Laminat, imitujący wyraźną strukturę drewna dębowego w kolorze evoke ociepla wnętrze i nadaje mu rustykalny charakter. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Stół rozkładany ST04 to ponadczasowy i elegancki mebel, który swoim wyglądem idealnie wpisze się w dzisiejsze standardy aranżacji wnętrz. To element nie tylko służący do podania i zjedzenia pysznego posiłku w gronie najbliższych. To również ozdoba kuchni czy jadalni, ale także domowego biura. Stół nierozłożony mierzy 160 cm szerokości. Dzięki wkładce możesz go rozłożyć do 200 cm. Laminat, imitujący wyraźną strukturę drewna dębowego w kolorze evoke ociepla wnętrze i nadaje mu rustykalny charakter. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 819
       }
     ],
-    "description": "Stół rozkładany ST04 to ponadczasowy i elegancki mebel, który swoim wyglądem idealnie wpiszę się w dzisiejsze standardy aranżacji wnętrz. To element nie tylko służący do podania i zjedzenia pysznego posiłku w gronie najbliższych. To również ozdoba kuchni czy jadalni, ale także domowego biura. Stół nierozłożony mierzy 160 cm szerokości. Dzięki wkładce możesz go rozłożyć do 200 cm. Laminat, imitujący wyraźną strukturę drewna dębowego w kolorze evoke ociepla wnętrze i nadaje mu rustykalny charakter. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Stół rozkładany ST04 to ponadczasowy i elegancki mebel, który swoim wyglądem idealnie wpisze się w dzisiejsze standardy aranżacji wnętrz. To element nie tylko służący do podania i zjedzenia pysznego posiłku w gronie najbliższych. To również ozdoba kuchni czy jadalni, ale także domowego biura. Stół nierozłożony mierzy 160 cm szerokości. Dzięki wkładce możesz go rozłożyć do 200 cm. Laminat, imitujący wyraźną strukturę drewna dębowego w kolorze evoke ociepla wnętrze i nadaje mu rustykalny charakter. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -5900,10 +5900,10 @@
     "id": "witryna-aston-an05",
     "sku": "AN05",
     "slug": "witryna-aston-an05",
-    "name": "Witryna ASTON AN05",
+    "name": "Witryna lewa ASTON AN05",
     "collection": "aston",
     "type": "witryna",
-    "kindLabel": "Witryna",
+    "kindLabel": "Witryna lewa",
     "layout": "2D",
     "rooms": [
       "salon",
@@ -6081,10 +6081,10 @@
     "id": "witryna-aston-an06",
     "sku": "AN06",
     "slug": "witryna-aston-an06",
-    "name": "Witryna ASTON AN06",
+    "name": "Witryna prawa ASTON AN06",
     "collection": "aston",
     "type": "witryna",
-    "kindLabel": "Witryna",
+    "kindLabel": "Witryna prawa",
     "layout": "2D",
     "rooms": [
       "salon",
@@ -6261,10 +6261,10 @@
     "id": "regal-aston-an07",
     "sku": "AN07",
     "slug": "regal-aston-an07",
-    "name": "Regał ASTON AN07",
+    "name": "Regał lewy ASTON AN07",
     "collection": "aston",
     "type": "regal",
-    "kindLabel": "Regał",
+    "kindLabel": "Regał lewy",
     "layout": "1D",
     "rooms": [
       "salon",
@@ -6435,10 +6435,10 @@
     "id": "regal-aston-an08",
     "sku": "AN08",
     "slug": "regal-aston-an08",
-    "name": "Regał ASTON AN08",
+    "name": "Regał prawy ASTON AN08",
     "collection": "aston",
     "type": "regal",
-    "kindLabel": "Regał",
+    "kindLabel": "Regał prawy",
     "layout": "1D",
     "rooms": [
       "salon",
@@ -6608,10 +6608,10 @@
     "id": "szafka-aston-an09",
     "sku": "AN09",
     "slug": "szafka-aston-an09",
-    "name": "Szafka ASTON AN09",
+    "name": "Szafka lewa ASTON AN09",
     "collection": "aston",
     "type": "szafka",
-    "kindLabel": "Szafka",
+    "kindLabel": "Szafka lewa",
     "layout": "2D",
     "rooms": [
       "salon",
@@ -6783,10 +6783,10 @@
     "id": "szafka-aston-an10",
     "sku": "AN10",
     "slug": "szafka-aston-an10",
-    "name": "Szafka ASTON AN10",
+    "name": "Szafka prawa ASTON AN10",
     "collection": "aston",
     "type": "szafka",
-    "kindLabel": "Szafka",
+    "kindLabel": "Szafka prawa",
     "layout": "2D",
     "rooms": [
       "salon",
@@ -7142,7 +7142,8 @@
     "layout": null,
     "rooms": [
       "salon",
-      "pokoj-mlodziezowy"
+      "pokoj-mlodziezowy",
+      "biuro"
     ],
     "dims": {
       "w": 128,
@@ -8541,7 +8542,7 @@
     "id": "witryna-ate-at05",
     "sku": "AT05",
     "slug": "witryna-ate-at05",
-    "name": "Witryna ATE AT05",
+    "name": "Witryna lewa ATE AT05",
     "collection": "ate",
     "type": "witryna",
     "kindLabel": "Witryna lewa",
@@ -8718,7 +8719,7 @@
     "id": "witryna-ate-at06",
     "sku": "AT06",
     "slug": "witryna-ate-at06",
-    "name": "Witryna ATE AT06",
+    "name": "Witryna prawa ATE AT06",
     "collection": "ate",
     "type": "witryna",
     "kindLabel": "Witryna prawa",
@@ -9433,11 +9434,11 @@
             "h": 336
           }
         ],
-        "description": "Półka ATE AT10 doskonale sprawdzi się w każdym pomieszczeniu, to praktyczny element wyposażenia każdej aranżacji. To mebel, który można wykorzystać na wiele sposobów wystarczy, że zawiesisz ją nad kanapą albo nad komodą i ustawisz na niej zdjęcia czy dekoracje. Półka idealnie sprawdzi się w konfiguracji z komoda ATE AT03 lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Półka ATE AT10 doskonale sprawdzi się w każdym pomieszczeniu, to praktyczny element wyposażenia każdej aranżacji. To mebel, który można wykorzystać na wiele sposobów: wystarczy, że zawiesisz ją nad kanapą albo nad komodą i ustawisz na niej zdjęcia czy dekoracje. Półka idealnie sprawdzi się w konfiguracji z komodą ATE AT03 lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 219
       }
     ],
-    "description": "Półka ATE AT10 doskonale sprawdzi się w każdym pomieszczeniu, to praktyczny element wyposażenia każdej aranżacji. To mebel, który można wykorzystać na wiele sposobów wystarczy, że zawiesisz ją nad kanapą albo nad komodą i ustawisz na niej zdjęcia czy dekoracje. Półka idealnie sprawdzi się w konfiguracji z komoda ATE AT03 lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Półka ATE AT10 doskonale sprawdzi się w każdym pomieszczeniu, to praktyczny element wyposażenia każdej aranżacji. To mebel, który można wykorzystać na wiele sposobów: wystarczy, że zawiesisz ją nad kanapą albo nad komodą i ustawisz na niej zdjęcia czy dekoracje. Półka idealnie sprawdzi się w konfiguracji z komodą ATE AT03 lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -10132,8 +10133,8 @@
       "h": 106,
       "d": 220
     },
-    "weightKg": 104.01,
-    "grossKg": 106.83,
+    "weightKg": 65.05,
+    "grossKg": 68.1,
     "variants": [
       {
         "code": "dab-kamienny-czarny",
@@ -10180,8 +10181,7 @@
             "h": 1203
           }
         ],
-        "description": "Łoże bez pojemnika ATE AT15 to idealna propozycja do sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Wyróżnia się swoją prostotą, a jednocześnie nadaje sypialni elegancji i szyku. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a tapicerowane wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Łoże dostępne jest w trzech wymiarach: 120 cm, 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ATE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
-        "basePrice": 2419
+        "description": "Łoże bez pojemnika ATE AT15 to idealna propozycja do sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Wyróżnia się swoją prostotą, a jednocześnie nadaje sypialni elegancji i szyku. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a tapicerowane wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Łoże dostępne jest w trzech wymiarach: 120 cm, 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ATE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
       }
     ],
     "description": "Łoże bez pojemnika ATE AT15 to idealna propozycja do sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Wyróżnia się swoją prostotą, a jednocześnie nadaje sypialni elegancji i szyku. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a tapicerowane wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Łoże dostępne jest w trzech wymiarach: 120 cm, 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ATE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -10201,6 +10201,10 @@
       {
         "label": "Rama łóżka",
         "value": "Płyta wiórowa 28 mm / 16 mm"
+      },
+      {
+        "label": "Stelaż",
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [],
@@ -10293,8 +10297,8 @@
       "h": 106,
       "d": 220
     },
-    "weightKg": 65.05,
-    "grossKg": 68.1,
+    "weightKg": 104.01,
+    "grossKg": 106.83,
     "variants": [
       {
         "code": "dab-kamienny-czarny",
@@ -10493,8 +10497,8 @@
       "h": 106,
       "d": 220
     },
-    "weightKg": 110.69,
-    "grossKg": 116.85,
+    "weightKg": 68.29,
+    "grossKg": 71.55,
     "variants": [
       {
         "code": "dab-kamienny-czarny",
@@ -10541,8 +10545,7 @@
             "h": 1213
           }
         ],
-        "description": "Łoże bez pojemnika ATE AT15 to idealna propozycja do sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Wyróżnia się swoją prostotą, a jednocześnie nadaje sypialni elegancji i szyku. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a tapicerowane wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Łoże dostępne jest w trzech wymiarach: 120 cm, 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ATE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
-        "basePrice": 2529
+        "description": "Łoże bez pojemnika ATE AT15 to idealna propozycja do sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Wyróżnia się swoją prostotą, a jednocześnie nadaje sypialni elegancji i szyku. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a tapicerowane wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Łoże dostępne jest w trzech wymiarach: 120 cm, 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ATE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
       }
     ],
     "description": "Łoże bez pojemnika ATE AT15 to idealna propozycja do sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Wyróżnia się swoją prostotą, a jednocześnie nadaje sypialni elegancji i szyku. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a tapicerowane wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Łoże dostępne jest w trzech wymiarach: 120 cm, 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ATE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -10562,6 +10565,10 @@
       {
         "label": "Rama łóżka",
         "value": "Płyta wiórowa 28 mm / 16 mm"
+      },
+      {
+        "label": "Stelaż",
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [],
@@ -10654,8 +10661,8 @@
       "h": 106,
       "d": 220
     },
-    "weightKg": 68.29,
-    "grossKg": 71.55,
+    "weightKg": 110.69,
+    "grossKg": 116.85,
     "variants": [
       {
         "code": "dab-kamienny-czarny",
@@ -10854,8 +10861,8 @@
       "h": 106,
       "d": 220
     },
-    "weightKg": 119.53,
-    "grossKg": 126.25,
+    "weightKg": 73.19,
+    "grossKg": 76.65,
     "variants": [
       {
         "code": "dab-kamienny-czarny",
@@ -10902,8 +10909,7 @@
             "h": 1225
           }
         ],
-        "description": "Łoże bez pojemnika ATE AT15 to idealna propozycja do sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Wyróżnia się swoją prostotą, a jednocześnie nadaje sypialni elegancji i szyku. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a tapicerowane wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Łoże dostępne jest w trzech wymiarach: 120 cm, 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ATE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
-        "basePrice": 2619
+        "description": "Łoże bez pojemnika ATE AT15 to idealna propozycja do sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Wyróżnia się swoją prostotą, a jednocześnie nadaje sypialni elegancji i szyku. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a tapicerowane wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Łoże dostępne jest w trzech wymiarach: 120 cm, 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ATE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
       }
     ],
     "description": "Łoże bez pojemnika ATE AT15 to idealna propozycja do sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Wyróżnia się swoją prostotą, a jednocześnie nadaje sypialni elegancji i szyku. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a tapicerowane wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Łoże dostępne jest w trzech wymiarach: 120 cm, 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ATE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -10923,6 +10929,10 @@
       {
         "label": "Rama łóżka",
         "value": "Płyta wiórowa 28 mm / 16 mm"
+      },
+      {
+        "label": "Stelaż",
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [],
@@ -11014,8 +11024,8 @@
       "h": 106,
       "d": 220
     },
-    "weightKg": 73.19,
-    "grossKg": 76.65,
+    "weightKg": 119.53,
+    "grossKg": 126.25,
     "variants": [
       {
         "code": "dab-kamienny-czarny",
@@ -11214,8 +11224,8 @@
       "h": 106,
       "d": 220
     },
-    "weightKg": 126.85,
-    "grossKg": 134.14,
+    "weightKg": 77.47,
+    "grossKg": 81.14,
     "variants": [
       {
         "code": "dab-kamienny-czarny",
@@ -11262,8 +11272,7 @@
             "h": 1235
           }
         ],
-        "description": "Łoże bez pojemnika ATE AT15 to idealna propozycja do sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Wyróżnia się swoją prostotą, a jednocześnie nadaje sypialni elegancji i szyku. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a tapicerowane wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Łoże dostępne jest w trzech wymiarach: 120 cm, 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ATE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
-        "basePrice": 2769
+        "description": "Łoże bez pojemnika ATE AT15 to idealna propozycja do sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Wyróżnia się swoją prostotą, a jednocześnie nadaje sypialni elegancji i szyku. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a tapicerowane wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Łoże dostępne jest w trzech wymiarach: 120 cm, 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ATE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
       }
     ],
     "description": "Łoże bez pojemnika ATE AT15 to idealna propozycja do sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Wyróżnia się swoją prostotą, a jednocześnie nadaje sypialni elegancji i szyku. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a tapicerowane wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Łoże dostępne jest w trzech wymiarach: 120 cm, 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ATE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -11283,6 +11292,10 @@
       {
         "label": "Rama łóżka",
         "value": "Płyta wiórowa 28 mm / 16 mm"
+      },
+      {
+        "label": "Stelaż",
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [],
@@ -11374,8 +11387,8 @@
       "h": 106,
       "d": 220
     },
-    "weightKg": 77.47,
-    "grossKg": 81.14,
+    "weightKg": 126.85,
+    "grossKg": 134.14,
     "variants": [
       {
         "code": "dab-kamienny-czarny",
@@ -11917,13 +11930,13 @@
             "h": 954
           },
           {
-            "base": "/katalog/c8b431aefc-st08_dab_kamienny_b",
+            "base": "/katalog/2d0dd47550-st08_dab_kamienny_c",
             "widths": [
               1000,
               1600
             ],
-            "w": 1768,
-            "h": 954
+            "w": 1869,
+            "h": 1055
           }
         ],
         "description": "Stół rozkładany ATE STO8 niezbędny element w każdym salonie czy jadalni, dobrze sprawdzi się zarówno na co dzień, jak i podczas organizacji przyjęć w rodzinnym gronie. Blat, podstawa oraz nogi są w tym samym kolorze: dąb kamienny. Posiada możliwość rozłożenia do długości 200 cm za pomocą wkładki 40 cm, która trzymana jest pod blatem. Stół rozkładany idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ATE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -22013,13 +22026,13 @@
         },
         "gallery": [
           {
-            "base": "/katalog/7655d76e0c-dt01_kz_b",
+            "base": "/katalog/074a40fe29-dt16_kz_b",
             "widths": [
               1000,
-              1600
+              1053
             ],
-            "w": 1772,
-            "h": 752
+            "w": 1053,
+            "h": 2131
           },
           {
             "base": "/katalog/d3176facec-dt16_kz_c",
@@ -22336,7 +22349,7 @@
             "h": 2277
           }
         ],
-        "description": "Szafa 7D DT17 – imponująca forma, ponadczasowy styl\nDante DT17 to mebel, który nie tylko przyciąga wzrok eleganckim designem, ale także imponuje swoją funkcjonalnością. Ta przestronna szafa to idealna propozycja dla osób ceniących wysoką jakość wykonania, przemyślaną organizację przestrzeni oraz nowoczesne wzornictwo. Centralną część bryły zajmuje czworo dużych drzwi, które dają doskonały dostęp do praktycznych i pojemnych wnętrz. Drzwi z dużym lustrem nadają meblowi lekkości i elegancji. W dolnej części mebla znajdują się cztery praktyczne szuflady, które ułatwiają organizację drobnych akcesoriów. Mebel utrzymany jest w modnej kolorystyce: połączenie matu w pięciu odcieniach kolorystycznych do wyboru z dekorem drewna dębowego tworzy harmonijny i luksusowy kontrast. Całość wieńczą złote lub czarne, smukłe uchwyty i metalowe nóżki, które podkreślają nowoczesny, ale ciepły charakter mebla. Szafa Dante 7D – centrum stylu i funkcjonalności w Twoim wnętrzu. Ten model to znakomity wybór do salonu, jadalni lub gabinetu – tam, gdzie liczy się estetyka i perfekcyjna organizacja. Szafa DT17, który stworzy przestrzeń pełną charakteru.",
+        "description": "Szafa 7D DT17 – imponująca forma, ponadczasowy styl\nDante DT17 to mebel, który nie tylko przyciąga wzrok eleganckim designem, ale także imponuje swoją funkcjonalnością. Ta przestronna szafa to idealna propozycja dla osób ceniących wysoką jakość wykonania, przemyślaną organizację przestrzeni oraz nowoczesne wzornictwo. Centralną część bryły zajmuje czworo dużych drzwi, które dają doskonały dostęp do praktycznych i pojemnych wnętrz. Drzwi z dużym lustrem nadają meblowi lekkości i elegancji. W dolnej części mebla znajdują się trzy praktyczne szuflady, które ułatwiają organizację drobnych akcesoriów. Mebel utrzymany jest w modnej kolorystyce: połączenie matu w pięciu odcieniach kolorystycznych do wyboru z dekorem drewna dębowego tworzy harmonijny i luksusowy kontrast. Całość wieńczą złote lub czarne, smukłe uchwyty i metalowe nóżki, które podkreślają nowoczesny, ale ciepły charakter mebla. Szafa Dante 7D: centrum stylu i funkcjonalności w Twoim wnętrzu. Ten model to znakomity wybór do salonu, jadalni lub gabinetu, wszędzie tam, gdzie liczy się estetyka i perfekcyjna organizacja. Szafa DT17 stworzy przestrzeń pełną charakteru.",
         "basePrice": 3429
       },
       {
@@ -22393,7 +22406,7 @@
             "h": 2374
           }
         ],
-        "description": "Szafa 7D DT17 – imponująca forma, ponadczasowy styl\nDante DT17 to mebel, który nie tylko przyciąga wzrok eleganckim designem, ale także imponuje swoją funkcjonalnością. Ta przestronna szafa to idealna propozycja dla osób ceniących wysoką jakość wykonania, przemyślaną organizację przestrzeni oraz nowoczesne wzornictwo. Centralną część bryły zajmuje czworo dużych drzwi, które dają doskonały dostęp do praktycznych i pojemnych wnętrz. Drzwi z dużym lustrem nadają meblowi lekkości i elegancji. W dolnej części mebla znajdują się cztery praktyczne szuflady, które ułatwiają organizację drobnych akcesoriów. Mebel utrzymany jest w modnej kolorystyce: połączenie matu w pięciu odcieniach kolorystycznych do wyboru z dekorem drewna dębowego tworzy harmonijny i luksusowy kontrast. Całość wieńczą złote lub czarne, smukłe uchwyty i metalowe nóżki, które podkreślają nowoczesny, ale ciepły charakter mebla. Szafa Dante 7D – centrum stylu i funkcjonalności w Twoim wnętrzu. Ten model to znakomity wybór do salonu, jadalni lub gabinetu – tam, gdzie liczy się estetyka i perfekcyjna organizacja. Szafa DT17, który stworzy przestrzeń pełną charakteru.",
+        "description": "Szafa 7D DT17 – imponująca forma, ponadczasowy styl\nDante DT17 to mebel, który nie tylko przyciąga wzrok eleganckim designem, ale także imponuje swoją funkcjonalnością. Ta przestronna szafa to idealna propozycja dla osób ceniących wysoką jakość wykonania, przemyślaną organizację przestrzeni oraz nowoczesne wzornictwo. Centralną część bryły zajmuje czworo dużych drzwi, które dają doskonały dostęp do praktycznych i pojemnych wnętrz. Drzwi z dużym lustrem nadają meblowi lekkości i elegancji. W dolnej części mebla znajdują się trzy praktyczne szuflady, które ułatwiają organizację drobnych akcesoriów. Mebel utrzymany jest w modnej kolorystyce: połączenie matu w pięciu odcieniach kolorystycznych do wyboru z dekorem drewna dębowego tworzy harmonijny i luksusowy kontrast. Całość wieńczą złote lub czarne, smukłe uchwyty i metalowe nóżki, które podkreślają nowoczesny, ale ciepły charakter mebla. Szafa Dante 7D: centrum stylu i funkcjonalności w Twoim wnętrzu. Ten model to znakomity wybór do salonu, jadalni lub gabinetu, wszędzie tam, gdzie liczy się estetyka i perfekcyjna organizacja. Szafa DT17 stworzy przestrzeń pełną charakteru.",
         "basePrice": 3429
       },
       {
@@ -22450,7 +22463,7 @@
             "h": 2374
           }
         ],
-        "description": "Szafa 7D DT17 – imponująca forma, ponadczasowy styl\nDante DT17 to mebel, który nie tylko przyciąga wzrok eleganckim designem, ale także imponuje swoją funkcjonalnością. Ta przestronna szafa to idealna propozycja dla osób ceniących wysoką jakość wykonania, przemyślaną organizację przestrzeni oraz nowoczesne wzornictwo. Centralną część bryły zajmuje czworo dużych drzwi, które dają doskonały dostęp do praktycznych i pojemnych wnętrz. Drzwi z dużym lustrem nadają meblowi lekkości i elegancji. W dolnej części mebla znajdują się cztery praktyczne szuflady, które ułatwiają organizację drobnych akcesoriów. Mebel utrzymany jest w modnej kolorystyce: połączenie matu w pięciu odcieniach kolorystycznych do wyboru z dekorem drewna dębowego tworzy harmonijny i luksusowy kontrast. Całość wieńczą złote lub czarne, smukłe uchwyty i metalowe nóżki, które podkreślają nowoczesny, ale ciepły charakter mebla. Szafa Dante 7D – centrum stylu i funkcjonalności w Twoim wnętrzu. Ten model to znakomity wybór do salonu, jadalni lub gabinetu – tam, gdzie liczy się estetyka i perfekcyjna organizacja. Szafa DT17, który stworzy przestrzeń pełną charakteru.",
+        "description": "Szafa 7D DT17 – imponująca forma, ponadczasowy styl\nDante DT17 to mebel, który nie tylko przyciąga wzrok eleganckim designem, ale także imponuje swoją funkcjonalnością. Ta przestronna szafa to idealna propozycja dla osób ceniących wysoką jakość wykonania, przemyślaną organizację przestrzeni oraz nowoczesne wzornictwo. Centralną część bryły zajmuje czworo dużych drzwi, które dają doskonały dostęp do praktycznych i pojemnych wnętrz. Drzwi z dużym lustrem nadają meblowi lekkości i elegancji. W dolnej części mebla znajdują się trzy praktyczne szuflady, które ułatwiają organizację drobnych akcesoriów. Mebel utrzymany jest w modnej kolorystyce: połączenie matu w pięciu odcieniach kolorystycznych do wyboru z dekorem drewna dębowego tworzy harmonijny i luksusowy kontrast. Całość wieńczą złote lub czarne, smukłe uchwyty i metalowe nóżki, które podkreślają nowoczesny, ale ciepły charakter mebla. Szafa Dante 7D: centrum stylu i funkcjonalności w Twoim wnętrzu. Ten model to znakomity wybór do salonu, jadalni lub gabinetu, wszędzie tam, gdzie liczy się estetyka i perfekcyjna organizacja. Szafa DT17 stworzy przestrzeń pełną charakteru.",
         "basePrice": 3429
       },
       {
@@ -22480,13 +22493,13 @@
         },
         "gallery": [
           {
-            "base": "/katalog/ac3c9f6d69-dt01_sz_a_o",
+            "base": "/katalog/76485a1d69-dt17_sz_a_o",
             "widths": [
               1000,
               1600
             ],
-            "w": 1912,
-            "h": 861
+            "w": 2131,
+            "h": 2389
           },
           {
             "base": "/katalog/4c7a5ef09e-dt17_sz_b",
@@ -22507,7 +22520,7 @@
             "h": 2277
           }
         ],
-        "description": "Szafa 7D DT17 – imponująca forma, ponadczasowy styl\nDante DT17 to mebel, który nie tylko przyciąga wzrok eleganckim designem, ale także imponuje swoją funkcjonalnością. Ta przestronna szafa to idealna propozycja dla osób ceniących wysoką jakość wykonania, przemyślaną organizację przestrzeni oraz nowoczesne wzornictwo. Centralną część bryły zajmuje czworo dużych drzwi, które dają doskonały dostęp do praktycznych i pojemnych wnętrz. Drzwi z dużym lustrem nadają meblowi lekkości i elegancji. W dolnej części mebla znajdują się cztery praktyczne szuflady, które ułatwiają organizację drobnych akcesoriów. Mebel utrzymany jest w modnej kolorystyce: połączenie matu w pięciu odcieniach kolorystycznych do wyboru z dekorem drewna dębowego tworzy harmonijny i luksusowy kontrast. Całość wieńczą złote lub czarne, smukłe uchwyty i metalowe nóżki, które podkreślają nowoczesny, ale ciepły charakter mebla. Szafa Dante 7D – centrum stylu i funkcjonalności w Twoim wnętrzu. Ten model to znakomity wybór do salonu, jadalni lub gabinetu – tam, gdzie liczy się estetyka i perfekcyjna organizacja. Szafa DT17, który stworzy przestrzeń pełną charakteru.",
+        "description": "Szafa 7D DT17 – imponująca forma, ponadczasowy styl\nDante DT17 to mebel, który nie tylko przyciąga wzrok eleganckim designem, ale także imponuje swoją funkcjonalnością. Ta przestronna szafa to idealna propozycja dla osób ceniących wysoką jakość wykonania, przemyślaną organizację przestrzeni oraz nowoczesne wzornictwo. Centralną część bryły zajmuje czworo dużych drzwi, które dają doskonały dostęp do praktycznych i pojemnych wnętrz. Drzwi z dużym lustrem nadają meblowi lekkości i elegancji. W dolnej części mebla znajdują się trzy praktyczne szuflady, które ułatwiają organizację drobnych akcesoriów. Mebel utrzymany jest w modnej kolorystyce: połączenie matu w pięciu odcieniach kolorystycznych do wyboru z dekorem drewna dębowego tworzy harmonijny i luksusowy kontrast. Całość wieńczą złote lub czarne, smukłe uchwyty i metalowe nóżki, które podkreślają nowoczesny, ale ciepły charakter mebla. Szafa Dante 7D: centrum stylu i funkcjonalności w Twoim wnętrzu. Ten model to znakomity wybór do salonu, jadalni lub gabinetu, wszędzie tam, gdzie liczy się estetyka i perfekcyjna organizacja. Szafa DT17 stworzy przestrzeń pełną charakteru.",
         "basePrice": 3429
       },
       {
@@ -22564,11 +22577,11 @@
             "h": 2277
           }
         ],
-        "description": "Szafa 7D DT17 – imponująca forma, ponadczasowy styl\nDante DT17 to mebel, który nie tylko przyciąga wzrok eleganckim designem, ale także imponuje swoją funkcjonalnością. Ta przestronna szafa to idealna propozycja dla osób ceniących wysoką jakość wykonania, przemyślaną organizację przestrzeni oraz nowoczesne wzornictwo. Centralną część bryły zajmuje czworo dużych drzwi, które dają doskonały dostęp do praktycznych i pojemnych wnętrz. Drzwi z dużym lustrem nadają meblowi lekkości i elegancji. W dolnej części mebla znajdują się cztery praktyczne szuflady, które ułatwiają organizację drobnych akcesoriów. Mebel utrzymany jest w modnej kolorystyce: połączenie matu w pięciu odcieniach kolorystycznych do wyboru z dekorem drewna dębowego tworzy harmonijny i luksusowy kontrast. Całość wieńczą złote lub czarne, smukłe uchwyty i metalowe nóżki, które podkreślają nowoczesny, ale ciepły charakter mebla. Szafa Dante 7D – centrum stylu i funkcjonalności w Twoim wnętrzu. Ten model to znakomity wybór do salonu, jadalni lub gabinetu – tam, gdzie liczy się estetyka i perfekcyjna organizacja. Szafa DT17, który stworzy przestrzeń pełną charakteru.",
+        "description": "Szafa 7D DT17 – imponująca forma, ponadczasowy styl\nDante DT17 to mebel, który nie tylko przyciąga wzrok eleganckim designem, ale także imponuje swoją funkcjonalnością. Ta przestronna szafa to idealna propozycja dla osób ceniących wysoką jakość wykonania, przemyślaną organizację przestrzeni oraz nowoczesne wzornictwo. Centralną część bryły zajmuje czworo dużych drzwi, które dają doskonały dostęp do praktycznych i pojemnych wnętrz. Drzwi z dużym lustrem nadają meblowi lekkości i elegancji. W dolnej części mebla znajdują się trzy praktyczne szuflady, które ułatwiają organizację drobnych akcesoriów. Mebel utrzymany jest w modnej kolorystyce: połączenie matu w pięciu odcieniach kolorystycznych do wyboru z dekorem drewna dębowego tworzy harmonijny i luksusowy kontrast. Całość wieńczą złote lub czarne, smukłe uchwyty i metalowe nóżki, które podkreślają nowoczesny, ale ciepły charakter mebla. Szafa Dante 7D: centrum stylu i funkcjonalności w Twoim wnętrzu. Ten model to znakomity wybór do salonu, jadalni lub gabinetu, wszędzie tam, gdzie liczy się estetyka i perfekcyjna organizacja. Szafa DT17 stworzy przestrzeń pełną charakteru.",
         "basePrice": 3429
       }
     ],
-    "description": "Szafa 7D DT17 – imponująca forma, ponadczasowy styl\nDante DT17 to mebel, który nie tylko przyciąga wzrok eleganckim designem, ale także imponuje swoją funkcjonalnością. Ta przestronna szafa to idealna propozycja dla osób ceniących wysoką jakość wykonania, przemyślaną organizację przestrzeni oraz nowoczesne wzornictwo. Centralną część bryły zajmuje czworo dużych drzwi, które dają doskonały dostęp do praktycznych i pojemnych wnętrz. Drzwi z dużym lustrem nadają meblowi lekkości i elegancji. W dolnej części mebla znajdują się cztery praktyczne szuflady, które ułatwiają organizację drobnych akcesoriów. Mebel utrzymany jest w modnej kolorystyce: połączenie matu w pięciu odcieniach kolorystycznych do wyboru z dekorem drewna dębowego tworzy harmonijny i luksusowy kontrast. Całość wieńczą złote lub czarne, smukłe uchwyty i metalowe nóżki, które podkreślają nowoczesny, ale ciepły charakter mebla. Szafa Dante 7D – centrum stylu i funkcjonalności w Twoim wnętrzu. Ten model to znakomity wybór do salonu, jadalni lub gabinetu – tam, gdzie liczy się estetyka i perfekcyjna organizacja. Szafa DT17, który stworzy przestrzeń pełną charakteru.",
+    "description": "Szafa 7D DT17 – imponująca forma, ponadczasowy styl\nDante DT17 to mebel, który nie tylko przyciąga wzrok eleganckim designem, ale także imponuje swoją funkcjonalnością. Ta przestronna szafa to idealna propozycja dla osób ceniących wysoką jakość wykonania, przemyślaną organizację przestrzeni oraz nowoczesne wzornictwo. Centralną część bryły zajmuje czworo dużych drzwi, które dają doskonały dostęp do praktycznych i pojemnych wnętrz. Drzwi z dużym lustrem nadają meblowi lekkości i elegancji. W dolnej części mebla znajdują się trzy praktyczne szuflady, które ułatwiają organizację drobnych akcesoriów. Mebel utrzymany jest w modnej kolorystyce: połączenie matu w pięciu odcieniach kolorystycznych do wyboru z dekorem drewna dębowego tworzy harmonijny i luksusowy kontrast. Całość wieńczą złote lub czarne, smukłe uchwyty i metalowe nóżki, które podkreślają nowoczesny, ale ciepły charakter mebla. Szafa Dante 7D: centrum stylu i funkcjonalności w Twoim wnętrzu. Ten model to znakomity wybór do salonu, jadalni lub gabinetu, wszędzie tam, gdzie liczy się estetyka i perfekcyjna organizacja. Szafa DT17 stworzy przestrzeń pełną charakteru.",
     "specs": [
       {
         "label": "Korpus",
@@ -22770,7 +22783,7 @@
             "h": 924
           }
         ],
-        "description": "Biurko Dante DT19 – nowoczesna forma, maksymalna funkcjonalność\nDante DT19 to wyjątkowy mebel, który łączy w sobie elegancję, minimalizm i praktyczne rozwiązania. Stworzone z myślą o nowoczesnych wnętrzach, doskonale sprawdzi się zarówno w domowym gabinecie, jak i w przestrzeni młodzieżowego pokoju czy kącika do pracy. Konstrukcja biurka opiera się na stabilnych metalowych nogach w czarnym kolorze, które zostały wzbogacone o stylowe wsporniki i złote akcenty. To połączenie nadaje meblowi industrialnego charakteru, jednocześnie zachowując subtelną elegancję. Blat w dekorze ciepłego dębu tworzy przyjazną przestrzeń do pracy, a dwie szerokie, łatwo dostępne szuflady w pięciu matowych odcieniach kolorystycznych do wyboru zapewniają miejsce na niezbędne akcesoria, dokumenty czy przybory biurowe. Smukłe, złote lub czarne uchwyty do wyboru podkreślają nowoczesną linię mebla i dodają mu szyku.\nBiurko DT19 – stylowa przestrzeń do pracy w Twoim domu\nTo biurko to świetna propozycja dla osób ceniących designerskie formy oraz ergonomię. Biurko to sprawi, że praca, nauka czy codzienne obowiązki staną się przyjemniejsze i bardziej zorganizowane. Dodaj charakteru swojej przestrzeni!",
+        "description": "Toaletka DANTE DT19 ma blat o szerokości 120 cm i dwie szerokie szuflady na kosmetyki, biżuterię i codzienne drobiazgi. Ryflowane fronty szuflad z płyty MDF są w jednym z pięciu matowych kolorów do wyboru, a korpus i blat w ciepłym dekorze dębu cremona torro. Mebel stoi na czarnych metalowych nogach ze złotymi końcówkami, a uchwyty mogą być złote lub czarne. Prowadnice szuflad mają hamulec i samodociąg. Toaletka sprawdzi się w sypialni, a w pokoju młodzieżowym także jako niewielkie biurko.",
         "basePrice": 759
       },
       {
@@ -22827,7 +22840,7 @@
             "h": 994
           }
         ],
-        "description": "Biurko Dante DT19 – nowoczesna forma, maksymalna funkcjonalność\nDante DT19 to wyjątkowy mebel, który łączy w sobie elegancję, minimalizm i praktyczne rozwiązania. Stworzone z myślą o nowoczesnych wnętrzach, doskonale sprawdzi się zarówno w domowym gabinecie, jak i w przestrzeni młodzieżowego pokoju czy kącika do pracy. Konstrukcja biurka opiera się na stabilnych metalowych nogach w czarnym kolorze, które zostały wzbogacone o stylowe wsporniki i złote akcenty. To połączenie nadaje meblowi industrialnego charakteru, jednocześnie zachowując subtelną elegancję. Blat w dekorze ciepłego dębu tworzy przyjazną przestrzeń do pracy, a dwie szerokie, łatwo dostępne szuflady w pięciu matowych odcieniach kolorystycznych do wyboru zapewniają miejsce na niezbędne akcesoria, dokumenty czy przybory biurowe. Smukłe, złote lub czarne uchwyty do wyboru podkreślają nowoczesną linię mebla i dodają mu szyku.\nBiurko DT19 – stylowa przestrzeń do pracy w Twoim domu\nTo biurko to świetna propozycja dla osób ceniących designerskie formy oraz ergonomię. Biurko to sprawi, że praca, nauka czy codzienne obowiązki staną się przyjemniejsze i bardziej zorganizowane. Dodaj charakteru swojej przestrzeni!",
+        "description": "Toaletka DANTE DT19 ma blat o szerokości 120 cm i dwie szerokie szuflady na kosmetyki, biżuterię i codzienne drobiazgi. Ryflowane fronty szuflad z płyty MDF są w jednym z pięciu matowych kolorów do wyboru, a korpus i blat w ciepłym dekorze dębu cremona torro. Mebel stoi na czarnych metalowych nogach ze złotymi końcówkami, a uchwyty mogą być złote lub czarne. Prowadnice szuflad mają hamulec i samodociąg. Toaletka sprawdzi się w sypialni, a w pokoju młodzieżowym także jako niewielkie biurko.",
         "basePrice": 759
       },
       {
@@ -22884,7 +22897,7 @@
             "h": 994
           }
         ],
-        "description": "Biurko Dante DT19 – nowoczesna forma, maksymalna funkcjonalność\nDante DT19 to wyjątkowy mebel, który łączy w sobie elegancję, minimalizm i praktyczne rozwiązania. Stworzone z myślą o nowoczesnych wnętrzach, doskonale sprawdzi się zarówno w domowym gabinecie, jak i w przestrzeni młodzieżowego pokoju czy kącika do pracy. Konstrukcja biurka opiera się na stabilnych metalowych nogach w czarnym kolorze, które zostały wzbogacone o stylowe wsporniki i złote akcenty. To połączenie nadaje meblowi industrialnego charakteru, jednocześnie zachowując subtelną elegancję. Blat w dekorze ciepłego dębu tworzy przyjazną przestrzeń do pracy, a dwie szerokie, łatwo dostępne szuflady w pięciu matowych odcieniach kolorystycznych do wyboru zapewniają miejsce na niezbędne akcesoria, dokumenty czy przybory biurowe. Smukłe, złote lub czarne uchwyty do wyboru podkreślają nowoczesną linię mebla i dodają mu szyku.\nBiurko DT19 – stylowa przestrzeń do pracy w Twoim domu\nTo biurko to świetna propozycja dla osób ceniących designerskie formy oraz ergonomię. Biurko to sprawi, że praca, nauka czy codzienne obowiązki staną się przyjemniejsze i bardziej zorganizowane. Dodaj charakteru swojej przestrzeni!",
+        "description": "Toaletka DANTE DT19 ma blat o szerokości 120 cm i dwie szerokie szuflady na kosmetyki, biżuterię i codzienne drobiazgi. Ryflowane fronty szuflad z płyty MDF są w jednym z pięciu matowych kolorów do wyboru, a korpus i blat w ciepłym dekorze dębu cremona torro. Mebel stoi na czarnych metalowych nogach ze złotymi końcówkami, a uchwyty mogą być złote lub czarne. Prowadnice szuflad mają hamulec i samodociąg. Toaletka sprawdzi się w sypialni, a w pokoju młodzieżowym także jako niewielkie biurko.",
         "basePrice": 759
       },
       {
@@ -22941,7 +22954,7 @@
             "h": 924
           }
         ],
-        "description": "Biurko Dante DT19 – nowoczesna forma, maksymalna funkcjonalność\nDante DT19 to wyjątkowy mebel, który łączy w sobie elegancję, minimalizm i praktyczne rozwiązania. Stworzone z myślą o nowoczesnych wnętrzach, doskonale sprawdzi się zarówno w domowym gabinecie, jak i w przestrzeni młodzieżowego pokoju czy kącika do pracy. Konstrukcja biurka opiera się na stabilnych metalowych nogach w czarnym kolorze, które zostały wzbogacone o stylowe wsporniki i złote akcenty. To połączenie nadaje meblowi industrialnego charakteru, jednocześnie zachowując subtelną elegancję. Blat w dekorze ciepłego dębu tworzy przyjazną przestrzeń do pracy, a dwie szerokie, łatwo dostępne szuflady w pięciu matowych odcieniach kolorystycznych do wyboru zapewniają miejsce na niezbędne akcesoria, dokumenty czy przybory biurowe. Smukłe, złote lub czarne uchwyty do wyboru podkreślają nowoczesną linię mebla i dodają mu szyku.\nBiurko DT19 – stylowa przestrzeń do pracy w Twoim domu\nTo biurko to świetna propozycja dla osób ceniących designerskie formy oraz ergonomię. Biurko to sprawi, że praca, nauka czy codzienne obowiązki staną się przyjemniejsze i bardziej zorganizowane. Dodaj charakteru swojej przestrzeni!",
+        "description": "Toaletka DANTE DT19 ma blat o szerokości 120 cm i dwie szerokie szuflady na kosmetyki, biżuterię i codzienne drobiazgi. Ryflowane fronty szuflad z płyty MDF są w jednym z pięciu matowych kolorów do wyboru, a korpus i blat w ciepłym dekorze dębu cremona torro. Mebel stoi na czarnych metalowych nogach ze złotymi końcówkami, a uchwyty mogą być złote lub czarne. Prowadnice szuflad mają hamulec i samodociąg. Toaletka sprawdzi się w sypialni, a w pokoju młodzieżowym także jako niewielkie biurko.",
         "basePrice": 759
       },
       {
@@ -22998,11 +23011,11 @@
             "h": 924
           }
         ],
-        "description": "Biurko Dante DT19 – nowoczesna forma, maksymalna funkcjonalność\nDante DT19 to wyjątkowy mebel, który łączy w sobie elegancję, minimalizm i praktyczne rozwiązania. Stworzone z myślą o nowoczesnych wnętrzach, doskonale sprawdzi się zarówno w domowym gabinecie, jak i w przestrzeni młodzieżowego pokoju czy kącika do pracy. Konstrukcja biurka opiera się na stabilnych metalowych nogach w czarnym kolorze, które zostały wzbogacone o stylowe wsporniki i złote akcenty. To połączenie nadaje meblowi industrialnego charakteru, jednocześnie zachowując subtelną elegancję. Blat w dekorze ciepłego dębu tworzy przyjazną przestrzeń do pracy, a dwie szerokie, łatwo dostępne szuflady w pięciu matowych odcieniach kolorystycznych do wyboru zapewniają miejsce na niezbędne akcesoria, dokumenty czy przybory biurowe. Smukłe, złote lub czarne uchwyty do wyboru podkreślają nowoczesną linię mebla i dodają mu szyku.\nBiurko DT19 – stylowa przestrzeń do pracy w Twoim domu\nTo biurko to świetna propozycja dla osób ceniących designerskie formy oraz ergonomię. Biurko to sprawi, że praca, nauka czy codzienne obowiązki staną się przyjemniejsze i bardziej zorganizowane. Dodaj charakteru swojej przestrzeni!",
+        "description": "Toaletka DANTE DT19 ma blat o szerokości 120 cm i dwie szerokie szuflady na kosmetyki, biżuterię i codzienne drobiazgi. Ryflowane fronty szuflad z płyty MDF są w jednym z pięciu matowych kolorów do wyboru, a korpus i blat w ciepłym dekorze dębu cremona torro. Mebel stoi na czarnych metalowych nogach ze złotymi końcówkami, a uchwyty mogą być złote lub czarne. Prowadnice szuflad mają hamulec i samodociąg. Toaletka sprawdzi się w sypialni, a w pokoju młodzieżowym także jako niewielkie biurko.",
         "basePrice": 759
       }
     ],
-    "description": "Biurko Dante DT19 – nowoczesna forma, maksymalna funkcjonalność\nDante DT19 to wyjątkowy mebel, który łączy w sobie elegancję, minimalizm i praktyczne rozwiązania. Stworzone z myślą o nowoczesnych wnętrzach, doskonale sprawdzi się zarówno w domowym gabinecie, jak i w przestrzeni młodzieżowego pokoju czy kącika do pracy. Konstrukcja biurka opiera się na stabilnych metalowych nogach w czarnym kolorze, które zostały wzbogacone o stylowe wsporniki i złote akcenty. To połączenie nadaje meblowi industrialnego charakteru, jednocześnie zachowując subtelną elegancję. Blat w dekorze ciepłego dębu tworzy przyjazną przestrzeń do pracy, a dwie szerokie, łatwo dostępne szuflady w pięciu matowych odcieniach kolorystycznych do wyboru zapewniają miejsce na niezbędne akcesoria, dokumenty czy przybory biurowe. Smukłe, złote lub czarne uchwyty do wyboru podkreślają nowoczesną linię mebla i dodają mu szyku.\nBiurko DT19 – stylowa przestrzeń do pracy w Twoim domu\nTo biurko to świetna propozycja dla osób ceniących designerskie formy oraz ergonomię. Biurko to sprawi, że praca, nauka czy codzienne obowiązki staną się przyjemniejsze i bardziej zorganizowane. Dodaj charakteru swojej przestrzeni!",
+    "description": "Toaletka DANTE DT19 ma blat o szerokości 120 cm i dwie szerokie szuflady na kosmetyki, biżuterię i codzienne drobiazgi. Ryflowane fronty szuflad z płyty MDF są w jednym z pięciu matowych kolorów do wyboru, a korpus i blat w ciepłym dekorze dębu cremona torro. Mebel stoi na czarnych metalowych nogach ze złotymi końcówkami, a uchwyty mogą być złote lub czarne. Prowadnice szuflad mają hamulec i samodociąg. Toaletka sprawdzi się w sypialni, a w pokoju młodzieżowym także jako niewielkie biurko.",
     "specs": [
       {
         "label": "Korpus",
@@ -23769,7 +23782,7 @@
       "d": 40
     },
     "weightKg": 20.87,
-    "grossKg": 13.350000000000001,
+    "grossKg": 22.35,
     "variants": [
       {
         "code": "dab-cremona-torro-antracyt-mat",
@@ -24078,7 +24091,7 @@
         "w": 51,
         "h": 63,
         "d": 8,
-        "kg": 1.55
+        "kg": 10.55
       },
       {
         "ean": "5902505064585",
@@ -24145,7 +24158,8 @@
     "kindLabel": "Biurko",
     "layout": "2S",
     "rooms": [
-      "pokoj-mlodziezowy"
+      "pokoj-mlodziezowy",
+      "biuro"
     ],
     "dims": {
       "w": 140.5,
@@ -25647,10 +25661,10 @@
     "id": "witryna-dorian-dn06",
     "sku": "DN06",
     "slug": "witryna-dorian-dn06",
-    "name": "Witryna DORIAN DN06",
+    "name": "Witryna lewa DORIAN DN06",
     "collection": "dorian",
     "type": "witryna",
-    "kindLabel": "Witryna",
+    "kindLabel": "Witryna lewa",
     "layout": "2D",
     "rooms": [
       "salon",
@@ -25818,10 +25832,10 @@
     "id": "witryna-dorian-dn07",
     "sku": "DN07",
     "slug": "witryna-dorian-dn07",
-    "name": "Witryna DORIAN DN07",
+    "name": "Witryna prawa DORIAN DN07",
     "collection": "dorian",
     "type": "witryna",
-    "kindLabel": "Witryna",
+    "kindLabel": "Witryna prawa",
     "layout": "2D",
     "rooms": [
       "salon",
@@ -25989,7 +26003,7 @@
     "id": "komoda-dorian-dn08",
     "sku": "DN08",
     "slug": "komoda-dorian-dn08",
-    "name": "Komoda DORIAN DN08",
+    "name": "Bieliźniarka DORIAN DN08",
     "collection": "dorian",
     "type": "komoda",
     "kindLabel": "Bieliźniarka",
@@ -26684,10 +26698,10 @@
             "h": 1062
           }
         ],
-        "description": "Stół rozkładany DORIAN DN12 świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o powierzchni 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolorystyka mebla w odcieniu dąb april została przełamana czarnymi akcentami detali podkreślając przy tym całość stylistyki stołu. Ciepła kolorystyka stołu oraz minimalistyczna forma stworzy interesujące nowoczesne wnętrze i wprowadzi przytulny klimat. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii DORIAN lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
+        "description": "Stół rozkładany DORIAN DN12 świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o długości 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolorystyka mebla w odcieniu dąb april została przełamana czarnymi akcentami detali podkreślając przy tym całość stylistyki stołu. Ciepła kolorystyka stołu oraz minimalistyczna forma stworzy interesujące nowoczesne wnętrze i wprowadzi przytulny klimat. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii DORIAN lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
       }
     ],
-    "description": "Stół rozkładany DORIAN DN12 świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o powierzchni 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolorystyka mebla w odcieniu dąb april została przełamana czarnymi akcentami detali podkreślając przy tym całość stylistyki stołu. Ciepła kolorystyka stołu oraz minimalistyczna forma stworzy interesujące nowoczesne wnętrze i wprowadzi przytulny klimat. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii DORIAN lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Stół rozkładany DORIAN DN12 świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o długości 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolorystyka mebla w odcieniu dąb april została przełamana czarnymi akcentami detali podkreślając przy tym całość stylistyki stołu. Ciepła kolorystyka stołu oraz minimalistyczna forma stworzy interesujące nowoczesne wnętrze i wprowadzi przytulny klimat. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii DORIAN lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -30005,7 +30019,8 @@
     "layout": "1D1S",
     "rooms": [
       "salon",
-      "pokoj-mlodziezowy"
+      "pokoj-mlodziezowy",
+      "biuro"
     ],
     "dims": {
       "w": 126,
@@ -30649,9 +30664,9 @@
     "packages": [
       {
         "ean": "5902505062437",
-        "w": 1.097,
-        "h": 7,
-        "d": 60,
+        "w": null,
+        "h": null,
+        "d": null,
         "kg": 34.4
       },
       {
@@ -31216,13 +31231,13 @@
     "grossKg": 56.2,
     "variants": [
       {
-        "code": "dab-cremona",
+        "code": "dab-cremona-torro",
         "sku": "ST10 DC KPL",
         "ean": "5902505062819",
-        "colorLabel": "Dąb cremona",
+        "colorLabel": "Dąb cremona torro",
         "finish": {
-          "body": "dab-cremona",
-          "front": "dab-cremona",
+          "body": "dab-cremona-torro",
+          "front": "dab-cremona-torro",
           "accent": null
         },
         "images": {
@@ -31550,11 +31565,11 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Szafka RTV FORREST FR-02 to elegancka bryła, która doskonale sprawdzi się jako pojedynczy element pokoju dziennego, lub jako zestaw z szafką FR-04, półką FR-14 oraz szafką wiszącą FR-16. Zgrabna konstrukcja składa się z trzech wysuwanych szuflad o pojemnym wnętrzu oraz dwóch wnęk, w których bez przeszkód umieścić sprzęt elektroniczny i pozostałe akcesoria. Można ją również wykorzystać jako mebel ekspozycyjny. Szafkę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka RTV idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Szafka RTV FORREST FR-02 to elegancka bryła, która doskonale sprawdzi się jako pojedynczy element pokoju dziennego, lub jako zestaw z szafką FR-04, półką FR-14 oraz szafką wiszącą FR-16. Zgrabna konstrukcja składa się z trzech wysuwanych szuflad o pojemnym wnętrzu oraz dwóch wnęk, w których bez przeszkód umieścisz sprzęt elektroniczny i pozostałe akcesoria. Można ją również wykorzystać jako mebel ekspozycyjny. Szafkę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka RTV idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 849
       }
     ],
-    "description": "Szafka RTV FORREST FR-02 to elegancka bryła, która doskonale sprawdzi się jako pojedynczy element pokoju dziennego, lub jako zestaw z szafką FR-04, półką FR-14 oraz szafką wiszącą FR-16. Zgrabna konstrukcja składa się z trzech wysuwanych szuflad o pojemnym wnętrzu oraz dwóch wnęk, w których bez przeszkód umieścić sprzęt elektroniczny i pozostałe akcesoria. Można ją również wykorzystać jako mebel ekspozycyjny. Szafkę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka RTV idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Szafka RTV FORREST FR-02 to elegancka bryła, która doskonale sprawdzi się jako pojedynczy element pokoju dziennego, lub jako zestaw z szafką FR-04, półką FR-14 oraz szafką wiszącą FR-16. Zgrabna konstrukcja składa się z trzech wysuwanych szuflad o pojemnym wnętrzu oraz dwóch wnęk, w których bez przeszkód umieścisz sprzęt elektroniczny i pozostałe akcesoria. Można ją również wykorzystać jako mebel ekspozycyjny. Szafkę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka RTV idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -31662,7 +31677,7 @@
     ],
     "dims": {
       "w": 98.4,
-      "h": 59.8,
+      "h": 89.8,
       "d": 41.5
     },
     "weightKg": 43,
@@ -31694,11 +31709,11 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Niewielka szafka FORREST FR-4 to mebel, który znajdzie dla siebie miejsce zarówno w salonie, jak i jadalni czy sypialni. Składa się z dwóch wysuwanych szuflad oraz dwóch szafek zamykanych drzwiami. W tym niewielkim meblu poukładasz najważniejszych rzeczy, ubrania lub przydatne drobiazgi. Szafkę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Niewielka szafka FORREST FR-4 to mebel, który znajdzie dla siebie miejsce zarówno w salonie, jak i jadalni czy sypialni. Składa się z dwóch wysuwanych szuflad oraz dwóch szafek zamykanych drzwiami. W tym niewielkim meblu poukładasz najważniejsze rzeczy, ubrania lub przydatne drobiazgi. Szafkę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 849
       }
     ],
-    "description": "Niewielka szafka FORREST FR-4 to mebel, który znajdzie dla siebie miejsce zarówno w salonie, jak i jadalni czy sypialni. Składa się z dwóch wysuwanych szuflad oraz dwóch szafek zamykanych drzwiami. W tym niewielkim meblu poukładasz najważniejszych rzeczy, ubrania lub przydatne drobiazgi. Szafkę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Niewielka szafka FORREST FR-4 to mebel, który znajdzie dla siebie miejsce zarówno w salonie, jak i jadalni czy sypialni. Składa się z dwóch wysuwanych szuflad oraz dwóch szafek zamykanych drzwiami. W tym niewielkim meblu poukładasz najważniejsze rzeczy, ubrania lub przydatne drobiazgi. Szafkę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -32275,11 +32290,11 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Witryna L/P FORREST FR-8 to nieodłączny element salonu lub pokoju dziennego, dzięki któremu dostarczysz wnętrzu elegancji i stylowości. Kompaktowe wymiary witryny pozwolą wkomponować ją w przestrzeń o niewielkim metrażu. Przeszklenie górnej części daje możliwość wyeksponowania ozdobnych elementów, a dolna szafka pomieści pozostałe przedmioty. Witryna dostępna jest w wersji z oświetleniem LED (za dopłata), dzięki któremu wnętrze nabierze niepowtarzalnego klimatu. Jej dodatkowym atutem jest możliwość zamontowania drzwi, by otwierała się na lewą lub prawą stronę, co daje więcej możliwości pod kątem wykorzystania jej w aranżacji wnętrza. Witrynę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Witryna idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Witryna L/P FORREST FR-8 to nieodłączny element salonu lub pokoju dziennego, dzięki któremu dostarczysz wnętrzu elegancji i stylowości. Kompaktowe wymiary witryny pozwolą wkomponować ją w przestrzeń o niewielkim metrażu. Przeszklenie górnej części daje możliwość wyeksponowania ozdobnych elementów, a dolna szafka pomieści pozostałe przedmioty. Witryna dostępna jest w wersji z oświetleniem LED (za dopłatą), dzięki któremu wnętrze nabierze niepowtarzalnego klimatu. Jej dodatkowym atutem jest możliwość zamontowania drzwi, by otwierała się na lewą lub prawą stronę, co daje więcej możliwości pod kątem wykorzystania jej w aranżacji wnętrza. Witrynę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Witryna idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 939
       }
     ],
-    "description": "Witryna L/P FORREST FR-8 to nieodłączny element salonu lub pokoju dziennego, dzięki któremu dostarczysz wnętrzu elegancji i stylowości. Kompaktowe wymiary witryny pozwolą wkomponować ją w przestrzeń o niewielkim metrażu. Przeszklenie górnej części daje możliwość wyeksponowania ozdobnych elementów, a dolna szafka pomieści pozostałe przedmioty. Witryna dostępna jest w wersji z oświetleniem LED (za dopłata), dzięki któremu wnętrze nabierze niepowtarzalnego klimatu. Jej dodatkowym atutem jest możliwość zamontowania drzwi, by otwierała się na lewą lub prawą stronę, co daje więcej możliwości pod kątem wykorzystania jej w aranżacji wnętrza. Witrynę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Witryna idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Witryna L/P FORREST FR-8 to nieodłączny element salonu lub pokoju dziennego, dzięki któremu dostarczysz wnętrzu elegancji i stylowości. Kompaktowe wymiary witryny pozwolą wkomponować ją w przestrzeń o niewielkim metrażu. Przeszklenie górnej części daje możliwość wyeksponowania ozdobnych elementów, a dolna szafka pomieści pozostałe przedmioty. Witryna dostępna jest w wersji z oświetleniem LED (za dopłatą), dzięki któremu wnętrze nabierze niepowtarzalnego klimatu. Jej dodatkowym atutem jest możliwość zamontowania drzwi, by otwierała się na lewą lub prawą stronę, co daje więcej możliwości pod kątem wykorzystania jej w aranżacji wnętrza. Witrynę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Witryna idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -33209,11 +33224,11 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Szafka wisząca FORREST FR-16 to elegancka i solidna szafka do zawieszenia na ścianie, która nie tylko będzie elementem wyposażenia, ale również dekoracją w Twoim salonie. Pozwala na przechowanie książek, albumów podkreślając przy tym ich wygląd, a szklana półka posłuży do wyeksponowania eleganckich dodatków. Dostępna jest w wersji z oświetleniem LED (za dopłata), dla jeszcze lepszego efektu wizualnego. Szafkę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium dodające jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Szafka wisząca FORREST FR-16 to elegancka i solidna szafka do zawieszenia na ścianie, która nie tylko będzie elementem wyposażenia, ale również dekoracją w Twoim salonie. Pozwala na przechowanie książek, albumów podkreślając przy tym ich wygląd, a szklana półka posłuży do wyeksponowania eleganckich dodatków. Dostępna jest w wersji z oświetleniem LED (za dopłatą), dla jeszcze lepszego efektu wizualnego. Szafkę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium dodające jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 499
       }
     ],
-    "description": "Szafka wisząca FORREST FR-16 to elegancka i solidna szafka do zawieszenia na ścianie, która nie tylko będzie elementem wyposażenia, ale również dekoracją w Twoim salonie. Pozwala na przechowanie książek, albumów podkreślając przy tym ich wygląd, a szklana półka posłuży do wyeksponowania eleganckich dodatków. Dostępna jest w wersji z oświetleniem LED (za dopłata), dla jeszcze lepszego efektu wizualnego. Szafkę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium dodające jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Szafka wisząca FORREST FR-16 to elegancka i solidna szafka do zawieszenia na ścianie, która nie tylko będzie elementem wyposażenia, ale również dekoracją w Twoim salonie. Pozwala na przechowanie książek, albumów podkreślając przy tym ich wygląd, a szklana półka posłuży do wyeksponowania eleganckich dodatków. Dostępna jest w wersji z oświetleniem LED (za dopłatą), dla jeszcze lepszego efektu wizualnego. Szafkę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium dodające jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -33325,11 +33340,11 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Witryna wisząca FORREST FR-17 to uzupełnienie salonu o efektowny dodatek, który doskonale sprawdzi się do wyeksponowania ulubionych przedmiotów. Wisząca witryna została wyposażona w częściowo przeszklony front oraz szklane półki, na których możesz umieścić pamiątki z wakacji, czy kolekcję kieliszków do wina. Dostępna jest w wersji z oświetleniem LED (za dopłata) dla jeszcze lepszego efektu wizualnego, dzięki któremu wnętrze nabierze niepowtarzalnego klimatu. Witrynę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Witryna wisząca FORREST FR-17 to uzupełnienie salonu o efektowny dodatek, który doskonale sprawdzi się do wyeksponowania ulubionych przedmiotów. Wisząca witryna została wyposażona w częściowo przeszklony front oraz szklane półki, na których możesz umieścić pamiątki z wakacji, czy kolekcję kieliszków do wina. Dostępna jest w wersji z oświetleniem LED (za dopłatą) dla jeszcze lepszego efektu wizualnego, dzięki któremu wnętrze nabierze niepowtarzalnego klimatu. Witrynę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 619
       }
     ],
-    "description": "Witryna wisząca FORREST FR-17 to uzupełnienie salonu o efektowny dodatek, który doskonale sprawdzi się do wyeksponowania ulubionych przedmiotów. Wisząca witryna została wyposażona w częściowo przeszklony front oraz szklane półki, na których możesz umieścić pamiątki z wakacji, czy kolekcję kieliszków do wina. Dostępna jest w wersji z oświetleniem LED (za dopłata) dla jeszcze lepszego efektu wizualnego, dzięki któremu wnętrze nabierze niepowtarzalnego klimatu. Witrynę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Witryna wisząca FORREST FR-17 to uzupełnienie salonu o efektowny dodatek, który doskonale sprawdzi się do wyeksponowania ulubionych przedmiotów. Wisząca witryna została wyposażona w częściowo przeszklony front oraz szklane półki, na których możesz umieścić pamiątki z wakacji, czy kolekcję kieliszków do wina. Dostępna jest w wersji z oświetleniem LED (za dopłatą) dla jeszcze lepszego efektu wizualnego, dzięki któremu wnętrze nabierze niepowtarzalnego klimatu. Witrynę wyróżniają nietypowe zaokrąglone brzegi, delikatne wstawki w kolorze aluminium, oraz eleganckie srebrne uchwyty z wygrawerowanym kwiatowym wzorem dodaje jej subtelności i elegancji. Efektowna masywna rama nada jej niepowtarzalnego wyglądu, a ciepła kolorystyka mebla podkreśli przytulność pomieszczenia. Szafka idealnie sprawdzi się w kompozycji z innymi bryłami z serii FORREST lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -33613,6 +33628,10 @@
       {
         "label": "Nóżki",
         "value": "Ślizgacze"
+      },
+      {
+        "label": "Stelaż",
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [],
@@ -33743,6 +33762,10 @@
       {
         "label": "Nóżki",
         "value": "Ślizgacze"
+      },
+      {
+        "label": "Stelaż",
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [],
@@ -36308,15 +36331,6 @@
         },
         "gallery": [
           {
-            "base": "/katalog/364336ca58-it11_a_o",
-            "widths": [
-              1000,
-              1600
-            ],
-            "w": 1616,
-            "h": 997
-          },
-          {
             "base": "/katalog/f45fc58c61-it10_b",
             "widths": [
               1000,
@@ -36326,13 +36340,13 @@
             "h": 317
           },
           {
-            "base": "/katalog/424d53ebb2-it11_b_o",
+            "base": "/katalog/4edb2f686a-it10_c",
             "widths": [
               1000,
-              1330
+              1367
             ],
-            "w": 1330,
-            "h": 937
+            "w": 1367,
+            "h": 336
           }
         ],
         "description": "Półka wisząca Intenso IT10 to nowoczesny i funkcjonalny element wyposażenia wnętrz, idealny do salonu, sypialni czy biura. Wykonana z wysokiej jakości materiałów, łączy w sobie styl i praktyczność. Korpus oraz front półki są dostępne w kolorystyce dąb Evoke, co nadaje jej elegancki i naturalny wygląd, pasujący do wnętrz urządzonych w stylu skandynawskim, loftowym czy klasycznym. Półka Intenso IT10 wyróżnia się minimalistycznym designem oraz solidną konstrukcją, co zapewnia jej trwałość i stabilność. Dzięki swojej prostocie i estetyce, doskonale komponuje się z innymi meblami z kolekcji Intenso.",
@@ -36408,7 +36422,8 @@
     "layout": "1D1S",
     "rooms": [
       "salon",
-      "pokoj-mlodziezowy"
+      "pokoj-mlodziezowy",
+      "biuro"
     ],
     "dims": {
       "w": 118,
@@ -36734,11 +36749,11 @@
             "h": 994
           }
         ],
-        "description": "Stół rozkładany ST04 to ponadczasowy i elegancki mebel, który swoim wyglądem idealnie wpiszę się w dzisiejsze standardy aranżacji wnętrz. To element nie tylko służący do podania i zjedzenia pysznego posiłku w gronie najbliższych. To również ozdoba kuchni czy jadalni, ale także domowego biura. Stół nierozłożony mierzy 160 cm szerokości. Dzięki wkładce możesz go rozłożyć do 200 cm. Laminat, imitujący wyraźną strukturę drewna dębowego w kolorze evoke ociepla wnętrze i nadaje mu rustykalny charakter. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii INTENSO lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Stół rozkładany ST04 to ponadczasowy i elegancki mebel, który swoim wyglądem idealnie wpisze się w dzisiejsze standardy aranżacji wnętrz. To element nie tylko służący do podania i zjedzenia pysznego posiłku w gronie najbliższych. To również ozdoba kuchni czy jadalni, ale także domowego biura. Stół nierozłożony mierzy 160 cm szerokości. Dzięki wkładce możesz go rozłożyć do 200 cm. Laminat, imitujący wyraźną strukturę drewna dębowego w kolorze evoke ociepla wnętrze i nadaje mu rustykalny charakter. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii INTENSO lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 819
       }
     ],
-    "description": "Stół rozkładany ST04 to ponadczasowy i elegancki mebel, który swoim wyglądem idealnie wpiszę się w dzisiejsze standardy aranżacji wnętrz. To element nie tylko służący do podania i zjedzenia pysznego posiłku w gronie najbliższych. To również ozdoba kuchni czy jadalni, ale także domowego biura. Stół nierozłożony mierzy 160 cm szerokości. Dzięki wkładce możesz go rozłożyć do 200 cm. Laminat, imitujący wyraźną strukturę drewna dębowego w kolorze evoke ociepla wnętrze i nadaje mu rustykalny charakter. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii INTENSO lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Stół rozkładany ST04 to ponadczasowy i elegancki mebel, który swoim wyglądem idealnie wpisze się w dzisiejsze standardy aranżacji wnętrz. To element nie tylko służący do podania i zjedzenia pysznego posiłku w gronie najbliższych. To również ozdoba kuchni czy jadalni, ale także domowego biura. Stół nierozłożony mierzy 160 cm szerokości. Dzięki wkładce możesz go rozłożyć do 200 cm. Laminat, imitujący wyraźną strukturę drewna dębowego w kolorze evoke ociepla wnętrze i nadaje mu rustykalny charakter. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii INTENSO lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -37766,7 +37781,7 @@
     "id": "witryna-irma-im06",
     "sku": "IM06",
     "slug": "witryna-irma-im06",
-    "name": "Witryna IRMA IM06",
+    "name": "Witryna lewa IRMA IM06",
     "collection": "irma",
     "type": "witryna",
     "kindLabel": "Witryna l",
@@ -37955,7 +37970,7 @@
     "id": "witryna-irma-im07",
     "sku": "IM07",
     "slug": "witryna-irma-im07",
-    "name": "Witryna IRMA IM07",
+    "name": "Witryna prawa IRMA IM07",
     "collection": "irma",
     "type": "witryna",
     "kindLabel": "Witryna p",
@@ -38382,7 +38397,7 @@
             "h": 1232
           }
         ],
-        "description": "Szafa IRMA IM-9 to bardzo funkcjonalny i ergonomiczny mebel do nowoczesnych wnętrz salonu, sypialni jak również do przedpokoju. Jej wnętrze składa się z dwóch drążków na wieszaki oraz półek- to świetne rozwiązanie umożliwiające wygodne przechowywanie ubrań i akcesoriów dzięki którym łatwiej zachowasz porządek. Zgrabnie wyglądający mebel nie zajmuje wiele miejsca, a jest jednocześnie pojemnym wewnątrz. W szafie zainstalowano system cichego domyku drzwi oraz energooszczędne oświetlenie LED wieńca górnego o barwie białej zimnej. Efektowne podfrezowania na frontach, które zastąpiły tradycyjne uchwyty podkreślają swym kształtem całość stylistyki szafki. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając szafie niesamowitego uroku i świeżości, a odbijające światło wprowadzi do wnętrza odrobinę chłodnego szyku. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Szafa idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Szafa IRMA IM-9 to bardzo funkcjonalny i ergonomiczny mebel do nowoczesnych wnętrz salonu, sypialni jak również do przedpokoju. Jej wnętrze składa się z dwóch drążków na wieszaki oraz półek: to świetne rozwiązanie umożliwiające wygodne przechowywanie ubrań i akcesoriów dzięki którym łatwiej zachowasz porządek. Zgrabnie wyglądający mebel nie zajmuje wiele miejsca, a jest jednocześnie pojemnym wewnątrz. W szafie zainstalowano system cichego domyku drzwi oraz energooszczędne oświetlenie LED wieńca górnego o barwie białej zimnej. Efektowne podfrezowania na frontach, które zastąpiły tradycyjne uchwyty podkreślają swym kształtem całość stylistyki szafki. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając szafie niesamowitego uroku i świeżości, a odbijające światło wprowadzi do wnętrza odrobinę chłodnego szyku. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Szafa idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 1879
       },
       {
@@ -38410,11 +38425,11 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Szafa IRMA IM-9 to bardzo funkcjonalny i ergonomiczny mebel do nowoczesnych wnętrz salonu, sypialni jak również do przedpokoju. Jej wnętrze składa się z dwóch drążków na wieszaki oraz półek- to świetne rozwiązanie umożliwiające wygodne przechowywanie ubrań i akcesoriów dzięki którym łatwiej zachowasz porządek. Zgrabnie wyglądający mebel nie zajmuje wiele miejsca, a jest jednocześnie pojemnym wewnątrz. W szafie zainstalowano system cichego domyku drzwi oraz energooszczędne oświetlenie LED wieńca górnego o barwie białej ciepłej. Efektowne podfrezowania na frontach, które zastąpiły tradycyjne uchwyty podkreślają swym kształtem całość stylistyki szafy. Spokojna biel frontów w połączeniu z ciepłą dębową barwą korpusu wniesie do przestrzeni przytulną atmosferę pomieszczenia. Szafa idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Szafa IRMA IM-9 to bardzo funkcjonalny i ergonomiczny mebel do nowoczesnych wnętrz salonu, sypialni jak również do przedpokoju. Jej wnętrze składa się z dwóch drążków na wieszaki oraz półek: to świetne rozwiązanie umożliwiające wygodne przechowywanie ubrań i akcesoriów dzięki którym łatwiej zachowasz porządek. Zgrabnie wyglądający mebel nie zajmuje wiele miejsca, a jest jednocześnie pojemnym wewnątrz. W szafie zainstalowano system cichego domyku drzwi oraz energooszczędne oświetlenie LED wieńca górnego o barwie białej ciepłej. Efektowne podfrezowania na frontach, które zastąpiły tradycyjne uchwyty podkreślają swym kształtem całość stylistyki szafy. Spokojna biel frontów w połączeniu z ciepłą dębową barwą korpusu wniesie do przestrzeni przytulną atmosferę pomieszczenia. Szafa idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 1879
       }
     ],
-    "description": "Szafa IRMA IM-9 to bardzo funkcjonalny i ergonomiczny mebel do nowoczesnych wnętrz salonu, sypialni jak również do przedpokoju. Jej wnętrze składa się z dwóch drążków na wieszaki oraz półek- to świetne rozwiązanie umożliwiające wygodne przechowywanie ubrań i akcesoriów dzięki którym łatwiej zachowasz porządek. Zgrabnie wyglądający mebel nie zajmuje wiele miejsca, a jest jednocześnie pojemnym wewnątrz. W szafie zainstalowano system cichego domyku drzwi oraz energooszczędne oświetlenie LED wieńca górnego o barwie białej zimnej. Efektowne podfrezowania na frontach, które zastąpiły tradycyjne uchwyty podkreślają swym kształtem całość stylistyki szafki. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając szafie niesamowitego uroku i świeżości, a odbijające światło wprowadzi do wnętrza odrobinę chłodnego szyku. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Szafa idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Szafa IRMA IM-9 to bardzo funkcjonalny i ergonomiczny mebel do nowoczesnych wnętrz salonu, sypialni jak również do przedpokoju. Jej wnętrze składa się z dwóch drążków na wieszaki oraz półek: to świetne rozwiązanie umożliwiające wygodne przechowywanie ubrań i akcesoriów dzięki którym łatwiej zachowasz porządek. Zgrabnie wyglądający mebel nie zajmuje wiele miejsca, a jest jednocześnie pojemnym wewnątrz. W szafie zainstalowano system cichego domyku drzwi oraz energooszczędne oświetlenie LED wieńca górnego o barwie białej zimnej. Efektowne podfrezowania na frontach, które zastąpiły tradycyjne uchwyty podkreślają swym kształtem całość stylistyki szafki. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając szafie niesamowitego uroku i świeżości, a odbijające światło wprowadzi do wnętrza odrobinę chłodnego szyku. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Szafa idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -38868,18 +38883,6 @@
             ],
             "w": 1114,
             "h": 1373
-          },
-          {
-            "base": "/katalog/40f9d044c7-im16_b-dm_big",
-            "widths": [
-              160,
-              320,
-              480,
-              1000,
-              1315
-            ],
-            "w": 1315,
-            "h": 745
           }
         ],
         "description": "Szafa IRMA IM-14 przeznaczona jest do eleganckiej sypialni, pokoju dziennego lub przedpokoju. Duża szafa na ubrania nie tylko zapewni miejsce do przechowywania, ale stanie się atrakcyjną ozdobą w każdym domu. Wnętrze szafy podzielono na dwie części. Z jednej strony znajdują się półki, na których poukładasz drobne części garderoby i dodatki, a z drugiej przestrzeń z dwoma drążkami, gdzie odwiesisz płaszcze oraz koszule. Lustro umieszczone na środkowym froncie optycznie powiększy przestrzeń, wprowadzając do wnętrza więcej światła. W szafie zainstalowano system cichego domyku drzwi oraz energooszczędne oświetlenie LED wieńca górnego o barwie białej zimnej. Efektowne podfrezowania na frontach, które zastąpiły tradycyjne uchwyty podkreślają swym kształtem całość stylistyki szafy. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając szafce niesamowitego uroku i świeżości, a odbijające światło wprowadzi do wnętrza odrobinę chłodnego szyku. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Szafa idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -39055,18 +39058,6 @@
             ],
             "w": 1470,
             "h": 1293
-          },
-          {
-            "base": "/katalog/40f9d044c7-im16_b-dm_big",
-            "widths": [
-              160,
-              320,
-              480,
-              1000,
-              1315
-            ],
-            "w": 1315,
-            "h": 745
           }
         ],
         "description": "Szafa IRMA IM-15 to duży i pojemny mebel, pasuje do salonu i sypialni, ale również sprawdzi się jako garderoba. Szafa posiada drzwi przesuwne, dzięki którym łatwiej jest korzystać z niej w wąskich przejściach. W środku znajdują się trzy drążki na wieszaki oraz sześć półek, co sprawia, że cechuje się niezwykłą przestronnością oraz funkcjonalnością. Ogromna przestrzeń z powodzeniem pomieści wszystko co niezbędne, pozwalając zachować porządek. Środkowe drzwi wyposażono w cztery lustra, dzięki którym mebel nabiera eleganckiego charakteru. W szafie zainstalowano energooszczędne oświetlenie LED wieńca górnego o barwie białej zimnej. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając szafie niesamowitego uroku i świeżości, a odbijające światło wprowadzi do wnętrza odrobinę chłodnego szyku. Szafa idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -39212,7 +39203,7 @@
     "dims": {
       "w": 161.5,
       "h": 101.5,
-      "d": 201.5
+      "d": 205.5
     },
     "weightKg": 79.7,
     "grossKg": 82.45,
@@ -39256,8 +39247,7 @@
             "h": 745
           }
         ],
-        "description": "Łoże bez pojemnika IRMA IM-16 to idealna propozycja, do Twojej sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Możesz wyposażyć je w dodatkowe oświetlenia LED (za dopłatą), które podkreśli nowoczesny charakter mebla, a rozproszone światło sprawi, że w sypialni zapanuje przyjemny nastrój. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając łożu niesamowitego uroku i świeżości. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
-        "basePrice": 2569
+        "description": "Łoże bez pojemnika IRMA IM-16 to idealna propozycja, do Twojej sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Możesz wyposażyć je w dodatkowe oświetlenia LED (za dopłatą), które podkreśli nowoczesny charakter mebla, a rozproszone światło sprawi, że w sypialni zapanuje przyjemny nastrój. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając łożu niesamowitego uroku i świeżości. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
       }
     ],
     "description": "Łoże bez pojemnika IRMA IM-16 to idealna propozycja, do Twojej sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Możesz wyposażyć je w dodatkowe oświetlenia LED (za dopłatą), które podkreśli nowoczesny charakter mebla, a rozproszone światło sprawi, że w sypialni zapanuje przyjemny nastrój. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając łożu niesamowitego uroku i świeżości. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -39279,17 +39269,12 @@
         "value": "Płyta wiórowa laminowana 16 / 22 mm"
       },
       {
-        "label": "Pojemnik na pościel",
-        "value": "Tak"
-      },
-      {
         "label": "Stelaż",
-        "value": "Metalowy, lamelowy"
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [
-      "led",
-      "pojemnik"
+      "led"
     ],
     "delivery72": true,
     "assembly": "do samodzielnego montażu",
@@ -39370,7 +39355,7 @@
     "dims": {
       "w": 161.5,
       "h": 101.5,
-      "d": 201.5
+      "d": 205.5
     },
     "weightKg": 116.05,
     "grossKg": 121.4,
@@ -39459,10 +39444,19 @@
       {
         "label": "Rama łóżka",
         "value": "Płyta wiórowa laminowana 16 / 22 mm"
+      },
+      {
+        "label": "Pojemnik na pościel",
+        "value": "Tak"
+      },
+      {
+        "label": "Stelaż",
+        "value": "Metalowy, lamelowy"
       }
     ],
     "features": [
-      "led"
+      "led",
+      "pojemnik"
     ],
     "delivery72": true,
     "assembly": "do samodzielnego montażu",
@@ -39564,7 +39558,7 @@
     "dims": {
       "w": 181.5,
       "h": 101.5,
-      "d": 201.5
+      "d": 205.5
     },
     "weightKg": 84.3,
     "grossKg": 87.2,
@@ -39608,8 +39602,7 @@
             "h": 745
           }
         ],
-        "description": "Łoże bez pojemnika IRMA IM-16 to idealna propozycja, do Twojej sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Możesz wyposażyć je w dodatkowe oświetlenia LED (za dopłatą), które podkreśli nowoczesny charakter mebla, a rozproszone światło sprawi, że w sypialni zapanuje przyjemny nastrój. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając łożu niesamowitego uroku i świeżości. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
-        "basePrice": 2719
+        "description": "Łoże bez pojemnika IRMA IM-16 to idealna propozycja, do Twojej sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Możesz wyposażyć je w dodatkowe oświetlenia LED (za dopłatą), które podkreśli nowoczesny charakter mebla, a rozproszone światło sprawi, że w sypialni zapanuje przyjemny nastrój. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając łożu niesamowitego uroku i świeżości. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
       }
     ],
     "description": "Łoże bez pojemnika IRMA IM-16 to idealna propozycja, do Twojej sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Możesz wyposażyć je w dodatkowe oświetlenia LED (za dopłatą), które podkreśli nowoczesny charakter mebla, a rozproszone światło sprawi, że w sypialni zapanuje przyjemny nastrój. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając łożu niesamowitego uroku i świeżości. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -39631,17 +39624,12 @@
         "value": "Płyta wiórowa laminowana 16 / 22 mm"
       },
       {
-        "label": "Pojemnik na pościel",
-        "value": "Tak"
-      },
-      {
         "label": "Stelaż",
-        "value": "Metalowy, lamelowy"
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [
-      "led",
-      "pojemnik"
+      "led"
     ],
     "delivery72": true,
     "assembly": "do samodzielnego montażu",
@@ -39722,7 +39710,7 @@
     "dims": {
       "w": 181.5,
       "h": 101.5,
-      "d": 201.5
+      "d": 205.5
     },
     "weightKg": 123.9,
     "grossKg": 129.55,
@@ -39811,10 +39799,19 @@
       {
         "label": "Rama łóżka",
         "value": "Płyta wiórowa laminowana 16 / 22 mm"
+      },
+      {
+        "label": "Pojemnik na pościel",
+        "value": "Tak"
+      },
+      {
+        "label": "Stelaż",
+        "value": "Metalowy, lamelowy"
       }
     ],
     "features": [
-      "led"
+      "led",
+      "pojemnik"
     ],
     "delivery72": true,
     "assembly": "do samodzielnego montażu",
@@ -39916,7 +39913,7 @@
     "dims": {
       "w": 201.5,
       "h": 101.5,
-      "d": 201.5
+      "d": 205.5
     },
     "weightKg": 90,
     "grossKg": 93.05000000000001,
@@ -39960,8 +39957,7 @@
             "h": 745
           }
         ],
-        "description": "Łoże bez pojemnika IRMA IM-16 to idealna propozycja, do Twojej sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Możesz wyposażyć je w dodatkowe oświetlenia LED (za dopłatą), które podkreśli nowoczesny charakter mebla, a rozproszone światło sprawi, że w sypialni zapanuje przyjemny nastrój. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając łożu niesamowitego uroku i świeżości. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
-        "basePrice": 2909
+        "description": "Łoże bez pojemnika IRMA IM-16 to idealna propozycja, do Twojej sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Możesz wyposażyć je w dodatkowe oświetlenia LED (za dopłatą), które podkreśli nowoczesny charakter mebla, a rozproszone światło sprawi, że w sypialni zapanuje przyjemny nastrój. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając łożu niesamowitego uroku i świeżości. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
       }
     ],
     "description": "Łoże bez pojemnika IRMA IM-16 to idealna propozycja, do Twojej sypialni, która spodoba się miłośnikom klasycznych i przytulnych aranżacji. Solidna konstrukcja łoża pozwoli stworzyć komfortowe miejsce noclegowe, a wezgłowie samo w sobie stanowi element dekoracyjny podkreślający bryłę mebla. Możesz wyposażyć je w dodatkowe oświetlenia LED (za dopłatą), które podkreśli nowoczesny charakter mebla, a rozproszone światło sprawi, że w sypialni zapanuje przyjemny nastrój. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając łożu niesamowitego uroku i świeżości. W standardzie znajdują się dwa kolory wstawek - biały oraz dąb maggia do wyboru wedle własnego uznania. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -39983,17 +39979,12 @@
         "value": "Płyta wiórowa laminowana 16 / 22 mm"
       },
       {
-        "label": "Pojemnik na pościel",
-        "value": "Tak"
-      },
-      {
         "label": "Stelaż",
-        "value": "Metalowy, lamelowy"
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [
-      "led",
-      "pojemnik"
+      "led"
     ],
     "delivery72": true,
     "assembly": "do samodzielnego montażu",
@@ -40074,7 +40065,7 @@
     "dims": {
       "w": 201.5,
       "h": 101.5,
-      "d": 201.5
+      "d": 205.5
     },
     "weightKg": 132.55,
     "grossKg": 138.45000000000002,
@@ -40163,10 +40154,19 @@
       {
         "label": "Rama łóżka",
         "value": "Płyta wiórowa laminowana 16 / 22 mm"
+      },
+      {
+        "label": "Pojemnik na pościel",
+        "value": "Tak"
+      },
+      {
+        "label": "Stelaż",
+        "value": "Metalowy, lamelowy"
       }
     ],
     "features": [
-      "led"
+      "led",
+      "pojemnik"
     ],
     "delivery72": true,
     "assembly": "do samodzielnego montażu",
@@ -40257,7 +40257,7 @@
     "id": "szafka-nocna-irma-im17",
     "sku": "IM17",
     "slug": "szafka-nocna-irma-im17",
-    "name": "Szafka nocna IRMA IM17",
+    "name": "Szafka nocna lewa IRMA IM17",
     "collection": "irma",
     "type": "szafka_nocna",
     "kindLabel": "Szafka nocna l",
@@ -40399,7 +40399,7 @@
     "id": "szafka-nocna-irma-im18",
     "sku": "IM18",
     "slug": "szafka-nocna-irma-im18",
-    "name": "Szafka nocna IRMA IM18",
+    "name": "Szafka nocna prawa IRMA IM18",
     "collection": "irma",
     "type": "szafka_nocna",
     "kindLabel": "Szafka nocna p",
@@ -40764,7 +40764,7 @@
             "h": 646
           }
         ],
-        "description": "Stół ST02 D to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o powierzchni 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolor dębu wprowadza do pomieszczenia przytulny nastrój i zachęca do spędzenia w nim czasu. To idealne rozwiązanie dla miłośników nowoczesnych mebli o ciepłych tonacjach. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia."
+        "description": "Stół ST02 D to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o długości 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolor dębu wprowadza do pomieszczenia przytulny nastrój i zachęca do spędzenia w nim czasu. To idealne rozwiązanie dla miłośników nowoczesnych mebli o ciepłych tonacjach. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia."
       },
       {
         "code": "bialy",
@@ -40792,11 +40792,11 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Stół ST02 B to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o powierzchni 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając stołowi niesamowitego uroku i świeżości, a odbijające światło wprowadzi do wnętrza odrobinę chłodnego szyku. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Stół ST02 B to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o długości 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Klasyczne połączenie matowej i połyskującej bieli doskonale wpisze się w aktualne trendy dodając stołowi niesamowitego uroku i świeżości, a odbijające światło wprowadzi do wnętrza odrobinę chłodnego szyku. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 1189
       }
     ],
-    "description": "Stół ST02 D to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o powierzchni 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolor dębu wprowadza do pomieszczenia przytulny nastrój i zachęca do spędzenia w nim czasu. To idealne rozwiązanie dla miłośników nowoczesnych mebli o ciepłych tonacjach. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Stół ST02 D to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o długości 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolor dębu wprowadza do pomieszczenia przytulny nastrój i zachęca do spędzenia w nim czasu. To idealne rozwiązanie dla miłośników nowoczesnych mebli o ciepłych tonacjach. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -41620,10 +41620,10 @@
     "id": "witryna-ivo-iv06",
     "sku": "IV06",
     "slug": "witryna-ivo-iv06",
-    "name": "Witryna IVO IV06",
+    "name": "Witryna lewa IVO IV06",
     "collection": "ivo",
     "type": "witryna",
-    "kindLabel": "Witryna",
+    "kindLabel": "Witryna lewa",
     "layout": "2D",
     "rooms": [
       "salon",
@@ -41773,10 +41773,10 @@
     "id": "witryna-ivo-iv07",
     "sku": "IV07",
     "slug": "witryna-ivo-iv07",
-    "name": "Witryna IVO IV07",
+    "name": "Witryna prawa IVO IV07",
     "collection": "ivo",
     "type": "witryna",
-    "kindLabel": "Witryna",
+    "kindLabel": "Witryna prawa",
     "layout": "2D",
     "rooms": [
       "salon",
@@ -43403,7 +43403,7 @@
     "id": "witryna-kris-ks05",
     "sku": "KS05",
     "slug": "witryna-kris-ks05",
-    "name": "Witryna KRIS KS05",
+    "name": "Witryna lewa KRIS KS05",
     "collection": "kris",
     "type": "witryna",
     "kindLabel": "Witryna lewa 1w1d",
@@ -43579,7 +43579,7 @@
     "id": "witryna-kris-ks06",
     "sku": "KS06",
     "slug": "witryna-kris-ks06",
-    "name": "Witryna KRIS KS06",
+    "name": "Witryna prawa KRIS KS06",
     "collection": "kris",
     "type": "witryna",
     "kindLabel": "Witryna prawa 1w1d",
@@ -43754,7 +43754,7 @@
     "id": "regal-kris-ks07",
     "sku": "KS07",
     "slug": "regal-kris-ks07",
-    "name": "Regał KRIS KS07",
+    "name": "Regał lewy KRIS KS07",
     "collection": "kris",
     "type": "regal",
     "kindLabel": "Regał lewy 2d",
@@ -43917,7 +43917,7 @@
     "id": "regal-kris-ks08",
     "sku": "KS08",
     "slug": "regal-kris-ks08",
-    "name": "Regał KRIS KS08",
+    "name": "Regał prawy KRIS KS08",
     "collection": "kris",
     "type": "regal",
     "kindLabel": "Regał prawy 2d",
@@ -44600,10 +44600,10 @@
             "h": 929
           }
         ],
-        "description": "Stół ST02 to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o powierzchni 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolor dębu wprowadza do pomieszczenia przytulny nastrój i zachęca do spędzenia w nim czasu. To idealne rozwiązanie dla miłośników nowoczesnych mebli o ciepłych tonacjach. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii G-TE, KRIS czy IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia."
+        "description": "Stół ST02 to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o długości 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolor dębu wprowadza do pomieszczenia przytulny nastrój i zachęca do spędzenia w nim czasu. To idealne rozwiązanie dla miłośników nowoczesnych mebli o ciepłych tonacjach. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii G-TE, KRIS czy IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia."
       }
     ],
-    "description": "Stół ST02 to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o powierzchni 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolor dębu wprowadza do pomieszczenia przytulny nastrój i zachęca do spędzenia w nim czasu. To idealne rozwiązanie dla miłośników nowoczesnych mebli o ciepłych tonacjach. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii G-TE, KRIS czy IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Stół ST02 to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o długości 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolor dębu wprowadza do pomieszczenia przytulny nastrój i zachęca do spędzenia w nim czasu. To idealne rozwiązanie dla miłośników nowoczesnych mebli o ciepłych tonacjach. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii G-TE, KRIS czy IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -45561,7 +45561,8 @@
     "kindLabel": "Biurko",
     "layout": "1S",
     "rooms": [
-      "pokoj-mlodziezowy"
+      "pokoj-mlodziezowy",
+      "biuro"
     ],
     "dims": {
       "w": 117.5,
@@ -47964,8 +47965,7 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
-        "basePrice": 2369
+        "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
       }
     ],
     "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -47981,6 +47981,10 @@
       {
         "label": "Rama łóżka",
         "value": "Płyta wiórowa 16 mm"
+      },
+      {
+        "label": "Stelaż",
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [],
@@ -48095,11 +48099,11 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac nie należy do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 2369
       }
     ],
-    "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac nie należy do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -48257,8 +48261,7 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
-        "basePrice": 2459
+        "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
       }
     ],
     "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -48274,6 +48277,10 @@
       {
         "label": "Rama łóżka",
         "value": "Płyta wiórowa 16 mm"
+      },
+      {
+        "label": "Stelaż",
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [],
@@ -48388,11 +48395,11 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac nie należy do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 2459
       }
     ],
-    "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac nie należy do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -48550,8 +48557,7 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
-        "basePrice": 2629
+        "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
       }
     ],
     "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -48567,6 +48573,10 @@
       {
         "label": "Rama łóżka",
         "value": "Płyta wiórowa 16 mm"
+      },
+      {
+        "label": "Stelaż",
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [],
@@ -48681,11 +48691,11 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac nie należy do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 2629
       }
     ],
-    "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Łóżko LIONEL LI12 to obowiązkowy element wyposażenia każdej sypialni. Zostało zaprojektowane w taki sposób, by wykorzystać całą jego szerokość do spania, spokojny i komfortowy sen to podstawa wypoczynku. Połyskujące, białe wezgłowie i szczyt dolny odbijają światło, wprowadzając do wnętrza odrobinę chłodnego szyku, stonowana kolorystyka sprzyja wyciszeniu, natomiast efektowne frezowania podkreślają swym kształtem całość stylistyki łoża. Materac nie należy do zestawu, istnieje możliwość zakupu osobno. Dostępne w trzech wymiarach: 140 cm, 160 cm, 180 cm łoże, idealnie sprawdzi się w konfiguracji z innymi bryłami z serii LIONEL lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -48926,10 +48936,10 @@
     "id": "szafka-nocna-lionel-li14",
     "sku": "LI14",
     "slug": "szafka-nocna-lionel-li14",
-    "name": "Szafka nocna LIONEL LI14",
+    "name": "Szafka nocna lewa LIONEL LI14",
     "collection": "lionel",
     "type": "szafka_nocna",
-    "kindLabel": "Szafka nocna",
+    "kindLabel": "Szafka nocna lewa",
     "layout": "S1",
     "rooms": [
       "sypialnia"
@@ -49046,10 +49056,10 @@
     "id": "szafka-nocna-lionel-li15",
     "sku": "LI15",
     "slug": "szafka-nocna-lionel-li15",
-    "name": "Szafka nocna LIONEL LI15",
+    "name": "Szafka nocna prawa LIONEL LI15",
     "collection": "lionel",
     "type": "szafka_nocna",
-    "kindLabel": "Szafka nocna",
+    "kindLabel": "Szafka nocna prawa",
     "layout": "S1",
     "rooms": [
       "sypialnia"
@@ -52011,7 +52021,7 @@
     "id": "witryna-marco-mr06",
     "sku": "MR06",
     "slug": "witryna-marco-mr06",
-    "name": "Witryna MARCO MR06",
+    "name": "Witryna lewa MARCO MR06",
     "collection": "marco",
     "type": "witryna",
     "kindLabel": "Witryna lewa",
@@ -52182,7 +52192,7 @@
     "id": "witryna-marco-mr07",
     "sku": "MR07",
     "slug": "witryna-marco-mr07",
-    "name": "Witryna MARCO MR07",
+    "name": "Witryna prawa MARCO MR07",
     "collection": "marco",
     "type": "witryna",
     "kindLabel": "Witryna prawa",
@@ -52353,7 +52363,7 @@
     "id": "komoda-marco-mr08",
     "sku": "MR08",
     "slug": "komoda-marco-mr08",
-    "name": "Komoda MARCO MR08",
+    "name": "Bieliźniarka MARCO MR08",
     "collection": "marco",
     "type": "komoda",
     "kindLabel": "Bieliźniarka l/p",
@@ -53041,10 +53051,10 @@
             "h": 1122
           }
         ],
-        "description": "Stół rozkładany MARCO MR12 świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o powierzchni 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Dominująca biel została przełamana czarnymi akcentami detali podkreślając przy tym całość stylistyki stołu. Jasna kolorystyka stołu oraz minimalistyczna forma stworzy interesujące nowoczesne wnętrze i rozjaśni optycznie pomieszczenie. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii MARCO lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
+        "description": "Stół rozkładany MARCO MR12 świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o długości 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Dominująca biel została przełamana czarnymi akcentami detali podkreślając przy tym całość stylistyki stołu. Jasna kolorystyka stołu oraz minimalistyczna forma stworzy interesujące nowoczesne wnętrze i rozjaśni optycznie pomieszczenie. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii MARCO lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
       }
     ],
-    "description": "Stół rozkładany MARCO MR12 świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o powierzchni 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Dominująca biel została przełamana czarnymi akcentami detali podkreślając przy tym całość stylistyki stołu. Jasna kolorystyka stołu oraz minimalistyczna forma stworzy interesujące nowoczesne wnętrze i rozjaśni optycznie pomieszczenie. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii MARCO lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Stół rozkładany MARCO MR12 świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o długości 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Dominująca biel została przełamana czarnymi akcentami detali podkreślając przy tym całość stylistyki stołu. Jasna kolorystyka stołu oraz minimalistyczna forma stworzy interesujące nowoczesne wnętrze i rozjaśni optycznie pomieszczenie. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii MARCO lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -53158,46 +53168,46 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/8ba9d7eb68-margo-mg01-komoda",
+            "base": "/katalog/8ba9d7eb68-margo-mg01-komoda-k",
             "widths": [
               160,
               320,
               480,
               1000,
-              1372
+              1166
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1166,
+            "h": 711
           },
           "packshotIsScene": false
         },
         "gallery": [
           {
-            "base": "/katalog/9c3bb3c72c-margo-mg01-komoda",
+            "base": "/katalog/9c3bb3c72c-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1198
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1198,
+            "h": 713
           },
           {
-            "base": "/katalog/687bdf96c5-margo-mg01-komoda",
+            "base": "/katalog/687bdf96c5-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1091
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1091,
+            "h": 742
           },
           {
-            "base": "/katalog/f443518229-margo-mg01-komoda",
+            "base": "/katalog/f443518229-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1284
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1284,
+            "h": 752
           }
         ],
         "description": null,
@@ -53267,46 +53277,46 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/0ad663ead1-margo-mg01-komoda",
+            "base": "/katalog/0ad663ead1-margo-mg01-komoda-k",
             "widths": [
               160,
               320,
               480,
               1000,
-              1372
+              1134
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1134,
+            "h": 712
           },
           "packshotIsScene": false
         },
         "gallery": [
           {
-            "base": "/katalog/813e5d19d0-margo-mg01-komoda",
+            "base": "/katalog/813e5d19d0-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1162
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1162,
+            "h": 714
           },
           {
-            "base": "/katalog/8488b253ba-margo-mg01-komoda",
+            "base": "/katalog/8488b253ba-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1072
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1072,
+            "h": 741
           },
           {
-            "base": "/katalog/59ef8e029d-margo-mg01-komoda",
+            "base": "/katalog/59ef8e029d-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1255
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1255,
+            "h": 750
           }
         ],
         "description": null,
@@ -53324,46 +53334,46 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/5aa5bf0ca2-margo-mg01-komoda",
+            "base": "/katalog/5aa5bf0ca2-margo-mg01-komoda-k",
             "widths": [
               160,
               320,
               480,
               1000,
-              1372
+              1166
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1166,
+            "h": 711
           },
           "packshotIsScene": false
         },
         "gallery": [
           {
-            "base": "/katalog/10b6f57eaa-margo-mg01-komoda",
+            "base": "/katalog/10b6f57eaa-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1194
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1194,
+            "h": 713
           },
           {
-            "base": "/katalog/22d7fd3a1f-margo-mg01-komoda",
+            "base": "/katalog/22d7fd3a1f-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1091
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1091,
+            "h": 742
           },
           {
-            "base": "/katalog/3a0dcd84cd-margo-mg01-komoda",
+            "base": "/katalog/3a0dcd84cd-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1284
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1284,
+            "h": 752
           }
         ],
         "description": null,
@@ -53381,46 +53391,46 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/30e6c97b24-margo-mg01-komoda",
+            "base": "/katalog/30e6c97b24-margo-mg01-komoda-k",
             "widths": [
               160,
               320,
               480,
               1000,
-              1372
+              1166
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1166,
+            "h": 711
           },
           "packshotIsScene": false
         },
         "gallery": [
           {
-            "base": "/katalog/bcb9d08d18-margo-mg01-komoda",
+            "base": "/katalog/bcb9d08d18-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1198
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1198,
+            "h": 713
           },
           {
-            "base": "/katalog/c5c641a46d-margo-mg01-komoda",
+            "base": "/katalog/c5c641a46d-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1091
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1091,
+            "h": 742
           },
           {
-            "base": "/katalog/735f40de1b-margo-mg01-komoda",
+            "base": "/katalog/735f40de1b-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1284
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1284,
+            "h": 752
           }
         ],
         "description": null,
@@ -53438,46 +53448,46 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/49e1088bee-margo-mg01-komoda",
+            "base": "/katalog/49e1088bee-margo-mg01-komoda-k",
             "widths": [
               160,
               320,
               480,
               1000,
-              1372
+              1166
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1166,
+            "h": 711
           },
           "packshotIsScene": false
         },
         "gallery": [
           {
-            "base": "/katalog/ab47f98c99-margo-mg01-komoda",
+            "base": "/katalog/ab47f98c99-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1198
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1198,
+            "h": 713
           },
           {
-            "base": "/katalog/9aedef4f79-margo-mg01-komoda",
+            "base": "/katalog/9aedef4f79-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1091
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1091,
+            "h": 742
           },
           {
-            "base": "/katalog/d90d659269-margo-mg01-komoda",
+            "base": "/katalog/d90d659269-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1284
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1284,
+            "h": 752
           }
         ],
         "description": null,
@@ -53495,46 +53505,46 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/60a95d97be-margo-mg01-komoda",
+            "base": "/katalog/60a95d97be-margo-mg01-komoda-k",
             "widths": [
               160,
               320,
               480,
               1000,
-              1372
+              1166
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1166,
+            "h": 711
           },
           "packshotIsScene": false
         },
         "gallery": [
           {
-            "base": "/katalog/c74c774e37-margo-mg01-komoda",
+            "base": "/katalog/c74c774e37-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1194
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1194,
+            "h": 713
           },
           {
-            "base": "/katalog/6fa69fd329-margo-mg01-komoda",
+            "base": "/katalog/6fa69fd329-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1091
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1091,
+            "h": 742
           },
           {
-            "base": "/katalog/98a220fce2-margo-mg01-komoda",
+            "base": "/katalog/98a220fce2-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1284
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1284,
+            "h": 752
           }
         ],
         "description": null,
@@ -53552,46 +53562,46 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/343355176d-margo-mg01-komoda",
+            "base": "/katalog/343355176d-margo-mg01-komoda-k",
             "widths": [
               160,
               320,
               480,
               1000,
-              1372
+              1166
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1166,
+            "h": 711
           },
           "packshotIsScene": false
         },
         "gallery": [
           {
-            "base": "/katalog/6298fd0675-margo-mg01-komoda",
+            "base": "/katalog/6298fd0675-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1198
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1198,
+            "h": 713
           },
           {
-            "base": "/katalog/5a36c14e78-margo-mg01-komoda",
+            "base": "/katalog/5a36c14e78-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1091
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1091,
+            "h": 742
           },
           {
-            "base": "/katalog/577a4706be-margo-mg01-komoda",
+            "base": "/katalog/577a4706be-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1284
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1284,
+            "h": 752
           }
         ],
         "description": null,
@@ -53609,46 +53619,46 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/5f93f12c17-margo-mg01-komoda",
+            "base": "/katalog/5f93f12c17-margo-mg01-komoda-k",
             "widths": [
               160,
               320,
               480,
               1000,
-              1372
+              1166
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1166,
+            "h": 711
           },
           "packshotIsScene": false
         },
         "gallery": [
           {
-            "base": "/katalog/e70ee136ff-margo-mg01-komoda",
+            "base": "/katalog/e70ee136ff-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1194
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1194,
+            "h": 713
           },
           {
-            "base": "/katalog/42139a3879-margo-mg01-komoda",
+            "base": "/katalog/42139a3879-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1091
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1091,
+            "h": 742
           },
           {
-            "base": "/katalog/9f6218972d-margo-mg01-komoda",
+            "base": "/katalog/9f6218972d-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1284
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1284,
+            "h": 752
           }
         ],
         "description": null,
@@ -53666,46 +53676,46 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/38a0a4a791-margo-mg01-komoda",
+            "base": "/katalog/38a0a4a791-margo-mg01-komoda-k",
             "widths": [
               160,
               320,
               480,
               1000,
-              1372
+              1166
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1166,
+            "h": 711
           },
           "packshotIsScene": false
         },
         "gallery": [
           {
-            "base": "/katalog/7661769243-margo-mg01-komoda",
+            "base": "/katalog/7661769243-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1198
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1198,
+            "h": 713
           },
           {
-            "base": "/katalog/5032b3b152-margo-mg01-komoda",
+            "base": "/katalog/5032b3b152-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1091
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1091,
+            "h": 742
           },
           {
-            "base": "/katalog/32b75b005e-margo-mg01-komoda",
+            "base": "/katalog/32b75b005e-margo-mg01-komoda-k",
             "widths": [
               1000,
-              1372
+              1284
             ],
-            "w": 1372,
-            "h": 1372
+            "w": 1284,
+            "h": 752
           }
         ],
         "description": null
@@ -53784,16 +53794,16 @@
     "style": "nowoczesny",
     "images": {
       "packshot": {
-        "base": "/katalog/8ba9d7eb68-margo-mg01-komoda",
+        "base": "/katalog/8ba9d7eb68-margo-mg01-komoda-k",
         "widths": [
           160,
           320,
           480,
           1000,
-          1372
+          1166
         ],
-        "w": 1372,
-        "h": 1372
+        "w": 1166,
+        "h": 711
       }
     },
     "isNew": false,
@@ -54255,7 +54265,7 @@
         "w": 41,
         "h": 9,
         "d": 62.5,
-        "kg": 98.5
+        "kg": 8.5
       },
       {
         "ean": "5902505060761",
@@ -55423,11 +55433,11 @@
             "h": 2166
           }
         ],
-        "description": "Szafa MATI MI09 to stylowy i praktyczny mebel wykonany z wysokiej jakości płyty laminowanej w odcieniu Dąb Cremona Cotta z eleganckimi czarnymi elementami. Posiada wymiary 64 cm szerokości, 40 cm głębokości i 198 cm wysokości, co czyni ją przestronną i funkcjonalną. Dzięki systemowi cichego domyku drzwi użytkowanie jest komfortowe i bezproblemowe. Szafa idealnie sprawdzi się w różnych pomieszczeniach, oferując dużo miejsca do przechowywania odzieży i innych przedmiotów.",
+        "description": "Szafka MATI MI09 to stylowy i praktyczny mebel wykonany z wysokiej jakości płyty laminowanej w odcieniu Dąb Cremona Cotta z eleganckimi czarnymi elementami. Posiada wymiary 64 cm szerokości, 40 cm głębokości i 198 cm wysokości, co czyni ją przestronną i funkcjonalną. Dzięki systemowi cichego domyku drzwi użytkowanie jest komfortowe i bezproblemowe. Szafka idealnie sprawdzi się w różnych pomieszczeniach, oferując dużo miejsca do przechowywania odzieży i innych przedmiotów.",
         "basePrice": 979
       }
     ],
-    "description": "Szafa MATI MI09 to stylowy i praktyczny mebel wykonany z wysokiej jakości płyty laminowanej w odcieniu Dąb Cremona Cotta z eleganckimi czarnymi elementami. Posiada wymiary 64 cm szerokości, 40 cm głębokości i 198 cm wysokości, co czyni ją przestronną i funkcjonalną. Dzięki systemowi cichego domyku drzwi użytkowanie jest komfortowe i bezproblemowe. Szafa idealnie sprawdzi się w różnych pomieszczeniach, oferując dużo miejsca do przechowywania odzieży i innych przedmiotów.",
+    "description": "Szafka MATI MI09 to stylowy i praktyczny mebel wykonany z wysokiej jakości płyty laminowanej w odcieniu Dąb Cremona Cotta z eleganckimi czarnymi elementami. Posiada wymiary 64 cm szerokości, 40 cm głębokości i 198 cm wysokości, co czyni ją przestronną i funkcjonalną. Dzięki systemowi cichego domyku drzwi użytkowanie jest komfortowe i bezproblemowe. Szafka idealnie sprawdzi się w różnych pomieszczeniach, oferując dużo miejsca do przechowywania odzieży i innych przedmiotów.",
     "specs": [
       {
         "label": "Korpus",
@@ -55966,7 +55976,8 @@
     "layout": "1D1S",
     "rooms": [
       "salon",
-      "pokoj-mlodziezowy"
+      "pokoj-mlodziezowy",
+      "biuro"
     ],
     "dims": {
       "w": 118,
@@ -56193,11 +56204,11 @@
             "h": 2139
           }
         ],
-        "description": "Szafa Mati MI14 to idealne połączenie nowoczesnego designu i funkcjonalności. Wykonana z wysokiej jakości płyty meblowej, łączy elegancki odcień dębu Cremona Cotta z czarnymi akcentami, co nadaje wnętrzu stylowego charakteru. Lustrzany front nie tylko pełni praktyczną funkcję, ale także optycznie powiększa przestrzeń, dodając wnętrzu jasności i głębi. Szafa oferuje przestronne wnętrze z półkami i drążkiem na wieszaki, co umożliwia wygodne i zorganizowane przechowywanie. Dzięki swojej trwałości i estetyce, szafa Mati MI14 jest doskonałym wyborem do nowoczesnych wnętrz.",
+        "description": "Szafka Mati MI14 to idealne połączenie nowoczesnego designu i funkcjonalności. Wykonana z wysokiej jakości płyty meblowej, łączy elegancki odcień dębu Cremona Cotta z czarnymi akcentami, co nadaje wnętrzu stylowego charakteru. Lustrzany front nie tylko pełni praktyczną funkcję, ale także optycznie powiększa przestrzeń, dodając wnętrzu jasności i głębi. Szafka oferuje przestronne wnętrze z półkami i drążkiem na wieszaki, co umożliwia wygodne i zorganizowane przechowywanie. Dzięki swojej trwałości i estetyce, szafka Mati MI14 jest doskonałym wyborem do nowoczesnych wnętrz.",
         "basePrice": 859
       }
     ],
-    "description": "Szafa Mati MI14 to idealne połączenie nowoczesnego designu i funkcjonalności. Wykonana z wysokiej jakości płyty meblowej, łączy elegancki odcień dębu Cremona Cotta z czarnymi akcentami, co nadaje wnętrzu stylowego charakteru. Lustrzany front nie tylko pełni praktyczną funkcję, ale także optycznie powiększa przestrzeń, dodając wnętrzu jasności i głębi. Szafa oferuje przestronne wnętrze z półkami i drążkiem na wieszaki, co umożliwia wygodne i zorganizowane przechowywanie. Dzięki swojej trwałości i estetyce, szafa Mati MI14 jest doskonałym wyborem do nowoczesnych wnętrz.",
+    "description": "Szafka Mati MI14 to idealne połączenie nowoczesnego designu i funkcjonalności. Wykonana z wysokiej jakości płyty meblowej, łączy elegancki odcień dębu Cremona Cotta z czarnymi akcentami, co nadaje wnętrzu stylowego charakteru. Lustrzany front nie tylko pełni praktyczną funkcję, ale także optycznie powiększa przestrzeń, dodając wnętrzu jasności i głębi. Szafka oferuje przestronne wnętrze z półkami i drążkiem na wieszaki, co umożliwia wygodne i zorganizowane przechowywanie. Dzięki swojej trwałości i estetyce, szafka Mati MI14 jest doskonałym wyborem do nowoczesnych wnętrz.",
     "specs": [
       {
         "label": "Korpus",
@@ -57191,7 +57202,7 @@
       "d": 219
     },
     "weightKg": null,
-    "grossKg": 44.2,
+    "grossKg": null,
     "variants": [
       {
         "code": "dab-cremona-cotta-czarny",
@@ -57238,13 +57249,13 @@
             "h": 1180
           },
           {
-            "base": "/katalog/f7560014d2-mi18_180_sp_b",
+            "base": "/katalog/0abdef2f56-mi18_180_sp_c",
             "widths": [
               1000,
               1600
             ],
-            "w": 1926,
-            "h": 1180
+            "w": 2392,
+            "h": 1240
           }
         ],
         "description": "Łóżko Mati MI18 o szerokości 180 cm to idealne połączenie nowoczesnego designu i funkcjonalności. Dzięki pojemnikowi na pościel, zapewnia dodatkowe miejsce do przechowywania, co jest szczególnie przydatne w organizacji przestrzeni sypialni. Stylowa kolorystyka w odcieniach dębu Cremona z czarnymi detalami nadaje mu elegancki i współczesny wygląd, który doskonale komponuje się z nowoczesnymi wnętrzami. Łóżko to stanowi komfortowe i praktyczne rozwiązanie zarówno do przestronnych sypialni, jak i tych, które wymagają oszczędności miejsca."
@@ -58253,7 +58264,7 @@
             "h": 1065
           },
           {
-            "base": "/katalog/c6fdb5e51f-ml02_antracyt_b",
+            "base": "/katalog/5355b73a8d-ml02_bialy_b",
             "widths": [
               1000,
               1075
@@ -58262,7 +58273,7 @@
             "h": 1019
           },
           {
-            "base": "/katalog/135172dad7-ml02_antracyt_b_o",
+            "base": "/katalog/407bd33724-ml02_bialy_b_o",
             "widths": [
               1000,
               1147
@@ -61480,22 +61491,7 @@
     "delivery72": true,
     "assembly": "do samodzielnego montażu",
     "equipment": "instrukcja montażu, akcesoria montażowe",
-    "packages": [
-      {
-        "ean": "5902505058454",
-        "w": 57.8,
-        "h": 7.5,
-        "d": 103,
-        "kg": 18.65
-      },
-      {
-        "ean": "5902505058461",
-        "w": 55.6,
-        "h": 6.5,
-        "d": 213,
-        "kg": 35.17
-      }
-    ],
+    "packages": [],
     "drawing": {
       "base": "/katalog/348e7d47c5-mt02",
       "widths": [
@@ -61712,22 +61708,7 @@
     "delivery72": true,
     "assembly": "do samodzielnego montażu",
     "equipment": "instrukcja montażu, akcesoria montażowe",
-    "packages": [
-      {
-        "ean": "5902505058485",
-        "w": 57.5,
-        "h": 9,
-        "d": 143,
-        "kg": 29.15
-      },
-      {
-        "ean": "5902505058492",
-        "w": 56,
-        "h": 7,
-        "d": 214,
-        "kg": 37.67
-      }
-    ],
+    "packages": [],
     "drawing": {
       "base": "/katalog/9389634696-mt03",
       "widths": [
@@ -61944,22 +61925,7 @@
     "delivery72": true,
     "assembly": "do samodzielnego montażu",
     "equipment": "instrukcja montażu, akcesoria montażowe",
-    "packages": [
-      {
-        "ean": "5902505058515",
-        "w": 45.5,
-        "h": 9.4,
-        "d": 204,
-        "kg": 42
-      },
-      {
-        "ean": "5902505058522",
-        "w": 56,
-        "h": 7,
-        "d": 214,
-        "kg": 38.62
-      }
-    ],
+    "packages": [],
     "drawing": {
       "base": "/katalog/38439349ca-mt04",
       "widths": [
@@ -64405,10 +64371,10 @@
     "id": "witryna-noel-ne05",
     "sku": "NE05",
     "slug": "witryna-noel-ne05",
-    "name": "Witryna NOEL NE05",
+    "name": "Witryna lewa NOEL NE05",
     "collection": "noel",
     "type": "witryna",
-    "kindLabel": "Witryna",
+    "kindLabel": "Witryna lewa",
     "layout": "3D",
     "rooms": [
       "salon",
@@ -64568,10 +64534,10 @@
     "id": "witryna-noel-ne06",
     "sku": "NE06",
     "slug": "witryna-noel-ne06",
-    "name": "Witryna NOEL NE06",
+    "name": "Witryna prawa NOEL NE06",
     "collection": "noel",
     "type": "witryna",
-    "kindLabel": "Witryna",
+    "kindLabel": "Witryna prawa",
     "layout": "3D",
     "rooms": [
       "salon",
@@ -65192,11 +65158,11 @@
             "h": 906
           }
         ],
-        "description": "Stół rozkładany ST04 to ponadczasowy i elegancki mebel, który swoim wyglądem idealnie wpiszę się w dzisiejsze standardy aranżacji wnętrz. To element nie tylko służący do podania i zjedzenia pysznego posiłku w gronie najbliższych. To również ozdoba kuchni czy jadalni, ale także domowego biura. Stół nierozłożony mierzy 160 cm szerokości. Dzięki wkładce możesz go rozłożyć do 200 cm. Laminat, imitujący wyraźną strukturę drewna dębowego w kolorze evoke ociepla wnętrze i nadaje mu rustykalny charakter. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS, S-LINE, NOEL, INTENSO lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Stół rozkładany ST04 to ponadczasowy i elegancki mebel, który swoim wyglądem idealnie wpisze się w dzisiejsze standardy aranżacji wnętrz. To element nie tylko służący do podania i zjedzenia pysznego posiłku w gronie najbliższych. To również ozdoba kuchni czy jadalni, ale także domowego biura. Stół nierozłożony mierzy 160 cm szerokości. Dzięki wkładce możesz go rozłożyć do 200 cm. Laminat, imitujący wyraźną strukturę drewna dębowego w kolorze evoke ociepla wnętrze i nadaje mu rustykalny charakter. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS, S-LINE, NOEL, INTENSO lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 819
       }
     ],
-    "description": "Stół rozkładany ST04 to ponadczasowy i elegancki mebel, który swoim wyglądem idealnie wpiszę się w dzisiejsze standardy aranżacji wnętrz. To element nie tylko służący do podania i zjedzenia pysznego posiłku w gronie najbliższych. To również ozdoba kuchni czy jadalni, ale także domowego biura. Stół nierozłożony mierzy 160 cm szerokości. Dzięki wkładce możesz go rozłożyć do 200 cm. Laminat, imitujący wyraźną strukturę drewna dębowego w kolorze evoke ociepla wnętrze i nadaje mu rustykalny charakter. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS, S-LINE, NOEL, INTENSO lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Stół rozkładany ST04 to ponadczasowy i elegancki mebel, który swoim wyglądem idealnie wpisze się w dzisiejsze standardy aranżacji wnętrz. To element nie tylko służący do podania i zjedzenia pysznego posiłku w gronie najbliższych. To również ozdoba kuchni czy jadalni, ale także domowego biura. Stół nierozłożony mierzy 160 cm szerokości. Dzięki wkładce możesz go rozłożyć do 200 cm. Laminat, imitujący wyraźną strukturę drewna dębowego w kolorze evoke ociepla wnętrze i nadaje mu rustykalny charakter. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii ARIS, S-LINE, NOEL, INTENSO lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -65786,10 +65752,10 @@
             "h": 1738
           }
         ],
-        "description": "Szafka Pandora 3D3S to elegancki i pojemny mebel, który doskonale sprawdzi się w nowoczesnych, jasnych aranżacjach. Prosta bryła, subtelna kolorystyka oraz połączenie gładkich frontów z naturalnym dekorem drewna tworzą harmonijną całość o ponadczasowym charakterze. Model wyposażony jest w trzy zamykane szafki oraz trzy praktyczne szuflady, dzięki czemu zapewnia dużo miejsca do przechowywania. Doskonale sprawdzi się na dokumenty, tekstylia, zastawę, akcesoria domowe lub inne przedmioty, które warto mieć uporządkowane i schowane przed wzrokiem. Delikatne uchwyty oraz smukłe nóżki nadają meblowi lekkości, a drewniane fronty szuflad ocieplają całą kompozycję. Szafka Pandora 3D3S będzie stylowym uzupełnieniem salonu, jadalni, sypialni, gabinetu lub przestronnego przedpokoju."
+        "description": "Kredens Pandora PA04 to elegancki i pojemny mebel, który doskonale sprawdzi się w nowoczesnych, jasnych aranżacjach. Prosta bryła, subtelna kolorystyka oraz połączenie gładkich frontów z naturalnym dekorem drewna tworzą harmonijną całość o ponadczasowym charakterze. Model wyposażony jest w trzy zamykane szafki oraz trzy praktyczne szuflady, dzięki czemu zapewnia dużo miejsca do przechowywania. Doskonale sprawdzi się na dokumenty, tekstylia, zastawę, akcesoria domowe lub inne przedmioty, które warto mieć uporządkowane i schowane przed wzrokiem. Delikatne uchwyty oraz smukłe nóżki nadają meblowi lekkości, a drewniane fronty szuflad ocieplają całą kompozycję. Kredens Pandora PA04 będzie stylowym uzupełnieniem salonu, jadalni, sypialni, gabinetu lub przestronnego przedpokoju."
       }
     ],
-    "description": "Szafka Pandora 3D3S to elegancki i pojemny mebel, który doskonale sprawdzi się w nowoczesnych, jasnych aranżacjach. Prosta bryła, subtelna kolorystyka oraz połączenie gładkich frontów z naturalnym dekorem drewna tworzą harmonijną całość o ponadczasowym charakterze. Model wyposażony jest w trzy zamykane szafki oraz trzy praktyczne szuflady, dzięki czemu zapewnia dużo miejsca do przechowywania. Doskonale sprawdzi się na dokumenty, tekstylia, zastawę, akcesoria domowe lub inne przedmioty, które warto mieć uporządkowane i schowane przed wzrokiem. Delikatne uchwyty oraz smukłe nóżki nadają meblowi lekkości, a drewniane fronty szuflad ocieplają całą kompozycję. Szafka Pandora 3D3S będzie stylowym uzupełnieniem salonu, jadalni, sypialni, gabinetu lub przestronnego przedpokoju.",
+    "description": "Kredens Pandora PA04 to elegancki i pojemny mebel, który doskonale sprawdzi się w nowoczesnych, jasnych aranżacjach. Prosta bryła, subtelna kolorystyka oraz połączenie gładkich frontów z naturalnym dekorem drewna tworzą harmonijną całość o ponadczasowym charakterze. Model wyposażony jest w trzy zamykane szafki oraz trzy praktyczne szuflady, dzięki czemu zapewnia dużo miejsca do przechowywania. Doskonale sprawdzi się na dokumenty, tekstylia, zastawę, akcesoria domowe lub inne przedmioty, które warto mieć uporządkowane i schowane przed wzrokiem. Delikatne uchwyty oraz smukłe nóżki nadają meblowi lekkości, a drewniane fronty szuflad ocieplają całą kompozycję. Kredens Pandora PA04 będzie stylowym uzupełnieniem salonu, jadalni, sypialni, gabinetu lub przestronnego przedpokoju.",
     "specs": [
       {
         "label": "Korpus",
@@ -67334,7 +67300,7 @@
     "id": "witryna-prisco-pr06",
     "sku": "PR06",
     "slug": "witryna-prisco-pr06",
-    "name": "Witryna PRISCO PR06",
+    "name": "Witryna lewa PRISCO PR06",
     "collection": "prisco",
     "type": "witryna",
     "kindLabel": "Witryna lewa",
@@ -68017,17 +67983,6 @@
           "packshotIsScene": false
         },
         "gallery": [
-          {
-            "base": "/katalog/0087a3d6b6-la05_bialy-evoke_b",
-            "widths": [
-              160,
-              320,
-              480,
-              807
-            ],
-            "w": 807,
-            "h": 682
-          },
           {
             "base": "/katalog/51a638ea0d-la05_bialy-evoke_c",
             "widths": [
@@ -72953,7 +72908,8 @@
     "layout": "1S",
     "rooms": [
       "salon",
-      "pokoj-mlodziezowy"
+      "pokoj-mlodziezowy",
+      "biuro"
     ],
     "dims": {
       "w": 115,
@@ -73448,7 +73404,7 @@
       },
       {
         "ean": "5902505056740",
-        "w": 9.05,
+        "w": 90.5,
         "h": 5.5,
         "d": 72,
         "kg": 12.8
@@ -74618,7 +74574,7 @@
     "id": "witryna-s-line-sl05",
     "sku": "SL05",
     "slug": "witryna-s-line-sl05",
-    "name": "Witryna S-LINE SL05",
+    "name": "Witryna lewa S-LINE SL05",
     "collection": "s-line",
     "type": "witryna",
     "kindLabel": "Witryna lewa",
@@ -74687,10 +74643,10 @@
             "h": 2128
           }
         ],
-        "description": "Kredens RTV S-LINE SL04 idealnie wypełni przestrzeń jadalni czy salonu. Częściowo przeszklone fronty pozwolą na wyeksponowanie ozdób, lub pamiątek. W dolnej części znajduje się pojemna wnęka z półką zwiększająca możliwości przechowywania i utrzymania porządku. Opcją dodatkową jest oświetlenie LED szklanych półek, które podkreśli niepowtarzalny charakter mebla. Nowoczesna propozycja do wnętrz o prostym industrialnym stylu i nie tylko. Prosta forma mebla wzbogacona została modnymi wgłębieniami w postaci czarnych linii dzięki czemu całość prezentuje się bardzo stylowo. Kredens idealnie sprawdzi się w konfiguracji z innymi bryłami z serii S-LINE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia."
+        "description": "Witryna lewa S-LINE SL05 uzupełni salon lub jadalnię. Za przeszkloną częścią drzwi są dwie szklane półki na zastawę, książki i pamiątki, a niżej zamknięta wnęka z półką na rzeczy, które wolisz schować. Front w dekorze dębu evoke zdobią czarne linie, a bryła stoi na nóżkach o wysokości 12 cm. W opcji jest oświetlenie LED w ciepłej barwie, które podkreśla szklane półki. Witryna pasuje do pozostałych mebli z kolekcji S-LINE, a jej lustrzane odbicie to witryna prawa SL06."
       }
     ],
-    "description": "Kredens RTV S-LINE SL04 idealnie wypełni przestrzeń jadalni czy salonu. Częściowo przeszklone fronty pozwolą na wyeksponowanie ozdób, lub pamiątek. W dolnej części znajduje się pojemna wnęka z półką zwiększająca możliwości przechowywania i utrzymania porządku. Opcją dodatkową jest oświetlenie LED szklanych półek, które podkreśli niepowtarzalny charakter mebla. Nowoczesna propozycja do wnętrz o prostym industrialnym stylu i nie tylko. Prosta forma mebla wzbogacona została modnymi wgłębieniami w postaci czarnych linii dzięki czemu całość prezentuje się bardzo stylowo. Kredens idealnie sprawdzi się w konfiguracji z innymi bryłami z serii S-LINE lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Witryna lewa S-LINE SL05 uzupełni salon lub jadalnię. Za przeszkloną częścią drzwi są dwie szklane półki na zastawę, książki i pamiątki, a niżej zamknięta wnęka z półką na rzeczy, które wolisz schować. Front w dekorze dębu evoke zdobią czarne linie, a bryła stoi na nóżkach o wysokości 12 cm. W opcji jest oświetlenie LED w ciepłej barwie, które podkreśla szklane półki. Witryna pasuje do pozostałych mebli z kolekcji S-LINE, a jej lustrzane odbicie to witryna prawa SL06.",
     "specs": [
       {
         "label": "Korpus",
@@ -74785,7 +74741,7 @@
     "id": "witryna-s-line-sl06",
     "sku": "SL06",
     "slug": "witryna-s-line-sl06",
-    "name": "Witryna S-LINE SL06",
+    "name": "Witryna prawa S-LINE SL06",
     "collection": "s-line",
     "type": "witryna",
     "kindLabel": "Witryna prawa",
@@ -78073,10 +78029,10 @@
     "id": "witryna-snobi-sb08",
     "sku": "SB08",
     "slug": "witryna-snobi-sb08",
-    "name": "Witryna SNOBI SB08",
+    "name": "Witryna lewa SNOBI SB08",
     "collection": "snobi",
     "type": "witryna",
-    "kindLabel": "Witryna",
+    "kindLabel": "Witryna lewa",
     "layout": "2D",
     "rooms": [
       "salon",
@@ -78173,7 +78129,7 @@
         "w": 57,
         "h": 9,
         "d": 69,
-        "kg": null
+        "kg": 12.3
       },
       {
         "ean": "5902505051080",
@@ -78226,10 +78182,10 @@
     "id": "witryna-snobi-sb09",
     "sku": "SB09",
     "slug": "witryna-snobi-sb09",
-    "name": "Witryna SNOBI SB09",
+    "name": "Witryna prawa SNOBI SB09",
     "collection": "snobi",
     "type": "witryna",
-    "kindLabel": "Witryna",
+    "kindLabel": "Witryna prawa",
     "layout": "2D",
     "rooms": [
       "salon",
@@ -79078,7 +79034,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/8f6fb838c1-tiffany_z180_bialy-bialy-bialy_1440px",
+            "base": "/katalog/29a42232d9-tiffany_z180_szary-bialy-bialy_1440px",
             "widths": [
               1280,
               1920,
@@ -79104,7 +79060,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/8f6fb838c1-tiffany_z180_bialy-bialy-bialy_1440px",
+            "base": "/katalog/7df4330e2d-tiffany_z180_szary-szary-bialy_1440px",
             "widths": [
               1280,
               1920,
@@ -79241,12 +79197,11 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/92da153b8f-tiffany_z200_bialy-bialy-bialy_1440px",
+            "base": "/katalog/feb289f0bc-tiffany_z200_szary-szary-bialy_1440px",
             "widths": [
               1280,
               1920,
-              2400,
-              2418
+              2400
             ],
             "w": 2418,
             "h": 1440
@@ -79353,7 +79308,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/ebaa1b8bfa-tiffany_z220_bialy-bialy-bialy_1440px",
+            "base": "/katalog/1dd2de0611-tiffany_z220_szary-bialy-bialy_1440px",
             "widths": [
               1280,
               1920,
@@ -79379,7 +79334,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/ebaa1b8bfa-tiffany_z220_bialy-bialy-bialy_1440px",
+            "base": "/katalog/98af92523c-tiffany_z220_szary-szary-bialy_1440px",
             "widths": [
               1280,
               1920,
@@ -79489,7 +79444,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/b972456442-tiffany_z240_bialy-bialy-bialy_1440px",
+            "base": "/katalog/cf94f19d66-tiffany_z240_szary-bialy-bialy_1440px",
             "widths": [
               1280,
               1920,
@@ -79515,7 +79470,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/b972456442-tiffany_z240_bialy-bialy-bialy_1440px",
+            "base": "/katalog/e9ce5a03e2-tiffany_z240_szary-szary-bialy_1440px",
             "widths": [
               1280,
               1920,
@@ -79625,7 +79580,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/845e1f7d09-tiffany_z260_bialy-bialy-bialy_1440px",
+            "base": "/katalog/8051b55780-tiffany_z260_szary-bialy-bialy_1440px",
             "widths": [
               1280,
               1920,
@@ -79651,7 +79606,7 @@
         },
         "images": {
           "packshot": {
-            "base": "/katalog/845e1f7d09-tiffany_z260_bialy-bialy-bialy_1440px",
+            "base": "/katalog/54a7e86c2f-tiffany_z260_szary-szary-bialy_1440px",
             "widths": [
               1280,
               1920,
@@ -80890,7 +80845,7 @@
     "id": "komoda-vena-vn06",
     "sku": "VN06",
     "slug": "komoda-vena-vn06",
-    "name": "Komoda VENA VN06",
+    "name": "Bieliźniarka VENA VN06",
     "collection": "vena",
     "type": "komoda",
     "kindLabel": "Bieliźniarka",
@@ -82659,11 +82614,11 @@
             "h": 929
           }
         ],
-        "description": "Stół ST02 to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o powierzchni 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolor dębu wprowadza do pomieszczenia przytulny nastrój i zachęca do spędzenia w nim czasu. To idealne rozwiązanie dla miłośników nowoczesnych mebli o ciepłych tonacjach. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii G-TE, VERO czy IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia.",
+        "description": "Stół ST02 to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o długości 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolor dębu wprowadza do pomieszczenia przytulny nastrój i zachęca do spędzenia w nim czasu. To idealne rozwiązanie dla miłośników nowoczesnych mebli o ciepłych tonacjach. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii G-TE, VERO czy IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia.",
         "basePrice": 1099
       }
     ],
-    "description": "Stół ST02 to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o powierzchni 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolor dębu wprowadza do pomieszczenia przytulny nastrój i zachęca do spędzenia w nim czasu. To idealne rozwiązanie dla miłośników nowoczesnych mebli o ciepłych tonacjach. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii G-TE, VERO czy IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia.",
+    "description": "Stół ST02 to przyciągający wzrok mebel, łączący w sobie funkcjonalność z dobrym designem, który świetnie będzie się prezentował w nowoczesnym salonie czy jadalni. Ta stabilna konstrukcja dodatkowo wsparta jest szeroką nogą z blatem, która stanowi także pewnego rodzaju element ozdobny stołu. Dzięki 40 cm wkładce można z łatwością przekształcić go w pełni funkcjonalny stół o długości 200 cm. Jest niezastąpiony zarówno przy kameralnych rodzinnych spotkaniach, jak i okazjonalnych przyjęciach. Kolor dębu wprowadza do pomieszczenia przytulny nastrój i zachęca do spędzenia w nim czasu. To idealne rozwiązanie dla miłośników nowoczesnych mebli o ciepłych tonacjach. Stół idealnie sprawdzi się w konfiguracji z innymi bryłami z serii G-TE, VERO czy IRMA lub jako uniwersalna i praktyczna dekoracja którą można dopasować do własnej aranżacji pomieszczenia.",
     "specs": [
       {
         "label": "Korpus",
@@ -83443,7 +83398,7 @@
     "id": "witryna-vero-vr05",
     "sku": "VR05",
     "slug": "witryna-vero-vr05",
-    "name": "Witryna VERO VR05",
+    "name": "Witryna lewa VERO VR05",
     "collection": "vero",
     "type": "witryna",
     "kindLabel": "Witryna lewa 1w1d",
@@ -83623,7 +83578,7 @@
     "id": "witryna-vero-vr06",
     "sku": "VR06",
     "slug": "witryna-vero-vr06",
-    "name": "Witryna VERO VR06",
+    "name": "Witryna prawa VERO VR06",
     "collection": "vero",
     "type": "witryna",
     "kindLabel": "Witryna prawa 1w1d",
@@ -83802,7 +83757,7 @@
     "id": "regal-vero-vr07",
     "sku": "VR07",
     "slug": "regal-vero-vr07",
-    "name": "Regał VERO VR07",
+    "name": "Regał lewy VERO VR07",
     "collection": "vero",
     "type": "regal",
     "kindLabel": "Regał lewy 2d",
@@ -83969,7 +83924,7 @@
     "id": "regal-vero-vr08",
     "sku": "VR08",
     "slug": "regal-vero-vr08",
-    "name": "Regał VERO VR08",
+    "name": "Regał prawy VERO VR08",
     "collection": "vero",
     "type": "regal",
     "kindLabel": "Regał prawy 2d",
@@ -87105,13 +87060,12 @@
         },
         "gallery": [
           {
-            "base": "/katalog/e3865f7a51-y09-o_big",
+            "base": "/katalog/8862577ea1-y08-o_big",
             "widths": [
-              1000,
-              1464
+              956
             ],
-            "w": 1464,
-            "h": 1320
+            "w": 956,
+            "h": 1272
           }
         ],
         "description": "Szafa YORK Y08 to szeroka trzydrzwiowa szafa z pojemnym wnętrzem dedykowana do sypialni, garderoby lub przedpokoju. Wnętrze szafy podzielono na dwie części. Z jednej strony znajdziesz półki, na których poukładasz drobne części garderoby i dodatki, a z drugiej dużą przestrzeń z drążkiem, gdzie odwiesisz płaszcze oraz koszule. Lustro znajdujące się w środkowej części pozwoli optycznie powiększyć pomieszczenie. Zestawienie ciepłego odcienia drewna z grafitowymi elementami szafy przyciąga wzrok oraz tworzy niezwykle designerski mebel do każdego rodzaju wnętrz. Bezuchwytowe fronty dodają całości lekkości i podkreślają oryginalny charakter mebla. Szafa idealnie sprawdzi się w konfiguracji z innymi bryłami z serii YORK lub jako pojedynczy mebel, który można dopasować do własnej aranżacji pomieszczenia.",
@@ -88191,10 +88145,10 @@
     "id": "szafka-nocna-york-y16",
     "sku": "Y16",
     "slug": "szafka-nocna-york-y16",
-    "name": "Szafka nocna YORK Y16",
+    "name": "Szafka nocna lewa YORK Y16",
     "collection": "york",
     "type": "szafka_nocna",
-    "kindLabel": "Szafka nocna",
+    "kindLabel": "Szafka nocna lewa",
     "layout": "1S",
     "rooms": [
       "sypialnia"
@@ -88284,13 +88238,6 @@
         "h": 10,
         "d": 39.5,
         "kg": 8.3
-      },
-      {
-        "ean": "5902505048165",
-        "w": null,
-        "h": null,
-        "d": null,
-        "kg": null
       }
     ],
     "drawing": {
@@ -88329,10 +88276,10 @@
     "id": "szafka-nocna-york-y17",
     "sku": "Y17",
     "slug": "szafka-nocna-york-y17",
-    "name": "Szafka nocna YORK Y17",
+    "name": "Szafka nocna prawa YORK Y17",
     "collection": "york",
     "type": "szafka_nocna",
-    "kindLabel": "Szafka nocna",
+    "kindLabel": "Szafka nocna prawa",
     "layout": "1S",
     "rooms": [
       "sypialnia"
@@ -88422,13 +88369,6 @@
         "h": 10,
         "d": 39.5,
         "kg": 8.3
-      },
-      {
-        "ean": "5902505048165",
-        "w": null,
-        "h": null,
-        "d": null,
-        "kg": null
       }
     ],
     "drawing": {
@@ -88509,8 +88449,7 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Łoże YORK Y18 to nieodłączny element wyposażenia każdej sypialni. Prezentuje się nowocześnie i stylowo. Łoże składa się z korpusu i tapicerowanego wezgłowia wykonanego z tkaniny szenilowej TATUM, które zapewni komfort plecom podczas czytania książki czy oglądania telewizji. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Zestawienie ciepłego odcienia drewna z grafitowymi elementami łoża i tapicerowanym zagłówkiem przyciąga wzrok oraz tworzy niezwykle designerski mebel do każdego rodzaju wnętrz. Dodatkowo można podświetlić ramę łoża za pomocą paska LED (za dopłatą), który stworzy delikatną poświatę i wprowadzi romantyczny klimat. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się z innymi meblami z kolekcji YORK lub jako pojedynczy mebel.",
-        "basePrice": 2399
+        "description": "Łoże YORK Y18 to nieodłączny element wyposażenia każdej sypialni. Prezentuje się nowocześnie i stylowo. Łoże składa się z korpusu i tapicerowanego wezgłowia wykonanego z tkaniny szenilowej TATUM, które zapewni komfort plecom podczas czytania książki czy oglądania telewizji. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Zestawienie ciepłego odcienia drewna z grafitowymi elementami łoża i tapicerowanym zagłówkiem przyciąga wzrok oraz tworzy niezwykle designerski mebel do każdego rodzaju wnętrz. Dodatkowo można podświetlić ramę łoża za pomocą paska LED (za dopłatą), który stworzy delikatną poświatę i wprowadzi romantyczny klimat. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się z innymi meblami z kolekcji YORK lub jako pojedynczy mebel."
       }
     ],
     "description": "Łoże YORK Y18 to nieodłączny element wyposażenia każdej sypialni. Prezentuje się nowocześnie i stylowo. Łoże składa się z korpusu i tapicerowanego wezgłowia wykonanego z tkaniny szenilowej TATUM, które zapewni komfort plecom podczas czytania książki czy oglądania telewizji. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Zestawienie ciepłego odcienia drewna z grafitowymi elementami łoża i tapicerowanym zagłówkiem przyciąga wzrok oraz tworzy niezwykle designerski mebel do każdego rodzaju wnętrz. Dodatkowo można podświetlić ramę łoża za pomocą paska LED (za dopłatą), który stworzy delikatną poświatę i wprowadzi romantyczny klimat. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się z innymi meblami z kolekcji YORK lub jako pojedynczy mebel.",
@@ -88529,7 +88468,7 @@
       },
       {
         "label": "Stelaż",
-        "value": "Metalowy, lamelowy, 2 × 24 lamele"
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [
@@ -88831,8 +88770,7 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Łoże YORK Y18 to nieodłączny element wyposażenia każdej sypialni. Prezentuje się nowocześnie i stylowo. Łoże składa się z korpusu i tapicerowanego wezgłowia wykonanego z tkaniny szenilowej TATUM, które zapewni komfort plecom podczas czytania książki czy oglądania telewizji. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Zestawienie ciepłego odcienia drewna z grafitowymi elementami łoża i tapicerowanym zagłówkiem przyciąga wzrok oraz tworzy niezwykle designerski mebel do każdego rodzaju wnętrz. Dodatkowo można podświetlić ramę łoża za pomocą paska LED (za dopłatą), który stworzy delikatną poświatę i wprowadzi romantyczny klimat. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się z innymi meblami z kolekcji YORK lub jako pojedynczy mebel.",
-        "basePrice": 2499
+        "description": "Łoże YORK Y18 to nieodłączny element wyposażenia każdej sypialni. Prezentuje się nowocześnie i stylowo. Łoże składa się z korpusu i tapicerowanego wezgłowia wykonanego z tkaniny szenilowej TATUM, które zapewni komfort plecom podczas czytania książki czy oglądania telewizji. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Zestawienie ciepłego odcienia drewna z grafitowymi elementami łoża i tapicerowanym zagłówkiem przyciąga wzrok oraz tworzy niezwykle designerski mebel do każdego rodzaju wnętrz. Dodatkowo można podświetlić ramę łoża za pomocą paska LED (za dopłatą), który stworzy delikatną poświatę i wprowadzi romantyczny klimat. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się z innymi meblami z kolekcji YORK lub jako pojedynczy mebel."
       }
     ],
     "description": "Łoże YORK Y18 to nieodłączny element wyposażenia każdej sypialni. Prezentuje się nowocześnie i stylowo. Łoże składa się z korpusu i tapicerowanego wezgłowia wykonanego z tkaniny szenilowej TATUM, które zapewni komfort plecom podczas czytania książki czy oglądania telewizji. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Zestawienie ciepłego odcienia drewna z grafitowymi elementami łoża i tapicerowanym zagłówkiem przyciąga wzrok oraz tworzy niezwykle designerski mebel do każdego rodzaju wnętrz. Dodatkowo można podświetlić ramę łoża za pomocą paska LED (za dopłatą), który stworzy delikatną poświatę i wprowadzi romantyczny klimat. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się z innymi meblami z kolekcji YORK lub jako pojedynczy mebel.",
@@ -88851,7 +88789,7 @@
       },
       {
         "label": "Stelaż",
-        "value": "Metalowy, lamelowy, 2 × 24 lamele"
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [
@@ -89153,8 +89091,7 @@
           "packshotIsScene": false
         },
         "gallery": [],
-        "description": "Łoże YORK Y18 to nieodłączny element wyposażenia każdej sypialni. Prezentuje się nowocześnie i stylowo. Łoże składa się z korpusu i tapicerowanego wezgłowia wykonanego z tkaniny szenilowej TATUM, które zapewni komfort plecom podczas czytania książki czy oglądania telewizji. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Zestawienie ciepłego odcienia drewna z grafitowymi elementami łoża i tapicerowanym zagłówkiem przyciąga wzrok oraz tworzy niezwykle designerski mebel do każdego rodzaju wnętrz. Dodatkowo można podświetlić ramę łoża za pomocą paska LED (za dopłatą), który stworzy delikatną poświatę i wprowadzi romantyczny klimat. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się z innymi meblami z kolekcji YORK lub jako pojedynczy mebel.",
-        "basePrice": 2649
+        "description": "Łoże YORK Y18 to nieodłączny element wyposażenia każdej sypialni. Prezentuje się nowocześnie i stylowo. Łoże składa się z korpusu i tapicerowanego wezgłowia wykonanego z tkaniny szenilowej TATUM, które zapewni komfort plecom podczas czytania książki czy oglądania telewizji. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Zestawienie ciepłego odcienia drewna z grafitowymi elementami łoża i tapicerowanym zagłówkiem przyciąga wzrok oraz tworzy niezwykle designerski mebel do każdego rodzaju wnętrz. Dodatkowo można podświetlić ramę łoża za pomocą paska LED (za dopłatą), który stworzy delikatną poświatę i wprowadzi romantyczny klimat. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się z innymi meblami z kolekcji YORK lub jako pojedynczy mebel."
       }
     ],
     "description": "Łoże YORK Y18 to nieodłączny element wyposażenia każdej sypialni. Prezentuje się nowocześnie i stylowo. Łoże składa się z korpusu i tapicerowanego wezgłowia wykonanego z tkaniny szenilowej TATUM, które zapewni komfort plecom podczas czytania książki czy oglądania telewizji. Materac i stelaż nie należą do zestawu, istnieje możliwość zakupu osobno. Zestawienie ciepłego odcienia drewna z grafitowymi elementami łoża i tapicerowanym zagłówkiem przyciąga wzrok oraz tworzy niezwykle designerski mebel do każdego rodzaju wnętrz. Dodatkowo można podświetlić ramę łoża za pomocą paska LED (za dopłatą), który stworzy delikatną poświatę i wprowadzi romantyczny klimat. Łoże dostępne jest w trzech wymiarach: 140 cm, 160 cm, 180 cm. Idealnie sprawdzi się z innymi meblami z kolekcji YORK lub jako pojedynczy mebel.",
@@ -89173,7 +89110,7 @@
       },
       {
         "label": "Stelaż",
-        "value": "Metalowy, lamelowy, 2 × 24 lamele"
+        "value": "Nie należy do zestawu"
       }
     ],
     "features": [

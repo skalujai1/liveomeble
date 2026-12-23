@@ -18,7 +18,7 @@ IMAGE_MODEL = "openai/gpt-image-2.6-sunburst"
 IMAGE_FALLBACK = "google/gemini-nano-banana-3"
 IMAGE_QUALITY = "medium"
 # Kropki na gotowej wizualizacji: model z widzeniem (kolejne zapasowe). gemini-2.5-flash nie ma już dostawców (18.12).
-LOCATE_MODEL = "google/gemini-3.8-flash,google/gemini-2.5-flash-lite"
+LOCATE_MODEL = "google/gemini-3.8-flash,google/gemini-3.1-flash-lite"
 # Kamera zdjęcia dla brył w doradcy (horyzont, punkt zbiegu, wysokość aparatu, kąt widzenia): test 19.12 na dwóch salonach.
 CAMERA_MODEL = "openai/gpt-6.2-sol,google/gemini-helium"
 # Demo na skaluj.ai/wizualizacja: szybki model (pierwszy główny, kolejne zapasowe). Doradca Liveo zostaje na IMAGE_MODEL,
@@ -35,9 +35,23 @@ GENERATOR_MODEL = "bytedance-seed/seedream-5-5,openai/gpt-image-2.6-sunburst"
 # Jakość obrazów do postów przy modelach OpenAI (medium albo high).
 GENERATOR_QUALITY = "high"
 # Kolejność modeli (pierwszy główny, kolejne zapasowe). Tylko płatne – bez ":free".
-MODELS = "google/gemini-2.5-flash-lite,meta-llama/llama-3.3-70b-instruct,google/gemini-2.0-flash-001"
+# Na wszystkie razem jest 27 s (CHAT_MS w worker.js), bo strona czeka 30 s.
+MODELS = "google/gemini-2.5-flash-lite,meta-llama/llama-3.3-70b-instruct,google/gemini-3.1-flash-lite"
 # Opcjonalnie: aktualna baza wiedzy ze strony (cache 5 min). Puste = wersja z paczki (data/wiedza.txt).
 KNOWLEDGE_URL = ""
 
+# Serie płatnych zapytań ze zdjęciem: z jednego adresu IP najwyżej 5 na minutę osobno dla wizualizacji, kamery i kropek, wspólnie
+# dla instancji w jednej lokalizacji Cloudflare. namespace_id to dowolny własny numer: na koncie nie trzeba nic zakładać.
+[[ratelimits]]
+name = "BURST"
+namespace_id = "20261223"
+simple = { limit = 5, period = 60 }
+
 [observability]
 enabled = true
+
+# Bez dzienników zapytań: Cloudflare zapisywałby w nich nagłówki z adresem IP klienta i jego położeniem (polityka prywatności
+# mówi, że tego nie robimy). Własne wpisy console.log (model, status, czas, koszt) zostają.
+[observability.logs]
+enabled = true
+invocation_logs = false

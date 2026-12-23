@@ -24,6 +24,16 @@ export function normalizePostcode(input) {
 }
 
 /**
+ * Kod z tekstu wpisanego przez klienta: sam („35060”) albo przed miastem („35-060 Rzeszów”, „35 060 Rzeszów”) → "35-060"
+ * albo null. Przed miastem musi mieć myślnik albo spację, inaczej „10115 Berlin” to okolice Olsztyna; w środku tekstu się nie
+ * liczy („łóżko 90 200” to wymiary). `foreign` (strona w innym języku): pięć cyfr bez myślnika to kod niemiecki albo hiszpański.
+ */
+export function postcodeIn(text, foreign = false) {
+  const m = /^\s*(\d{2}\s?[-\u2010-\u2015\u2212\s]\s?\d{3})(?!\d)/.exec(String(text));
+  return m ? normalizePostcode(m[1]) : foreign ? null : normalizePostcode(text);
+}
+
+/**
  * Kod pocztowy → { lat, lng, region, prefix, precision } albo null.
  * `postcodes` to zawartość postcodes.json ({ precision, prefixes: { "35": {...} } })
  * albo sama mapa prefiksów.
@@ -40,26 +50,56 @@ export function lookupPostcode(code, postcodes) {
 
 const plain = s => String(s).toLocaleLowerCase('pl').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, ' ').trim();
 
+// Niemieckie, angielskie i hiszpańskie nazwy polskich miast (po plain).
+const FOREIGN = new Map(Object.entries({
+  Warszawa: 'warschau warsaw varsovia', Kraków: 'krakau cracow cracovia', Wrocław: 'breslau breslavia', Poznań: 'posen posnania',
+  Gdańsk: 'danzig', Gdynia: 'gdingen', Sopot: 'zoppot', Szczecin: 'stettin', Łódź: 'lodsch', Katowice: 'kattowitz', Gliwice: 'gleiwitz',
+  Bytom: 'beuthen', Opole: 'oppeln', Częstochowa: 'tschenstochau', Olsztyn: 'allenstein', Bydgoszcz: 'bromberg', Toruń: 'thorn',
+  Elbląg: 'elbing', Malbork: 'marienburg', Słupsk: 'stolp', Koszalin: 'koslin', Kołobrzeg: 'kolberg', Świnoujście: 'swinemunde swinemuende',
+  Międzyzdroje: 'misdroy', 'Zielona Góra': 'grunberg', Legnica: 'liegnitz', 'Jelenia Góra': 'hirschberg', Karpacz: 'krummhubel',
+  'Szklarska Poręba': 'schreiberhau',
+}).flatMap(([city, names]) => names.split(' ').map(n => [n, city])));
+
+/** „Warschau”, „Danzig”, „Cracovia” → polska nazwa miasta; każdy inny tekst bez zmian. */
+export const polishCity = text => FOREIGN.get(plain(text)) ?? text;
+
+/** Dalej niż tyle od salonów miejscowość z bazy kodów to inna miejscowość o tej samej nazwie. */
+const SAME_TOWN_KM = 12;
+
 /**
- * Nazwa miasta → położenie: „Rzeszów”, „rzeszow”, „bielsko biała”; początek nazwy (od 4 liter) tylko wtedy, gdy pasuje
- * do jednego miasta. `list`: miejscowości (/data/miasta.json) albo salony (kilka wpisów miasta = ich środek).
+ * Nazwa miasta → położenie: „Rzeszów”, „rzeszow”, „Rzeszów, podkarpackie”, „Gorzów Wlkp.”, „Danzig”. Kolejność: miasto
+ * z salonem, większe miasto z bazy kodów (Opole to nie Opole Lubelskie), miasto o takim początku nazwy („Gorzów”, od 4 liter),
+ * potem reszta miejscowości. Kilka miast o tym początku nazwy bez wyraźnie największego = null (trzeba podać kod).
  * @param {string} text
- * @param {{ city: string, lat: number, lng: number }[]} list
+ * @param {{ city: string, lat: number, lng: number }[]} stores salony: kilka w mieście = ich środek
+ * @param {{ city: string, lat: number, lng: number, codes?: number }[]} [places] miejscowości (/data/miasta.json); codes tylko przy miastach
  * @returns {{ lat: number, lng: number, city: string } | null}
  */
-export function lookupCity(text, list) {
-  const q = plain(text);
-  if (q.length < 2 || !Array.isArray(list)) return null;
+export function lookupCity(text, stores, places = []) {
+  const name = String(text).replace(/\d+/g, ' ').split(/[,(]/).find(x => plain(x)) ?? '';
+  const q = plain(polishCity(name)).replace(/\bwlkp?\b/, 'wielk');
+  if (q.length < 2) return null;
+  const valid = list => (Array.isArray(list) ? list : []).filter(s => s.city && validPoint(s));
+  const all = valid(places).map(p => ({ ...p, key: plain(p.city) })), byKey = new Map(all.map(p => [p.key, p]));
   const cities = new Map();
-  for (const s of list) {
-    if (!s.city || !Number.isFinite(s.lat) || !Number.isFinite(s.lng)) continue;
-    const e = cities.get(s.city) ?? { key: plain(s.city), city: s.city, lat: 0, lng: 0, n: 0 };
-    e.lat += s.lat; e.lng += s.lng; e.n++;
-    cities.set(s.city, e);
-  }
-  const all = [...cities.values()], near = q.length < 4 ? [] : all.filter(c => c.key.startsWith(q));
-  const hit = all.find(c => c.key === q) ?? (near.length === 1 ? near[0] : null);
-  return hit ? { lat: hit.lat / hit.n, lng: hit.lng / hit.n, city: hit.city } : null;
+  for (const s of valid(stores)) cities.set(s.city, [...(cities.get(s.city) ?? []), s]);
+  const shops = [...cities].map(([city, l]) => {
+    const mean = k => l.reduce((sum, s) => sum + s[k], 0) / l.length;
+    const shop = { key: plain(city), city, lat: mean('lat'), lng: mean('lng') }, place = byKey.get(shop.key);
+    // środek miasta z bazy kodów, a nie jego jedyny salon: inaczej odległość zawsze wynosi 0 km
+    return place && haversineKm(place, shop) <= SAME_TOWN_KM ? { ...place, city } : shop;
+  });
+  const towns = [...shops, ...all.filter(p => p.codes && !cities.has(p.city))];
+  const exact = list => list.find(c => c.key === q);
+  // pierwsze słowo musi być całe: „Gostyń” to nie początek Gostynina
+  const starts = list => (q.length < 4 ? [] : list.filter(c => c.key.startsWith(q) && c.key.split(' ')[0] === q.split(' ')[0]));
+  const main = list => {
+    const [a, b] = [...list].sort((x, y) => (y.codes ?? 1) - (x.codes ?? 1));
+    return a && (!b || (a.codes ?? 1) >= 5 * (b.codes ?? 1)) ? a : null;
+  };
+  const near = starts(towns);
+  const hit = exact(towns) ?? (near.length ? main(near) : exact(all) ?? main(starts(all)));
+  return hit ? { lat: hit.lat, lng: hit.lng, city: hit.city } : null;
 }
 
 /**
@@ -85,6 +125,17 @@ export function lookupPostcodeExact(code, shard) {
   return best ? { lat: best.v[0], lng: best.v[1], place: best.v[2] || '', precision: 'prefix-3' } : null;
 }
 
+/**
+ * Czy adres w sklepie salonu na pewno prowadzi do tej kolekcji: jej nazwa jest w nim osobnym słowem („/kolekcje/aris/”, ale nie
+ * „ate” w „kategoria”) albo jest w nim symbol jej mebla („szafka-nocna-kb11”, „an-03”). Bez tego to ogólna lista sklepu albo inny mebel.
+ * @param {string} link @param {string} collection @param {string[]} [skus] symbole mebli tej kolekcji
+ */
+export function linksToCollection(link, collection, skus = []) {
+  const path = ` ${plain(link.replace(/^https?:\/\/[^/]+/, ''))} `;
+  const symbols = skus.filter(s => /^[a-z]/i.test(s)).flatMap(s => [s, s.replace(/\d/, ' $&')]);
+  return [collection, ...symbols].some(x => path.includes(` ${plain(x)} `));
+}
+
 const rad = d => (d * Math.PI) / 180;
 
 /** Odległość po ortodromie w km między { lat, lng } a { lat, lng }. */
@@ -103,7 +154,7 @@ const validPoint = p => p && Number.isFinite(p.lat) && Number.isFinite(p.lng);
  * @param {{lat:number,lng:number}} point
  * @param {object} [o]
  * @param {string} [o.collection] slug kolekcji (np. "olmo") — sklep musi mieć ją w ofercie
- * @param {number} [o.limit=5]
+ * @param {number | null} [o.limit=5] null = wszystkie
  * @param {number} [o.maxKm] pomiń sklepy dalej niż maxKm
  * @returns {object[]} kopie rekordów z polem distanceKm (0,1 km), od najbliższego
  */

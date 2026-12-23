@@ -19,6 +19,7 @@ import { validateData } from './validate.mjs';
 import { priceFor, warsawISO } from '../../src/lib/pricing.js';
 import { fixTypos, punctuation, structure } from './opisy.mjs';
 import { specRows } from './specyfikacja.mjs';
+import { ARRANGEMENTS_PER_COLLECTION, photoPicker } from './zdjecia.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -45,9 +46,9 @@ for (const [code, fix] of Object.entries(existsSync(KOREKTY_PATH) ? JSON.parse(r
   if (fix.dims) k.dims = { ...k.dims, ...fix.dims };
   for (const [key, v] of Object.entries(fix.materials ?? {})) { if (v === null) delete k.materials[key]; else k.materials[key] = v; }
   for (const p of k.packages) Object.assign(p, fix.packages?.[p.ean] ?? {});
-  if ('grossKg' in fix) k.grossKg = fix.grossKg;
+  // oldName: adres strony zostaje z tej nazwy (slugOf)
+  for (const f of ['type', 'kind', 'oldName', 'netKg', 'grossKg']) if (f in fix) k[f] = fix[f];
   for (const v of k.variants) if (fix.labels?.[v.label]) v.label = fix.labels[v.label];
-  if (fix.type) Object.assign(k, { type: fix.type, kind: fix.kind ?? k.kind, oldName: fix.oldName });
   if (fix.description === null) for (const v of k.variants) v.description = null;
   for (const [from, to] of fix.descriptions ?? []) for (const v of k.variants) if (v.description) v.description = v.description.split(from).join(to);
   if (JSON.stringify(k) === before) console.warn(`korekty-kart.json: poprawka ${code} nic nie zmienia — karta już poprawiona?`);
@@ -84,7 +85,7 @@ const joinPl = list => (list.length < 2 ? list.join('') : `${list.slice(0, -1).j
 const https = u => (u ? u.replace(/^http:\/\//, 'https://') : u);
 /** Link z karty → działający adres z serwer-liveo.json (ten sam plik, poprawna wielkość liter) albo bez zmian. */
 const fixed = u => (u ? SERWER.fix?.[https(u)] ?? https(u) : u);
-const photosOf = v => SERWER.photos?.[v.symbol] ?? v.photos;
+const photosOf = photoPicker(KARTY.products, SERWER.photos, fixed);
 // Linki do plików (instrukcje, animacje, rysunki): w eksporcie bywają martwe (404) albo sklejone po dwa w jednym polu.
 // Bierzemy pierwszy działający adres według tools/data/links-ok.json (node tools/data/check-links.mjs) albo spisu plików
 // serwera Liveo (serwer-liveo.json); bez listy — pierwszy adres.
@@ -132,9 +133,9 @@ const ROOMS = [
     accusative: 'pokój młodzieżowy', locative: 'w pokoju młodzieżowym', assistantKey: 'mlodziezowy',
     description: 'Biurka, łóżka, regały, komody i szafy do pokoju nastolatka.' },
   { slug: 'przedpokoj', name: 'Przedpokój', shortName: 'Przedpokój', genitive: 'przedpokoju', accusative: 'przedpokój',
-    locative: 'w przedpokoju', assistantKey: 'przedpokoj', description: 'Szafy, szafki na buty, wieszaki, lustra i komody do strefy wejścia.' },
+    locative: 'w przedpokoju', assistantKey: 'przedpokoj', description: 'Szafy, szafki na buty, wieszaki i komody do strefy wejścia.' },
   { slug: 'biuro', name: 'Domowe biuro', shortName: 'Biuro', genitive: 'domowego biura', accusative: 'domowe biuro',
-    locative: 'w domowym biurze', assistantKey: 'biuro', description: 'Biurka, regały, komody i półki do pracy w domu.' },
+    locative: 'w domowym biurze', assistantKey: 'biuro', description: 'Biurka do pracy i nauki w domu.' },
   { slug: 'kuchnia', name: 'Kuchnia', shortName: 'Kuchnia', genitive: 'kuchni', accusative: 'kuchnię', locative: 'w kuchni',
     assistantKey: 'kuchnia', description: 'Gotowe zestawy kuchenne o długości od 180 do 260 cm.' },
 ].map((r, i) => ({ ...r, order: i + 1 }));
@@ -218,6 +219,8 @@ const TYPE_ROOM = {
 const ADJ = [ // rodzaj w karcie → przymiotnik w nazwie (m, f, n)
   [/NISK/, ['niski', 'niska', 'niskie']], [/WYSOK/, ['wysoki', 'wysoka', 'wysokie']], [/NARO[ŻZ]/, ['narożny', 'narożna', 'narożne']],
   [/WISZ[ĄA]C/, ['wiszący', 'wisząca', 'wiszące']], [/RO[ZŹ]?[KŁ]?[ŁL]?ADAN/, ['rozkładany', 'rozkładana', 'rozkładane']],
+  // „WITRYNA LEWA 1W1D”, „WITRYNA L”; „L/P” to mebel uniwersalny, bez strony w nazwie
+  [/\bLEW|\sL$/, ['lewy', 'lewa', 'lewe']], [/\bPRAW|\sP$/, ['prawy', 'prawa', 'prawe']],
 ];
 const G = { m: 0, f: 1, n: 2 };
 // Lustro: w kartach wymiary w mm („1132 x 546”), czasem w cm („110 x 43”, „wys 147 x szer 52,5”), z liczbą sztuk
@@ -298,6 +301,7 @@ for (const [collName, list] of collMap) {
     let base = t.name;
     // ławostół: w karcie rodzaj „ławostół” albo stół z nazwy handlowej z rodzajem „ława” (ALVARO LA15)
     if (/[ŁL]AWOST[ÓO][ŁL]/.test(kind) || (k.type === 'stol' && /^[ŁL]AWA\b/.test(kind))) base = 'Ławostół';
+    if (/BIELI[ŹZ]NIARK/.test(kind)) base = 'Bieliźniarka';
     for (const [rx, forms] of ADJ) if (rx.test(kind) && k.type !== 'lozko') { base += ` ${forms[G[t.gender]]}`; break; }
     // „PÓŁKI DO SZAFY”: wkłady do środka szafy, a nie półki wiszące. Nie ma ich w doradcy ani w kompletach (accessory).
     const insert = k.type === 'polka' && /^PÓŁKI\b/.test(kind);
@@ -326,21 +330,29 @@ for (const [collName, list] of collMap) {
       let code = slugify(v.label || 'standard');
       while (seen.has(code)) code += '-2';
       seen.add(code);
-      const photo = photosOf(v).map(image).find(Boolean) ?? null;
+      const photo = photosOf(k, v).map(image).find(Boolean) ?? null;
       const scene = v.arrangements.map(image).find(Boolean) ?? null;
       return {
         code, sku: v.symbol, ean: v.ean, colorLabel: v.label || 'Standard',
         finish: finishOf(collName, v.label),
         images: { packshot: photo ?? scene, packshotIsScene: !photo && !!scene },
         // dodatkowe zdjęcia z karty (do 3, pobrane lokalnie; karty dodatkowe do maxPhotos − 1); brakujące na serwerze Liveo pomijamy
-        gallery: photosOf(v).slice(1, k.maxPhotos ?? 4).map(image).filter(Boolean),
+        gallery: photosOf(k, v).slice(1, k.maxPhotos ?? 4).map(image).filter(g => g && g.base !== photo?.base),
         description: descriptionOf(collName, k.code, v.description),
       };
     });
 
-    const packages = k.packages.filter(x => x.w || x.ean);
-    const grossKg = packages.reduce((a, x) => a + (x.kg || 0), 0);
-    const rooms = k.rooms.length ? k.rooms : [TYPE_ROOM[k.type]];
+    // ten sam EAN drugi raz bez wymiarów to pusty wiersz arkusza, a nie następna paczka
+    let packages = k.packages.filter((x, i, all) => x.w || (x.ean && all.findIndex(y => y.ean === x.ean) === i));
+    const grossKg = packages.every(x => x.kg) ? packages.reduce((a, x) => a + x.kg, 0) : 0;
+    for (const x of packages) if (x.w && x.kg > 1.2 * x.w * x.h * x.d / 1000) console.warn(`paczki: ${name}, EAN ${x.ean}: ${x.kg} kg przy ${x.w} × ${x.h} × ${x.d} cm, sprawdź kartę`);
+    // paczki lżejsze niż mebel: karta nie ma ich wszystkich, więc strona nie podaje ich liczby ani wagi
+    if (grossKg && grossKg < 0.95 * k.netKg) {
+      console.warn(`paczki: ${name}: razem ${grossKg.toFixed(1)} kg przy meblu ${k.netKg} kg, lista niepełna, nie pokazujemy`);
+      packages = [];
+    }
+    // karty przypisują biurka tylko do salonu i pokoju młodzieżowego, a pasują też do domowego biura
+    const rooms = [...new Set([...(k.rooms.length ? k.rooms : [TYPE_ROOM[k.type]]), ...(k.type === 'biurko' ? ['biuro'] : [])])];
     const def = variants.find(v => v.images.packshot && !v.images.packshotIsScene) ?? variants.find(v => v.images.packshot) ?? variants[0];
     // wariant bez własnego zdjęcia i bez aranżacji (np. zestaw kuchenny w innym kolorze) → zdjęcie innego wariantu, poglądowo
     for (const v of variants) if (!v.images.packshot && def.images.packshot) v.images = { packshot: def.images.packshot, packshotIsScene: true };
@@ -373,9 +385,10 @@ for (const [collName, list] of collMap) {
     });
   }
 }
-/** Adres z nazwy; poprawiona nazwa (półki do szafy, regał zamiast witryny) nie zmienia adresu, pod którym mebel już jest. */
+/** Adres z nazwy; poprawiona nazwa (półki do szafy, regał zamiast witryny) i słowo „lewa” albo „prawa” nie zmieniają adresu,
+ *  pod którym mebel już jest. */
 function slugOf(name, insert, type, collName, k) {
-  return slugify(insert ? `${type.name} ${collName} ${k.model}` : k.oldName ?? name);
+  return slugify(insert ? `${type.name} ${collName} ${k.model}` : k.oldName ?? name.replace(/ (?:lew|praw)[yae](?= )/, ''));
 }
 // unikalne slugi (np. ta sama ława w dwóch kolekcjach ma różne nazwy, ale na wszelki wypadek)
 const slugs = new Map();
@@ -408,7 +421,7 @@ const collections = [...collMap.keys()].map(collName => {
     arrRoom.set(fixed(a), m);
   }
   // aranżacje z kart, potem z serwera Liveo (spoza kart, np. BESTO_06, FORREST_04)
-  const arrUrls = [...new Set([...(KARTY.arrangements[collName] || []), ...(SERWER.arrangements?.[collName] || [])].map(fixed))];
+  const arrUrls = [...new Set([...(KARTY.arrangements[collName] || []), ...(SERWER.arrangements?.[collName] || [])].map(fixed))].slice(0, ARRANGEMENTS_PER_COLLECTION);
   const arrangements = arrUrls.map(u => {
     const img = image(u);
     if (!img) return null;
@@ -520,8 +533,8 @@ function compatible(it, p, v) {
   if (it.collection && modelKey(it.collection) !== modelKey(p.collection)) return false;
   const vs = variantSize(v), ss = shopSize(it);
   if (vs && ss && vs !== ss) return false;
-  const spMatters = p.variants.some(x => hasSP(x.sku)) && p.variants.some(x => !hasSP(x.sku));
-  if (spMatters && hasSP(v.sku) !== shopSP(it)) return false;
+  // łóżko z pojemnikiem i bez to dwa osobne meble o innej cenie, a sklep bywa, że ma stronę tylko jednego z nich
+  if (p.bed && !!p.bed.storage !== shopSP(it)) return false;
   return true;
 }
 /** Warianty tego samego mebla, które różni tylko kolor (ten sam model, rozmiar i pojemnik). */
@@ -730,19 +743,23 @@ const postcodes = {
 };
 
 // ---------------------------------------------------------------------------
-// Salony partnerskie: baza tools/data/salony-liveo.xlsx (→ salony-liveo.json przez import-salony.py), 448 salonów
-// (443 w Polsce, 5 w Słowenii). Baza nie podaje kolekcji salonu — każdy dostaje wszystkie (ofertę potwierdza salon);
+// Salony partnerskie: baza tools/data/salony-liveo.xlsx (→ salony-liveo.json przez import-salony.py), po korektach
+// 446 salonów (441 w Polsce, 5 w Słowenii). Baza nie podaje kolekcji salonu — każdy dostaje wszystkie (ofertę potwierdza salon);
 // `offer` = rodzaj oferty z bazy (meble skrzyniowe, tapicerka), `approx` = pinezka przybliżona (opis w `note`).
 // ---------------------------------------------------------------------------
 const KOREKTY_SALONOW = JSON.parse(readFileSync(join(ROOT, 'tools/data/korekty-salonow.json'), 'utf8'));
-const SALONY = JSON.parse(readFileSync(join(ROOT, 'tools/data/salony-liveo.json'), 'utf8')).stores.map(s => {
+const BAZA_SALONOW = JSON.parse(readFileSync(join(ROOT, 'tools/data/salony-liveo.json'), 'utf8')).stores;
+// zmiana nazwy albo adresu w bazie daje salonowi nowe id, więc stara korekta przestaje działać
+for (const id of Object.keys({ ...KOREKTY_SALONOW.pomin, ...KOREKTY_SALONOW.salony })) if (!BAZA_SALONOW.some(s => s.id === id)) console.warn(`korekty-salonow.json: w bazie nie ma już salonu ${id}`);
+const SALONY = BAZA_SALONOW.filter(s => !KOREKTY_SALONOW.pomin[s.id]).map(s => {
   const city = KOREKTY_SALONOW.miasta[s.city] ?? s.city;
   const fix = KOREKTY_SALONOW.salony[s.id];
   if (!fix) return { ...s, city };
-  if (fix.miasto !== city) throw new Error(`korekty-salonow.json: salon ${s.id} to ${city}, a nie ${fix.miasto}`);
+  const { miasto, powod, lat, lng, ...fields } = fix;
+  if (miasto !== city) throw new Error(`korekty-salonow.json: salon ${s.id} to ${city}, a nie ${miasto}`);
   // poprawiona pinezka stoi w środku miejscowości, więc jest przybliżona
-  const pin = fix.lat ? { lat: fix.lat, lng: fix.lng, approx: true, note: s.note ?? 'Pinezka przybliżona (współrzędne w bazie wskazywały inne miejsce)' } : {};
-  return { ...s, city, ...(fix.voivodeship ? { voivodeship: fix.voivodeship } : {}), ...pin };
+  const pin = lat ? { lat, lng, approx: true, note: s.note ?? 'Pinezka przybliżona (współrzędne w bazie wskazywały inne miejsce)' } : {};
+  return { ...s, city, ...fields, ...pin };
 });
 const collSlugs = collections.map(c => c.slug);
 const resellers = SALONY.map(s => ({

@@ -79,6 +79,9 @@ export function colorScore(color, prefs) {
   return 0.45 * tone + 0.25 * wood + 0.18 * black + 0.12 * gloss;
 }
 
+/** Mebel bez ceny nie mieści się w żadnym limicie: nie wiemy, ile kosztuje. */
+const overLimit = (p, maxPrice) => !!maxPrice && (p.price == null || p.price > maxPrice);
+
 function productScore(p, prefs) {
   return colorScore(p.color, prefs) + (p.bestseller ? 0.04 : 0) + (p.regular ? 0.02 : 0);
 }
@@ -88,7 +91,8 @@ function productScore(p, prefs) {
  * @param {object} o
  * @param {Set<string>} [o.skip]   kolekcje już pokazane
  * @param {number} [o.maxPrice]    maks. cena pojedynczego mebla
- * @param {boolean} [o.budget]     preferuj tańsze komplety
+ * @param {boolean} [o.budget]     preferuj tańsze komplety (te z niepełnymi cenami na końcu)
+ * @returns komplety z polami: complete = każdy mebel ma cenę (tylko wtedy total to cena kompletu), avg = średnia z podanych cen albo null
  */
 export function recommendSets(products, room, prefs, { skip = new Set(), maxPrice, budget = false } = {}) {
   const types = ROOMS[room].types;
@@ -98,7 +102,7 @@ export function recommendSets(products, room, prefs, { skip = new Set(), maxPric
   const tagged = p => (!p.rooms?.length || p.rooms.includes(room) ? 1 : 0);
   const units = new Map();
   for (const p of products) {
-    if (!types.includes(p.type) || (maxPrice && p.price > maxPrice) || !fitsRoom(p, room)) continue;
+    if (!types.includes(p.type) || overLimit(p, maxPrice) || !fitsRoom(p, room)) continue;
     const key = `${p.collection}|${p.color?.label ?? '-'}`;
     if (!units.has(key)) units.set(key, { collection: p.collection, color: p.color, items: [] });
     units.get(key).items.push(p);
@@ -107,7 +111,7 @@ export function recommendSets(products, room, prefs, { skip = new Set(), maxPric
   // cała kolekcja w danym kolorze (doradca: rozwinięta kolekcja pokazuje wszystkie meble, rodzaje tego pokoju najpierw)
   const whole = new Map();
   for (const p of products) {
-    if (maxPrice && p.price > maxPrice) continue;
+    if (overLimit(p, maxPrice)) continue;
     const key = `${p.collection}|${p.color?.label ?? '-'}`;
     if (!whole.has(key)) whole.set(key, []);
     whole.get(key).push(p);
@@ -123,7 +127,7 @@ export function recommendSets(products, room, prefs, { skip = new Set(), maxPric
   for (const u of units.values()) {
     if (skip.has(u.collection)) continue;
     // bez cen w katalogu (karty produktu Liveo) kolejność: pomieszczenie z karty, „polecany”, potem kolejność w danych
-    const byPriority = (a, b) => (tagged(b) - tagged(a)) || (b.bestseller - a.bestseller) || ((a.price ?? 0) - (b.price ?? 0));
+    const byPriority = (a, b) => (tagged(b) - tagged(a)) || (b.bestseller - a.bestseller) || ((a.price ?? 1e9) - (b.price ?? 1e9));
     // modele każdego rodzaju, od najlepszego; łóżko w kilku szerokościach to jeden mebel
     const byType = types.map(t => {
       const seen = new Set();
@@ -140,6 +144,7 @@ export function recommendSets(products, room, prefs, { skip = new Set(), maxPric
     const covered = new Set(picks.map(p => p.type));
     const coverage = types.reduce((a, t, i) => a + (covered.has(t) ? weight[i] : 0), 0) / coreWeight;
     const total = picks.reduce((a, p) => a + (p.price ?? 0), 0);
+    const priced = picks.filter(p => p.price != null).length;
     // bez najważniejszego mebla (łóżko w sypialni, stół w jadalni …) komplet jest mniej przydatny
     const anchor = covered.has(types[0]) ? 1 : 0.8;
     // komplet z meblami, które karta produktu przypisuje do tego pokoju, trochę wyżej
@@ -152,12 +157,12 @@ export function recommendSets(products, room, prefs, { skip = new Set(), maxPric
       .sort((a, b) => typeRank(a.type) - typeRank(b.type) || byPriority(a, b))
       .filter(p => !seenAll.has(variantKey(p)) && seenAll.add(variantKey(p)));
     sets.push({ collection: u.collection, color: u.color, items: picks, all, total, score,
-                avg: total / picks.length });
+                avg: priced ? total / priced : null, complete: priced === picks.length });
   }
 
   if (budget && sets.length) {
-    const maxAvg = Math.max(...sets.map(s => s.avg));
-    sets.forEach(s => { s.score = 0.55 * s.score + 0.45 * (1 - s.avg / maxAvg); });
+    const maxAvg = Math.max(1, ...sets.filter(s => s.complete).map(s => s.avg));
+    sets.forEach(s => { s.score = s.complete ? 0.55 * s.score + 0.45 * (1 - s.avg / maxAvg) : s.score - 2; });
   }
   sets.sort((a, b) => b.score - a.score);
   // jedna propozycja na kolekcję (najlepszy kolor)
@@ -173,15 +178,15 @@ export function recommendSets(products, room, prefs, { skip = new Set(), maxPric
 export function recommendByType(products, type, prefs, { room, maxPrice, budget = false, limit = 8 } = {}) {
   const best = new Map();
   for (const p of products) {
-    if (p.type !== type || (maxPrice && p.price > maxPrice) || !fitsRoom(p, room)) continue;
+    if (p.type !== type || overLimit(p, maxPrice) || !fitsRoom(p, room)) continue;
     const s = productScore(p, prefs);
     const k = modelBase(p);
     if (!best.has(k) || best.get(k).s < s) best.set(k, { p, s });
   }
   let list = [...best.values()];
   if (budget && list.length) {
-    const max = Math.max(...list.map(x => x.p.price ?? 0));
-    if (max > 0) list.forEach(x => { x.s = 0.5 * x.s + 0.5 * (1 - (x.p.price ?? max) / max); });
+    const max = Math.max(1, ...list.map(x => x.p.price ?? 0));
+    list.forEach(x => { x.s = x.p.price == null ? x.s - 2 : 0.5 * x.s + 0.5 * (1 - x.p.price / max); });
   }
   return list.sort((a, b) => b.s - a.s).slice(0, limit).map(x => x.p);
 }
@@ -217,10 +222,10 @@ const ROOM_WORDS = [
 ];
 const TYPE_WORDS = [
   [/rtv|telewiz|\btv\b|pod tv/, 'rtv'], [/komod/, 'komoda'], [/witryn|gablot/, 'witryna'], [/regal/, 'regal'],
-  [/\blaw[ay]?\b|stolik kawow/, 'lawa'], [/polk|polec/, 'polka'], [/\bst[oó]l\b|stoly|stolu|stoł/, 'stol'],
+  [/\blaw[ay]?\b|stolik kawow/, 'lawa'], [/polk|poleczk/, 'polka'], [/\bst[oó]l\b|stoly|stolu|stoł/, 'stol'],
   [/kredens/, 'kredens'], [/lozk|loze|lozek/, 'lozko'], [/nocn/, 'szafka_nocna'], [/toaletk/, 'toaletka'],
-  [/lustr/, 'lustro'], [/biurk/, 'biurko'], [/but/, 'szafka_na_buty'], [/wieszak|garderob/, 'wieszak'],
-  [/zabudow|zestaw kuchen|meble kuchen|szafki kuchen/, 'zestaw_kuchenny'], [/\bszaf[aey]?\b|\bszafe\b/, 'szafa'],
+  [/lustr/, 'lustro'], [/biurk/, 'biurko'], [/\bbut(y|ow|ami)?\b/, 'szafka_na_buty'], [/wieszak|garderob/, 'wieszak'],
+  [/zabudow|zestaw\w* kuchen|meble kuchen|szafki kuchen/, 'kuchnia'], [/\bszaf[aey]?\b|\bszafe\b/, 'szafa'],
 ];
 
 /** Czy katalog ma ceny. Karty produktu Liveo ich nie mają — cenę podaje salon partnerski. */
@@ -233,21 +238,27 @@ export const hasPrices = products => products.some(p => p.price != null);
  */
 export function parseQuery(text, { prices = true } = {}) {
   const t = plain(text);
+  const service = /zareklam|reklamacj|uszkodz|porysow|instrukcj|gwarancj|zwrot|dostaw|czas realizacji/.test(t);
   const find = list => list.find(([rx]) => rx.test(t))?.[1];
-  const price = t.match(/(?:do|max|maks|ponizej|nie wiecej niz|budzet)\s*(\d[\d\s]{1,6})/);
+  // liczba przy jednostce albo wymiarze to nie cena („szafa do 240 cm”, „o wysokości do 240”, „stół do 12 osób”); „2.500 zł” to 2500
+  const price = t.replace(/\.(?=\d{3}\b)/g, '').replace(/\b(wys|szer|gleb|dlug)\w*\.? (do|max|maks)\.? ?\d+(?!\d|\s*zl)/g, '').match(/(?:\bdo|max|maks|ponizej|nie wiecej niz|budzet)\s*(\d[\d\s]*\d)(?!\d|(?:[.,]\d+)?\s*(?:cm|mm|m2?\b|mkw|metr|os(?:ob|\b)|cal(?:i|\b)|tys|kg|lat\b|dni|wys|szer|gleb|dlug|x\s*\d|-))/);
   const q = {
     room: find(ROOM_WORDS),
     type: find(TYPE_WORDS),
     maxPrice: price ? parseInt(price[1].replace(/\s/g, ''), 10) : null,
-    budget: /tansz|taniej|tanio|budzet|oszczed|promocj/.test(t),
+    budget: /tansz|\btani|budzet|oszczed|promocj/.test(t),
     lighter: /jasn|bial|bialy|biel/.test(t),
     darker: /ciemn|czarn|grafit|antracyt/.test(t),
-    next: /inn[aey]? koleke|inna|kolejn|nastepn|wiecej propozyc|cos innego/.test(t),
+    next: /\binn(a|e|y|ej)\b|kolejn|nastepn|wiecej propozyc|cos innego/.test(t),
     nofurn: /lazienk|garaz/.test(t) ? (/garaz/.test(t) ? 'garaz' : 'lazienka') : null,
     outdoor: /ogrod|taras|balkon|podjazd|ogrodow/.test(t),
     greet: /^(czesc|hej|hejka|dzien dobry|witam|siema|dobry wieczor|hello|hi)\b/.test(t),
     thanks: /dzieki|dziekuj|super|swietnie|ok dzieki/.test(t),
-    info: /kontakt|telefon|dostaw|zamow|montaz|gwarancj|zwrot|reklamac|platnos|raty|sklep stacjonar|salon meblow|czas realizacji/.test(t),
+    service, // sprawa po zakupie albo dostawa: ważniejsza niż nazwa mebla w zdaniu („przyszła porysowana komoda”)
+    info: service || /kontakt|telefon|zamow|montaz|platnos|raty|sklep stacjonar|salon meblow/.test(t),
+    // pytanie o sklep, nie o pokój: „macie salon w Krakowie?”, ale nie „meble do salonu w stylu loft” ani „to jest salon z aneksem”
+    stores: /gdzie .*kupi|najbliz\w* (salon|sklep)|(\bmacie|(^|\bczy |\bgdzie )(jest|sa)) (\w+ )?(salon|salony|sklep|sklepy)\b|(sklep|salon)\w* (partner|stacjon|meblow)/.test(t),
+    promo: /promocj|wyprzedaz|przecen/.test(t),
     help: /co potrafisz|jak (to )?dziala|pomoc|help|jak uzywac/.test(t),
   };
   if (!prices && (q.maxPrice || q.budget)) Object.assign(q, { maxPrice: null, budget: false, noPrice: true });
@@ -267,7 +278,13 @@ export function catalogSummary(products) {
     cols.set(p.collection, c);
   }
   return [...cols].map(([name, c]) => `${name}: ${[...c.types].join(', ')}; pomieszczenia: ${[...c.rooms].join(', ')}; kolory: ${[...c.colors].slice(0, 4).join(', ')}${Number.isFinite(c.min) ? `; ceny od ${formatPrice(c.min)}` : '; cenę podaje salon partnerski'}${c.promo ? '; trwa promocja' : ''}`)
-    .join('\n').slice(0, 4000);
+    .join('\n').slice(0, 9000);
+}
+
+/** Rabat na plakietce: od najniższej ceny z 30 dni (Omnibus), jak discountPercent w src/lib/pricing.js (tego pliku czat nie wczytuje). */
+export function discountPercent(p) {
+  if (!p.regular || p.price == null) return 0;
+  return Math.max(0, Math.round((1 - p.price / Math.min(p.regular, p.lowest30 ?? p.regular)) * 100));
 }
 
 /** 1379 → "1 379 zł", 1379.5 → "1 379,50 zł" (jak w sklepie Liveo) */

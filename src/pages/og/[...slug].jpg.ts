@@ -63,7 +63,7 @@ export const GET: APIRoute<Props> = async ({ props }) => {
     const shot = await sharp(src).resize(1000, 540, { fit: 'inside' }).png().toBuffer();
     const meta = await sharp(shot).metadata();
     base = sharp({ create: { width: W, height: H, channels: 3, background: LINEN } })
-      .composite([{ input: shot, left: Math.round((W - (meta.width ?? 1000)) / 2), top: Math.round((H - 40 - (meta.height ?? 540)) / 2) }]);
+      .composite([{ input: shot, blend: 'multiply', left: Math.round((W - (meta.width ?? 1000)) / 2), top: Math.round((H - 40 - (meta.height ?? 540)) / 2) }]);
     base = sharp(await base.png().toBuffer());
   }
   const out = await base

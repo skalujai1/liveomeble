@@ -1,5 +1,9 @@
 {
- "opis": "Poprawki bazy salonów (salony-liveo.xlsx), stosowane przez tools/data/generate.mjs. Województwa sprawdzone z granicami PRG i pinezką na mapie, współrzędne z położeniem kodu pocztowego. Do zgłoszenia Liveo: po poprawce w bazie wpis można usunąć.",
+ "opis": "Poprawki bazy salonów (salony-liveo.xlsx), stosowane przez tools/data/generate.mjs. Województwa sprawdzone z granicami PRG i pinezką na mapie, współrzędne z położeniem kodu pocztowego. „salony”: miasto (dla pewności, że to ten wpis) i poprawione pola: voivodeship, name, street, lat i lng. „pomin”: wpisy, których nie ma na stronie. Do zgłoszenia Liveo: po poprawce w bazie wpis można usunąć.",
+ "pomin": {
+  "382": "LIVEO Meble, Borki 5, Raniżów: siedziba i zakład, a nie salon",
+  "421": "Drugi wpis salonu Synak Meble w Świeciu, zostaje 421b (tylko on ma ofertę)"
+ },
  "miasta": {
   "Koscian": "Kościan",
   "Golub Dobrzyń": "Golub-Dobrzyń",
@@ -17,7 +21,6 @@
   "468": { "miasto": "Rawa Mazowiecka", "voivodeship": "łódzkie" },
   "226": { "miasto": "Żywiec", "voivodeship": "śląskie" },
   "235": { "miasto": "Zamość", "voivodeship": "lubelskie" },
-  "227": { "miasto": "Golub-Dobrzyń", "voivodeship": "kujawsko-pomorskie" },
   "322": { "miasto": "Starokrzepice", "voivodeship": "śląskie" },
   "303": { "miasto": "Kędzierzyn-Koźle", "voivodeship": "opolskie" },
   "232": { "miasto": "Janów Lubelski", "voivodeship": "lubelskie" },
@@ -28,6 +31,22 @@
   "399": { "miasto": "Jasło", "lat": 49.7455, "lng": 21.4725, "powod": "Pinezka 67 km od miasta." },
   "454": { "miasto": "Kołobrzeg", "lat": 54.1757, "lng": 15.5834, "powod": "Pinezka 38 km od miasta (Koszalin)." },
   "464": { "miasto": "Kościan", "lat": 52.0863, "lng": 16.645, "powod": "Pinezka przybliżona stała 37 km od miasta." },
-  "333": { "miasto": "Strzegowo", "lat": 52.8975, "lng": 20.2869, "powod": "Pinezka przybliżona stała 33 km od miasta." }
+  "333": { "miasto": "Strzegowo", "lat": 52.8975, "lng": 20.2869, "powod": "Pinezka przybliżona stała 33 km od miasta." },
+  "332": { "miasto": "Bielawa", "lat": 50.69, "lng": 16.62, "powod": "Pinezka w Wałbrzychu, 26 km od miasta." },
+  "75": { "miasto": "Gdów", "lat": 49.907, "lng": 20.198, "powod": "Pinezka drugiego salonu tej firmy w Dobczycach (388), 8,5 km od Gdowa." },
+  "343": { "miasto": "Sandomierz", "voivodeship": "świętokrzyskie" },
+  "224": { "miasto": "Tarnobrzeg", "voivodeship": "podkarpackie" },
+  "272": { "miasto": "Mława", "voivodeship": "mazowieckie" },
+  "98": { "miasto": "Jawiszowice", "voivodeship": "małopolskie" },
+  "18": { "miasto": "Wiśniew", "voivodeship": "mazowieckie" },
+  "265": { "miasto": "Łomianki", "name": "SPRZEDAŻ MEBLI PATRYK MIROSŁAW BRZEZIŃSKI" },
+  "459": { "miasto": "Grudziądz", "name": "\"Doering-Meble\" S.C. Michał Doering Wojciech Doering", "powod": "Ucięte nazwisko, pełne jest w salonie 339 tej samej firmy." },
+  "406": { "miasto": "Chełmża", "name": "MANIA MEBLE JOLANTA DERESZEWSKA", "powod": "W nazwie był jeszcze raz adres." },
+  "285": { "miasto": "Włocławek", "street": "Zielony Rynek 21" },
+  "271": { "miasto": "Lubawa", "street": "Papieża Jana Pawła II 1" },
+  "302": { "miasto": "Żnin", "street": "Gnieźnieńska 1F" },
+  "227": { "miasto": "Golub-Dobrzyń", "voivodeship": "kujawsko-pomorskie", "name": "Salon Meblowy \"Kopernik\" Maria Przystalska", "powod": "Literówka w nazwisku, poprawne jest w salonie 442 tej samej firmy." },
+  "151": { "miasto": "Toruń", "name": "VIWA MEBEL SALON TORUŃ" },
+  "17": { "miasto": "Zielona Góra", "name": "DOM MEBLOWY BURZYŃSCY", "powod": "Zapis ze strony salonu burzynscymeble.pl." }
  }
 }

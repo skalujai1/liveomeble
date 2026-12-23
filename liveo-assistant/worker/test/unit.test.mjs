@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import worker, { parseReply, sanitizeAction, parseSpots } from '../worker.js';
 
 test('parseReply: poprawny JSON z akcją', () => {
@@ -27,6 +28,17 @@ test('sanitizeAction: odrzuca nieznane pokoje, typy i pola', () => {
   assert.deepEqual(sanitizeAction({ type: 'room', room: 'salon', maxPrice: 5 }), { type: 'room', room: 'salon' });
   assert.deepEqual(sanitizeAction({ type: 'more', cheaper: 'tak', tone: 'neon' }), { type: 'more', cheaper: false });
   assert.deepEqual(sanitizeAction({ type: 'stores', href: 'https://zly.pl' }), { type: 'stores' });
+  // każdy rodzaj mebla i pokój z katalogu ma swój klucz w Workerze
+  const { products } = JSON.parse(readFileSync(new URL('../../data/catalog.json', import.meta.url), 'utf8'));
+  for (const t of new Set(products.map(p => p.type))) assert.ok(sanitizeAction({ type: 'furniture', furnitureType: t }), t);
+  for (const r of new Set(products.flatMap(p => p.rooms || []))) assert.ok(sanitizeAction({ type: 'room', room: r }), r);
+});
+test('parseReply: bez długich myślników, zakresy liczb zostają', () => {
+  const reply = t => parseReply(JSON.stringify({ reply: t })).reply;
+  assert.equal(reply('**REMI** – jasna kolekcja — do salonu.'), '**REMI**, jasna kolekcja, do salonu.');
+  assert.equal(reply('A sideboard—light oak'), 'A sideboard, light oak');
+  assert.equal(reply('Komoda DT04 – biała\n– ława 40–55 cm\n– dla 2 – 4 osób'), 'Komoda DT04, biała\n- ława 40–55 cm\n- dla 2 – 4 osób');
+  assert.equal(parseReply('Zwykły tekst – bez formatu').reply, 'Zwykły tekst, bez formatu');
 });
 test('parseReply: przycina bardzo długą odpowiedź', () => {
   assert.equal(parseReply(JSON.stringify({ reply: 'a'.repeat(5000) })).reply.length, 1200);
@@ -130,7 +142,7 @@ test('worker: limit zapytań na IP → 429', async () => {
 test('worker: brak klucza → 503 not_configured; /health nie ujawnia klucza', async () => {
   assert.equal((await worker.fetch(req(MSG), { ...ENV, OPENROUTER_API_KEY: '' }, {})).status, 503);
   const h = await (await worker.fetch(new Request('https://w.test/health'), ENV, {})).json();
-  assert.deepEqual(h, { ok: true, configured: true, image: 'openai/gpt-image-2.6-sunburst', locate: 'google/gemini-3.8-flash,google/gemini-2.5-flash-lite' });
+  assert.deepEqual(h, { ok: true, configured: true, image: 'openai/gpt-image-2.6-sunburst', locate: 'google/gemini-3.8-flash,google/gemini-3.1-flash-lite' });
 });
 
 // --- wizualizacja (mebel wstawiony w zdjęcie pokoju) ---------------------------
@@ -229,12 +241,12 @@ test('wizualizacja: do 3 mebli naraz; obraz bez czekania na kropki, kropki osobn
   // pierwszy model bez dostawców → drugi; nic nie znalazł żaden → pusta lista z powodem (wcześniej cisza)
   calls = mockOpenRouter((body, n) => n === 1 ? new Response(JSON.stringify({ error: { message: 'No endpoints found for google/gemini-3.8-flash.' } }), { status: 404 }) : ok('{"items":[{"n":1,"x":30,"y":70}]}'));
   data = await (await worker.fetch(kreq({ image: IMG, names: ['Mebel 1'], consent: true }), ENV, {})).json();
-  assert.deepEqual(calls.map(c => c.body.model), ['google/gemini-3.8-flash', 'google/gemini-2.5-flash-lite']);
+  assert.deepEqual(calls.map(c => c.body.model), ['google/gemini-3.8-flash', 'google/gemini-3.1-flash-lite']);
   assert.deepEqual(data, { spots: [{ n: 1, x: 30, y: 70 }] });
   calls = mockOpenRouter(() => ok('nie widzę mebli'));
   data = await (await worker.fetch(kreq({ image: IMG, names: ['Mebel 1'], consent: true }), ENV, {})).json();
   assert.deepEqual(data.spots, []);
-  assert.match(data.detail, /gemini-2.5-flash-lite: brak mebli w odpowiedzi/);
+  assert.match(data.detail, /gemini-3.1-flash-lite: brak mebli w odpowiedzi/);
   assert.equal((await worker.fetch(kreq({ image: IMG, names: ['A'], consent: false }), ENV, {})).status, 400);
   assert.equal((await worker.fetch(kreq({ image: 'https://x.pl/a.jpg', names: ['A'], consent: true }), ENV, {})).status, 400);
 });
@@ -563,4 +575,156 @@ test('podglądy mebli w bryłach (guidePics): zdanie w prompcie tylko z flagą i
   assert.doesNotMatch(off.prompt, /see-through preview/);
   // bez obrazu wskazówki flaga nic nie zmienia
   assert.equal(readVisual({ consent: true, room: IMG, guidePics: true, items: [item] }).guidePics, undefined);
+});
+
+// --- koszty, limity i prywatność (23.12) ---------------------------------------
+const imageOk = () => new Response(JSON.stringify({ data: [{ b64_json: 'QQ==' }] }), { status: 200 });
+const orError = (status, message = '', metadata) => new Response(JSON.stringify({ error: { code: status, message, metadata } }), { status });
+const KEY_LIMIT = () => orError(403, 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/settings/keys', { limit_source: 'openrouter_key_limit' });
+const photoReq = (path, ip) => new Request(`https://w.test/wizualizacja/${path}`, {
+  method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://liveomeble.pl', 'CF-Connecting-IP': ip }, body: JSON.stringify({ image: IMG, names: ['Komoda'], consent: true }),
+});
+
+test('wyczerpany limit klucza (403 z limit_source) = brak środków: jedna próba, bez adresu ustawień konta w odpowiedzi', async () => {
+  let calls = mockOpenRouter(KEY_LIMIT);
+  let res = await worker.fetch(vreq(VIS_OK), ENV, {});
+  assert.equal(res.status, 503);
+  assert.deepEqual(await res.json(), { error: 'no_credits' });
+  assert.equal(calls.length, 1);
+
+  calls = mockOpenRouter(KEY_LIMIT);
+  res = await worker.fetch(req(MSG), ENV, {});
+  assert.equal(res.status, 503);
+  assert.deepEqual(await res.json(), { error: 'no_credits' });
+  assert.equal(calls.length, 1);
+
+  // inne 403 (moderacja, uprawnienia) to nie brak środków
+  calls = mockOpenRouter(() => orError(403, 'Input was flagged', { reasons: ['x'] }));
+  assert.equal((await (await worker.fetch(vreq(VIS_OK), ENV, {})).json()).error, 'unavailable');
+  assert.equal(calls.length, 2, 'wizualizacja próbuje modelu zapasowego');
+  assert.equal((await (await worker.fetch(req(MSG), ENV, {})).json()).error, 'unavailable');
+});
+
+test('limit 6 wizualizacji: awaria dostawcy, brak środków i złe zapytanie nie zabierają miejsca; udane, odrzucone i niepewne tak', async () => {
+  const after = async (handler, body = VIS_OK) => {
+    const ip = String(Math.random());
+    mockOpenRouter(handler);
+    for (let i = 0; i < 6; i++) await worker.fetch(vreq(body, ip), ENV, {});
+    mockOpenRouter(imageOk);
+    return (await worker.fetch(vreq(VIS_OK, ip), ENV, {})).status;
+  };
+  assert.equal(await after(() => orError(502, 'upstream')), 200);
+  assert.equal(await after(() => orError(402)), 200);
+  assert.equal(await after(KEY_LIMIT), 200);
+  assert.equal(await after(imageOk, { ...VIS_OK, name: '' }), 200, 'odpowiedź 400');
+  assert.equal(await after(imageOk), 429);
+  assert.equal(await after(() => orError(422, 'rejected by the safety system')), 429);
+  // dostawca mógł policzyć próbę, choć obrazu nie ma
+  assert.equal(await after(() => { throw new DOMException('timeout', 'TimeoutError'); }), 429);
+  assert.equal(await after((body, n) => (n % 2 ? new Response(JSON.stringify({ data: [] }), { status: 200 }) : orError(502))), 429, 'pusta odpowiedź, potem błąd zapasowego');
+});
+
+test('limity w IPv6: jedna sieć /64 to jeden klient', async () => {
+  const { ipKey } = await import('../generator.js');
+  for (const ip of ['2001:db8:1:2:3:4:5:6', '2001:db8:1:2::1', '2001:db8:1:2:ffff::']) assert.equal(ipKey(ip), '2001:db8:1:2', ip);
+  assert.equal(ipKey('2001:db8::1'), '2001:db8:0:0');
+  assert.equal(ipKey('::1'), '0:0:0:0');
+  assert.equal(ipKey('203.0.113.7'), '203.0.113.7');
+  mockOpenRouter(imageOk);
+  const statuses = [];
+  for (let i = 1; i <= 8; i++) statuses.push((await worker.fetch(vreq(VIS_OK, `2a02:a31a:1:2::${i.toString(16)}`), ENV, {})).status);
+  assert.deepEqual(statuses, [200, 200, 200, 200, 200, 200, 429, 429]);
+  assert.equal((await worker.fetch(vreq(VIS_OK, '2a02:a31a:1:3::1'), ENV, {})).status, 200, 'sąsiednia sieć ma własny limit');
+});
+
+test('kamera i kropki: razem 30 odczytów na godzinę z adresu, czat działa dalej', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const ip = 'godzina-kamery', calls = mockOpenRouter(() => ok('{"reply":"OK","horizon": 44, "vp": 61, "height": 135, "fov": 72, "items":[{"n":1,"x":30,"y":70}]}'));
+  const statuses = [];
+  for (let i = 0; i < 32; i++) {
+    statuses.push((await worker.fetch(photoReq(i % 2 ? 'kropki' : 'kamera', ip), ENV, {})).status);
+    t.mock.timers.tick(20_000);
+  }
+  assert.deepEqual(statuses, [...Array(30).fill(200), 429, 429]);
+  assert.equal(calls.length, 30);
+  assert.equal((await worker.fetch(req(MSG, 'https://liveomeble.pl', ip), ENV, {})).status, 200);
+  t.mock.timers.tick(60 * 60_000);
+  const res = await worker.fetch(photoReq('kamera', ip), ENV, {});
+  assert.equal(res.status, 200);
+});
+
+test('wiązanie BURST: odmowa zatrzymuje płatne zapytanie, klucz to nazwa i sieć; błąd wiązania nie blokuje klienta', async () => {
+  const calls = mockOpenRouter(imageOk), keys = [];
+  const env = { ...ENV, BURST: { limit: async ({ key }) => { keys.push(key); return { success: false }; } } };
+  assert.equal((await worker.fetch(vreq(VIS_OK, '2001:db8:1:2::9'), env, {})).status, 429);
+  for (const path of ['kamera', 'kropki']) assert.equal((await worker.fetch(photoReq(path, '203.0.113.9'), env, {})).status, 429);
+  assert.deepEqual(keys, ['wizualizacja:2001:db8:1:2', 'kamera:203.0.113.9', 'kropki:203.0.113.9']);
+  assert.equal(calls.length, 0);
+  assert.equal((await worker.fetch(vreq(VIS_OK), { ...ENV, BURST: { limit: async () => { throw new Error('awaria'); } } }, {})).status, 200);
+});
+
+test('czat: wszystkie modele mieszczą się w 27 s, także gdy treść wisi po nagłówku 200', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const real = AbortSignal.timeout, given = [];
+  t.mock.method(AbortSignal, 'timeout', ms => { given.push(ms); return real.call(AbortSignal, 1); });
+  const silent = signal => new Promise((_, reject) => signal.addEventListener('abort', () => { t.mock.timers.tick(given.at(-1)); reject(signal.reason); }));
+  const hanging = signal => new Response(new ReadableStream({ start(c) { signal.addEventListener('abort', () => { t.mock.timers.tick(given.at(-1)); c.error(signal.reason); }); } }), { status: 200 });
+
+  globalThis.fetch = (url, init) => silent(init.signal);
+  const res = await worker.fetch(req(MSG), ENV, {});
+  assert.equal(res.status, 503);
+  assert.deepEqual(given.splice(0), [9000, 9000, 9000]);
+
+  let n = 0;
+  globalThis.fetch = async (url, init) => (++n < 3 ? hanging(init.signal) : ok('{"reply":"Trzeci","action":null}'));
+  assert.equal((await (await worker.fetch(req(MSG), ENV, {})).json()).model, 'm/c');
+  assert.deepEqual(given.splice(0), [9000, 9000, 9000]);
+
+  // szybki błąd oddaje swój czas kolejnym modelom
+  globalThis.fetch = async () => new Response('', { status: 429 });
+  await worker.fetch(req(MSG), ENV, {});
+  assert.deepEqual(given, [9000, 13_500, 27_000]);
+});
+
+test('za duża treść bez Content-Length jest odrzucana w trakcie czytania', async () => {
+  const calls = mockOpenRouter(() => ok('{"reply":"x","action":null}'));
+  for (const [path, max] of [['/chat', 40_000], ['/wizualizacja', 7_000_000], ['/wizualizacja/kamera', 7_000_000], ['/wizualizacja/kropki', 7_000_000]]) {
+    let read = 0;
+    const chunk = new Uint8Array(1 << 20).fill(65);
+    const body = new ReadableStream({ pull(c) { if (read >= 40) return c.close(); read++; c.enqueue(chunk); } });
+    const res = await worker.fetch(new Request(`https://w.test${path}`, { method: 'POST', headers: { Origin: 'https://liveomeble.pl', 'CF-Connecting-IP': path }, body, duplex: 'half' }), ENV, {});
+    assert.equal(res.status, 400, path);
+    assert.ok(read <= Math.ceil(max / (1 << 20)) + 2, `${path}: wczytano ${read} MB`);
+  }
+  assert.equal(calls.length, 0);
+  // polskie znaki rozcięte między kawałkami czytają się poprawnie
+  const bytes = new TextEncoder().encode(JSON.stringify({ messages: [{ role: 'user', content: 'Żółta łąka' }] }));
+  const split = new ReadableStream({ start(c) { for (const b of bytes) c.enqueue(new Uint8Array([b])); c.close(); } });
+  await worker.fetch(new Request('https://w.test/chat', { method: 'POST', headers: { Origin: 'https://liveomeble.pl' }, body: split, duplex: 'half' }), ENV, {});
+  assert.equal(calls[0].body.messages.at(-1).content, 'Żółta łąka');
+  // z Content-Length (każda przeglądarka): za duża odpada bez czytania, zwykła przechodzi
+  const sized = (body, size) => worker.fetch(new Request('https://w.test/chat', { method: 'POST', headers: { Origin: 'https://liveomeble.pl', 'Content-Length': String(size) }, body }), ENV, {});
+  assert.equal((await sized(bytes, 40_001)).status, 400);
+  assert.equal((await sized(bytes, bytes.length)).status, 200);
+});
+
+test('czat: cały skrót katalogu (do 9000 znaków) i prawda o zdjęciu w instrukcji i w wiedzy', async () => {
+  const calls = mockOpenRouter(() => ok('{"reply":"x","action":null}'));
+  const catalog = Array.from({ length: 37 }, (_, i) => `KOLEKCJA${i + 1}: ${'x'.repeat(200)}`).join('\n');
+  await worker.fetch(req({ ...MSG, context: { catalog } }), ENV, {});
+  const sys = calls[0].body.messages.filter(m => m.role === 'system').map(m => m.content).join('\n');
+  assert.ok(catalog.length > 7500 && sys.includes(catalog));
+  assert.doesNotMatch(sys, /zostaje na urządzeniu|nigdzie wysyłane|trafia tylko tekst rozmowy/);
+  assert.match(sys, /za zgodą klienta/);
+});
+
+test('prywatność: zdjęcie tylko do dostawców bez gromadzenia danych, log bez układu pokoju, bez dzienników zapytań Cloudflare', async t => {
+  const calls = mockOpenRouter(() => ok('{"horizon": 44, "vp": 61, "height": 135, "fov": 72, "openings": [[10, 20, 30, 80]], "items":[{"n":1,"x":30,"y":70}]}'));
+  const logs = [];
+  for (const m of ['log', 'error']) t.mock.method(console, m, line => { logs.push(line); });
+  for (const path of ['kamera', 'kropki']) assert.equal((await worker.fetch(photoReq(path, '198.51.100.7'), ENV, {})).status, 200);
+  assert.deepEqual(calls.map(c => c.body.provider), [{ data_collection: 'deny' }, { data_collection: 'deny' }]);
+  assert.deepEqual(logs.map(l => JSON.parse(l)), [{ event: 'camera', model: 'openai/gpt-6.2-sol' }]);
+  const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
+  assert.match(toml, /^\[observability\.logs\]\r?\nenabled = true\r?\ninvocation_logs = false$/m);
 });

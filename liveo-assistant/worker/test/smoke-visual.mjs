@@ -2,7 +2,7 @@
 // ponumerowanymi kółkami, co robi doradca, i dwa meble z miejscami (ława z przodu po lewej, komoda z przodu po prawej).
 // Zapytanie jak doradca Liveo w kopii na skaluj.ai (profil jakości). Zapisuje obraz i raport do katalogu wyjściowego:
 // model, czas i odległość każdego mebla od jego kółka (w punktach procentowych, według tego samego lokalizatora kropek
-// co na stronie). Kod 1, gdy Worker nie odda obrazu albo obraz zrobił model zapasowy.
+// co na stronie), do tego odczyt kamery z tego samego zdjęcia. Kod 1, gdy Worker nie odda obrazu albo obraz zrobił model zapasowy.
 //   node test/smoke-visual.mjs <adres …/wizualizacja> <katalog wyjściowy>
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -57,4 +57,8 @@ const report = items.map((it, i) => {
 });
 for (const r of report) console.log(`${r.mebel}: kółko ${r.kolko.x},${r.kolko.y} · kropka ${r.kropka ? `${r.kropka.x},${r.kropka.y} · odległość ${r.odleglosc}` : 'nie znaleziono'}`);
 writeFileSync(`${out}/wynik.json`, JSON.stringify({ http: res.status, sekundy: seconds, model: data.model, kropki: report }, null, 1));
+// odczyt kamery: gdy zawiedzie (np. żaden dostawca modelu nie spełnia data_collection: deny), doradca po cichu używa typowej perspektywy
+const cam = await fetch(`${url}/kamera`, { method: 'POST', headers, body: JSON.stringify({ image: file('pokoj.jpg', 'image/jpeg'), consent: true }) });
+const cd = await cam.json().catch(() => ({}));
+console.log(cd.camera ? `kamera: ${JSON.stringify(cd.camera)}` : `::warning::kamera: HTTP ${cam.status}, ${cd.detail || cd.error || 'brak powodu'}`);
 if (!/sunburst/.test(data.model || '')) { console.log('::error::obraz zrobił model zapasowy, nie Sunburst'); process.exit(1); }

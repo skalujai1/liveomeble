@@ -80,7 +80,8 @@
 }
 
 /* ---------- scena: rysunek pokoju ---------- */
-.t-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: color-mix(in srgb, var(--color-brass) 11%, var(--color-surface)); font-size: clamp(0.5625rem, 1.5vw, 0.75rem); }
+/* isolation: rysunek (z-index do 4) nie wychodzi nad przyklejoną stopkę z „Dalej” */
+.t-stage { position: relative; isolation: isolate; aspect-ratio: 16 / 9; overflow: hidden; background: color-mix(in srgb, var(--color-brass) 11%, var(--color-surface)); font-size: clamp(0.5625rem, 1.5vw, 0.75rem); }
 .t-frame { position: absolute; left: 6%; right: 6%; top: 8%; bottom: 8%; }
 .t-room {
   position: absolute; inset: 0;
@@ -272,8 +273,8 @@
 @keyframes t-pin { from { opacity: 0; transform: translateY(-70%); } }
 @keyframes t-pulse { 0% { box-shadow: 0 0 0 0.25em #fff, 0 0 0 0.25em rgb(46 84 64 / 0.45); } 100% { box-shadow: 0 0 0 0.25em #fff, 0 0 0 1.6em rgb(46 84 64 / 0); } }
 
-/* ---------- niski ekran komputera: rysunek obok tekstu, żeby całe okno mieściło się bez przewijania ---------- */
-@media (min-width: 48rem) and (max-height: 47.99rem) {
+/* ---------- niski ekran komputera i telefon w poziomie: rysunek obok tekstu, żeby całe okno mieściło się bez przewijania ---------- */
+@media (min-width: 48rem) and (max-height: 47.99rem), (min-width: 40.01rem) and (max-height: 30rem) {
   .adv-tour { width: min(58rem, calc(100vw - 1.5rem)); }
   .adv-tour__slide { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto auto auto 1fr; column-gap: 1.75rem; align-content: start; }
   .adv-tour__slide > .t-stage { grid-column: 1; grid-row: 1 / span 4; align-self: start; }

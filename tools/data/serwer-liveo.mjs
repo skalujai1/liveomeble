@@ -191,11 +191,16 @@ for (const p of karty.products) {
 
 // ── 4. zdjęcia ze sklepu dla wariantów bez zdjęć na serwerach Liveo (MARGO) ──────────────────────────────────
 // zdjęcia innego koloru w karcie, poprawione ręcznie (sprawdzone na zdjęciach 22.12.2026; do zgłoszenia Liveo): szara półka
-// ML10 miała zdjęcia antracytowej, a łóżka IM16 w kolorze „Biały / dąb magia” zaczynały od zdjęcia całego białego łóżka
+// ML10 miała zdjęcia antracytowej, a łóżka IM16 w kolorze „Biały / dąb magia” zaczynały od zdjęcia całego białego łóżka;
+// szafy DT16 i DT17 miały zdjęcie szafki RTV DT01, biała komoda ML02 antracytowej, a szafa Y08 wnętrze szafy Y09 (23.12.2026)
 const IRMA = 'https://upload.liveomeble.pl/img/irma-bialy/IM16', bed = ['_B-DM_big.jpg', '_B-B_big.jpg'].map(f => IRMA + f);
 const chest = ['-SP_B-DM-o_big.jpg', '_B-DM_big.jpg', '-SP_B-B-o_big.jpg', '_B-B_big.jpg'].map(f => IRMA + f);
 const photos = {
   'ML10 D/C/T/SZ KPL': ['a', 'b'].map(x => `https://upload.liveomeble.pl/img/milton/ML10_szary_${x}.jpg`),
+  'DT16 D/C/T/K KPL': ['KZ_a', 'KZ_b', 'KZ_c', 'KC_a'].map(x => `https://upload.liveomeble.pl/img/dante/DT16_${x}.jpg`),
+  'DT17 D/C/T/SZ KPL': ['SZ_a', 'SZ_a_o', 'SZ_b', 'SZ_b_o'].map(x => `https://upload.liveomeble.pl/img/dante/DT17_${x}.jpg`),
+  'ML02 D/C/T/B KPL': ['a', 'a_o', 'b', 'b_o'].map(x => `https://upload.liveomeble.pl/img/milton/ML02_bialy_${x}.jpg`),
+  'Y08 DĄB GRANDSON KPL': ['Y08', 'Y08-O'].map(x => `https://upload.liveomeble.pl/img/york/${x}_big.jpg`),
   ...Object.fromEntries([140, 160, 180].flatMap(w => [[`IM16/${w} BI/MAG KPL.`, bed], [`IM16/${w} S.P. KPL.`, chest]])),
 };
 const same = (a, b) => ascii(a || '').trim() === ascii(b || '').trim();

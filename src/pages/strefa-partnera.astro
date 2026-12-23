@@ -9,7 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
 import { PARTNER_DEMO } from '../config';
 import { webPage } from '../lib/jsonld';
-import { BUILD_NOW, collectionOf, collectionsAZ, pages, productsSorted, resellers, site, typeOf, types, url } from '../lib/site';
+import { BUILD_NOW, collectionOf, collectionsAZ, pages, productsSorted, typeOf, types, url } from '../lib/site';
 import { fill } from '../lib/text';
 
 const page = pages.strefaPartnera;
@@ -46,7 +46,6 @@ const boot = {
     delivery72: P.pricelist.delivery72,
     deliveryOther: P.pricelist.deliveryOther,
     statuses: P.history.statuses,
-    plural: site.plural.items,
     addedAnnounce: P.pricelist.addedAnnounce,
     remove: P.order.remove,
     confirm: P.order.confirm,
@@ -86,7 +85,7 @@ const tabs = P.nav.items;
       <h2 id="logowanie-tytul" class="section__title">Logowanie</h2>
       <p class="section__lead">{L.lead}</p>
       <div class="form__row">
-        <form class="form" data-login novalidate>
+        <form class="form" method="post" data-login novalidate>
           <div class="field">
             <label class="field__label" for="pz-email">{L.form.emailLabel}</label>
             <input class="field__control" id="pz-email" name="email" type="email" autocomplete="username" required />
@@ -97,7 +96,8 @@ const tabs = P.nav.items;
             <label class="check"><input type="checkbox" data-show-password /> <span>{L.form.showPassword}</span></label>
           </div>
           <p class="field__error" role="alert" data-login-error hidden></p>
-          <p><button class="btn btn--primary" type="submit">{L.form.submit}</button></p>
+          {/* nieaktywny do wczytania skryptu: bez niego przeglądarka wysłałaby hasło zwykłym formularzem */}
+          <p><button class="btn btn--primary" type="submit" data-login-submit disabled>{L.form.submit}</button></p>
           <details class="partner-forgot fold">
             <summary>{L.form.forgot}</summary>
             <p class="field__hint">{L.form.forgotText}</p>
@@ -207,7 +207,7 @@ const tabs = P.nav.items;
           <div><span>{P.order.summary.net}</span><strong data-sum-net></strong></div>
           <div><span data-sum-vat-label></span><span data-sum-vat></span></div>
           <div><span>{P.order.summary.gross}</span><strong data-sum-gross></strong></div>
-          <div><span>Pozycje</span><span data-sum-items></span></div>
+          <div><span>{P.order.summary.items}</span><span data-sum-items></span></div>
         </div>
         <form class="form" data-order-form novalidate>
           <fieldset class="field">

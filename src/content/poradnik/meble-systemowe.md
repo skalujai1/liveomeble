@@ -47,7 +47,7 @@ Meble systemowe to seria osobnych mebli zaprojektowanych do łączenia ze sobą.
 
 Sklepy nazywają je też meblami modułowymi albo segmentowymi. Od dawnej meblościanki różnią się tym, że nie kupujesz gotowego zestawu w jednym układzie. Każdy mebel ma własną cenę, własne wymiary i własną instrukcję montażu, więc bierzesz tylko to, czego potrzebujesz.
 
-Seria obejmuje zwykle szafkę RTV, komody, witryny, regały, półki wiszące i ławę, a często też stół, szafę i łóżko. Tak działa cała oferta Liveo: 509 mebli w 36 kolekcjach. Ponad połowa kolekcji ma co najmniej 13 mebli, a największa, [ATE](/kolekcje/ate/), ma ich 25, od salonu po sypialnię i domowe biuro.
+Seria obejmuje zwykle szafkę RTV, komody, witryny, regały, półki wiszące i ławę, a często też stół, szafę i łóżko. Tak działa cała oferta Liveo. Ponad połowa kolekcji ma co najmniej 13 mebli, a jedna z największych, [ATE](/kolekcje/ate/), ma je od salonu po sypialnię i domowe biuro.
 
 ## Po czym poznać, że meble tworzą system?
 
@@ -71,7 +71,7 @@ Co z tego wynika w praktyce:
 - Witryny, regały i szafa mają po 198 cm wysokości, więc ich górne krawędzie tworzą jedną linię.
 - Szafka RTV, komody, witryny i regały mają 38,5 cm głębokości, więc postawione obok siebie mają fronty w jednej płaszczyźnie.
 
-To nie wyjątek. We wszystkich 27 kolekcjach Liveo, które mają co najmniej dwie wysokie witryny, regały albo szafki, te meble mają jedną wysokość. W 27 z 31 kolekcji z szafką RTV i komodą szafka RTV ma szerokość jednej z komód. W 27 z 33 kolekcji szafka RTV, komody, witryny, kredensy i regały mają tę samą głębokość, od 38,5 do 40,5 cm. Te trzy rzeczy porównaj na stronach mebli w każdej serii, zanim ją kupisz.
+To nie wyjątek. Wysokie witryny, regały i szafki z jednej kolekcji Liveo mają tę samą wysokość. W większości kolekcji szafka RTV ma szerokość jednej z komód, a szafka RTV, komody, witryny, kredensy i regały mają tę samą głębokość, od 38,5 do 40,5 cm. Te trzy rzeczy porównaj na stronach mebli w każdej serii, zanim ją kupisz.
 
 ## Meble systemowe czy na wymiar: co wybrać?
 
@@ -163,4 +163,4 @@ Zwykle tak, ale nie ma pewności, że kolekcja i kolor będą wtedy w ofercie. M
 - [Kolekcje](/kolekcje/): wszystkie kolekcje Liveo z aranżacjami, kolorami i listą mebli.
 - [Meble do salonu](/pomieszczenia/salon/): szafki RTV, komody, witryny i regały z tych samych kolekcji.
 - [Doradca wnętrz](/doradca-wnetrz/): wyślij zdjęcie pokoju, a zaproponujemy komplet z jednej kolekcji.
-- [Gdzie kupić](/gdzie-kupic/): wpisz kod pocztowy i zobacz wybraną kolekcję w salonie partnerskim.
+- [Gdzie kupić](/gdzie-kupic/): wpisz kod pocztowy i znajdź najbliższy salon partnerski.

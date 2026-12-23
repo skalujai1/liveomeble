@@ -40,17 +40,10 @@ export function initProductPage() {
     if (thumbs.length > 1) thumbs[(Math.max(0, thumbs.findIndex(a => a.hasAttribute('aria-current'))) + dir + thumbs.length) % thumbs.length].click();
   }));
 
-  // Powiększenie: zdjęcie główne otwiera się na cały ekran (natywny <dialog>: Esc i fokus obsługuje przeglądarka).
+  // Powiększenie: zdjęcie główne albo rysunek wymiarowy na cały ekran (natywny <dialog>: Esc i fokus obsługuje przeglądarka).
   // Strzałki i klawisze ←/→ przechodzą po zdjęciach wybranego koloru (miniatury pod zdjęciem głównym).
   let dlg: HTMLDialogElement | null = null;
-  const zoom = (item: HTMLElement) => {
-    const main = item.querySelector<HTMLImageElement>('.media__img');
-    if (!main) return;
-    const thumbs = [...root.querySelectorAll<HTMLAnchorElement>(`[data-gallery-thumbs][data-variant="${item.dataset.variant}"] a`)];
-    const shots = thumbs.length
-      ? thumbs.map(a => ({ src: a.getAttribute('href')!, alt: a.querySelector('img')?.alt ?? '' }))
-      : [{ src: main.srcset.split(',').pop()?.trim().split(' ')[0] || main.currentSrc || main.src, alt: main.alt }];
-    let i = Math.max(0, thumbs.findIndex(a => a.hasAttribute('aria-current')));
+  const zoom = (shots: { src: string; alt: string }[], i: number, ev: MouseEvent) => {
     if (!dlg) {
       dlg = document.createElement('dialog');
       dlg.className = 'zoom';
@@ -72,8 +65,11 @@ export function initProductPage() {
     const d = dlg;
     const img = d.querySelector<HTMLImageElement>('.zoom__img')!;
     const count = d.querySelector<HTMLElement>('.zoom__count > span')!;
+    /** Nie ma czego przybliżać: zdjęcie stoi już w pełnym rozmiarze pliku albo się nie wczytało. */
+    const full = () => img.naturalWidth <= img.offsetWidth * 1.1;
     /** Przybliżenie do pełnej rozdzielczości: dotknięte miejsce zostaje pod palcem, palec przesuwa kadr, mysz prowadzi go sama. */
     const big = (on: boolean, e?: MouseEvent) => {
+      if (on && full()) return;
       const r = img.getBoundingClientRect(), fx = e ? (e.clientX - r.left) / r.width : 0.5, fy = e ? (e.clientY - r.top) / r.height : 0.5;
       img.style.setProperty('--w', `${img.naturalWidth}px`);
       d.classList.toggle('is-big', on);
@@ -85,8 +81,16 @@ export function initProductPage() {
     const show = (n: number) => {
       big(false);
       i = (n + shots.length) % shots.length;
+      // bez przybliżenia zdjęcie nie jest przyciskiem i nie ma podpowiedzi
+      img.onload = img.onerror = () => {
+        big(false);
+        d.classList.toggle('is-full', full());
+        img.tabIndex = full() ? -1 : 0;
+        if (full()) img.removeAttribute('role'); else img.setAttribute('role', 'button');
+      };
       img.src = shots[i].src;
       img.alt = shots[i].alt;
+      d.setAttribute('aria-label', shots[i].alt);
       count.textContent = shots.length > 1 ? `${i + 1} / ${shots.length}` : '';
       fadeIn(img);
     };
@@ -99,18 +103,35 @@ export function initProductPage() {
       else if (t === d || t.closest('[data-zoom-close]')) d.close();
     };
     d.onkeydown = e => {
-      if (shots.length < 2) return;
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === img) { e.preventDefault(); big(!d.classList.contains('is-big')); }
+      if (shots.length < 2 || d.classList.contains('is-big')) return; // przybliżone zdjęcie strzałki przesuwają
       if (e.key === 'ArrowRight') show(i + 1);
       if (e.key === 'ArrowLeft') show(i - 1);
     };
     show(i);
     history.pushState({ ...history.state, zoom: true }, '');
     d.showModal();
+    // Safari po dotknięciu i kliknięciu rysuje ramkę fokusu na krzyżyku; po otwarciu z klawiatury (detail = 0) ramka zostaje
+    if (ev.detail) { const x = d.querySelector<HTMLElement>('.zoom__close')!; x.blur(); x.focus({ focusVisible: false } as FocusOptions); }
   };
+  const canZoom = typeof HTMLDialogElement !== 'undefined';
   root.addEventListener('click', e => {
     const hit = (e.target as Element).closest?.('[data-gallery-zoom], [data-gallery-item] .media');
     const item = hit?.closest<HTMLElement>('[data-gallery-item]');
-    if (item && typeof HTMLDialogElement !== 'undefined') zoom(item);
+    const main = item?.querySelector<HTMLImageElement>('.media__img');
+    if (!item || !main || !canZoom) return;
+    const thumbs = [...root.querySelectorAll<HTMLAnchorElement>(`[data-gallery-thumbs][data-variant="${item.dataset.variant}"] a`)];
+    zoom(thumbs.length
+      ? thumbs.map(a => ({ src: a.getAttribute('href')!, alt: a.querySelector('img')?.alt ?? '' }))
+      : [{ src: main.srcset.split(',').pop()?.trim().split(' ')[0] || main.currentSrc || main.src, alt: main.alt }],
+    Math.max(0, thumbs.findIndex(a => a.hasAttribute('aria-current'))), e);
+  });
+  // Rysunek wymiarowy (sekcja „Wymiary”): bez JS zwykły link do pliku
+  document.querySelector<HTMLAnchorElement>('[data-drawing-zoom]')?.addEventListener('click', e => {
+    if (!canZoom) return;
+    e.preventDefault();
+    const a = e.currentTarget as HTMLAnchorElement;
+    zoom([{ src: a.getAttribute('href')!, alt: a.querySelector('img')!.alt }], 0, e);
   });
 
   const picker = root.querySelector<HTMLFieldSetElement>('[data-variant-picker]');
@@ -131,6 +152,8 @@ export function initProductPage() {
     // zmiana koloru przez użytkownika: nowe zdjęcie wchodzi łagodnym przenikaniem (mebel stoi nieruchomo)
     if (updateUrl) fadeIn(root.querySelector<HTMLElement>('[data-gallery-item].is-active .media__img'));
     if (title?.dataset.template) title.textContent = title.dataset.template.replace('{colorLabel}', radio.dataset.label ?? code);
+    // inny rozmiar albo wersja otwiera się w tym samym kolorze
+    root.querySelectorAll<HTMLAnchorElement>('.versions__link').forEach(a => a.setAttribute('href', a.pathname + (code === def ? '' : `?kolor=${code}`)));
     if (updateUrl) {
       const u = new URL(location.href);
       if (code === def) u.searchParams.delete('kolor');

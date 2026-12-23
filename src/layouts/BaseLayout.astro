@@ -133,11 +133,15 @@ const ld: Node[] = [website(), organization(), ...jsonLd, ...(crumbs ? [breadcru
           vt.skipTransition();
           vt.finished.then(function () {
             var el = document.elementFromPoint(x, y);
-            if (el && el !== document.documentElement) el.click();
+            // nie el.click(): ikona SVG w przycisku nie ma tej metody
+            if (el && el !== document.documentElement) el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
           }, function () {});
         };
+        // palec: animacja kończy się już przy dotknięciu, bo Safari nie wysyła kliknięcia dla dotyku zaczętego w jej trakcie
+        addEventListener('pointerdown', function (ev) { if (ev.pointerType !== 'mouse') vt.skipTransition(); }, { capture: true, once: true });
         addEventListener('click', onClick, true);
-        var off = function () { removeEventListener('click', onClick, true); };
+        // z zapasem: przycisk myszy wciśnięty w trakcie animacji, a puszczony tuż po niej, też daje kliknięcie w <html>
+        var off = function () { setTimeout(function () { removeEventListener('click', onClick, true); }, 400); };
         vt.finished.then(off, off);
       });
     </script>

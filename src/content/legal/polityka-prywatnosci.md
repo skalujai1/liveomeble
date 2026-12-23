@@ -6,7 +6,7 @@ description: "Jak Liveo Meble przetwarza dane osobowe na stronie: formularze, wy
 status: "wzor"
 legalReview: "wymagana"
 version: "0.1 (wzór)"
-updated: "2026-11-22"
+updated: "2026-12-23"
 effectiveFrom: "[do uzupełnienia]"
 ---
 
@@ -37,9 +37,9 @@ Gdy otwierasz stronę, serwer i sieć dostarczania treści [do uzupełnienia: do
 
 ### Wyszukiwarka sklepów („Gdzie kupić”)
 
-- **Kod pocztowy** wpisany w wyszukiwarkę jest przetwarzany wyłącznie w Twojej przeglądarce, nie wysyłamy go na nasz serwer i go nie zapisujemy.
+- **Kod pocztowy albo miasto** wpisane w wyszukiwarkę: odległości liczy Twoja przeglądarka. Kod albo miasto widać w adresie strony z wynikami, więc mogą trafić do logów serwera. Po zgodzie w ustawieniach plików cookie zapamiętujemy kod w Twojej przeglądarce, żeby podpowiedzieć go następnym razem.
 - **Lokalizacja z przeglądarki**: tylko jeśli klikniesz „Użyj mojej lokalizacji” i zgodzisz się w oknie przeglądarki. Współrzędne służą tylko do posortowania sklepów od najbliższego, są przetwarzane w przeglądarce i nie są nigdzie zapisywane. Zgodę możesz w każdej chwili wycofać w ustawieniach przeglądarki.
-- **Podpowiedź regionu na podstawie adresu IP**: [do uzupełnienia: dostawca CDN] określa przybliżony region, z którego łączy się Twoje urządzenie, i pokazujemy go jako podpowiedź. Nie zapisujemy adresu IP ani regionu. Podstawa prawna: nasz prawnie uzasadniony interes: ułatwienie znalezienia sklepu (art. 6 ust. 1 lit. f RODO).
+- **Podpowiedź kodu na podstawie adresu IP**: tylko po zgodzie w ustawieniach plików cookie. [do uzupełnienia: dostawca CDN] określa wtedy przybliżone położenie Twojego urządzenia, a my podpowiadamy najbliższy kod pocztowy. Nie zapisujemy adresu IP ani położenia. Podstawa prawna: Twoja zgoda (art. 6 ust. 1 lit. a RODO) [do weryfikacji przez prawnika].
 
 Dane sklepów partnerskich widoczne w wyszukiwarce publikujemy za ich zgodą [do uzupełnienia: potwierdzić podstawę publikacji danych partnerów].
 
@@ -70,7 +70,7 @@ Zamówienia złożone w strefie partnera przekazujemy do naszego systemu ERP (Na
 
 Doradca wnętrz to asystent oparty na sztucznej inteligencji. Działa w dwóch częściach:
 
-- **Zdjęcie pokoju** analizuje model uruchamiany w Twojej przeglądarce. Do odczytania kolorów zdjęcie nie jest wysyłane na nasz serwer ani do nikogo innego i nie jest zapisywane. Zdjęcie wysyłamy tylko wtedy, gdy sam poprosisz o wizualizację AI (opis niżej). Pliki modelu przeglądarka pobiera z [do uzupełnienia: nasz serwer albo nazwa zewnętrznego dostawcy], przy tym pobraniu dostawca widzi adres IP Twojego urządzenia.
+- **Zdjęcie pokoju** analizuje model uruchamiany w Twojej przeglądarce. Do odczytania kolorów zdjęcie nie jest wysyłane na nasz serwer ani do nikogo innego i nie jest zapisywane. Gdy wybierzesz mebel do wstawienia, zdjęcie trafia za Twoją zgodą do modeli AI, które odczytują perspektywę pokoju, wstawiają meble i zaznaczają, gdzie stoją (opis niżej). Pliki modelu przeglądarka pobiera z [do uzupełnienia: nasz serwer albo nazwa zewnętrznego dostawcy], przy tym pobraniu dostawca widzi adres IP Twojego urządzenia.
 - **Tekst rozmowy** (wiadomości, które wpisujesz) przesyłamy przez nasz serwer pośredniczący [do uzupełnienia: Cloudflare Workers] do usługi [do uzupełnienia: OpenRouter, Inc., USA], która przekazuje go dostawcy modelu językowego [do uzupełnienia: nazwa dostawcy i kraj], żeby wygenerować odpowiedź. Razem z tekstem przesyłamy skrót naszego katalogu mebli. Nie przesyłamy zdjęć ani Twoich danych kontaktowych.
 - **Nie zapisujemy treści rozmów.** Nasz serwer zapisuje tylko dane techniczne: nazwę modelu, status i czas odpowiedzi. Zasady przechowywania danych przez OpenRouter i dostawcę modelu: [do uzupełnienia, sprawdzić ustawienia konta i umowy].
 - **Nie wpisuj w czacie danych osobowych**: doradca ich nie potrzebuje.
@@ -80,13 +80,13 @@ Każda odpowiedź doradcy jest oznaczona jako odpowiedź asystenta AI.
 
 ### Wizualizacja AI (mebel w Twoim zdjęciu)
 
-Funkcja wizualizacji w doradcy wnętrz wstawia wybrane meble Liveo (do 3 naraz) w zdjęcie Twojego pokoju i zaznacza na gotowym obrazie, gdzie stoją. Jest dobrowolna: działa tylko wtedy, gdy zaznaczysz zgodę na przetwarzanie zdjęcia i klikniesz „Wstaw do zdjęcia”. Bez zgody możesz korzystać z doradcy, wybierając pomieszczenie zamiast zdjęcia.
+Funkcja wizualizacji w doradcy wnętrz wstawia wybrane meble Liveo (do 3 naraz) w zdjęcie Twojego pokoju i zaznacza na gotowym obrazie, gdzie stoją. Jest dobrowolna: działa tylko wtedy, gdy zaznaczysz zgodę na przetwarzanie zdjęcia. Zdjęcie wysyłamy, gdy wybierzesz mebel do wstawienia (odczytanie perspektywy pokoju), a potem gdy klikniesz „Wstaw do zdjęcia” albo „Popraw”. Bez zgody możesz korzystać z doradcy, wybierając pomieszczenie zamiast zdjęcia.
 
 - **Jakie dane:** zdjęcie Twojego pomieszczenia, zmniejszone w przeglądarce do najwyżej 1024 pikseli na dłuższym boku, oraz zdjęcia, nazwy i wymiary wybranych mebli z naszego katalogu. Nie potrzebujemy Twojego imienia, adresu e-mail ani innych danych kontaktowych.
 - **Zdjęcie może zawierać dane osobowe:** na przykład wizerunek osób, dokumenty, zdjęcia rodzinne albo widok za oknem. **Zanim wyślesz zdjęcie, upewnij się, że nie ma na nim osób ani rzeczy, których nie chcesz pokazywać.**
 - **Cel:** przygotowanie poglądowej wizualizacji mebla w Twoim wnętrzu, na Twoją prośbę.
-- **Podstawa prawna:** Twoja zgoda (art. 6 ust. 1 lit. a RODO). Zgoda jest dobrowolna. Możesz ją wycofać w każdej chwili: odznacz pole zgody w doradcy albo po prostu nie korzystaj z wizualizacji. Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania, które nastąpiło przed jej wycofaniem.
-- **Jak to działa:** Twoja przeglądarka wysyła zdjęcie pokoju i zdjęcia mebli do naszego serwera pośredniczącego (Cloudflare Workers, Cloudflare, Inc.). Serwer przekazuje je do usługi OpenRouter (OpenRouter, Inc., USA), a ta do dostawcy modelu, który tworzy obraz (obecnie OpenAI, model GPT Image; gdy ten odmówi, zapasowo Google, model Gemini). Następnie gotowy obraz trafia, również przez OpenRouter, do modelu Google Gemini, który odczytuje, w którym miejscu obrazu stoi każdy mebel, żeby pokazać kropki z nazwami. Gotowy obraz i położenie mebli wracają do Twojej przeglądarki. Jeśli zmienimy dostawcę modelu, zaktualizujemy tę informację.
+- **Podstawa prawna:** Twoja zgoda (art. 6 ust. 1 lit. a RODO). Zgoda jest dobrowolna. Możesz ją wycofać w każdej chwili: odznacz pole zgody w pierwszym kroku doradcy albo po prostu nie korzystaj z wizualizacji. Od tej chwili zdjęcie nie jest już wysyłane. Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania, które nastąpiło przed jej wycofaniem.
+- **Jak to działa:** gdy wybierzesz pierwszy mebel, Twoja przeglądarka wysyła zdjęcie pokoju do naszego serwera pośredniczącego (Cloudflare Workers, Cloudflare, Inc.). Serwer przekazuje je do usługi OpenRouter (OpenRouter, Inc., USA), a ta do modelu, który odczytuje perspektywę pokoju: wysokość i kąt aparatu, ściany, drzwi i okna (obecnie OpenAI, model GPT; gdy ten nie odpowie, zapasowo Google, model Gemini). Dzięki temu meble na zdjęciu mają właściwą wielkość. Gdy klikniesz „Wstaw do zdjęcia”, przeglądarka wysyła tą samą drogą zdjęcie pokoju i zdjęcia mebli do dostawcy modelu, który tworzy obraz (obecnie OpenAI, model GPT Image; gdy ten odmówi, zapasowo Google, model Gemini). Następnie gotowy obraz trafia, również przez OpenRouter, do modelu Google Gemini, który odczytuje, w którym miejscu obrazu stoi każdy mebel, żeby pokazać kropki z nazwami. Gotowy obraz i położenie mebli wracają do Twojej przeglądarki. Jeśli zmienimy dostawcę modelu, zaktualizujemy tę informację.
 - **Jak długo:** nie zapisujemy zdjęć ani wizualizacji na naszych serwerach i nie łączymy ich z żadnym profilem. Nasz serwer zapisuje tylko dane techniczne: nazwę modelu, status i czas odpowiedzi, bez zdjęć. Wizualizacja jest tylko w Twojej przeglądarce: żebyś mógł do niej wrócić po obejrzeniu mebla, przeglądarka trzyma ją razem ze zdjęciem w pamięci tej karty (`sessionStorage`) do zamknięcia karty albo kliknięcia „Zacznij od nowa”. Okres, przez który OpenRouter i dostawcy modeli mogą przechowywać przesłane dane (na przykład w celu wykrywania nadużyć), określają ich warunki [do uzupełnienia: sprawdzić ustawienia konta OpenRouter, w tym tryb bez przechowywania danych, i umowy powierzenia].
 - **Odbiorcy:** podmioty wymienione wyżej, które przetwarzają dane na nasze zlecenie (punkt 3).
 - **Przekazanie poza EOG:** OpenRouter, OpenAI i Google mają siedzibę w USA. Dane przekazujemy na zasadach opisanych w punkcie 4 [do weryfikacji przez prawnika].
@@ -97,7 +97,7 @@ Funkcja wizualizacji w doradcy wnętrz wstawia wybrane meble Liveo (do 3 naraz) 
 
 ### Pliki cookie i pamięć przeglądarki
 
-Strona korzysta z pamięci Twojej przeglądarki (pliki cookie, `localStorage`) w następujący sposób:
+Strona korzysta z pamięci Twojej przeglądarki (pliki cookie, `localStorage`, `sessionStorage`) w następujący sposób:
 
 | Do czego | Rodzaj | Czy wymaga zgody |
 |---|---|---|
@@ -105,9 +105,11 @@ Strona korzysta z pamięci Twojej przeglądarki (pliki cookie, `localStorage`) w
 | Zapamiętanie ustawień (np. zamknięte komunikaty, wybrany widok listy), tylko w Twojej przeglądarce | `localStorage` | nie, niezbędny do działania funkcji, o którą prosisz [do weryfikacji] |
 | Przykładowe zamówienia w wersji DEMO strefy partnera | `localStorage` | nie, działa tylko w Twojej przeglądarce |
 | Powrót do doradcy wnętrz po obejrzeniu mebla: zdjęcie pokoju, wybrane meble i wizualizacja, tylko w tej karcie przeglądarki, usuwane po jej zamknięciu albo kliknięciu „Zacznij od nowa” | `sessionStorage` | nie, niezbędny do działania funkcji, o którą prosisz [do weryfikacji] |
-| Statystyki odwiedzin (Google Analytics 4) | pliki cookie `_ga`, `_ga_*` | tak, tylko po wyrażeniu zgody |
+| Rozmowa z doradcą na czacie, tylko w tej karcie przeglądarki, do jej zamknięcia albo kliknięcia „Zacznij od nowa” | `sessionStorage` | nie, niezbędny do działania funkcji, o którą prosisz [do weryfikacji] |
+| Zapamiętanie kodu pocztowego, żeby podpowiedzieć go następnym razem | `localStorage` | tak, tylko po wyrażeniu zgody |
+| Statystyki odwiedzin (Google Analytics 4), dziś wyłączone | pliki cookie `_ga`, `_ga_*` | tak, tylko po wyrażeniu zgody |
 
-Zgodę na pliki cookie wymagające zgody możesz w każdej chwili zmienić w „Ustawieniach plików cookie” w stopce strony. Możesz też usunąć pliki cookie i dane strony w ustawieniach przeglądarki. Zasady wynikają z przepisów Prawa komunikacji elektronicznej [do weryfikacji: aktualny przepis].
+Dziś strona nie używa plików cookie, które wymagają zgody, więc o nią nie pyta. Gdy włączymy statystyki, zapytamy o zgodę, a w stopce pojawi się przycisk „Ustawienia plików cookie”, w którym w każdej chwili ją zmienisz. Możesz też usunąć pliki cookie i dane strony w ustawieniach przeglądarki. Zasady wynikają z przepisów Prawa komunikacji elektronicznej [do weryfikacji: aktualny przepis].
 
 ## 3. Komu przekazujemy dane?
 

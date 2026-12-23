@@ -86,7 +86,7 @@ Wybieraj meble płytkie, wąskie i wysokie. Zajmują mało podłogi, a mieszczą
 
 | Mebel | Wymiary w katalogu Liveo | Co wybrać do małego salonu |
 |---|---|---|
-| szafka RTV | szer. 115–190 cm, gł. 37–49,5 cm | płytką: 30 z 38 szafek ma do 40 cm głębokości, [REMI RM01](/produkt/szafka-rtv-remi-rm01/) tylko 37 cm |
+| szafka RTV | szer. 115–190 cm, gł. 37–49,5 cm | płytką: większość szafek ma do 40 cm głębokości, [REMI RM01](/produkt/szafka-rtv-remi-rm01/) tylko 37 cm |
 | witryna wysoka | szer. 47,5–93 cm, wys. 192–200 cm | wąską, ok. 55–60 cm; najwęższa, [REMI RM07](/produkt/witryna-remi-rm07/), ma 47,5 cm |
 | regał | szer. 54,5–71,5 cm, wys. 192–198 cm | z półkami otwartymi i zamkniętymi zamiast drugiej komody |
 | półka ścienna | gł. ok. 20–26,5 cm | nad szafką RTV, na książki i dekoracje |

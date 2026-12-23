@@ -18,6 +18,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { ARRANGEMENTS_PER_COLLECTION, photoPicker } from './zdjecia.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = join(ROOT, 'public/katalog');
@@ -27,7 +28,6 @@ const karty = JSON.parse(readFileSync(join(ROOT, 'tools/data/karty-liveo.json'),
 // tools/data/serwer-liveo.mjs: naprawione linki z kart, aranżacje z serwera spoza kart, zdjęcia MARGO ze sklepu
 const SERWER_PATH = join(ROOT, 'tools/data/serwer-liveo.json');
 const SERWER = existsSync(SERWER_PATH) ? JSON.parse(readFileSync(SERWER_PATH, 'utf8')) : {};
-export const ARRANGEMENTS_PER_COLLECTION = 8;
 
 export const https = u => u.replace(/^http:\/\//, 'https://');
 const fixed = u => SERWER.fix?.[https(u)] ?? https(u);
@@ -35,18 +35,18 @@ const fixed = u => SERWER.fix?.[https(u)] ?? https(u);
 // oryginału z serwera Liveo bierzemy wersję HD z repo (ten sam kadr, sprawdzona obok oryginału, zgodność od 0,95).
 const HD_PATH = join(ROOT, 'tools/data/aranzacje-hd.json');
 export const HD = existsSync(HD_PATH) ? JSON.parse(readFileSync(HD_PATH, 'utf8')).zdjecia ?? {} : {};
-const photosOf = v => SERWER.photos?.[v.symbol] ?? v.photos;
+const photosOf = photoPicker(karty.products, SERWER.photos, fixed);
 
 // lista zadań: url → [szerokości, zapasowe adresy, adres do sprawdzenia w pierwszej kolejności, hero kolekcji, zdjęcie mebla]
 // — gdy pierwsze zdjęcie wariantu nie istnieje (404), próbujemy kolejnych
 const jobs = new Map();
 for (const p of karty.products) {
   // 160 i 320 px: wysoki mebel (szafa, regał) w ramce kafla zajmuje ułamek jej szerokości (Media.astro, fit=contain)
-  for (const v of p.variants) { const ph = photosOf(v); if (ph[0]) jobs.set(fixed(ph[0]), [[160, 320, 480, 1000, 1600], ph.slice(1).map(fixed), null, false, true]); }
+  for (const v of p.variants) { const ph = photosOf(p, v); if (ph[0]) jobs.set(ph[0], [[160, 320, 480, 1000, 1600], ph.slice(1), null, false, true]); }
 }
 export const GALLERY_PER_VARIANT = 3;
 for (const p of karty.products) {
-  for (const v of p.variants) for (const u of photosOf(v).slice(1, 1 + GALLERY_PER_VARIANT)) if (!jobs.has(fixed(u))) jobs.set(fixed(u), [[1000, 1600], [], null, false, true]);
+  for (const v of p.variants) for (const u of photosOf(p, v).slice(1, 1 + GALLERY_PER_VARIANT)) if (!jobs.has(u)) jobs.set(u, [[1000, 1600], [], null, false, true]);
   if (p.drawing) jobs.set(fixed(p.drawing), [[1200], []]);
 }
 // aranżacje kolekcji: najpierw z kart, potem z serwera Liveo (spoza kart)
@@ -55,15 +55,21 @@ for (const coll of new Set([...Object.keys(karty.arrangements), ...Object.keys(S
   // pierwsza aranżacja kolekcji to jej hero na cały ekran: dostaje też 3200 px (ekrany o podwójnej gęstości)
   [...new Set(list)].slice(0, ARRANGEMENTS_PER_COLLECTION).forEach((u, i) => {
     const big = !HD[u] && /_720px\.jpe?g$/i.test(u) ? u.replace(/_720px(\.jpe?g)$/i, '_2160px$1') : null;
-    jobs.set(u, [[1280, 1920, 2400, ...(i === 0 ? [3200] : [])], [], big, i === 0]);
+    // 320 do 960 px: miniatury w menu, doradcy i kaflach (bez nich brały plik 1280 px)
+    jobs.set(u, [[320, 640, 960, 1280, 1920, 2400, ...(i === 0 ? [3200] : [])], [], big, i === 0]);
   });
+}
+// wariant bez zdjęcia mebla (zestawy kuchenne TIFFANY): aranżacja z jego karty, w jego kolorze, także spoza ośmiu pierwszych
+for (const p of karty.products) for (const v of p.variants) {
+  const u = !photosOf(p, v).length && v.arrangements[0] && fixed(v.arrangements[0]);
+  if (u && !jobs.has(u)) jobs.set(u, [[320, 640, 960, 1280, 1920, 2400], []]);
 }
 
 /**
- * Mebel na białym tle: jaką część kwadratowej ramki zajmuje (`fill`) i jego obrys w ułamkach zdjęcia. Zdjęcie bez białego
- * tła (aranżacja) ma obrys na cały kadr.
+ * Mebel na białym tle: jaką część kwadratowej ramki zajmuje (`fill`), o ile jest odsunięty od środka w pionie (`off`: różnica
+ * marginesów, MARGO stoi przy dolnej krawędzi) i jego obrys w ułamkach zdjęcia. Zdjęcie bez białego tła (aranżacja) ma obrys na cały kadr.
  */
-const CROP_BELOW = 0.62;
+const toCrop = box => box.fill < 0.62 || box.off > 0.25;
 async function furnitureBox(input) {
   const { data, info } = await sharp(input).resize({ width: 480, withoutEnlargement: true }).flatten({ background: '#fff' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   let x0 = info.width, x1 = -1, y0 = info.height, y1 = -1;
@@ -74,7 +80,7 @@ async function furnitureBox(input) {
   }
   if (x1 < 0) return { fill: 1 };
   const side = Math.max(info.width, info.height), w = x1 - x0 + 1, h = y1 - y0 + 1;
-  return { fill: Math.max(w, h) / side, x: x0 / info.width, y: y0 / info.height, w: w / info.width, h: h / info.height };
+  return { fill: Math.max(w, h) / side, off: Math.abs(y0 - (info.height - 1 - y1)) / info.height, x: x0 / info.width, y: y0 / info.height, w: w / info.width, h: h / info.height };
 }
 
 mkdirSync(OUT, { recursive: true });
@@ -106,12 +112,13 @@ for (const [u, [widths]] of jobs) {
   e.widths.sort((a, b) => a - b);
 }
 if (derived) { writeFileSync(MANIFEST, JSON.stringify(manifest)); console.log(`Zdjęcia katalogu: ${derived} mniejszych plików z plików na dysku`); }
-// Zdjęcia mebli pobrane wcześniej: pomiar marginesu z pliku na dysku (raz, wynik zostaje w manifeście jako `kadr`)
-const unmeasured = [...jobs].map(([u, [, , , , product]]) => product && (manifest[u]?.alias ? manifest[manifest[u].alias] : manifest[u])).filter(e => e?.widths?.length && e.kadr === undefined);
+// Zdjęcia mebli pobrane wcześniej: pomiar marginesu z pliku na dysku (raz, wynik zostaje w manifeście jako `kadr`).
+// „cale” to wynik pomiaru bez odsunięcia od środka: takie wpisy mierzymy jeszcze raz.
+const unmeasured = [...jobs].map(([u, [, , , , product]]) => product && (manifest[u]?.alias ? manifest[manifest[u].alias] : manifest[u])).filter(e => e?.widths?.length && (e.kadr === undefined || e.kadr === 'cale'));
 await Promise.all(Array.from({ length: 4 }, async () => {
   while (unmeasured.length) {
     const e = unmeasured.pop(), f = join(OUT, `${e.key}-${Math.min(...e.widths)}.webp`);
-    if (existsSync(f)) e.kadr = (await furnitureBox(f)).fill < CROP_BELOW ? 'trzeba' : 'cale';
+    if (existsSync(f)) e.kadr = toCrop(await furnitureBox(f)) ? 'trzeba' : 'cale2';
   }
 }));
 // aranżacja 720 px: większej wersji szukamy raz (znacznik `tried` w manifeście), nie przy każdej budowie
@@ -136,7 +143,7 @@ async function one([url, widths, fallbacks = [], first, product], original = url
     let img = sharp(buf, { failOn: 'none' }).rotate();
     let { width, height } = await img.metadata();
     const box = product ? await furnitureBox(buf) : null;
-    if (box && box.fill < CROP_BELOW) {
+    if (box && toCrop(box)) {
       const pad = 0.06 * Math.max(box.w * width, box.h * height);
       const left = Math.max(0, Math.round(box.x * width - pad)), top = Math.max(0, Math.round(box.y * height - pad));
       const right = Math.min(width, Math.round((box.x + box.w) * width + pad)), bottom = Math.min(height, Math.round((box.y + box.h) * height + pad));
@@ -151,7 +158,7 @@ async function one([url, widths, fallbacks = [], first, product], original = url
       await img.clone().resize({ width: tw, withoutEnlargement: true }).webp({ quality: tw > 1500 ? 72 : 78, effort: 5 }).toFile(join(OUT, `${key}-${tw}.webp`));
       made.push(tw);
     }
-    manifest[url] = { key, w: width, h: height, widths: made, ...(product ? { kadr: key.endsWith('-k') ? 'przyciety' : 'cale' } : {}), ...(hd ? { hd } : {}), ...(tried && url === original ? { tried } : {}) };
+    manifest[url] = { key, w: width, h: height, widths: made, ...(product ? { kadr: key.endsWith('-k') ? 'przyciety' : 'cale2' } : {}), ...(hd ? { hd } : {}), ...(tried && url === original ? { tried } : {}) };
     if (original !== url) manifest[original] = { alias: url };
   } catch (e) {
     if (fallbacks.length) return one([fallbacks[0], widths, fallbacks.slice(1), null, product], original, tried);

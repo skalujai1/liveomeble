@@ -25,6 +25,8 @@
 /* Odsłona tylko przy wejściu na stronę kolekcji (typ „odslona” ze skryptu w <head>); pozostałe strony przenikają się czysto (Michał 2.12.2026) */
 html:active-view-transition-type(odslona)::view-transition-new(root) { animation: 900ms var(--ease-morph) both odslona; }
 ::view-transition-group(*) { animation-duration: var(--dur-page); animation-timing-function: var(--ease-morph); }
+/* warstwa całej strony stoi w miejscu: bez tego jej niewidoczna animacja przedłuża przejście o 0,7 s, a w tym czasie strona nie reaguje */
+::view-transition-group(root) { animation-duration: 440ms; }
 /* Zdjęcie kolekcji leci do hero (typ ustawia skrypt w <head>): reszta strony tylko się przenika, bez szczeliny,
    żeby za lecącym zdjęciem nie otwierał się ciemny pas. Jeden gest naraz. */
 html:active-view-transition-type(kolekcja)::view-transition-old(root) { animation: 700ms ease both vt-out; }
@@ -72,7 +74,7 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 
 /* Przycisk czatu nie zasłania hero (pojawia się po zjechaniu z kurtyny) */
 #liveo-assistant, .assistant-launcher { transition: opacity 400ms ease, visibility 400ms; }
-.at-hero #liveo-assistant, .at-hero .assistant-launcher,
+.at-hero #liveo-assistant:not([data-open]), .at-hero .assistant-launcher,
 .menu-open #liveo-assistant, .menu-open .assistant-launcher { opacity: 0; visibility: hidden; }
 
 /* ---------- Kurtyna kolekcji (hero strony głównej) ---------- */
@@ -92,10 +94,25 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 .hero-curtain__slide::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(rgb(var(--scrim) / 0.55), rgb(var(--scrim) / 0) 24%),
+    linear-gradient(rgb(var(--scrim) / 0.66), rgb(var(--scrim) / 0.56) var(--header-h), rgb(var(--scrim) / 0) calc(var(--header-h) * 2.4)),
     linear-gradient(to top, rgb(var(--scrim) / 0.72), rgb(var(--scrim) / 0.22) 34%, rgb(var(--scrim) / 0) 58%);
 }
-.hero-curtain__copy { position: absolute; z-index: 1; left: 0; right: 0; bottom: 6.5rem; }
+/* Cień dokładnie pod napisem hero (strona główna, kolekcje, pomieszczenia): sięga od nazwy do przycisków, więc białe litery
+   są czytelne także na białych frontach, a reszta zdjęcia zostaje jasna. Na szerszym ekranie gaśnie w prawo, za napisem. */
+.hero-curtain__copy::before,
+.collection-hero:not(.collection-hero--framed, .collection-hero--line) .collection-hero__copy::before {
+  content: ""; position: absolute; inset: -5rem calc(50% - 50vw) 0; pointer-events: none;
+  background: linear-gradient(rgb(var(--scrim) / 0), rgb(var(--scrim) / 0.1) 12%, rgb(var(--scrim) / 0.34) 27%, rgb(var(--scrim) / 0.48) 54%, rgb(var(--scrim) / 0.44) 80%, rgb(var(--scrim) / 0));
+}
+@media (min-width: 48rem) {
+  .hero-curtain__copy::before,
+  .collection-hero:not(.collection-hero--framed, .collection-hero--line) .collection-hero__copy::before {
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.65) 45%, transparent 85%);
+  }
+}
+/* blok bez własnego z-index: cień leży pod kropkami na meblach, a sam tekst nad nimi */
+.hero-curtain__copy { position: absolute; left: 0; right: 0; bottom: 6.5rem; }
+.hero-curtain__copy > *, .collection-hero__copy > * { position: relative; z-index: 1; }
 .hero-curtain__name {
   font: 400 var(--text-poster)/0.86 var(--font-name);
   letter-spacing: -0.025em; color: #fff; margin-left: -0.04em;
@@ -125,6 +142,9 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
   transition: color 300ms ease;
 }
 .hero-curtain__dot:hover, .hero-curtain__dot[aria-current="true"] { color: #fff; }
+/* lista nazw przewija się w bok i ucina obrys na zewnątrz, więc obrys fokusu stoi w środku pola */
+.hero-curtain__dot:focus-visible { outline: 0; }
+.hero-curtain__dot:focus-visible::before { content: ""; position: absolute; inset: 0.75rem -0.5rem; outline: 2px solid #fff; }
 .hero-curtain__tick { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #fff; transform-origin: left; transform: scaleX(0); }
 .hero-curtain__dot[aria-current="true"] .hero-curtain__tick { transform: scaleX(1); }
 .hero-curtain__pause {
@@ -159,6 +179,8 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
   .hero-curtain { min-height: 34rem; }
   .hero-curtain__copy { bottom: 5.5rem; }
   .hero-curtain__cta { gap: 0.5rem 1.25rem; }
+  /* zawsze w swoim wierszu: na granicy szerokości spadał dopiero po wczytaniu kroju i podnosił cały napis */
+  .hero-curtain__cta .link { flex-basis: 100%; }
   .hero-curtain__dot { padding: 1.125rem 0 1.25rem; font-size: 0.75rem; }
 }
 
@@ -298,7 +320,7 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 .rail-section__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: var(--space-6); }
 .rail-section__title { font-size: var(--text-4xl); line-height: 1.02; letter-spacing: -0.02em; }
 .rail .rail__track {
-  display: flex; gap: clamp(0.75rem, 1.5vw, 1.5rem); margin: 0; padding: 0 var(--rail-pad); list-style: none;
+  display: flex; gap: clamp(0.75rem, 1.5vw, 1.5rem); margin: -0.5rem 0; padding: 0.5rem var(--rail-pad); list-style: none; /* 0,5rem: miejsce na obrys fokusu */
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rail-pad); scrollbar-width: none; overscroll-behavior-x: contain;
 }
 .rail__track::-webkit-scrollbar { display: none; }
@@ -351,13 +373,17 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 .showcase__arrow { width: 1.5rem; height: 1.5rem; transition: translate 500ms var(--ease-expo); }
 .showcase__link:hover .showcase__arrow, .showcase__item.is-active .showcase__arrow { translate: 6px 0; }
 .showcase__stage { display: none; }
+@media (max-width: 22.5rem) { .showcase__name { font-size: 1.5rem; } }
 @media (min-width: 64rem) {
-  .showcase { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-8); align-items: start; }
+  /* zdjęcie 4:3 wyznacza wysokość, a wiersze listy dzielą ją między siebie: lista i zdjęcie kończą się razem, bez obcinania mebli */
+  .showcase { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--space-8); }
+  .showcase .showcase__list { display: grid; }
   .showcase__thumb { display: none; }
-  .showcase__link { padding: 1.5rem 0; }
+  .showcase__link { height: 100%; padding: 0.75rem 0; }
+  .showcase__name { font-size: clamp(1.75rem, 2.8vw, 2.625rem); }
   .showcase__item:not(.is-active) .showcase__name { color: var(--color-text-muted); }
   .showcase__item.is-active .showcase__name { translate: 0.5rem 0; }
-  .showcase__stage { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-bg); }
+  .showcase__stage { display: block; position: relative; place-self: stretch; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-bg); }
   .showcase__pic { position: absolute; inset: 0; opacity: 0; transition: opacity 700ms ease; }
   .showcase__pic .media { height: 100%; aspect-ratio: auto; border-radius: 0; background: transparent; }
   .showcase__pic.is-active { opacity: 1; z-index: 1; }
@@ -462,10 +488,10 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 .collection-hero__media::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(rgb(var(--scrim) / 0.55), rgb(var(--scrim) / 0) 24%),
+    linear-gradient(rgb(var(--scrim) / 0.66), rgb(var(--scrim) / 0.56) var(--header-h), rgb(var(--scrim) / 0) calc(var(--header-h) * 2.4)),
     linear-gradient(to top, rgb(var(--scrim) / 0.74), rgb(var(--scrim) / 0.2) 38%, rgb(var(--scrim) / 0) 60%);
 }
-.collection-hero__copy { position: absolute; left: 0; right: 0; bottom: clamp(2.5rem, 6vh, 4.5rem); }
+.collection-hero__copy { position: absolute; isolation: isolate; left: 0; right: 0; bottom: clamp(2.5rem, 6vh, 4.5rem); }
 /* Aranżacja poniżej 1600 px (Liveo ma ją tylko w 720 px, 9.12.2026): zdjęcie w ramce nie większej niż plik, na espresso,
    tekst obok. Nigdy rozciągnięte na cały ekran. Po dograniu zdjęć 2160 px hero samo wraca do pełnego kadru.
    19.12.2026: nagłówek tak wysoki jak treść (bez pustego ekranu nad nazwą), tekst i zdjęcie w dwóch kolumnach
@@ -511,7 +537,7 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 /* Kolekcja bez zdjęć aranżacji (FLY): jasny nagłówek w kolorze jej drewna, nazwa w skali plakatu, obok opis;
    niżej rząd mebli stojących na jednej linii (packshoty z białym tłem: multiply, biel znika na lnie).
    Szerokość mebla to jego część rzędu (--f z lib/images collectionLine); na telefonie trzy środkowe meble (--f3). */
-.collection-hero--line { height: auto; min-height: 0; max-height: none; overflow: visible; color: var(--color-text); background: var(--c-ground, var(--color-surface)); padding-block: clamp(2rem, 5vh, 4rem) clamp(2.5rem, 6vh, 4.5rem); }
+.collection-hero--line { height: auto; min-height: 0; max-height: none; overflow: clip visible; color: var(--color-text); background: var(--c-ground, var(--color-surface)); padding-block: clamp(2rem, 5vh, 4rem) clamp(2.5rem, 6vh, 4.5rem); }
 .collection-hero--line .collection-hero__copy { position: relative; bottom: auto; display: grid; gap: 1.25rem 3rem; align-items: end; }
 .collection-hero--line .collection-hero__title { color: var(--color-text); }
 .collection-hero--line .collection-hero__lead { margin-top: 0.75rem; color: var(--color-text); }
@@ -533,6 +559,17 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
   .collection-hero__piece { width: calc((100% - (min(var(--n), 3) - 1) * var(--gap)) * var(--f3)); }
 }
 .page-collection .breadcrumbs, .page-home .breadcrumbs { padding-top: var(--space-5); }
+/* Telefon w poziomie: hero mieści się na ekranie razem z nazwą i przyciskiem */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .hero-curtain, .collection-hero:not(.collection-hero--framed, .collection-hero--line) { min-height: 20rem; }
+  .hero-curtain__name, .collection-hero__title { font-size: 3.5rem; }
+  .hero-curtain__copy { bottom: 4.75rem; }
+  .collection-hero__copy { bottom: 1.25rem; }
+  .hero-curtain .hero-curtain__copy::before, .collection-hero:not(.collection-hero--framed, .collection-hero--line) .collection-hero__copy::before { bottom: -1.5rem; mask-image: none; }
+  .hero-curtain__meta, .collection-hero__lead, .collection-hero__meta { margin-top: 0.5rem; }
+  .hero-curtain__cta, .collection-hero__cta { margin-top: 0.75rem; }
+  .hero-curtain__cta .link { flex-basis: auto; }
+}
 
 /* ---------- Opis kolekcji i szczegóły ---------- */
 .collection-intro { padding-block: var(--space-8) var(--space-7); }
@@ -565,6 +602,11 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 /* ---------- Lista kolekcji: rozkładówki zamiast siatki ---------- */
 .spreads__list--page { margin: 0; padding: 0; list-style: none; }
 .spreads__list--page > li[hidden] { display: none; }
+/* Telefon: jedno duże zdjęcie na kolekcję (pozostałe są na jej stronie), inaczej lista 37 kolekcji ma ponad 60 ekranów */
+@media (max-width: 47.9rem) {
+  .spreads__list--page .spread { grid-template-areas: "angle angle" "text text"; }
+  .spreads__list--page :is(.spread__fig--tall, .spread__fig--detail) { display: none; }
+}
 /* Kolekcje: wyszukiwarka po nazwie (18.12.2026) — duże pole jak w nagłówku sklepu, prostokątne jak reszta strony */
 .collection-search { max-width: 40rem; margin-bottom: var(--space-8); }
 .collection-search[hidden] { display: none; }
@@ -585,7 +627,10 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 .collection-search__empty[hidden] { display: none; }
 
 /* ---------- Pomieszczenie: hero i wstęp ---------- */
-.collection-hero__title--room { font-size: clamp(3rem, 1.4rem + 6.4vw, 8rem); line-height: 0.94; text-wrap: balance; max-width: 14ch; }
+/* min-width: pole nigdy nie jest węższe niż najdłuższe słowo („Arbeitszimmermöbel”), więc słowo nie pęka w środku */
+.collection-hero__title--room { font-size: clamp(3rem, 1.4rem + 6.4vw, 8rem); line-height: 0.94; text-wrap: balance; max-width: 14ch; min-width: min-content; }
+@media (max-width: 36rem) { html:lang(de) .collection-hero__title--room { font-size: clamp(1.75rem, 9.2vw, 3rem); } }
+@media (max-width: 22.5rem) { .collection-hero__title--room { font-size: 2.5rem; } }
 .room-intro { max-width: 52rem; margin-top: 0; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.5; }
 .page-room .collection-intro { padding-block: var(--space-7) 0; }
 
@@ -694,6 +739,7 @@ h1, h2, .section__title { letter-spacing: -0.01em; }
 .gallery__more img { width: 100%; height: 100%; object-fit: contain; transition: transform 600ms var(--ease-expo); }
 .gallery__more a:hover img { transform: scale(1.04); }
 .gallery__more a[aria-current="true"] { outline: 1.5px solid var(--color-text); outline-offset: -1.5px; }
+.gallery__more a[aria-current="true"]:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
 /* Rysunek wymiarowy producenta i paczki */
 .dims-drawing--photo { margin: 0; background: #fff; padding: var(--space-3); border: 1px solid var(--color-line); max-height: none; }
 .dims-drawing--photo img { width: 100%; height: auto; }
@@ -704,6 +750,8 @@ h1, h2, .section__title { letter-spacing: -0.01em; }
 .product-card .media--contain, .gallery__item .media--contain, .gallery__more a { background: var(--color-surface); box-shadow: none; }
 .product-card .media--contain .media__img, .gallery__item .media--contain .media__img, .gallery__more img, .type-tile__thumb img { mix-blend-mode: multiply; }
 .dims-drawing--photo img { max-height: 34rem; object-fit: contain; }
+.dims-drawing--photo a { position: relative; display: block; }
+.js .dims-drawing--photo a { cursor: zoom-in; }
 
 /* ---------- Mapa salonów: województwa (granice PRG) ---------- */
 .poland-map svg { overflow: visible; }
@@ -714,7 +762,7 @@ h1, h2, .section__title { letter-spacing: -0.01em; }
 .poland-map__store { cursor: pointer; }
 .poland-map__store:hover { fill: var(--color-dark); }
 .store__offer, .store__approx { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
-.store-directory__group:target { scroll-margin-top: 8rem; }
+.store-directory__group { scroll-margin-top: 8rem; }
 
 /* ==========================================================================
    Podstrony w jednym stylu ze stroną główną (8.11.2026): bez beżowych „pudełek” z poprzedniego szablonu.
@@ -805,7 +853,7 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .product-card--flip.is-ready .product-card__link:hover .media__img { opacity: 0; transition: opacity 500ms var(--ease-expo); }
 .product-card__title { margin: 1rem 0 0; font: var(--weight-display) 1.1875rem/1.25 var(--font-display); letter-spacing: -0.005em; }
 .product-card__link:hover .product-card__title { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-.product-card__meta { display: grid; gap: 0.25rem; margin-top: 0.375rem; font-size: 0.875rem; line-height: 1.4; color: var(--color-text-muted); }
+.product-card__meta { display: grid; align-content: space-between; gap: 0.25rem; margin-top: 0.375rem; font-size: 0.875rem; line-height: 1.4; color: var(--color-text-muted); }
 .product-card__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 0.625rem; margin: 0.875rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--color-line); font-size: 0.8125rem; color: var(--color-text-muted); }
 .product-card__foot .product-card__dots { display: flex; gap: 0.25rem; margin: 0; }
 .product-card__foot .product-card__dots i { width: 0.875rem; height: 0.875rem; }
@@ -906,6 +954,8 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .card-grid--articles { grid-template-columns: 1fr; gap: 1.5rem; }
 @media (min-width: 48rem) { .card-grid--articles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; } }
 @media (min-width: 64rem) { .card-grid--articles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } }
+/* dwie kolumny: trzeci artykuł zostałby sam w drugim rzędzie */
+@media (min-width: 48rem) and (max-width: 63.99rem) { #przeczytaj-tez .article-card:nth-child(3) { display: none; } }
 .article-card, .article-card--cover, .section--alt .article-card, .section--band .article-card {
   position: relative; display: flex; flex-direction: column; gap: 0; padding: 0; border: 0; border-radius: 0;
   background: var(--color-surface); overflow: hidden;
@@ -1066,8 +1116,9 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .about-hero__media .media__img { filter: var(--photo-grade); }
 .about-hero__title { font-size: var(--text-5xl); line-height: 1; letter-spacing: -0.025em; text-wrap: balance; }
 .about-hero__lead { max-width: 36rem; font-size: clamp(1.25rem, 1rem + 0.7vw, 1.5rem); line-height: 1.45; color: color-mix(in srgb, var(--color-text) 82%, var(--color-bg)); }
+.about-hero__text { display: grid; gap: var(--space-4); }
 @media (min-width: 64rem) {
-  .about-hero__text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); align-items: end; }
+  .about-hero__text { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); align-items: end; }
 }
 .about-stats { margin-top: var(--space-8); border-block: 1px solid var(--color-line-strong); }
 .about-stats__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 auto; padding-block: 0; list-style: none; }
@@ -1129,6 +1180,7 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
   background: var(--color-dark); color: rgb(255 255 255 / 0.82); font-style: normal; box-shadow: var(--shadow-overlay);
 }
 .contact-card a { color: #fff; }
+.contact-card :focus-visible { outline-color: var(--color-focus-on-dark); }
 .contact-card__name { margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: var(--weight-medium); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-brass); }
 .contact-card__big { font: var(--weight-display) clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.2 var(--font-display); text-decoration: none; overflow-wrap: anywhere; }
 .contact-card__big:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
@@ -1186,8 +1238,9 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .site-search:empty { display: none; }
 .site-search__list { display: grid; max-height: min(26rem, 60vh); overflow-y: auto; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-line); }
 .site-search__item { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.875rem; align-items: center; padding: 0.5rem 0.25rem; text-decoration: none; color: var(--color-text); border-bottom: 1px solid var(--color-line); }
-.site-search__item:hover, .site-search__item:focus-visible { background: var(--color-surface); outline: 0; }
-.site-search__thumb { display: grid; place-items: center; width: 4rem; aspect-ratio: 1; background: var(--color-surface); overflow: hidden; }
+.site-search__item:hover, .site-search__item:focus-visible { background: var(--color-surface); }
+.site-search__item:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.site-search__thumb { display: grid; grid-template-rows: 100%; place-items: center; width: 4rem; aspect-ratio: 1; background: var(--color-surface); overflow: hidden; }
 .site-search__thumb img { width: 88%; height: 88%; object-fit: contain; mix-blend-mode: multiply; }
 .site-search__text { display: grid; gap: 0.125rem; min-width: 0; }
 .site-search__text b { font: var(--weight-display) 1.0625rem/1.25 var(--font-display); }
@@ -1220,7 +1273,7 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .advisor-studio__spots, .advisor-studio__boxes { position: absolute; left: var(--cx, 0px); top: var(--cy, 0px); width: var(--cw, 100%); height: var(--ch, 100%); margin: 0; padding: 0; list-style: none; pointer-events: none; }
 .advisor-studio__spot { position: absolute; left: var(--x); top: var(--y); pointer-events: auto; }
 /* kropka pod kursorem (albo z fokusem) razem z etykietą leży nad pozostałymi: link „Zobacz mebel” nie chowa się pod numerkami */
-.advisor-studio__spot:is(:hover, :focus-within) { z-index: 2; }
+.advisor-studio__spot:is(:hover, :focus-within, .is-open) { z-index: 2; }
 /* kropka w prawej części zdjęcia: etykieta otwiera się w lewo, żeby nie wyszła poza kadr */
 .advisor-studio__spot.is-left .advisor-studio__label { left: auto; right: calc(50% + 1.5rem); }
 .advisor-studio__spot a { position: absolute; left: 0; top: 0; translate: -50% -50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; text-decoration: none; color: var(--color-text); }
@@ -1243,7 +1296,7 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
   .advisor-studio__label-img { width: 3rem; height: 3rem; }
 }
 .advisor-studio__label small { font: var(--weight-medium) 0.75rem/1.3 var(--font-sans); color: var(--color-accent); }
-.advisor-studio__spot a:is(:hover, :focus-visible) .advisor-studio__label { opacity: 1; visibility: visible; transition: opacity 200ms ease, visibility 0s; }
+.advisor-studio__spot:is(.is-open, :has(> a:is(:hover, :focus-visible))) .advisor-studio__label { opacity: 1; visibility: visible; transition: opacity 200ms ease, visibility 0s; }
 /* Mebel na wizualizacji da się chwycić i przestawić: obszar jego bryły pod kropkami (gdy model ustawił mebel sam: pole
    wokół kropki). Myszą od razu, palcem po przytrzymaniu, więc zwykły ruch palca po zdjęciu dalej przewija stronę. */
 .advisor-studio__area { position: absolute; min-width: 3rem; min-height: 3rem; pointer-events: auto; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -1284,6 +1337,9 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .advisor-studio__status.is-loading { flex-direction: column; align-items: stretch; gap: 0.625rem; width: min(22rem, 90%); }
 .advisor-studio__status[hidden] { display: none; }
 .advisor-studio__status { z-index: 3; }
+/* komunikat nie blokuje zdjęcia: pierwsze dotknięcie go zamyka i trafia w mebel pod nim (advisor.ts, closeNote) */
+.advisor-studio__status:not(.is-loading) { padding-block: 0.375rem; padding-right: 0.25rem; pointer-events: none; }
+.advisor-studio__status > button { pointer-events: auto; }
 /* Bryły mebli na zdjęciu klienta (lib/room-box.js): każda bryła w swoim SVG na całym kadrze (viewBox = piksele zdjęcia),
    ściany półprzezroczyste (front najjaśniejszy, jak na obrazie dla modelu), ciemne krawędzie z jasną obwódką (czytelne
    także na ciemnym zdjęciu), numer na froncie. Bliższa bryła zasłania dalszą (z-index liczy advisor.ts). Wybrana albo
@@ -1531,9 +1587,10 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .advisor-studio__token:not(:disabled):is(:hover, :focus-visible) { color: var(--color-text); }
 .advisor-studio__token:disabled { cursor: default; }
 .advisor-studio__picked li.is-lifted, .advisor-studio__offer-list li.is-lifted { opacity: 0.45; }
-/* kafel mebla w pasku pod zdjęciem: palec w bok przewija pasek, w górę ciągnie mebel na zdjęcie (advisor.ts startDrag 'offer') */
-/* pan-up: ruch palca w dół przewija stronę (Safari go nie zna i zostaje przy pan-x); ruch w górę, do zdjęcia, podnosi mebel */
-.advisor-offer[aria-pressed] { touch-action: pan-x; touch-action: pan-x pan-up; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* kafel mebla w pasku pod zdjęciem: zwykły ruch palca przewija pasek albo stronę, a po krótkim przytrzymaniu (is-armed)
+   mebel jest chwycony i idzie za palcem na zdjęcie (advisor.ts startDrag 'offer') */
+.advisor-studio__offer-list li.is-armed .advisor-offer { scale: 0.94; box-shadow: inset 0 0 0 2px var(--color-brass); transition: scale 160ms var(--ease-out); }
+.advisor-offer[aria-pressed] { touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .advisor-offer[aria-pressed] img { pointer-events: none; -webkit-user-drag: none; }
 .advisor-studio__token .advisor-studio__ico {
   position: absolute; right: -0.3125rem; bottom: -0.3125rem; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%;
@@ -1638,6 +1695,29 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .product__summary > .cta-row .btn { flex: 1 1 12rem; }
 .product__summary > .summary__facts { margin-top: var(--space-3); }
 .page-product .product-scene { margin-top: var(--space-8); }
+/* bez zdjęcia aranżacji (FLY) szara sekcja „Gdzie kupić” stoi zaraz pod danymi mebla */
+.product:has(+ .section--alt) { padding-bottom: var(--space-8); }
+/* inny rozmiar albo wersja tego samego modelu (łóżka, zestawy kuchenne): linki w rzędzie */
+.versions { display: grid; gap: var(--space-2); }
+.versions__label { margin: 0; font-weight: var(--weight-medium); }
+.versions__list { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.versions__link { display: grid; place-items: center; min-width: 4.5rem; min-height: 2.75rem; padding: 0 var(--space-3); border: var(--border); color: var(--color-text); font-variant-numeric: tabular-nums; text-decoration: none; }
+.versions__link:hover { border-color: var(--color-text); }
+.versions__link[aria-current] { border-color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }
+.variants--one { display: flex; align-items: center; gap: var(--space-3); margin: 0; font-weight: var(--weight-medium); }
+/* Telefon i tablet: kolory jako same próbki w rzędzie (nazwę wybranego podaje „Kolor: …”), cena i kolory bliżej zdjęcia,
+   żeby zmianę koloru było widać */
+@media (max-width: 63.99rem) {
+  .product { gap: var(--space-4); }
+  .product__desc { margin-top: var(--space-5); }
+  .js .gallery__caption:not(.gallery__caption--other) { display: none; }
+  .js .gallery__more { margin-top: 0; }
+  .js .variants__list { display: flex; flex-wrap: wrap; }
+  .js .variant { position: relative; padding: 0.5rem; }
+  .js .variant input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .js .variant:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  .js .variant__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 
 /* --- zdjęcie główne: powiększenie na cały ekran --- */
 .gallery__item { position: relative; }
@@ -1650,11 +1730,13 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .zoom[open] { display: grid; place-items: center; }
 .zoom::backdrop { background: var(--color-surface); }
 .zoom__img { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; mix-blend-mode: multiply; cursor: zoom-in; }
-/* przybliżenie: zdjęcie do 2,5 raza szersze niż ekran (nie większe niż oryginał), kadr przesuwa palec albo mysz */
+/* przybliżenie: zdjęcie w pełnym rozmiarze pliku, do 2,5 raza szersze niż ekran, nigdy rozciągnięte; kadr przesuwa palec albo mysz */
 .zoom.is-big { place-items: start; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
-.zoom.is-big .zoom__img { width: min(250vw, max(100%, var(--w, 100%))); max-width: none; max-height: none; margin: auto; cursor: zoom-out; }
+.zoom.is-big .zoom__img { width: min(250vw, var(--w)); max-width: none; max-height: none; margin: auto; cursor: zoom-out; }
 .zoom.is-big .zoom__close { position: fixed; z-index: 2; }
 .zoom.is-big :is(.zoom__nav, .zoom__count) { display: none; }
+.zoom.is-full .zoom__img { cursor: default; }
+.zoom.is-full .zoom__tip { display: none; }
 :is(.zoom__close, .zoom__nav) { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; background: var(--color-bg); color: var(--color-text); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
 :is(.zoom__close, .zoom__nav):hover { background: var(--color-text); color: var(--color-bg); }
 :is(.zoom__close, .zoom__nav) .ico { width: 1.25rem; height: 1.25rem; }
@@ -1785,3 +1867,18 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 @media (max-width: 22.5rem) { :is(.page-header__title, .faq__title) { font-size: clamp(1.625rem, 9vw, 2rem); hyphens: auto; } }
 /* Długie nazwy cech po niemiecku („Rückwand (sichtbarer Teil)”, „Schubladenführungen”): tabela nie wychodzi za ekran */
 @media (max-width: 22.5rem) { .data-table th[scope="row"] { width: 42%; overflow-wrap: anywhere; hyphens: auto; } }
+
+/* Dotyk: telefon, e-mail i linki akcji mają pole wysokie na 44 px */
+@media (pointer: coarse) {
+  :is(.contact-card a, .site-footer__contact a, .spread__cta .link) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .summary__collection a { position: relative; display: inline-block; padding-block: 0.75rem; margin-block: -0.75rem; }
+}
+
+/* Tryb wysokiego kontrastu Windows: mnożenie z tłem gasi zdjęcia mebli, a systemowe kolory gaszą próbki kolorów i ramki przycisków */
+@media (forced-colors: active) {
+  img, .product-card__second { mix-blend-mode: normal !important; }
+  .variant__chip, .swatch, .swatches__chip, .cat-swatch,
+  :is(.product-card__dots, .featured-tile__dots, .spread__dots, .hero-curtain__meta, .collection-hero__dots, .advisor-finish) i { forced-color-adjust: none; }
+  .btn { border: 1px solid ButtonText; }
+}
+@media (forced-colors: active) and (prefers-color-scheme: dark) { .site-header__logo img { filter: brightness(0) invert(1) !important; } }

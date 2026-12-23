@@ -7,14 +7,16 @@
 //
 // Kształt (krótkie klucze, plik ma kilkaset kB):
 //   types:       [{ id, name, plural }] w kolejności katalogu „od szaf do kredensów”
-//   collections: [{ slug, name, count, isNew, finishes: [{ l, hex }], cover: [{ i, w, h, s }], banner, url, note?, line? }]
+//   collections: [{ slug, name, count, isNew, finishes: [{ l, hex }], cover: [{ i, w, h, s }], banner, url, line? }]
 //                cover = 2–3 packshoty 480 px w prawdziwych proporcjach wysokości (s = wysokość w % pasa okładki);
 //                line = szerszy rząd do nagłówka kolekcji, która nie ma zdjęcia aranżacji (FLY)
-//   products:    [{ id, c, code, name, kind, type, rooms, dims, size, info?, url, v: [{ label, hex, img, w, h, big }] }]
+//   products:    [{ id, c, code, name, kind, type, rooms, dims, size, info?, url, v: [{ label, hex, img, w, h, big }], k }]
+//                k = słowa do szukania z indeksu wyszukiwarki w nagłówku (szukaj.json.ts): cechy, domowe nazwy, pomieszczenia
 import type { APIRoute } from 'astro';
 import { srcOf, TYPICAL_H, type PublicImage } from '../../lib/images';
 import { collections, finishDot, num, products, rooms, types, type Product } from '../../lib/site';
 import { FLY, flyCode, flyImage } from '../../lib/generator-fly';
+import { GET as searchIndex } from './szukaj.json';
 
 /** Kolejność rodzajów w katalogu: od szaf do kredensów. */
 const TYPE_ORDER = ['szafa', 'regal', 'witryna', 'komoda', 'rtv', 'szafka', 'polka', 'lawa', 'stol', 'biurko', 'lozko', 'szafka_nocna', 'toaletka', 'lustro', 'szafka_na_buty', 'wieszak', 'kuchnia', 'kredens'];
@@ -145,7 +147,7 @@ const flyCollection = {
   cover: cover(flyItems, FLY.cover.map(n => `fly-${n}`)),
   // bez zdjęcia aranżacji: w nagłówku kolekcji szerszy rząd mebli
   line: cover(flyItems, FLY.line.map(n => `fly-${n}`), HERO_RATIO, FLY.line.length),
-  banner: null, url: FLY.url, note: FLY.note,
+  banner: null, url: FLY.url,
 };
 
 const allCollections = [...siteCollections, flyCollection].sort(byName);
@@ -155,12 +157,15 @@ const allProducts = items
   .sort((a, b) => order.get(a.c)! - order.get(b.c)! || sortItems(a, b))
   .map(({ _h, _w, ...x }) => x);
 
-export const GET: APIRoute = () =>
-  new Response(
+export const GET: APIRoute = async ctx => {
+  const { meble } = await (await searchIndex(ctx)).json() as { meble: { u: string; k: string }[] };
+  const words = new Map(meble.map(m => [m.u, m.k]));
+  return new Response(
     JSON.stringify({
       types: TYPE_ORDER.map(id => types.find(t => t.id === id)).filter(Boolean).map(t => ({ id: t!.id, name: t!.name, plural: t!.plural })),
       collections: allCollections,
-      products: allProducts,
+      products: allProducts.map(p => ({ ...p, k: words.get(p.url ?? '') })),
     }),
     { headers: { 'Content-Type': 'application/json; charset=utf-8' } },
   );
+};

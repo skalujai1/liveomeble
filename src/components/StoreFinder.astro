@@ -40,15 +40,10 @@ const texts = {
   collectionNames: Object.fromEntries(collectionsAZ.map(c => [c.slug, c.name])),
   headingLevel: headingLevel + 1,
 };
-// Szybki wybór (tylko pełna wyszukiwarka z mapą): miasta z największą liczbą sklepów, link z kodem pocztowym
-// pierwszego sklepu w mieście — działa też bez JavaScriptu (strona czyta ?kod= z adresu).
-const byCity = new Map<string, { city: string; postcode: string; n: number }>();
-for (const r of resellers) {
-  const e = byCity.get(r.city) ?? { city: r.city, postcode: r.postcode, n: 0 };
-  e.n++;
-  byCity.set(r.city, e);
-}
-const quickCities = [...byCity.values()].sort((a, b) => b.n - a.n || a.city.localeCompare(b.city, 'pl')).slice(0, 8);
+// Szybki wybór (tylko pełna wyszukiwarka z mapą): miasta z największą liczbą sklepów, link z nazwą miasta (?kod= czyta skrypt).
+const byCity = new Map<string, number>();
+for (const r of resellers) byCity.set(r.city, (byCity.get(r.city) ?? 0) + 1);
+const quickCities = [...byCity].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pl')).slice(0, 8).map(([city]) => city);
 ---
 <div class:list={['store-finder', { 'store-finder--map': showMap }]} id={id} data-store-finder data-limit={limit} data-sync-url={syncUrl ? '1' : undefined}>
   <div class="store-finder__main">
@@ -101,7 +96,7 @@ const quickCities = [...byCity.values()].sort((a, b) => b.n - a.n || a.city.loca
     <nav class="store-finder__quick" aria-labelledby={`${id}-szybko`}>
       <p class="store-finder__quick-title" id={`${id}-szybko`}>Miasta z największą liczbą salonów</p>
       <ul>
-        {quickCities.map(c => <li><a href={`/gdzie-kupic/?kod=${c.postcode}`}>{c.city}</a></li>)}
+        {quickCities.map(c => <li><a href={`/gdzie-kupic/?kod=${encodeURIComponent(c)}`}>{c}</a></li>)}
       </ul>
     </nav>
   )}

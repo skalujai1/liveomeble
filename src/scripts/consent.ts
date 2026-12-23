@@ -24,7 +24,10 @@ function clearAnalyticsCookies() {
 function save(c: Omit<Consent, 'v' | 'at'>) {
   const full: Consent = { v: 1, ...c, at: new Date().toISOString() };
   if (!full.analytics) clearAnalyticsCookies();
-  try { localStorage.setItem(KEY, JSON.stringify(full)); } catch { /* tryb prywatny — decyzja tylko na tę wizytę */ }
+  try {
+    if (!full.analytics && !full.marketing) localStorage.removeItem('liveo-kod'); // kod pocztowy (lib/postcode-guess.ts) pamiętamy tylko za zgodą
+    localStorage.setItem(KEY, JSON.stringify(full));
+  } catch { /* tryb prywatny — decyzja tylko na tę wizytę */ }
   activate(full);
   document.dispatchEvent(new CustomEvent('liveo:consent', { detail: full }));
 }
@@ -61,7 +64,9 @@ export function initConsent() {
   if (current) activate(current);
   else show();
 
-  banner.querySelector('[data-consent-accept]')?.addEventListener('click', () => { save({ analytics: true, marketing: true }); hide(); });
+  // zgoda tylko na kategorie pokazane w banerze
+  const shown = (name: string) => !!settings?.querySelector(`input[name="${name}"]`);
+  banner.querySelector('[data-consent-accept]')?.addEventListener('click', () => { save({ analytics: shown('analytics'), marketing: shown('marketing') }); hide(); });
   banner.querySelector('[data-consent-reject]')?.addEventListener('click', () => { save({ analytics: false, marketing: false }); hide(); });
   banner.querySelector('[data-consent-open-settings]')?.addEventListener('click', () => show(true));
   settings?.addEventListener('submit', e => {

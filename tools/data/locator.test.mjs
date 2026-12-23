@@ -1,6 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
 import { normalizePostcode, lookupPostcode, haversineKm, nearestResellers } from '../../src/lib/locator.js';
 import * as locatorExact from '../../src/lib/locator.js';
 
@@ -172,6 +173,35 @@ describe('lookupPostcodeExact', () => {
     const near = nearestResellers(resellers, p, { limit: 3 });
     assert.ok(near[0].distanceKm < 15, `${near[0].name}: ${near[0].distanceKm} km`);
   });
+
+  test('kod miasta jest podpisany miastem, a nie wsią spod tego samego kodu', () => {
+    for (const x of ['62-500 Konin', '64-100 Leszno', '27-400 Ostrowiec Świętokrzyski', '96-300 Żyrardów', '22-600 Tomaszów Lubelski', '36-130 Raniżów', '05-400 Otwock',
+      '05-500 Piaseczno', '82-200 Malbork', '64-980 Trzcianka', '58-260 Bielawa', '43-460 Wisła', '37-420 Rudnik nad Sanem', '13-100 Nidzica', '63-648 Słupia pod Kępnem']) {
+      assert.equal(lookupPostcodeExact(x.slice(0, 6), shard(x.slice(0, 2)))?.place, x.slice(7), x);
+    }
+  });
+});
+
+test('lookupCity na prawdziwych danych: miasto trafia w swoje miejsce, a nie we wieś o tej samej nazwie', async () => {
+  registerHooks({ load: (url, ctx, next) => next(url, url.endsWith('.json') ? { ...ctx, importAttributes: { type: 'json' } } : ctx) }); // places.ts czyta JSON jak Vite
+  const { places } = await import('../../src/lib/places.ts');
+  const miejsca = places.map(p => ({ ...p, codes: p.town ? p.codes : undefined })); // jak /data/miasta.json
+  const miasta = `Warszawa 52.23 21.01, Kraków 50.06 19.94, Wrocław 51.11 17.04, Łódź 51.76 19.46, Poznań 52.41 16.94, Gdańsk 54.35 18.65, Szczecin 53.42 14.55, Bydgoszcz 53.12 18,
+    Toruń 53.02 18.62, Lublin 51.25 22.57, Białystok 53.13 23.17, Katowice 50.26 19.02, Kielce 50.87 20.63, Rzeszów 50.04 22, Olsztyn 53.78 20.49, Opole 50.67 17.93,
+    Zielona Góra 51.94 15.5, Gorzów Wielkopolski 52.73 15.24, Piaseczno 52.08 21.03, Otwock 52.11 21.27, Wieliczka 49.98 20.06, Malbork 54.04 19.03, Konin 52.23 18.25, Leszno 51.84 16.58,
+    Wisła 49.65 18.86, Bielawa 50.69 16.62, Trzcianka 53.04 16.46, Gubin 51.95 14.73, Brzozów 49.69 22.02, Jędrzejów 50.64 20.3, Pisz 53.63 21.81, Strzyżów 49.87 21.79, Olesno 50.88 18.42,
+    Gostyń 51.88 17.01, Łęczyca 52.06 19.2, Oborniki 52.65 16.81, Józefów 52.13 21.23, Mińsk Mazowiecki 52.18 21.57, Świdnik 51.22 22.7, Oleśnica 51.21 17.39, Oława 50.94 17.3,
+    Nowa Sól 51.8 15.71, Giżycko 54.04 21.77, Mrągowo 53.88 21.3, Andrychów 49.86 19.34, Śrem 52.09 17.02, Słubice 52.35 14.57, Kalisz 51.76 18.09, Dębica 50.05 21.41, Sieradz 51.6 18.73,
+    Jelenia Góra 50.9 15.74, Stalowa Wola 50.57 22.07, Żyrardów 52.06 20.45, Tomaszów Lubelski 50.45 23.42, Ostrowiec Świętokrzyski 50.94 21.39, Mława 53.11 20.38, Sandomierz 50.68 21.75,
+    Tarnobrzeg 50.57 21.68, Kutno 52.23 19.35, Mogilno 52.66 17.95, Nakło nad Notecią 53.14 17.6, Kudowa-Zdrój 50.44 16.24, Wałbrzych 50.77 16.27, Siedlce 52.16 22.29, Nowy Sącz 49.62 20.7,
+    Góra 51.67 16.54, Terespol 52.08 23.62, Mikołajki 53.8 21.57, Ożarów 50.89 21.67, Sędziszów 50.57 20.06, Nowogród 53.23 21.88, Radków 50.5 16.4, Pniewy 52.51 16.26, Kępice 54.24 16.89,
+    Ciężkowice 49.79 20.97, Komorniki 52.34 16.81, Nidzica 53.36 20.43, Gołdap 54.31 22.3, Sejny 54.11 23.35, Łosice 52.21 22.72, Radzymin 52.42 21.18, Międzychód 52.6 15.89, Raszyn 52.15 20.92`;
+  const zle = miasta.split(',').flatMap(x => {
+    const [, city, lat, lng] = /^\s*(.+?) ([\d.]+) ([\d.]+)$/.exec(x);
+    const hit = locatorExact.lookupCity(city, resellers, miejsca), km = hit ? haversineKm(hit, { lat: +lat, lng: +lng }) : Infinity;
+    return hit?.city === city && km < 8 ? [] : [`${city}: ${hit?.city ?? 'nieznane'} ${km.toFixed(0)} km`];
+  });
+  assert.deepEqual(zle, []);
 });
 
 test('lookupCity: miasto bez względu na wielkość liter i polskie znaki, nieznane i wieloznaczne → null', () => {
@@ -182,4 +212,45 @@ test('lookupCity: miasto bez względu na wielkość liter i polskie znaki, niezn
   const two = [{ city: 'Nowy Sącz', lat: 1, lng: 1 }, { city: 'Nowy Targ', lat: 2, lng: 2 }];
   assert.equal(lookupCity('nowy', two), null);
   assert.equal(lookupCity('nowy t', two)?.city, 'Nowy Targ');
+});
+
+test('lookupCity z miejscowościami: większe miasto przed początkiem nazwy, środek miasta zamiast salonu', () => {
+  const { lookupCity } = locatorExact;
+  const at = (city, lat, lng, codes) => ({ city, lat, lng, codes });
+  const salony = [at('Opole Lubelskie', 51.147, 21.969), at('Gorzów Wielkopolski', 52.73, 15.24), at('Gostynin', 52.429, 19.462), at('Toruń', 53.03, 18.7),
+    at('Jarocin', 51.972, 17.501), at('Ostrów Mazowiecka', 52.803, 21.895), at('Rzeszów', 50.04, 22)];
+  const miejsca = [at('Opole', 50.667, 17.945, 242), at('Gorzów', 50.03, 19.2), at('Gorzów Wielkopolski', 52.737, 15.229, 90), at('Gorzów Śląski', 51.03, 18.42, 1),
+    at('Toruń', 53.012, 18.6, 80), at('Jarocin', 50.56, 22.32, 1), at('Ostrów', 50.1, 21.5), at('Ostrów Wielkopolski', 51.65, 17.81, 4), at('Gdańsk', 54.35, 18.65, 300), at('Warszawa', 52.23, 21.01, 900)];
+  const miasto = q => lookupCity(q, salony, miejsca)?.city ?? null;
+  assert.equal(miasto('Opole'), 'Opole');
+  for (const q of ['Gorzów', 'Gorzów Wlkp.', 'gorzow wlk']) assert.equal(miasto(q), 'Gorzów Wielkopolski', q); // nie wieś i nie Gorzów Śląski
+  assert.equal(miasto('Gostyń'), null); // nieznane miasto to nie początek Gostynina
+  assert.equal(miasto('Ostrów'), null); // Mazowiecka czy Wielkopolski: trzeba podać kod
+  for (const q of ['Rzeszów, podkarpackie', 'Rzeszów (podkarpackie)', '35060 Rzeszów']) assert.equal(miasto(q), 'Rzeszów', q);
+  for (const q of ['Danzig', 'danzig, Polen']) assert.equal(miasto(q), 'Gdańsk', q);
+  for (const q of ['Warschau', 'Warsaw', 'Varsovia']) assert.equal(miasto(q), 'Warszawa', q);
+  for (const q of ['10115 Berlin', 'constructor']) assert.equal(miasto(q), null, q);
+  assert.deepEqual(lookupCity('Toruń', salony, miejsca), { lat: 53.012, lng: 18.6, city: 'Toruń' }); // nie 0 km od jedynego salonu
+  assert.deepEqual(lookupCity('Jarocin', salony, miejsca), { lat: 51.972, lng: 17.501, city: 'Jarocin' }); // daleka wieś o tej samej nazwie
+});
+
+test('postcodeIn: kod z tekstu, także z miastem; w obcej wersji strony pięć cyfr to nie polski kod', () => {
+  const { postcodeIn } = locatorExact;
+  for (const q of ['35-060', '35060', '35 060', '35-060 Rzeszów', '35 060 Rzeszów', ' 35–060, Rzeszów']) assert.equal(postcodeIn(q), '35-060', q);
+  for (const q of ['Rzeszów', '10115 Berlin', '350600', '35-0600', '160 200', 'łóżko 90 200', 'szafa 80-120', '']) assert.equal(postcodeIn(q), null, q);
+  assert.equal(postcodeIn('10115', true), null);
+  assert.equal(postcodeIn('35-060', true), '35-060');
+});
+
+test('linksToCollection: nazwa kolekcji jako osobne słowo albo symbol mebla', () => {
+  const { linksToCollection } = locatorExact;
+  const yes = (...a) => assert.equal(linksToCollection(...a), true, a[0]), no = (...a) => assert.equal(linksToCollection(...a), false, a[0]);
+  yes('https://www.meble-jaroslaw.pl/kolekcje/aris/97-aris-as-4', 'aris');
+  yes('https://centrummeblowe.pl/kolekcje/g-te', 'g-te');
+  yes('https://szczawnicka.pl/szafki-nocne/szafka-nocna-kb11-liveo', 'kubo', ['KB02', 'KB11']);
+  yes('https://meble-do.pl/asto-an-03-komoda-3d-1s-liveo.html', 'aston', ['AN03']);
+  no('https://www.burzynscymeble.pl/YORK-Y08-szafa-z-lustrem-p5506', 'aris', ['AS08']);
+  no('https://ajron.pl/kategoria/producenci/bogfran/', 'ate', ['AT01']);
+  no('https://milton.example.pl/komody/', 'milton', ['ML01']); // sama nazwa domeny
+  no('https://sklep.pl/oferta/01/', 'fly', ['01']);
 });

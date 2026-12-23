@@ -42,7 +42,7 @@ Przedpokój to zwykle najwęższe pomieszczenie w mieszkaniu, a szafa w nim musi
 
 Głębokość zależy od tego, jak wiszą ubrania. Na drążku wieszaki stoją prostopadle do drzwi. Poradniki podają, że do takiego wieszania potrzeba ok. **60 cm** głębokości, a do lżejszych ubrań, takich jak koszule i bluzki, wystarcza **50–55 cm**. Grube płaszcze i kurtki puchowe potrzebują więcej miejsca niż marynarka.
 
-W katalogu Liveo jest 50 szaf. Większość ma **52–57,5 cm** głębokości zewnętrznej. Szafy z drzwiami przesuwnymi są głębsze, mają 62 cm, bo drzwi jeżdżą po torach przed korpusem. Przy wyborze sprawdź w karcie mebla, czy szafa ma drążek, czy półki, i porównaj głębokość z najgrubszą kurtką w domu.
+Szafy Liveo mają najczęściej **52–57,5 cm** głębokości zewnętrznej. Szafy z drzwiami przesuwnymi są głębsze, mają 62 cm, bo drzwi jeżdżą po torach przed korpusem. Przy wyborze sprawdź w karcie mebla, czy szafa ma drążek, czy półki, i porównaj głębokość z najgrubszą kurtką w domu.
 
 ## Ile przejścia zostanie w korytarzu?
 
@@ -75,7 +75,7 @@ Wysoką szafę warto przymocować do ściany. W przedpokoju to szczególnie waż
 
 Szafa rzadko stoi sama. Przydają się też:
 
-- **lustro na drzwiach szafy:** 18 szaf w katalogu Liveo ma lustro, więc nie potrzebujesz osobnego,
+- **lustro na drzwiach szafy:** część szaf Liveo ma lustro, więc nie potrzebujesz osobnego,
 - **szafka na buty:** płytka, np. [szafka na buty REMI RM11](/produkt/szafka-na-buty-remi-rm11/) ma 30 cm głębokości,
 - **wieszak z półką:** na kurtki, których używasz codziennie, np. [wieszak MATI MI15](/produkt/wieszak-mati-mi15/) albo niższy [wieszak YORK Y13](/produkt/wieszak-york-y13/) o głębokości 24,5 cm,
 - **komplet z jednej kolekcji:** szafy [MONTANA](/kolekcje/montana/) mają szerokości 80, 120 i 160 cm, więc łatwo dobrać je do ściany.

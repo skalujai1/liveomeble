@@ -103,7 +103,7 @@ Zanim zaczniesz, sprawdź wysokość pokoju. Podczas podnoszenia bok szafy obrac
 - Składaj szafę obok miejsca, w którym stanie. Potrzebujesz wolnej podłogi trochę dłuższej, niż szafa jest wysoka.
 - Przekątne zmierz przed przymocowaniem pleców, tak jak przy komodzie. Krzywy korpus to później krzywe drzwi.
 - Podnoś szafę we dwie osoby i nie przesuwaj jej, ciągnąc za nóżki albo cokół.
-- Sprawdź poziomicą, czy stoi prosto w obu kierunkach. W katalogu Liveo regulowane nóżki ma 34 z 391 mebli, przy których opisano nóżki. Przy krzywej podłodze pomogą podkładki albo ślizgacze z regulacją.
+- Sprawdź poziomicą, czy stoi prosto w obu kierunkach. Regulowane nóżki ma tylko część mebli Liveo. Przy krzywej podłodze pomogą podkładki albo ślizgacze z regulacją.
 - Drzwi zawieś dopiero na wypoziomowanym korpusie.
 - Przymocuj szafę do ściany, zanim włożysz do niej ubrania.
 

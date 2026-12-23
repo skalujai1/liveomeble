@@ -39,7 +39,7 @@ Komoda w sypialni ma zwykle dwa zadania. Mieści złożone ubrania, pościel i d
 
 ## Jakie wymiary ma komoda do sypialni?
 
-W katalogu Liveo jest 87 komód. Ich wymiary dobrze pokazują, z czego można wybierać:
+Wymiary komód Liveo dobrze pokazują, z czego można wybierać:
 
 - **szerokość:** od 54,5 do 188 cm,
 - **wysokość:** od 75,4 do 193,8 cm, a połowa komód ma do 87,5 cm,

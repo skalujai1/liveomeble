@@ -84,11 +84,11 @@
       "items": [
         {
           "title": "Wybierz kolekcję i kolor",
-          "text": "Przy meblach podajemy wymiary, kolory, materiały i paczki, a ceny są takie jak w sklepie liveomeble.pl."
+          "text": "Przy meblach podajemy wymiary, kolory, materiały, paczki i ceny."
         },
         {
           "title": "Wpisz kod pocztowy",
-          "text": "Pokażemy najbliższe sklepy partnerskie, które mają wybraną kolekcję."
+          "text": "Pokażemy najbliższe sklepy partnerskie i zaznaczymy te, które mają wybraną kolekcję w sklepie internetowym."
         },
         {
           "title": "Zobacz meble na żywo",
@@ -108,7 +108,7 @@
       "id": "doradca",
       "type": "feature",
       "title": "Wyślij zdjęcie pokoju, <br>podpowiemy komplet",
-      "text": "Doradca wnętrz rozpoznaje pomieszczenie i kolory na zdjęciu, a potem proponuje meble z jednej kolekcji, które do nich pasują. Zdjęcie zostaje na Twoim urządzeniu.",
+      "text": "Doradca wnętrz rozpoznaje pomieszczenie i kolory na zdjęciu, a potem proponuje meble z jednej kolekcji, które do nich pasują. Kolory odczytuje Twoja przeglądarka. Gdy wybierzesz mebel do wstawienia, zdjęcie trafia za Twoją zgodą do modeli AI, które odczytują perspektywę pokoju, wstawiają meble i zaznaczają, gdzie stoją.",
       "note": "Doradca podpowiada, ale nie mierzy. Przed zakupem sprawdź wymiary.",
       "cta": {
         "label": "Wypróbuj doradcę wnętrz",
@@ -145,11 +145,7 @@
       "items": [
         {
           "title": "Klienci z naszej strony",
-          "text": "Wyszukiwarka sklepów kieruje klientów do najbliższego partnera z wybraną kolekcją."
-        },
-        {
-          "title": "Strefa partnera online",
-          "text": "Ceny partnerskie, stany magazynowe i zamówienia bez przepisywania z maila."
+          "text": "Wyszukiwarka na naszej stronie pokazuje klientom najbliższe salony partnerskie."
         },
         {
           "title": "Meble projektowane w kompletach",
@@ -175,11 +171,11 @@
     "items": [
       {
         "q": "Gdzie kupię meble Liveo?",
-        "a": "Meble Liveo kupisz w salonach partnerskich, bo Liveo nie ma własnych sklepów. Wpisz kod pocztowy na stronie [Gdzie kupić](/gdzie-kupic/), a pokażemy najbliższe salony z wybraną kolekcją."
+        "a": "Meble Liveo kupisz w salonach partnerskich, bo Liveo nie ma własnych sklepów. Wpisz kod pocztowy na stronie [Gdzie kupić](/gdzie-kupic/), a pokażemy najbliższe salony partnerskie i zaznaczymy te, które mają wybraną kolekcję w sklepie internetowym."
       },
       {
         "q": "Skąd są ceny na stronie?",
-        "a": "Ceny i [promocje](/promocje/) są takie jak w sklepie liveomeble.pl. Meble sprzedają salony partnerskie, więc przed zakupem potwierdź w salonie cenę, termin dostawy i koszt montażu."
+        "a": "Ceny i [promocje](/promocje/) podaje Liveo. Meble sprzedają salony partnerskie, więc przed zakupem potwierdź w salonie cenę, termin dostawy i koszt montażu."
       },
       {
         "q": "Czy zobaczę meble na żywo przed zakupem?",

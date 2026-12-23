@@ -126,10 +126,10 @@
       },
       "remove": "Usuń {name} z zamówienia",
       "summary": {
-        "net": "Pozycje",
+        "net": "Sztuki",
         "vat": "Paczki",
         "gross": "Waga brutto (ok.)",
-        "items": "plural.items"
+        "items": "Pozycje"
       },
       "delivery": {
         "title": "Dostawa",
@@ -144,7 +144,7 @@
       "leadTimeNote": "Ceny i termin realizacji potwierdzi opiekun handlowy po otrzymaniu zamówienia.",
       "submit": "Wyślij zamówienie",
       "submitDemo": "Wyślij zamówienie (DEMO)",
-      "confirm": "Wysłać zamówienie: {gross}?",
+      "confirm": "Wysłać zamówienie: {qty} szt.?",
       "success": {
         "title": "Zamówienie przyjęte",
         "text": "Numer zamówienia na stronie: {webOrderId}. Gdy trafi do systemu Liveo, zobaczysz tu jego numer w Navireo i status.",
@@ -163,7 +163,7 @@
         "date": "Data",
         "web": "Nr na stronie",
         "erp": "Nr w Navireo",
-        "value": "Pozycje",
+        "value": "Sztuki",
         "status": "Status"
       },
       "statuses": {

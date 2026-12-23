@@ -3,15 +3,19 @@
 // Bez kodu konkretnej strony: strona podaje dane (leniwie), bieżący wybór, limity, pomieszczenie i co zrobić po
 // zapisaniu. Dziś używa go generator aranżacji (/generator/, scripts/generator.ts); tak samo może go użyć doradca.
 // Wygląd: styles/catalog-picker.css (klasy cat-*). Dane: /data/katalog-okna.json (src/pages/data/katalog-okna.json.ts).
+// Szukanie rozumie to samo co wyszukiwarka w nagłówku (lib/search-words.ts).
+import { findWords, hay, norm, wordsOf } from '../lib/search-words';
 
 export type CatalogVariant = { label: string; hex: string[]; img: string; w: number; h: number; big: string };
 export type CatalogProduct = {
   id: string; c: string; code: string; name: string; kind: string; type: string; rooms: string[];
   dims: string; size: string; info?: string; url: string | null; v: CatalogVariant[];
+  /** Słowa do szukania spoza karty: cechy („z lustrem”), domowe nazwy („stolik kawowy”), pomieszczenia. */
+  k?: string;
 };
 export type CatalogCollection = {
   slug: string; name: string; count: number; isNew: boolean; finishes: { l: string; hex: string[] }[];
-  cover: { i: string; w: number; h: number; s: number }[]; banner: string | null; url: string | null; note?: string;
+  cover: { i: string; w: number; h: number; s: number }[]; banner: string | null; url: string | null;
   /** Szerszy rząd mebli do nagłówka kolekcji bez zdjęcia aranżacji. */
   line?: { i: string; w: number; h: number; s: number }[];
 };
@@ -74,8 +78,7 @@ const plural = (n: number, one: string, few: string, many: string) => {
 export const pieces = (n: number) => `${n} ${plural(n, 'mebel', 'meble', 'mebli')}`;
 const colours = (n: number) => `${n} ${plural(n, 'kolor', 'kolory', 'kolorów')}`;
 const collectionsN = (n: number) => `${n} ${plural(n, 'kolekcja', 'kolekcje', 'kolekcji')}`;
-const norm = (s: string) => s.toLocaleLowerCase('pl').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
-const compact = (s: string) => norm(s).replace(/[^a-z0-9]+/g, '');
+const compact = (s: string) => norm(s).replace(/ /g, '');
 const initial = (name: string) => name.charAt(0).toLocaleUpperCase('pl');
 /** „Dąb cremona torro / antracyt mat”, „Dąb cremona torro / biały mat” → „antracyt mat”, „biały mat” (wspólny korpus
  *  widać na kółku koloru); etykieta bez wspólnego początku zostaje cała. */
@@ -129,7 +132,8 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let openNow = false;
 
-/** Otwiera katalog. Zamknięcie bez zapisu (×, Esc) porzuca zmiany w wyborze. */
+/** Otwiera katalog. Krzyżyk (na dotyku także „Wstecz”) zapisuje zmieniony wybór jak „Zapisz wybór”, Esc na klawiaturze go porzuca.
+ *  Wymiana jednego mebla (swap) działa tylko z przycisku. */
 export function openCatalogPicker(opts: PickerOptions): void {
   if (openNow) return;
   openNow = true;
@@ -143,6 +147,11 @@ export function openCatalogPicker(opts: PickerOptions): void {
 
   let draft: PickItem[] = (opts.selected ?? []).map(x => ({ ...x }));
   let mode: PickMode = opts.mode ?? (draft.length > max ? 'collection' : 'manual');
+  let undo: { draft: PickItem[]; mode: PickMode } | null = null; // wybór sprzed „Cała kolekcja”, do następnej zmiany mebli
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const key = () => JSON.stringify(draft.map(x => [x.id, x.color]));
+  const start = key();
+  const keep = () => { if (!opts.swap && key() !== start) saved = { go: false }; };
   let data: CatalogData | null = null;
   type View = { kind: 'collections' } | { kind: 'collection'; slug: string } | { kind: 'search' };
   let view: View = { kind: 'collections' };
@@ -151,7 +160,8 @@ export function openCatalogPicker(opts: PickerOptions): void {
   let gridScroll = 0;
   let saved: { go: boolean } | null = null;
   const chosen = new Map<string, number>(); // mebel → wariant pokazany na karcie
-  let index: { p: CatalogProduct; s: string; c: string }[] = [];
+  const hinted = new Map<string, number>(); // to samo z wpisanego koloru („biała komoda”), tylko w wynikach wyszukiwania
+  let index: { p: CatalogProduct; n: string; s: string; w: number }[] = [];
   const limit = () => (mode === 'collection' ? maxSet : max);
   const limitMsg = () => `Najwyżej ${pieces(limit())} w kadrze. Usuń jeden, żeby dodać inny.`;
   const swapping = () => !!opts.swap && limit() === 1;
@@ -175,7 +185,8 @@ export function openCatalogPicker(opts: PickerOptions): void {
   const trayList = h('ul', { class: 'cat-tray__list', 'aria-label': 'Wybrane meble' });
   const trayCount = h('b', { class: 'cat-tray__count' });
   const trayNote = h('p', { class: 'cat-tray__note' });
-  const clearBtn = h('button', { class: 'cat-link cat-tray__clear', type: 'button', onclick: () => { draft = []; mode = 'manual'; say('Wybór wyczyszczony.'); sync(); } }, 'Wyczyść');
+  const clearBtn = h('button', { class: 'cat-link cat-tray__clear', type: 'button', onclick: () => { draft = []; mode = 'manual'; undo = null; say('Wybór wyczyszczony.'); sync(); } }, 'Wyczyść');
+  const undoBtn = h('button', { class: 'cat-link', type: 'button', onclick: undoWhole }, 'Cofnij');
   const saveBtn = h('button', { class: 'cat-btn cat-btn--line', type: 'button', onclick: () => finishWith(false) }, labels.save) as HTMLButtonElement;
   const goBtn = labels.saveAndGo ? h('button', { class: 'cat-btn cat-btn--dark', type: 'button', onclick: () => finishWith(true) }, labels.saveAndGo, icon('<path d="M5 12h13M13 6l6 6-6 6"/>')) as HTMLButtonElement : null;
 
@@ -186,7 +197,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
         h('p', { class: 'cat__kicker' }, opts.kicker ?? 'Kolekcje od A do Z'),
         h('h2', { class: 'cat__title', id: 'cat-title' }, opts.title ?? 'Katalog Liveo')),
       h('div', { class: 'cat-search' }, icon(I.search, 'cat-ico cat-search__ico'), search, searchClear),
-      h('button', { class: 'cat__close', type: 'button', 'aria-label': 'Zamknij katalog', title: 'Zamknij', onclick: () => dlg.close() }, icon(I.x))),
+      h('button', { class: 'cat__close', type: 'button', 'aria-label': 'Zamknij katalog', title: 'Zamknij', onclick: () => { keep(); dlg.close(); } }, icon(I.x))),
     body,
     h('footer', { class: 'cat-tray' },
       h('div', { class: 'cat-tray__sel' },
@@ -201,6 +212,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
     saved = { go };
     dlg.close();
   }
+  dlg.addEventListener('cancel', () => { if (touch) keep(); });
   dlg.addEventListener('close', () => {
     clearTimeout(liveT);
     clearTimeout(searchT);
@@ -235,7 +247,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
   dlg.showModal();
   // na komputerze od razu pole wyszukiwania; na telefonie bez klawiatury na pół ekranu
   if (matchMedia('(min-width: 48rem) and (pointer: fine)').matches) search.focus();
-  else (dlg.querySelector('.cat__close') as HTMLElement).focus();
+  else (dlg.querySelector('.cat__close') as HTMLElement).focus({ focusVisible: touch ? false : undefined } as FocusOptions); // Safari po dotknięciu rysowało ramkę
 
   renderTray();
   loadData();
@@ -245,8 +257,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
       data = d;
       index = d.products.map(p => {
         const c = coll(p.c), t = type(p.type);
-        const text = [p.name, p.code, p.kind, t?.name, t?.plural, c?.name, ...p.v.map(v => v.label)].filter(Boolean).join(' ');
-        return { p, s: norm(text), c: compact(text) };
+        return { p, n: p.name, s: hay([p.name, p.code, t?.name, t?.plural, c?.name, ...p.v.map(v => v.label), p.k].filter(Boolean).join(' ')), w: parseFloat(p.size.replace(',', '.')) || 0 };
       });
       // karty pokazują kolor wybranego mebla
       for (const it of draft) {
@@ -272,7 +283,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
   function variantOf(p: CatalogProduct) {
     const it = picked(p.id);
     if (it) { const i = p.v.findIndex(v => v.label === it.color); if (i >= 0) return i; }
-    return chosen.get(p.id) ?? 0;
+    return hinted.get(p.id) ?? chosen.get(p.id) ?? 0;
   }
   function snap(p: CatalogProduct, vi: number): PickItem {
     const c = coll(p.c), v = p.v[vi] ?? p.v[0];
@@ -294,6 +305,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
   function render(focusTitle = false) {
     if (!data) return;
     const v = view;
+    hinted.clear();
     let el: HTMLElement;
     if (v.kind === 'collection') el = renderCollection(coll(v.slug)!);
     else if (v.kind === 'search') el = renderSearch(search.value.trim());
@@ -399,7 +411,6 @@ export function openCatalogPicker(opts: PickerOptions): void {
           h('span', { class: 'cat-crumbs__here', 'aria-current': 'page' }, c.name)),
         opts.swap ? null : whole('bar')),
       hero,
-      c.note ? h('p', { class: 'cat-note' }, c.note) : null,
       h('div', { class: 'cat-tools' }, finishes, opts.swap ? null : whole('tools')),
       groups.map(g => h('section', { class: 'cat-sec', 'aria-label': `${g.title}: ${pieces(g.items.length)}` },
         h('h4', { class: 'cat-sec__title' }, g.title, ' ', h('span', { class: 'cat-sec__n' }, `· ${g.items.length}`)),
@@ -443,14 +454,23 @@ export function openCatalogPicker(opts: PickerOptions): void {
     const counts = new Map<string, number>();
     for (const p of picks) for (const v of p.v) counts.set(v.label, (counts.get(v.label) ?? 0) + 1);
     const label = finish ?? [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
+    undo ??= draft.length ? { draft, mode } : null;
     draft = picks.map(p => {
       const i = Math.max(0, p.v.findIndex(v => v.label === label));
       chosen.set(p.id, i);
       return snap(p, i);
     });
     mode = 'collection';
-    say(`Kolekcja ${c.name}, pomieszczenie: ${room.label}. Wybrane meble: ${draft.length}.`);
+    say(undo ? `Kolekcja ${c.name} zastąpiła poprzedni wybór. Wybrane meble: ${draft.length}.` : `Kolekcja ${c.name}, pomieszczenie: ${room.label}. Wybrane meble: ${draft.length}.`);
     sync();
+  }
+  function undoWhole() {
+    if (!undo) return;
+    ({ draft, mode } = undo);
+    undo = null;
+    say(`Przywrócono poprzedni wybór. Wybrane meble: ${draft.length}.`);
+    sync();
+    body.querySelector<HTMLElement>('[data-view-title]')?.focus({ preventScroll: true }); // przycisk właśnie zniknął
   }
 
   function card(p: CatalogProduct, withCollection = false) {
@@ -505,6 +525,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
 
   function pickVariant(p: CatalogProduct, i: number) {
     chosen.set(p.id, i);
+    hinted.delete(p.id);
     const k = draft.findIndex(x => x.id === p.id);
     if (k >= 0) draft[k] = snap(p, i);
     sync();
@@ -526,17 +547,26 @@ export function openCatalogPicker(opts: PickerOptions): void {
       draft.push(snap(p, variantOf(p)));
       say(`Dodano: ${p.name}. Wybrane meble: ${draft.length} z ${limit()}.`);
     }
+    undo = null;
     sync();
   }
 
   function renderSearch(q: string) {
-    const tokens = norm(q).split(/\s+/).filter(t => compact(t));
-    const qc = compact(q);
-    const hits = index.filter(x => tokens.every(t => x.s.includes(t) || x.c.includes(compact(t))) || (qc.length > 2 && x.c.includes(qc))).map(x => x.p);
+    const qc = wordsOf(q).join('');
+    const { hits: found, score } = findWords(q, index);
+    // nazwa i symbol wpisane jednym ciągiem („fly01” dla FLY 01); same znaki („?”) nie znajdują nic
+    const hits = (!qc ? [] : found.length || qc.length < 3 ? found : index.filter(x => compact(x.n).includes(qc))).map(x => x.p);
+    for (const p of hits) {
+      const n = p.v.map(v => score(hay(v.label))), i = n.indexOf(Math.max(...n));
+      if (n[i] > n[chosen.get(p.id) ?? 0]) hinted.set(p.id, i);
+    }
     const colls = data!.collections.filter(c => qc && compact(c.name).includes(qc));
     const groups = data!.collections.map(c => ({ c, items: hits.filter(p => p.c === c.slug) })).filter(g => g.items.length);
     const typeRank = new Map(data!.types.map((t, i) => [t.id, i]));
-    for (const g of groups) g.items.sort((a, b) => (typeRank.get(a.type) ?? 99) - (typeRank.get(b.type) ?? 99));
+    // „lustro”: najpierw lustra, dopiero potem szafy z lustrem
+    const asked = (p: CatalogProduct) => score(hay(`${type(p.type)?.name} ${type(p.type)?.plural}`));
+    for (const g of groups) g.items.sort((a, b) => asked(b) - asked(a) || (typeRank.get(a.type) ?? 99) - (typeRank.get(b.type) ?? 99));
+    groups.sort((a, b) => asked(b.items[0]) - asked(a.items[0]));
     const summary = hits.length
       ? `${pieces(hits.length)} w ${groups.length} ${groups.length === 1 ? 'kolekcji' : 'kolekcjach'}`
       : `Brak wyników dla „${q}”. Wpisz nazwę kolekcji, symbol (np. DT01) albo rodzaj mebla.`;
@@ -580,9 +610,10 @@ export function openCatalogPicker(opts: PickerOptions): void {
       ...Array.from({ length: Math.max(0, lim - n) }, () => h('li', { class: 'cat-thumb is-empty', 'aria-hidden': 'true' })));
     trayList.classList.toggle('is-many', lim > 6); // generator: do 10 miniatur w jednym rzędzie
     trayCount.textContent = `${n} z ${lim}`;
-    trayNote.textContent = swapping()
+    trayNote.textContent = undo ? 'Kolekcja zastąpiła poprzedni wybór.' : swapping()
       ? (n ? 'Kliknięcie innego mebla zmienia wybór.' : 'Wybierz jeden mebel. Stanie w miejscu obecnego.')
       : n >= lim ? limitMsg() : n ? (mode === 'collection' ? `Komplet z kolekcji: do ${pieces(maxSet)} w kadrze.` : '') : 'Dodaj meble z kolekcji albo całą kolekcję do pomieszczenia.';
+    if (undo) trayNote.append(' ', undoBtn);
     clearBtn.hidden = !n;
     if (goBtn) goBtn.disabled = !n;
     if (opts.swap) saveBtn.disabled = !n; // wymiana bez wybranego mebla nic by nie zmieniła
@@ -590,6 +621,7 @@ export function openCatalogPicker(opts: PickerOptions): void {
   function remove(id: string) {
     const it = picked(id);
     draft = draft.filter(x => x.id !== id);
+    undo = null;
     if (!draft.length) mode = 'manual';
     if (it) say(`Usunięto: ${it.name}. Wybrane meble: ${draft.length} z ${limit()}.`);
     sync();

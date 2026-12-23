@@ -217,6 +217,7 @@ export function initGenerator() {
   const keyMsg = $('[data-gen-key-msg]');
   const keyChange = $<HTMLButtonElement>('[data-gen-key-change]');
   const keyCancel = $<HTMLButtonElement>('[data-gen-key-cancel]');
+  const teamNote = $('[data-gen-team]');
   const stage = $('[data-gen-stage]');
   const stageTitle = $('#gen-podglad');
   const frame = $('[data-gen-frame]');
@@ -312,6 +313,7 @@ export function initGenerator() {
     keySaved.hidden = !has || editing;
     keyForm.hidden = has && !editing;
     keyCancel.hidden = !has || !editing;
+    teamNote.hidden = has;
     keyMsg.textContent = msg;
     keyMsg.className = `gen-key__msg${kind ? ` is-${kind}` : ''}`;
     paintGo();
@@ -444,7 +446,7 @@ export function initGenerator() {
       room: { value: room.v, label: room.label },
       kicker: 'Meble do aranżacji',
       title: 'Katalog Liveo',
-      labels: { save: 'Zapisz wybór', saveAndGo: 'Zapisz i generuj' },
+      labels: { save: 'Zapisz wybór', saveAndGo: busy ? null : 'Zapisz i generuj' },
       onSave: (items, info) => {
         sel.items = items;
         sel.mode = items.length ? info.mode : 'manual';
@@ -456,7 +458,7 @@ export function initGenerator() {
       },
       returnFocus: () => {
         if (lastOpener.kind === 'change' && !changeBtn.hidden) return changeBtn;
-        if (lastOpener.kind === 'empty' && !empty.hidden) return openBtn;
+        if (lastOpener.kind === 'empty' && !empty.inert) return openBtn;
         return tiles.querySelector<HTMLElement>(`[data-slot="${Math.min(lastOpener.slot, sel.items.length)}"]`) ?? tiles.querySelector<HTMLElement>('button');
       },
     });
@@ -482,6 +484,8 @@ export function initGenerator() {
   });
 
   // ----- generowanie ---------------------------------------------------------------------------------------------
+  /** Wyjście w trakcie gubi opłacone zdjęcie: przeglądarka pyta (słuchacz tylko na czas generowania, żeby nie blokował szybkiego „Wstecz”). */
+  const holdPage = (e: BeforeUnloadEvent) => e.preventDefault();
   async function generate(items: PickItem[], s: Settings, mode: PickMode) {
     if (busy || !items.length) return;
     if (!GEN_URL) { failure = { message: ERRORS.not_configured, code: 'not_configured', settings: s, items, mode }; paintStage(); return; }
@@ -492,6 +496,7 @@ export function initGenerator() {
     // pasek z procentem szacowanym z czasu (model nie podaje postępu): typowy czas to mediana ostatnich generacji tu
     busy = { started: Date.now(), settings: s, items: items.map(x => ({ ...x })), timer: 0, typ: typicalMs('generator', 35000) };
     busy.timer = window.setInterval(paintProgress, 200);
+    addEventListener('beforeunload', holdPage);
     goText.textContent = 'Generuję…';
     // wyłączony przycisk gubi fokus: klawiatura i czytnik ekranu przechodzą do podglądu
     if (document.activeElement === goBtn || document.activeElement === document.body) stageTitle.focus({ preventScroll: true });
@@ -529,13 +534,13 @@ export function initGenerator() {
       rememberMs('generator', Date.now() - busy.started);
       setProgress(1);
       const [size] = await Promise.all([inspect(image), new Promise(r => setTimeout(r, 350))]); // pełny pasek widać chwilę
-      const [aw, ah] = s.aspect.split(':').map(Number);
+      if (!size.w) throw new GenError('unavailable', ERRORS.unavailable); // ucięty albo zepsuty obraz
       const created = Date.now();
       const day = dayOf(created);
       const seq = 1 + Math.max(0, ...results.filter(r => dayOf(r.created) === day).map(r => r.seq));
       const r: Result = {
         id: `${created.toString(36)}-${Math.random().toString(36).slice(2, 7)}`, created, seq, image,
-        iw: size.w || aw * 100, ih: size.h || ah * 100,
+        iw: size.w, ih: size.h,
         model: typeof data.model === 'string' ? data.model : '', ms: typeof data.ms === 'number' ? data.ms : Math.round(performance.now() - t0),
         items: busy.items, mode, settings: s, ...(size.thumb ? { thumb: size.thumb } : {}),
       };
@@ -557,6 +562,7 @@ export function initGenerator() {
     } finally {
       if (busy) clearInterval(busy.timer);
       busy = null;
+      removeEventListener('beforeunload', holdPage);
       paintGo();
       paintStage();
       freshId = null;

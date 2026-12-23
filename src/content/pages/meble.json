@@ -45,6 +45,25 @@
         "removeFilter": "Usuń filtr: {label}",
         "groups": [
           {
+            "id": "szer",
+            "param": "szer",
+            "label": "Szerokość do {n} cm"
+          },
+          {
+            "id": "rozmiar",
+            "param": "rozmiar",
+            "label": "Rozmiar materaca",
+            "source": "products.json, bed.size",
+            "multi": true
+          },
+          {
+            "id": "pojemnik",
+            "param": "pojemnik",
+            "label": "Z pojemnikiem na pościel",
+            "type": "toggle",
+            "value": "tak"
+          },
+          {
             "id": "pokoj",
             "param": "pokoj",
             "label": "Pomieszczenie",
@@ -154,7 +173,7 @@
       },
       {
         "q": "Gdzie sprawdzę cenę mebla?",
-        "a": "Przy meblu: pokazujemy cenę ze sklepu liveomeble.pl, razem z bieżącą promocją. Gdy widzisz „Cena wkrótce”, cenę poda salon partnerski, tak samo jak koszt dostawy i montażu. Najbliższy salon znajdziesz na stronie [Gdzie kupić](/gdzie-kupic/)."
+        "a": "Przy meblu, razem z bieżącą promocją. To cena podana przez Liveo, a ostateczną ustala salon partnerski. Gdy widzisz „Cena wkrótce”, cenę poda salon partnerski, tak samo jak koszt dostawy i montażu. Najbliższy salon znajdziesz na stronie [Gdzie kupić](/gdzie-kupic/)."
       },
       {
         "q": "Które meble są dostępne w 72 godziny?",
@@ -162,7 +181,7 @@
       },
       {
         "q": "Jak dobrać meble w jednym kolorze?",
-        "a": "Wybierz kolor w filtrze „Kolor”, a zobaczysz meble ze wszystkich kolekcji w tym wykończeniu. Najlepiej pasują do siebie jednak meble z jednej kolekcji."
+        "a": "Wybierz kolor w filtrze „Kolor frontu”, a zobaczysz meble ze wszystkich kolekcji w tym wykończeniu. Najlepiej pasują do siebie jednak meble z jednej kolekcji."
       },
       {
         "q": "Jak sprawdzić, czy mebel zmieści się w moim pokoju?",

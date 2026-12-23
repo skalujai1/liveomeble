@@ -46,6 +46,7 @@
       "colorDisclaimer": "Kolor na ekranie może się nieco różnić od rzeczywistego.",
       "more": "Więcej zdjęć: {name}",
       "moreAlt": "{name} w kolorze {colorLabel}, zdjęcie {i}",
+      "shownColor": "Na zdjęciu kolor: {colorLabel}",
       "original": "Zdjęcia i rysunki pochodzą z materiałów producenta."
     },
     {
@@ -54,6 +55,12 @@
       "collectionLink": "Kolekcja {collectionName}",
       "colorTitle": "Kolor: {colorLabel}",
       "colorGroupLabel": "Wybierz kolor",
+      "versions": {
+        "size": "Rozmiar",
+        "version": "Wersja",
+        "storage": "z pojemnikiem",
+        "noStorage": "bez pojemnika"
+      },
       "dims": "{dimsLong}",
       "assembly": "Mebel {assembly}",
       "ctaPrimary": {
@@ -112,6 +119,7 @@
         }
       ],
       "drawingAlt": "Rysunek wymiarowy producenta: {name}",
+      "drawingZoom": "Powiększ rysunek wymiarowy: {name}",
       "guideLink": {
         "label": "Jak zmierzyć miejsce na mebel",
         "href": "/blog/jak-zmierzyc-wneke-pod-szafe/"
@@ -167,10 +175,15 @@
       "type": "products",
       "title": "Komplet z kolekcji {collectionName}",
       "lead": "Meble z tej samej kolekcji, w tym samym kolorze. Pasują do siebie wymiarami i wykończeniem.",
-      "rule": "ta sama kolekcja, ten sam kod koloru, pokoje wspólne z bieżącym meblem; maks. 6, bez bieżącego",
+      "leadMixed": "Meble z tej samej kolekcji, zaprojektowane razem, żeby pasowały do siebie.",
+      "rule": "ta sama kolekcja, pokoje wspólne z bieżącym meblem; osobno dla każdego koloru: najpierw ten sam kolor, potem ten sam korpus; maks. 4, bez bieżącego",
       "more": {
         "label": "Cała kolekcja {collectionName}",
         "href": "/kolekcje/{collection}/"
+      },
+      "moreColor": {
+        "label": "Kolekcja {collectionName} w tym kolorze",
+        "href": "/meble/?kolekcja={collection}&front={front}&korpus={body}"
       }
     },
     {
@@ -200,11 +213,12 @@
       {
         "q": "Ile kosztuje {name}?",
         "a": "Liveo sprzedaje meble przez salony partnerskie i to one podają cenę, termin dostawy i koszt montażu. Najbliższy salon znajdziesz w sekcji „Gdzie kupić” na tej stronie.",
-        "aPrice": "{name} kosztuje {priceText}. To cena ze sklepu liveomeble.pl. Cenę w salonie, termin dostawy i koszt montażu poda salon partnerski: najbliższy znajdziesz w sekcji „Gdzie kupić” na tej stronie."
+        "aPrice": "{name} kosztuje {priceText}. Ostateczną cenę, termin dostawy i koszt montażu poda salon partnerski: najbliższy znajdziesz w sekcji „Gdzie kupić” na tej stronie."
       },
       {
         "q": "Czy mebel trzeba złożyć samodzielnie?",
         "a": "Tak, mebel jest {assembly}. W zestawie: {equipment}. Instrukcję montażu możesz też pobrać z tej strony.",
+        "aNoInstruction": "Tak, mebel jest {assembly}. W zestawie: {equipment}.",
         "showIf": "assembly == 'do samodzielnego montażu'"
       },
       {
@@ -214,7 +228,7 @@
       },
       {
         "q": "Jakie meble pasują do tego mebla?",
-        "a": "Najlepiej pasują meble z kolekcji {collectionName} w tym samym kolorze: {siblingTypesList}."
+        "a": "Najlepiej pasują inne meble z kolekcji {collectionName}: {siblingTypesList}."
       }
     ],
     "priceTexts": {

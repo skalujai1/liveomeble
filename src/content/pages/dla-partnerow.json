@@ -4,7 +4,7 @@
   "status": "draft",
   "seo": {
     "title": "Współpraca dla sklepów meblowych | Zostań partnerem Liveo",
-    "description": "Sprzedawaj kolekcje mebli Liveo w swoim sklepie. Strefa partnera z cenami, stanami i zamówieniami online. Zobacz, jak zacząć współpracę.",
+    "description": "Sprzedawaj kolekcje mebli Liveo w swoim sklepie: meble w kompletach, zdjęcia i opisy do sprzedaży, kontakt z handlowcem. Zobacz, jak zacząć współpracę.",
     "jsonLd": [
       "WebPage",
       "BreadcrumbList",
@@ -16,7 +16,7 @@
     {
       "id": "hero",
       "type": "hero",
-      "lead": "Szukamy sklepów meblowych, które chcą sprzedawać kolekcje Liveo. Dajemy meble projektowane w kompletach, materiały do sprzedaży i strefę partnera z cenami i zamówieniami online.",
+      "lead": "Szukamy sklepów meblowych, które chcą sprzedawać kolekcje Liveo. Dajemy meble projektowane w kompletach, materiały do sprzedaży i stały kontakt z działem handlowym.",
       "cta": [
         {
           "label": "Zgłoś sklep",
@@ -36,11 +36,7 @@
         },
         {
           "title": "Klienci z naszej strony",
-          "text": "Wyszukiwarka sklepów na stronie Liveo kieruje klientów do najbliższego partnera z wybraną kolekcją. Twój sklep pojawi się w wynikach z adresem, godzinami i kolekcjami."
-        },
-        {
-          "title": "Strefa partnera online",
-          "text": "Ceny partnerskie, stany magazynowe i zamówienia, które trafiają prosto do naszego systemu ERP. Bez przepisywania zamówień z maila."
+          "text": "Wyszukiwarka na naszej stronie pokazuje klientom najbliższe salony partnerskie. Twój sklep pojawi się w wynikach z adresem i trasą dojazdu."
         },
         {
           "title": "Materiały do sprzedaży",
@@ -70,8 +66,8 @@
           "text": "Ustalamy kolekcje, ekspozycję, ceny partnerskie i sposób zamawiania."
         },
         {
-          "title": "Dostajesz dostęp do strefy partnera",
-          "text": "Logujesz się, widzisz cennik i stany, składasz zamówienia online. Twój sklep pojawia się w wyszukiwarce na stronie Liveo."
+          "title": "Zaczynasz sprzedaż",
+          "text": "Zamówienia składasz u handlowca Liveo, a Twój sklep pojawia się w wyszukiwarce na naszej stronie."
         }
       ]
     },
@@ -85,7 +81,7 @@
       "id": "zgloszenie",
       "type": "form",
       "title": "Zgłoś swój sklep",
-      "lead": "Odpowiemy na zgłoszenie i umówimy rozmowę. Cennik partnerzy widzą w strefie partnera, nie wysyłamy go mailem.",
+      "lead": "Odpowiemy na zgłoszenie i umówimy rozmowę. Cennik i warunki omówi z Tobą handlowiec.",
       "endpoint": "POST /api/forms/partner",
       "fields": [
         {
@@ -186,11 +182,11 @@
     "items": [
       {
         "q": "Jak zostać partnerem handlowym Liveo?",
-        "a": "Wypełnij formularz na tej stronie. Handlowiec Liveo skontaktuje się z Tobą i omówi warunki. Po podpisaniu umowy dostaniesz dostęp do strefy partnera."
+        "a": "Wypełnij formularz na tej stronie. Handlowiec Liveo skontaktuje się z Tobą i omówi warunki. Po podpisaniu umowy Twój sklep pojawi się w wyszukiwarce salonów na naszej stronie."
       },
       {
         "q": "Czy cennik partnerski jest dostępny publicznie?",
-        "a": "Nie. Ceny partnerskie widzą tylko zalogowani partnerzy w strefie partnera. Warunki handlowe omawiamy indywidualnie."
+        "a": "Nie. Cennik i warunki handlowe omawiamy indywidualnie z każdym partnerem."
       },
       {
         "q": "Czy sklep internetowy może zostać partnerem Liveo?",
@@ -198,7 +194,7 @@
       },
       {
         "q": "Jak partnerzy składają zamówienia?",
-        "a": "Przez strefę partnera na tej stronie: wybierasz meble, kolory i ilości, a zamówienie trafia bezpośrednio do systemu ERP Liveo. Status zamówienia sprawdzisz w tym samym miejscu."
+        "a": "U handlowca Liveo. Sposób zamawiania ustalamy przy podpisaniu umowy."
       },
       {
         "q": "Czy muszę mieć meble Liveo na ekspozycji?",

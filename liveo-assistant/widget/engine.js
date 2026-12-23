@@ -5,21 +5,30 @@
 //    → rodzaj sceny (salon / kuchnia / podjazd …) i styl wnętrza.
 // 2. Z pikseli zdjęcia wyliczamy paletę barw (k-średnie) → jasność i "ciepło" wnętrza.
 //
-// Zdjęcie nigdy nie opuszcza urządzenia klienta.
+// Analiza niczego nie wysyła: do wizualizacji zdjęcie wysyła za zgodą klienta dopiero strona doradcy (src/scripts/advisor.ts).
 
 import { SCENES, STYLES, promptsHash } from './prompts.js';
 
 const TRANSFORMERS_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
 export const MODEL_ID = 'Xenova/mobileclip_s0';
 const LOGIT_SCALE = 100; // skala z treningu CLIP/MobileCLIP
+const STALL_MS = 45_000; // tyle bez żadnego postępu czekamy na bibliotekę i model (samo uruchomienie modelu też trwa)
 
-let libPromise;
+let libPromise, libTry = 0;
 function lib() {
-  libPromise ??= import(TRANSFORMERS_URL).then(m => {
-    m.env.allowLocalModels = false;
-    return m;
-  });
+  // przeglądarka zapamiętuje nieudany import pod tym samym adresem, więc kolejna próba ma inny (?r=)
+  if (!libPromise) {
+    const mine = libPromise = import(libTry ? `${TRANSFORMERS_URL}?r=${libTry}` : TRANSFORMERS_URL).then(m => {
+      m.env.allowLocalModels = false;
+      return m;
+    });
+    mine.catch(() => { if (libPromise === mine) forgetLib(); });
+  }
   return libPromise;
+}
+function forgetLib() {
+  libPromise = undefined;
+  libTry++;
 }
 
 // ---------------------------------------------------------------------------
@@ -225,26 +234,41 @@ export class VisionEngine {
   }
 
   load() {
-    this._loading ??= (async () => {
-      const t = await lib();
-      const vision = dtype => t.CLIPVisionModelWithProjection.from_pretrained(MODEL_ID, {
-        dtype, progress_callback: progressTracker(v => this.onProgress?.(v)),
-      });
-      const [processor, model, text] = await Promise.all([
-        t.AutoProcessor.from_pretrained(MODEL_ID),
-        vision(this.dtype).catch(err => {
-          if (this.dtype === 'fp32') throw err;
-          console.warn(`[Liveo] model ${this.dtype} niedostępny, używam fp32`, err);
-          return vision((this.dtype = 'fp32'));
-        }),
-        this._loadText(),
-      ]);
-      Object.assign(this, { processor, model, text, RawImage: t.RawImage });
-      this.ready = true;
-      this.onProgress?.(1);
-    })();
+    this._loading ??= new Promise((ok, bad) => {
+      // zawieszone pobieranie nie kończy się samo: po STALL_MS bez postępu próba przepada i można zacząć od nowa
+      let timer;
+      const beat = (hasLib = true) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (!hasLib) forgetLib();
+          bad(new Error('przekroczony czas pobierania modelu'));
+        }, STALL_MS);
+      };
+      beat(false);
+      this._load(beat).then(ok, bad).finally(() => clearTimeout(timer));
+    });
     this._loading.catch(() => { this._loading = null; }); // pozwól spróbować ponownie
     return this._loading;
+  }
+
+  async _load(beat) {
+    const t = await lib();
+    beat();
+    const vision = dtype => t.CLIPVisionModelWithProjection.from_pretrained(MODEL_ID, {
+      dtype, progress_callback: progressTracker(v => { beat(); this.onProgress?.(v); }),
+    });
+    const [processor, model, text] = await Promise.all([
+      t.AutoProcessor.from_pretrained(MODEL_ID),
+      vision(this.dtype).catch(err => {
+        if (this.dtype === 'fp32') throw err;
+        console.warn(`[Liveo] model ${this.dtype} niedostępny, używam fp32`, err);
+        return vision('fp32'); // przy kolejnej próbie znów mniejszy
+      }),
+      this._loadText(),
+    ]);
+    Object.assign(this, { processor, model, text, RawImage: t.RawImage });
+    this.ready = true;
+    this.onProgress?.(1);
   }
 
   async _loadText() {

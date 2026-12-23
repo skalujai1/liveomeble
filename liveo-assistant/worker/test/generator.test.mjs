@@ -203,16 +203,33 @@ test('generator: zapasowy model, gdy pierwszy zwróci 503; pusta odpowiedź też
   calls = mockOpenRouter((body, n) => { if (n === 1) throw new TypeError('fetch failed'); throw new DOMException('timeout', 'TimeoutError'); });
   res = await call(BODY);
   assert.equal(res.status, 503);
-  assert.deepEqual(await res.json(), { error: 'unavailable', detail: 'przekroczony czas (170 s)' });
+  assert.deepEqual(await res.json(), { error: 'unavailable', detail: 'przekroczony czas (110 s)' });
   assert.equal(calls.length, 2);
 });
 
-test('generator: 402 → no_credits bez próby zapasowego modelu', async () => {
-  const calls = mockOpenRouter(() => failure(402, 'Insufficient credits'));
-  const res = await call(BODY);
-  assert.equal(res.status, 503);
-  assert.deepEqual(await res.json(), { error: 'no_credits' });
-  assert.equal(calls.length, 1);
+test('generator: 402 i wyczerpany limit klucza (403 z limit_source) → no_credits bez próby zapasowego modelu', async () => {
+  const keyLimit = () => new Response(JSON.stringify({ error: { message: 'Key limit exceeded', metadata: { limit_source: 'openrouter_key_limit' } } }), { status: 403 });
+  for (const reply of [() => failure(402, 'Insufficient credits'), keyLimit]) {
+    const calls = mockOpenRouter(reply);
+    const res = await call(BODY);
+    assert.equal(res.status, 503);
+    assert.deepEqual(await res.json(), { error: 'no_credits' });
+    assert.equal(calls.length, 1);
+  }
+});
+
+test('generator: wszystkie próby mieszczą się w 230 s (strona czeka 240 s), a na końcówkę czasu nowa próba nie rusza', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const given = [], real = AbortSignal.timeout;
+  t.mock.method(AbortSignal, 'timeout', ms => { given.push(ms); return real.call(AbortSignal, ms); });
+  const env = { ...ENV, IMAGE_FALLBACK: 'google/gemini-nano-banana-3' };
+  let calls = mockOpenRouter(() => { t.mock.timers.tick(given.at(-1)); throw new DOMException('timeout', 'TimeoutError'); });
+  assert.equal((await call(BODY, {}, env)).status, 503);
+  assert.deepEqual([given.splice(0), calls.length], [[110_000, 110_000], 2]);
+  // szybkie błędy: trzeci model dostaje pełny czas
+  calls = mockOpenRouter((body, n) => (n < 3 ? failure(503) : image()));
+  assert.equal((await (await call(BODY, {}, env)).json()).model, 'google/gemini-nano-banana-3');
+  assert.deepEqual(given, [110_000, 110_000, 110_000]);
 });
 
 test('generator: 400 od OpenRouter → 422 rejected z powodem (bez data URL, do 300 znaków); zwracany ostatni błąd', async () => {

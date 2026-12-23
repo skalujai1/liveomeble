@@ -9,7 +9,7 @@ Sprawdzamy na zbudowanym `dist/` (skrypty w `tools/check/`) oraz w przeglądarce
 - [ ] Jeden `<h1>` na stronę, nagłówki bez przeskoków (h1 → h2 → h3).
 - [ ] `sitemap.xml` z `lastmod`, w tym wszystkie kolekcje, kategorie, pomieszczenia, produkty i poradniki. Strony DEMO i strefa partnera mają `noindex` i nie trafiają do sitemapy.
 - [ ] `robots.txt`: allow all, link do sitemapy. Boty AI (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended, Applebot-Extended) nie są blokowane.
-- [ ] Czyste URL-e po polsku bez znaków diakrytycznych, przekierowania 301 ze starych adresów liveomeble.pl (lista w `docs/ia.md`). Na GitHub Pages: plik z `meta refresh` + `noindex, follow` + canonical na nowy adres.
+- [ ] Czyste URL-e po polsku bez znaków diakrytycznych, przekierowania 301 ze starych adresów liveomeble.pl (`dist/_redirects`, opis w `docs/ia.md`, rozdz. 8). Na hostingu bez `_redirects` (GitHub Pages): plik z `meta refresh` + `noindex, follow` + canonical na nowy adres.
 - [ ] Brak martwych linków wewnętrznych i brakujących plików (crawler po `dist/`).
 - [ ] Obrazy: `alt` po polsku opisujący mebel (kolekcja, typ, kolor), `width`/`height`, AVIF/WebP, `loading="lazy"` poniżej pierwszego ekranu, LCP z `fetchpriority="high"`.
 - [ ] Core Web Vitals: Lighthouse ≥ 98 we wszystkich czterech kategoriach (desktop i mobile, 3 pomiary, mediana), CLS ≈ 0, TBT < 100 ms. Obecna strona: 95 / 89 / 96 / 100.

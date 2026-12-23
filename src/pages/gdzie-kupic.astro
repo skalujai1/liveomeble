@@ -8,19 +8,21 @@ import StoreFinder from '../components/StoreFinder.astro';
 import StoreDirectory from '../components/StoreDirectory.astro';
 import Faq from '../components/Faq.astro';
 import { faqPage, webPage } from '../lib/jsonld';
-import { pages, section, url } from '../lib/site';
+import { pages, resellers, section, url } from '../lib/site';
+import { fill } from '../lib/text';
 
 const page = pages.gdzieKupic;
 const path = url.stores();
+const description = fill(page.seo.description, { n: resellers.length });
 const finder = section(page, 'wyszukiwarka');
 ---
 <BaseLayout
   title={page.seo.title}
-  description={page.seo.description}
+  {description}
   {path}
   pageClass="page-stores"
   breadcrumbs={[{ name: 'Gdzie kupić', url: path }]}
-  jsonLd={[webPage('WebPage', { path, title: page.seo.title, description: page.seo.description, hasBreadcrumb: true }), faqPage(path, page.faq.items)]}
+  jsonLd={[webPage('WebPage', { path, title: page.seo.title, description, hasBreadcrumb: true }), faqPage(path, page.faq.items)]}
 >
   <!-- Nagłówek w lewej kolumnie nad wyszukiwarką, mapa od góry w prawej: bez pustego pola nad formularzem -->
   <section class="section stores-top" id="wyszukiwarka" aria-labelledby="h1">

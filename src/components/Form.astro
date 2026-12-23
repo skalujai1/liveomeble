@@ -4,6 +4,7 @@
 // Wysyłka tylko, gdy FORM_ENDPOINT w src/config.ts jest ustawiony — inaczej komunikat wersji demonstracyjnej.
 import Rich from './Rich.astro';
 import { DEMO, FORM_ENDPOINT } from '../config';
+import { LOCALE } from '../i18n/locale.js';
 import { collectionsAZ, resolveRef, site } from '../lib/site';
 
 interface Field {
@@ -27,8 +28,8 @@ const validateOf = (fl: Field) =>
   fl.name === 'nip' ? 'nip' : fl.name === 'postcode' ? 'postcode' : fl.type === 'email' ? 'email' : fl.type === 'tel' ? 'phone' : fl.type === 'url' ? 'url' : undefined;
 const messages = {
   required: f.required, email: f.email, phone: f.phone, postcode: f.postcode, nip: f.nip, tooLong: f.tooLong,
-  url: 'Wpisz pełny adres strony, np. https://sklep.pl.', consent: 'Zaznacz, że znasz zasady przetwarzania danych.',
-  summary: 'Popraw zaznaczone pola:', sending: f.sending, error: (resolveRef(error) ?? f.error).replace('{email}', 'adres z zakładki Kontakt'),
+  url: 'Wpisz adres strony, np. www.sklep.pl.', consent: 'Zaznacz, że znasz zasady przetwarzania danych.',
+  summary: 'Popraw zaznaczone pola:', sending: f.sending, error: (resolveRef(error) ?? f.error).replace('{email}', site.brand.email),
   demo: 'Wersja demonstracyjna: dane są poprawne, ale formularz niczego nie wysłał.',
 };
 const fid = (name: string) => `${id}-${name}`;
@@ -50,18 +51,23 @@ const consentText = resolveRef(consent) ?? '';
     );
     if (fl.type === 'radio' || fl.type === 'checkbox-group') {
       const opts = fl.source === 'collections.json' ? collectionsAZ.map(c => ({ value: c.slug, label: c.name })) : (fl.options ?? []).map(o => ({ value: o, label: o }));
+      const options = (
+        <div class="field__options">
+          {opts.map((o, i) => (
+            <label class="check">
+              <input type={fl.type === 'radio' ? 'radio' : 'checkbox'} name={fl.name} value={o.value} id={i === 0 ? fid(fl.name) : undefined} />
+              <span>{o.label}</span>
+            </label>
+          ))}
+        </div>
+      );
       return (
         <fieldset class="field" data-field={fl.name} data-required={required ? '1' : undefined} aria-describedby={described}>
           <legend class="field__label">{label}</legend>
           {fl.hint && <p class="field__hint" id={hintId}>{fl.hint}</p>}
-          <div class="field__options">
-            {opts.map((o, i) => (
-              <label class="check">
-                <input type={fl.type === 'radio' ? 'radio' : 'checkbox'} name={fl.name} value={o.value} id={i === 0 ? fid(fl.name) : undefined} />
-                <span>{o.label}</span>
-              </label>
-            ))}
-          </div>
+          {fl.source === 'collections.json' && !required
+            ? <details class="filters__more"><summary>{`Wybierz kolekcje (${opts.length})`}</summary>{options}</details>
+            : options}
           <p class="field__error" id={errId} hidden></p>
         </fieldset>
       );
@@ -85,7 +91,7 @@ const consentText = resolveRef(consent) ?? '';
             type={fl.type === 'url' ? 'url' : fl.type === 'email' ? 'email' : fl.type === 'tel' ? 'tel' : 'text'}
             required={required}
             autocomplete={fl.autocomplete}
-            inputmode={fl.inputmode as any}
+            inputmode={(fl.name === 'nip' && LOCALE !== 'pl' ? undefined : fl.inputmode) as any /* numer VAT ma litery */}
             maxlength={fl.maxLength}
             aria-describedby={described}
             data-validate={validateOf(fl)}

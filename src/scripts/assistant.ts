@@ -6,7 +6,7 @@ type Boot = { scriptUrl: string; fontsCssUrl: string; idleLoadDelayMs: number; c
 declare global {
   interface Window {
     LiveoAssistantConfig?: Record<string, unknown>;
-    LiveoAssistant?: { open: () => void; close: () => void };
+    LiveoAssistant?: { open: (opener?: Element) => void; close: () => void };
   }
 }
 
@@ -50,8 +50,8 @@ function load(boot: Boot): Promise<void> {
 const root = document.documentElement;
 const syncMini = () => document.getElementById('liveo-assistant')?.toggleAttribute('data-mini', root.classList.contains('assistant-mini'));
 function initMini() {
-  // „Gdzie kupić”: pełny przycisk zasłaniał na telefonie środek „Pokaż salony” i to on dostawał dotknięcie
-  const always = !!document.querySelector('[data-room-view], [data-store-finder][data-sync-url]');
+  // „Gdzie kupić”: pełny przycisk zasłaniał na telefonie środek „Pokaż salony” i to on dostawał dotknięcie; na Kontakcie numer telefonu
+  const always = !!document.querySelector('[data-room-view], [data-store-finder][data-sync-url], .contact-card');
   let from: number | null = null; // miejsce, w którym przycisk się pojawił (na stronach z hero dopiero pod nim)
   let queued = false;
   const update = () => {
@@ -81,10 +81,17 @@ export function initAssistant() {
     e.preventDefault();
     trigger.setAttribute('aria-busy', 'true');
     load(boot)
-      .then(() => window.LiveoAssistant?.open())
-      .catch(() => { if (trigger instanceof HTMLAnchorElement) location.href = trigger.href; })
+      .then(() => window.LiveoAssistant?.open(trigger))
+      .catch(() => { location.href = String(boot.config.advisorUrl); })
       .finally(() => trigger.removeAttribute('aria-busy'));
   });
+  // link z role="button" ma działać na spację tak jak przycisk
+  document.addEventListener('keydown', e => {
+    const trigger = e.key === ' ' && (e.target as Element | null)?.closest<HTMLElement>('a[data-open-assistant]');
+    if (trigger) { e.preventDefault(); trigger.click(); }
+  });
+  // powrót na wpis historii z otwartym oknem (telefon): bez tego pierwsze „Wstecz” nic by nie zrobiło
+  if (history.state?.lvChat) load(boot).then(() => window.LiveoAssistant?.open()).catch(() => {});
 
   if (boot.idleLoadDelayMs > 0) {
     const later = () =>

@@ -9,7 +9,8 @@
       "pokoj-mlodziezowy",
       "sypialnia",
       "salon",
-      "jadalnia"
+      "jadalnia",
+      "biuro"
     ],
     "heroRoom": "salon",
     "finishes": [
@@ -171,7 +172,8 @@
       "pokoj-mlodziezowy",
       "jadalnia",
       "sypialnia",
-      "przedpokoj"
+      "przedpokoj",
+      "biuro"
     ],
     "heroRoom": "salon",
     "finishes": [
@@ -732,7 +734,8 @@
       "jadalnia",
       "sypialnia",
       "pokoj-mlodziezowy",
-      "przedpokoj"
+      "przedpokoj",
+      "biuro"
     ],
     "heroRoom": "salon",
     "finishes": [
@@ -969,7 +972,8 @@
       "salon",
       "jadalnia",
       "sypialnia",
-      "pokoj-mlodziezowy"
+      "pokoj-mlodziezowy",
+      "biuro"
     ],
     "heroRoom": "salon",
     "finishes": [
@@ -985,13 +989,6 @@
         "label": "Dąb cremona torro",
         "body": "dab-cremona-torro",
         "front": "dab-cremona-torro",
-        "accent": null
-      },
-      {
-        "code": "dab-cremona",
-        "label": "Dąb cremona",
-        "body": "dab-cremona",
-        "front": "dab-cremona",
         "accent": null
       }
     ],
@@ -1621,7 +1618,8 @@
       "salon",
       "jadalnia",
       "pokoj-mlodziezowy",
-      "sypialnia"
+      "sypialnia",
+      "biuro"
     ],
     "heroRoom": "salon",
     "finishes": [
@@ -2081,7 +2079,8 @@
       "salon",
       "jadalnia",
       "pokoj-mlodziezowy",
-      "sypialnia"
+      "sypialnia",
+      "biuro"
     ],
     "heroRoom": "salon",
     "finishes": [
@@ -2385,7 +2384,8 @@
       "pokoj-mlodziezowy",
       "sypialnia",
       "salon",
-      "jadalnia"
+      "jadalnia",
+      "biuro"
     ],
     "heroRoom": "salon",
     "finishes": [

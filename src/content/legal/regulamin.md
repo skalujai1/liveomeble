@@ -6,7 +6,7 @@ description: "Regulamin korzystania ze strony Liveo Meble: katalog mebli, wyszuk
 status: "wzor"
 legalReview: "wymagana"
 version: "0.1 (wzór)"
-updated: "2026-10-20"
+updated: "2026-12-23"
 effectiveFrom: "[do uzupełnienia]"
 ---
 
@@ -47,7 +47,7 @@ effectiveFrom: "[do uzupełnienia]"
 ## § 5. Jak traktować informacje o meblach?
 
 1. Strona ma charakter informacyjny. **Liveo nie sprzedaje mebli przez Stronę.** Meble można kupić w sklepach partnerskich; umowę sprzedaży zawierasz ze sklepem partnerskim, który odpowiada wobec Ciebie za zgodność mebla z umową.
-2. Ceny mebli na Stronie pochodzą ze sklepu liveomeble.pl i mogą się różnić od cen w sklepach partnerskich. Ostateczną cenę, dostępność, koszt dostawy i montażu podaje sklep partnerski. Informacje o meblach na Stronie nie stanowią oferty w rozumieniu Kodeksu cywilnego [do weryfikacji przez prawnika].
+2. Ceny mebli na Stronie podaje Liveo i mogą się one różnić od cen w sklepach partnerskich. Ostateczną cenę, dostępność, koszt dostawy i montażu podaje sklep partnerski. Informacje o meblach na Stronie nie stanowią oferty w rozumieniu Kodeksu cywilnego [do weryfikacji przez prawnika].
 3. Informacje o meblach (wymiary, materiały, kolory, zdjęcia) pochodzą z kart produktu Liveo.
 4. Kolory mebli na ekranie mogą się różnić od rzeczywistych, bo zależą od ustawień ekranu i oświetlenia. Wymiary podajemy w centymetrach jako wymiary zewnętrzne mebla [do uzupełnienia: dopuszczalne tolerancje wymiarów, jeśli Liveo chce je podawać].
 5. Lista sklepów partnerskich, ich adresy, godziny otwarcia i kolekcje mają charakter informacyjny. Odległość do sklepu jest liczona w przybliżeniu.
@@ -58,7 +58,7 @@ effectiveFrom: "[do uzupełnienia]"
 1. Doradca wnętrz to system sztucznej inteligencji. Informujemy o tym w oknie doradcy przy każdej odpowiedzi.
 2. Doradca proponuje meble z katalogu Liveo na podstawie zdjęcia pomieszczenia lub treści rozmowy. Propozycje są ogólną podpowiedzią, a nie projektem wnętrza ani profesjonalną poradą. Doradca może się mylić, w szczególności co do kolorów i rodzaju pomieszczenia. Przed zakupem sprawdź wymiary i kolory mebli.
 3. Doradca nie mierzy pomieszczenia, nie sprawdza stanów w sklepach i nie przyjmuje zamówień ani reklamacji.
-4. Zdjęcie jest analizowane w przeglądarce Użytkownika i nie jest przesyłane do Liveo. Tekst rozmowy jest przekazywany dostawcy modelu językowego zgodnie z Polityką prywatności.
+4. Kolory zdjęcia odczytuje przeglądarka Użytkownika. Gdy Użytkownik wybierze mebel do wstawienia, zdjęcie trafia za jego zgodą do modeli AI, które odczytują perspektywę pokoju, wstawiają meble i zaznaczają, gdzie stoją. Tekst rozmowy jest przekazywany dostawcy modelu językowego zgodnie z Polityką prywatności.
 5. Nie wolno wysyłać do Doradcy treści bezprawnych, zdjęć przedstawiających inne osoby bez ich zgody ani danych osobowych.
 6. Liveo może czasowo wyłączyć Doradcę lub ograniczyć liczbę zapytań, np. w razie awarii, prac technicznych lub nadużyć.
 

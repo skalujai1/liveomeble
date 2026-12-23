@@ -28,6 +28,21 @@ test('prawdziwy katalog: 30+ kolekcji z kart, 400+ mebli, 400+ salonów, ceny wa
   for (const name of ['ARIS', 'DANTE', 'IRMA', 'MILTON', 'REMI']) assert.ok(data.collections.some(c => c.name === name), name);
 });
 
+test('salony: pinezka w swoim województwie, bez samej firmy Liveo i bez powtórzonych wpisów', () => {
+  // granice z geo-pl.json w rzucie z src/lib/geo.ts: punkt w obszarze = nieparzysta liczba przecięć z półprostą w lewo
+  const { regions, projection: m } = JSON.parse(readFileSync(new URL('../../src/lib/geo-pl.json', import.meta.url), 'utf8'));
+  const edges = regions.map(r => ({ name: r.name, list: r.d.split('Z').flatMap(ring => {
+    const p = [...ring.matchAll(/([\d.-]+) ([\d.-]+)/g)].map(x => [+x[1], +x[2]]);
+    return p.map((a, i) => [a, p[(i + 1) % p.length]]);
+  }) }));
+  const regionAt = (x, y) => edges.find(r => r.list.filter(([a, b]) => (a[1] > y) !== (b[1] > y) && x > a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1])).length % 2)?.name;
+  const pl = data.resellers.filter(r => r.country === 'PL');
+  assert.deepEqual(pl.filter(r => regionAt((r.lng - m.lng0) * m.kx, (m.lat0 - r.lat) * m.ky) !== r.voivodeship).map(r => `${r.id} ${r.city}: ${r.voivodeship}`), []);
+  assert.deepEqual(pl.filter(r => /liveo/i.test(r.name)).map(r => r.name), []);
+  const key = r => `${r.name}${r.address}${r.postcode}`.toLowerCase().replace(/[^\p{L}\d]/gu, '');
+  assert.equal(new Set(data.resellers.map(key)).size, data.resellers.length);
+});
+
 test('każdy mebel z karty trafił na stronę (bez akcesoriów i modułów kuchennych)', () => {
   const all = [...karty.products, ...dodatkowe.products];
   assert.equal(data.products.length, all.length);
@@ -51,6 +66,30 @@ test('łóżka: osobny mebel na rozmiar i wersję z pojemnikiem', () => {
   const beds = data.products.filter(p => p.collection === 'ate' && p.type === 'lozko');
   assert.ok(beds.some(p => p.name === 'Łóżko 160 z pojemnikiem ATE AT15'));
   assert.ok(beds.some(p => p.name === 'Łóżko 160 bez stelaża ATE AT15'));
+});
+
+test('łóżko bez pojemnika nie bierze ceny ze strony sklepu „z pojemnikiem na pościel”', () => {
+  const shop = JSON.parse(readFileSync(new URL('./ceny-liveomeble.json', import.meta.url), 'utf8')).items.filter(i => !/POJEMNIKIEM/i.test(i.name));
+  for (const p of data.products) if (p.bed && !p.bed.storage) for (const v of p.variants) {
+    if ('basePrice' in v) assert.ok(shop.some(i => (i.regular ?? i.price) === v.basePrice && i.collection?.toLowerCase() === p.collection), `${p.name}: ${v.basePrice} zł`);
+    assert.ok(!data.promotions.some(x => x.scope.skus?.includes(v.sku) && /z-pojemnikiem/.test(x.source)), p.name);
+  }
+});
+
+test('strona „lewa” i „prawa” jest w nazwie, a nie w adresie; „L/P” bez strony', () => {
+  const name = slug => data.products.find(p => p.slug === slug)?.name;
+  assert.equal(name('witryna-kris-ks05'), 'Witryna lewa KRIS KS05');
+  assert.equal(name('regal-vero-vr08'), 'Regał prawy VERO VR08');
+  assert.equal(name('witryna-pandora-pa06'), 'Witryna PANDORA PA06');
+});
+
+test('paczki: niepełna lista z karty nie trafia na stronę, powtórzony pusty wiersz też nie', () => {
+  for (const p of data.products) {
+    const kg = p.packages.map(x => x.kg);
+    if (kg.length && kg.every(Boolean) && p.weightKg) assert.ok(kg.reduce((a, b) => a + b) >= 0.95 * p.weightKg, p.name);
+    const empty = p.packages.filter(x => !x.w).map(x => x.ean);
+    assert.ok(!p.packages.some(x => x.w && empty.includes(x.ean)), p.name);
+  }
 });
 
 test('zdjęcia: każdy mebel ma zdjęcie (własne albo aranżację z karty)', () => {

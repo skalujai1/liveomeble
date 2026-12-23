@@ -20,9 +20,8 @@ Lista otwartych pytań i założeń przyjętych na czas prac na danych demonstra
    Doradca wnętrz nie poleca wariantów wyprzedanych. Czy pokazywać je na stronie produktu?
 7. **Sklepy partnerskie** — potrzebna lista: nazwa, adres, kod, współrzędne, kolekcje na ekspozycji, usługi
    (montaż, dostawa), godziny otwarcia; zgoda partnerów na publikację; czy pokazujemy telefon i e-mail.
-8. **Kody pocztowe** — wyszukiwanie sklepu korzysta z przybliżonego środka okręgu (2 pierwsze cyfry kodu,
-   dokładność rzędu kilkudziesięciu km). Prefiks 79 przyjęto jako nieużywany. Dokładniejsza baza
-   (pełne kody → miejscowości) to osobna decyzja (źródło i licencja).
+8. **Kody pocztowe**: wyszukiwanie salonu korzysta z bazy GeoNames (pełny kod → miejscowość, licencja CC BY 4.0), a dla kodu
+   spoza bazy z przybliżonego środka okręgu (2 pierwsze cyfry). Prefiks 79 przyjęto jako nieużywany.
 9. **Nazwy mebli** — konwencja demo: „<Typ> <szerokość> <KOLEKCJA>” (np. „Szafka RTV 160 OLMO”). Jak nazywa meble ERP?
 10. **Montaż** — w danych demo wszystkie meble są „do samodzielnego montażu”. Czy są wyjątki (np. meble składane fabrycznie)?
 
@@ -55,6 +54,7 @@ Lista otwartych pytań i założeń przyjętych na czas prac na danych demonstra
 22. **Aktualizacja danych sklepów** — kto zmienia godziny, kolekcje i usługi: Liveo czy partner w strefie partnera?
 23. **Warunki współpracy B2B** — co można podać publicznie na `/dla-partnerow/` (ekspozycja, minimalne zamówienie, regiony, sklepy internetowe)
     i w jakim czasie odpowiadacie na zgłoszenie sklepu.
+    Jak partnerzy dziś składają zamówienia (mail, telefon, opiekun)? Na stronie jest ogólnie: „U handlowca Liveo”.
 24. **Materiały dla partnerów** — format zdjęć i pliku produktowego, zasady licencji.
 
 ## Fakty o firmie (strona „O nas”, stopka, dane strukturalne)
@@ -80,7 +80,7 @@ Lista otwartych pytań i założeń przyjętych na czas prac na danych demonstra
 
 34. **Domena i DNS** — czy zostaje liveomeble.pl; kto zarządza DNS; dostęp do panelu domeny.
 35. **Hosting** — rekomendujemy hosting statyczny z CDN + Cloudflare Worker dla API. Konto Cloudflare zakłada Liveo (właściciel) czy wykonawca?
-36. **Stare adresy** — lista adresów starej strony albo dostęp do Google Search Console — do przekierowań 301 (`ia.md`, rozdz. 8).
+36. **Stare adresy**: menu sklepu, podstrony kolekcji i strony mebli mają już przekierowania 301 (`ia.md`, rozdz. 8). Dostęp do Google Search Console pokaże, czy Google zna jeszcze inne.
 37. **Języki** — tylko polski czy także inne (np. dla partnerów z zagranicy)?
 38. **Sprzedaż online B2C** — decyzja i orientacyjny termin (architektura przewiduje koszyk, `ia.md`, rozdz. 9).
 39. **Teksty prawne** — weryfikacja wzorów (`src/content/legal/`) przez prawnika; czy Liveo ma inspektora ochrony danych; umowy powierzenia
@@ -107,3 +107,51 @@ Lista otwartych pytań i założeń przyjętych na czas prac na danych demonstra
 50. W sklepie 21 mebli ma cenę „promocyjną” nie niższą niż najniższa cena z 30 dni (prawie całe BESTO, część INTENSO i KUBO, MG01, LA11). Na stronie nie
     pokazujemy przy nich rabatu ani nie dajemy ich na listę promocji. Czy te ceny w sklepie są poprawne?
 51. Czy promocje mają daty końca? Sklep ich nie podaje, więc strona też ich nie pokazuje.
+
+## Start na liveomeble.pl (23.12.2026)
+
+52. Regulamin § 5 pkt 2 (ceny) i § 6 pkt 4 (zdjęcie w doradcy) oraz polityka prywatności (kod pocztowy i miasto, podpowiedź z adresu IP, doradca i wizualizacja AI, tabela i akapit o plikach
+    cookie) opisują już to, co robi strona. Prawnik musi zatwierdzić te zmiany. Akapit o plikach cookie i wiersz o statystykach trzeba zmienić jeszcze raz przy włączeniu Google Analytics:
+    Google dostanie wtedy także adres wyników z wpisanym kodem albo miastem, więc trzeba to dopisać albo wyciąć je z adresu wysyłanego do Google.
+53. Teksty o cenie mówią na razie neutralnie „podana przez Liveo” (bez adresu sklepu, bo po starcie strona odsyłałaby do samej siebie). Nazwa ceny: pkt 18.
+54. Stara strona ma podstrony „Gwarancja”, „Nota prawna” i „Regulacje i bezpieczeństwo”, których nowa nie ma (przekierowujemy je do kontaktu, regulaminu i poradnika o montażu).
+    Czy ich treść ma wejść na nową stronę?
+55. Stary sklep ma logowanie (`/logowanie`). Czy są tam konta albo zamówienia, które trzeba obsłużyć przed przełączeniem domeny? Na nowej stronie nie ma odpowiednika.
+56. Meble, których nie ma na nowej stronie, a są w starym sklepie: GRAY, COLIN, PATI, TIMO, FRESCO, RAY, LOFT, TAHOE, kuchnie ELIZA i MODENA oraz pojedyncze szafki TIFFANY.
+    Wycofane czy brakuje kart produktu?
+
+## Karty produktu do sprawdzenia w Liveo (23.12.2026)
+
+57. **Cena 13 łóżek bez pojemnika**: ATE AT15 bez stelaża (120, 140, 160, 180), IRMA IM16, LIONEL LI12 i YORK Y18 bez pojemnika (140, 160, 180). Sklep ma tylko strony
+    wersji „z pojemnikiem na pościel”, więc przy tych łóżkach strona pokazuje „Cena wkrótce”. Jakie są ich ceny? W LIONEL i YORK indeks w sklepie jest zapisany jak wersja
+    bez pojemnika, a nazwa, nazwa B2B i adres mówią „z pojemnikiem”: która wersja jest prawdziwa?
+58. **LIONEL LI12 z pojemnikiem**: opis w karcie mówił, że stelaż nie należy do zestawu, a pola karty, paczki i sklep podają stelaż w standardzie. Pokazujemy stelaż. Czy słusznie?
+59. **Niepełne paczki szaf MONTANA MT02, MT03 i MT04**: karta ma po 2 paczki (razem 53,8, 66,8 i 80,6 kg), lżejsze niż sam mebel, a sklep podaje po 3 (79,5, 95,85 i 123,1 kg). Strona nie
+    podaje przy nich paczek. Jakie wymiary, wagę i EAN ma trzecia paczka (w numeracji brakuje 5902505058478, 5902505058508 i 5902505058539)?
+60. **Inne paczki**: FERRO FE18/160 z pojemnikiem, EAN 5902505062437: karta ma 1,097 × 7 × 60 cm, najpewniej 179 cm (strona pokazuje „brak danych”); MATI MI18/180: trzy pierwsze paczki bez
+    wymiarów i wagi oraz brak wagi netto łóżka; KUBO KB06, EAN 5902505050793: brak wagi; IRMA IM16/160 z pojemnikiem: EAN 5902505032157 przy dwóch paczkach (druga to chyba 5902505032102);
+    DANTE DT21 i DT22: karta ma 3 i 4 paczki, sklep 4 i 5.
+61. **MATI MI02**: karta podaje wysokość 62 cm i 4 paczki, a sklep 66 cm (nóżki 15 cm) i 3 paczki. Na stronie zostały dane z karty. Co jest prawdziwe?
+62. **MILTON ST10**: karta ma netto 56,2 i brutto 53,45 kg, a ten sam stół w FERRO (EAN 5902505062819) odwrotnie. Zostawiliśmy zapis z karty, prosimy o poprawkę.
+63. **Rysunki IRMA IM04 i IM05**: podają głębokość 405 mm, a IM04 także wysokość 850 mm. Karta, sklep i paczki mówią 39 cm i 89 cm, więc na stronie zostały wymiary z karty. Prosimy o nowe rysunki.
+64. **Kolory kuchni TIFFANY**: „Biały połysk / szary połysk” ma na zdjęciach szare szafki dolne i białe górne, a „Biały / szary połysk” wszystkie fronty szare. Nazwy są prawie takie same. Czy możemy je
+    zmienić na „Biały połysk / szary połysk (szafki dolne szare)” i „Biały / szary połysk (wszystkie fronty szare)”?
+65. **Lewa i prawa**: strona dopisuje ją do nazwy (np. „Witryna lewa KRIS KS05”) według rodzaju w karcie, a gdy tam jej nie ma, według opisu albo sklepu (ASTON AN05 do AN10, DORIAN DN06 i DN07, IVO IV06 i IV07,
+    LIONEL LI14 i LI15, NOEL NE05 i NE06, SNOBI SB08 i SB09, YORK Y16 i Y17). Prosimy uzupełnić rodzaj w tych kartach. PRISCO PR06 jest w kartach tylko lewa: czy jest też prawa?
+66. **Zdjęcia innego mebla w kartach** (na stronie pominięte albo podmienione na właściwe z serwera): DANTE DT16 kaszmir, DT17 szary i DT22 antracyt, INTENSO IT10, IRMA IM14 i IM15, MILTON ML02 biały, YORK Y08.
+67. **Pozostałe poprawki kart** są w `tools/data/korekty-kart.json` z uzasadnieniem (m.in. wysokość FORREST FR04, długość, pojemnik i stelaż łóżek IRMA IM16, wagi ATE AT15, paczki MI02, DT22, RM16 i SB08,
+    opisy DANTE DT19 i S-LINE SL05). Prosimy przenieść je do kart w Navireo, bo te same błędy trafiają do sklepów.
+68. **Skąd brać ceny po przełączeniu domeny**: `tools/data/import-ceny.py` czyta je ze sklepu pod liveomeble.pl, a tam stanie nowa strona. Pod jakim adresem zostanie sklep albo czy będzie eksport cen z Navireo?
+    Do tego czasu ceny się nie odświeżą (skrypt zatrzyma się i nie skasuje obecnych).
+
+## Baza salonów do sprawdzenia w Liveo (23.12.2026)
+
+Na stronie jest 446 salonów: 441 w Polsce i 5 w Słowenii. Poprawki są w `tools/data/korekty-salonow.json`, prosimy przenieść je do bazy.
+
+69. **LIVEO Meble, Borki 5, Raniżów** był w bazie jako salon (oferta: tapicerka). To adres siedziby, a strona mówi, że Liveo nie ma własnych salonów, więc wpis jest ukryty.
+    Czy klient może tam obejrzeć i kupić meble? Jeśli tak, wpis wróci pod nazwą „LIVEO Meble”, a zdania o braku własnych salonów trzeba zmienić.
+70. **Bielawa, 1 Maja 34 B/C** (Sklep Meblowy Urszula & Ryszard Szykowni): współrzędne w bazie wskazywały Wałbrzych. Czy adres w Bielawie jest aktualny? Pinezka stoi teraz w środku Bielawy.
+    Tak samo „DOMART” w Gdowie (Gdów 990): miał współrzędne swojego drugiego salonu w Dobczycach.
+71. **Dwa wpisy pod jednym adresem**: jeden salon czy dwa? AMAK-MEBLE, Zajęcza 14 B w Rzeszowie (dwie spółki); Supermeble24 i Handel Meblami Marcin Błoch, Sportowa 11 w Ostrzeszowie;
+    dwie firmy Karbownik, Jastrzębska 192 w Wodzisławiu Śląskim (kody 44-300 i 44-304). Podwójny wpis Synak Meble w Świeciu już usunęliśmy.
+72. **Niepełne albo niepewne zapisy**: Piastowska „/37” w Sierpcu, „Ostrołęcka Dylewo /4” w Kadzidle, Zawadka „26A/-” w Irządzach, Ljubljanska Cesta „/95” w Novo Mesto. Jaki jest poprawny zapis?

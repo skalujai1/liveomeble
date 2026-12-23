@@ -406,10 +406,10 @@ const ghost = [
                 {tones.map(t => <label class="adv-chip"><input type="radio" name="ton-3" value={t.v} checked={t.v === '0'} data-tone-radio /><span>{t.label}</span></label>)}
               </div>
             </fieldset>
-            {/* Budżet i „tańsze najpierw” wymagają cen — karty produktu Liveo ich nie mają, więc pola są ukryte. */}
-            <div class="field" hidden>
-              <label class="field__label" for="doradca-budzet">Budżet na jeden mebel</label>
-              <select class="field__control" id="doradca-budzet" data-f-budget>
+            {/* Limit ceny ustawia też asystent („komoda do 800 zł”), więc klient musi go widzieć i móc zdjąć */}
+            <div class="adv-opt">
+              <label class="adv-opt__legend" for="doradca-budzet">Budżet na jeden mebel</label>
+              <select class="field__control adv-select" id="doradca-budzet" data-f-budget>
                 <option value="">Bez limitu</option>
                 {budgets.map(b => <option value={b}>do {b.toLocaleString('pl-PL')} zł</option>)}
               </select>
@@ -420,6 +420,7 @@ const ghost = [
                 <option value="">Cały komplet</option>
               </select>
             </div>
+            {/* Ukryte: część mebli nie ma ceny, a pole ma tylko stan dla skryptu (asystent: „tańsze”) */}
             <label class="check advisor-cheaper" hidden><input type="checkbox" data-f-cheaper />Najpierw tańsze komplety</label>
           </div>
         </section>

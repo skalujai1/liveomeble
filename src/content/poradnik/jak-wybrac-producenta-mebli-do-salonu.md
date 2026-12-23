@@ -39,13 +39,13 @@ Producent mebli to dla salonu partner na lata. Od niego zależy, czy klient znaj
 
 Klient rzadko urządza cały dom naraz. Najpierw kupuje szafkę RTV, za rok komodę, potem szafę do sypialni. Jeśli meble producenta tworzą kolekcje w tych samych kolorach i z tymi samymi uchwytami, ten sam klient wraca do Twojego salonu po kolejne. To prostsza sprzedaż niż szukanie nowego klienta.
 
-**W Liveo:** 32 kolekcje i 469 mebli. Kolekcje obejmują salon, jadalnię, sypialnię, przedpokój, pokój młodzieżowy i domowe biuro, a meble mają łącznie 666 wariantów kolorystycznych.
+**W Liveo:** meble tworzą kolekcje do całego domu: do salonu, jadalni, sypialni, przedpokoju, pokoju młodzieżowego i domowego biura. Wszystkie obejrzysz na stronie [Kolekcje](/kolekcje/).
 
 ## 2. Jak szybko meble są dostępne?
 
 Zapytaj o czas realizacji typowego zamówienia i o to, czy producent podaje dostępność na bieżąco. Klient w salonie chce usłyszeć termin, a nie „zadzwonimy”.
 
-**W Liveo:** w kartach produktu 460 z 469 mebli ma oznaczenie dostawy w 72 godziny. Szczegóły dostaw do salonu omawia handlowiec.
+**W Liveo:** większość mebli ma w karcie produktu oznaczenie dostawy w 72 godziny. Szczegóły dostaw do salonu omawia handlowiec.
 
 ## 3. Jaka jest ekspozycja i minimalne zamówienie?
 
@@ -63,7 +63,7 @@ Bez dobrych danych trudno prowadzić magazyn, sklep internetowy i obsługę klie
 - zdjęcia mebli na białym tle i zdjęcia aranżacji,
 - instrukcje montażu w PDF.
 
-**W Liveo:** karty produktu podają wymiary, paczki z wagą i kodami EAN (kod ma 656 z 666 wariantów), materiały i rysunki wymiarowe. Instrukcję montażu w PDF ma 457 mebli, a animację mebla 67.
+**W Liveo:** karty produktu podają wymiary, paczki z wagą i kodami EAN, materiały, a przy większości mebli także instrukcję montażu w PDF. Przy części są też rysunki wymiarowe i animacje.
 
 ## 5. Jak meble są pakowane i składane?
 
@@ -85,7 +85,7 @@ Zapytaj, kto wysyła brakujące okucia, w jakim czasie i czego producent potrzeb
 
 Wielu klientów zaczyna zakupy od strony producenta. Jeśli ta strona ma wyszukiwarkę sklepów, klient z Twojej okolicy trafia prosto do Ciebie.
 
-**W Liveo:** strona ma wyszukiwarkę salonów po kodzie pocztowym i mapę z 448 salonami partnerskimi. Klient widzi najbliższe salony z wybraną kolekcją.
+**W Liveo:** strona ma wyszukiwarkę salonów po kodzie pocztowym i mapę salonów partnerskich. Klient widzi najbliższe salony, a te, które mają wybraną kolekcję w sklepie internetowym, są zaznaczone.
 
 ## 9. Jak sprawdzić jakość przed podpisaniem umowy?
 

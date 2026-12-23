@@ -169,6 +169,7 @@ html.js:not(.fcp) .media img[loading="lazy"] { display: none; }
 .product-card { display: grid; gap: var(--space-2); align-content: start; }
 /* Długie listy (87 mebli): karty poza ekranem nie są układane ani malowane, dopóki nie są potrzebne. */
 .listing .product-grid > .product-card { content-visibility: auto; contain-intrinsic-block-size: auto 28rem; }
+.listing .product-grid > .product-card:focus-within { content-visibility: visible; } /* auto ucina obrys fokusu */
 .product-card__link { display: grid; gap: var(--space-3); text-decoration: none; }
 .product-card__link:hover .product-card__title { text-decoration: underline; }
 .product-card .media { background: var(--color-surface); }
@@ -206,6 +207,7 @@ html.js:not(.fcp) .media img[loading="lazy"] { display: none; }
 .listing__chip .ico { width: 1rem; height: 1rem; stroke-width: 2; }
 .listing__chip:hover { border-color: var(--color-text); }
 .listing__chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.listing__active .btn--text { padding-inline: 0.25rem; }
 .listing__status { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
 .filters { display: grid; gap: var(--space-5); padding: var(--space-5); background: var(--color-surface); }
 /* Zwinięte od pierwszej klatki (klasa .js z <head>), a nie dopiero po starcie scripts/listing.ts: lista nie podskakuje */
@@ -220,6 +222,13 @@ html.js:not(.fcp) .media img[loading="lazy"] { display: none; }
 .filters__hint { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-2); }
 .filters__options { display: grid; gap: var(--space-1); }
 .filters__footer { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3) var(--space-4); }
+.filters__width { display: flex; align-items: center; gap: var(--space-2); font-weight: var(--weight-bold); font-size: 0.9375rem; }
+.filters__width .field__control { width: 5rem; min-height: 2.75rem; font-weight: var(--weight-regular); }
+.filters__width + .check { margin-top: var(--space-3); }
+/* Liczba mebli przy opcji */
+.filters .check small { font-size: 0.8125rem; font-weight: var(--weight-regular); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+.filters .check:has(input:disabled) { opacity: 0.45; }
+.filters .check:has(input:disabled), .filters input:disabled { cursor: default; }
 /* Telefon: filtry i sortowanie obok siebie; w otwartym panelu „Pokaż N mebli” zawsze pod kciukiem */
 @media (max-width: 63.99rem) {
   .listing__bar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); }
@@ -229,6 +238,8 @@ html.js:not(.fcp) .media img[loading="lazy"] { display: none; }
   .listing__sort-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .listing__sort .field__control { width: 100%; min-width: 0; }
   .listing__count, .listing__active { grid-column: 1 / -1; order: 1; }
+  /* w Safari pasek wybranych filtrów, który rośnie nad otwartym panelem, spychałby opcje spod palca */
+  .listing--js:has(.filters.is-open) .listing__active { display: none; }
   .listing--js .filters__footer { position: sticky; bottom: 0; z-index: 2; align-items: center; gap: 0 var(--space-3); margin: 0 calc(-1 * var(--space-5)) calc(-1 * var(--space-5)); padding: var(--space-3) var(--space-4); background: var(--color-surface); box-shadow: 0 -1px 0 var(--color-line); }
   .listing--js .filters__footer .btn { white-space: nowrap; }
   .listing--js .filters__footer .btn--text { padding-inline: 0; }
@@ -344,7 +355,7 @@ fieldset.field { border: 0; padding: 0; }
 .variant:has(input:checked) { border-color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }
 .variant input { accent-color: var(--color-accent); margin: 0; }
 .no-js .variant input { display: none; }
-.variant__chip { width: 1.75rem; height: 1.75rem; border-radius: 50%; flex: none; border: 1px solid rgb(0 0 0 / 0.2); background: linear-gradient(135deg, var(--c1) var(--cut, 50%), var(--c2) var(--cut, 50%)); }
+.variant__chip { width: 1.75rem; height: 1.75rem; border-radius: 50%; flex: none; border: 1px solid rgb(0 0 0 / 0.2); background: linear-gradient(135deg, var(--c1) var(--cut, 50%), var(--c2) var(--cut, 50%)) border-box; }
 .variant__text { display: grid; line-height: 1.35; }
 .variant__meta { font-size: var(--text-sm); color: var(--color-text-muted); }
 .summary__assembly { font-size: var(--text-sm); color: var(--color-text-muted); }
@@ -359,7 +370,7 @@ fieldset.field { border: 0; padding: 0; }
 /* ---------- Gdzie kupić ---------- */
 .store-finder { display: grid; gap: var(--space-4); }
 .store-finder__form { display: grid; gap: var(--space-4); align-items: end; padding: var(--space-5); background: var(--color-surface); }
-@media (min-width: 48rem) { .store-finder__form { grid-template-columns: minmax(10rem, 14rem) minmax(10rem, 16rem) auto; } }
+@media (min-width: 48rem) { .store-finder__form { grid-template-columns: minmax(10rem, 14rem) minmax(10rem, 16rem) auto; column-gap: var(--space-3); } }
 .no-js .store-finder__geo { display: none; }
 .store-finder__geo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); grid-column: 1 / -1; }
 .store-finder__or { color: var(--color-text-muted); }
@@ -367,7 +378,8 @@ fieldset.field { border: 0; padding: 0; }
 .store-finder__status:empty { display: none; }
 .store-finder__results { display: grid; gap: var(--space-4); }
 .store-finder__title { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
-.store-finder__title:focus { outline: 0; }
+.store-finder .store-finder__title:focus { outline: 0; }
+.store-finder__code { white-space: nowrap; }
 .store-finder__note { padding: var(--space-3) var(--space-4); background: var(--color-surface); }
 /* meble z wizualizacji doradcy: salon z wszystkimi kolekcjami albo który mebel gdzie */
 .store-finder__pieces { display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--color-surface); box-shadow: inset 3px 0 0 var(--color-brass); }
@@ -406,27 +418,41 @@ fieldset.field { border: 0; padding: 0; }
 .article-body table { width: 100%; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .article-body th, .article-body td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: var(--border); vertical-align: top; }
 .article-body thead th { border-bottom: 2px solid var(--color-text); }
-.table-scroll { overflow-x: auto; max-width: 100%; }
+/* Telefon: tabela równo z tekstem, bez odstępów przy krawędziach, więc większość mieści się bez przewijania w bok */
+@media (max-width: 47.9rem) {
+  .article-body :is(th, td) { padding-inline: 0 var(--space-3); }
+  .article-body :is(th, td):last-child { padding-right: 0; }
+}
+/* cień przy krawędzi, za którą są kolejne kolumny; znika po przewinięciu do końca */
+.table-scroll {
+  overflow-x: auto; max-width: 100%;
+  background:
+    linear-gradient(90deg, var(--color-bg) 40%, transparent) 0 0 / 2.5rem 100% no-repeat local,
+    linear-gradient(270deg, var(--color-bg) 40%, transparent) 100% 0 / 2.5rem 100% no-repeat local,
+    linear-gradient(90deg, rgb(42 36 32 / 0.22), transparent) 0 0 / 1rem 100% no-repeat scroll,
+    linear-gradient(270deg, rgb(42 36 32 / 0.22), transparent) 100% 0 / 1rem 100% no-repeat scroll;
+}
 /* dane paczek na najwęższych telefonach: tabela przewija się w swojej ramce */
 .fold__scroll { max-width: 100%; overflow-x: auto; }
 .dims-layout > * { min-width: 0; }
 
-.table-scroll table { min-width: 34rem; }
+@media (min-width: 48rem) { .table-scroll table { min-width: 34rem; } }
 .key-takeaway { padding: var(--space-4) var(--space-5); background: var(--color-surface); }
 .toc { padding: var(--space-4) var(--space-5); border: var(--border); max-width: var(--measure); }
 .toc__title { font-size: var(--text-base); margin-bottom: var(--space-2); }
 .toc ol { padding-left: var(--space-5); display: grid; gap: var(--space-1); }
+.page-legal .toc ol { padding-left: 0; list-style: none; } /* nagłówki dokumentów mają numer w treści */
 .article-disclaimer { font-size: var(--text-sm); color: var(--color-text-muted); max-width: var(--measure); }
 
 /* ---------- Strefa partnera (DEMO) ---------- */
 /* Tło lnu jak „Najważniejsze w jednym zdaniu” w artykułach (ramka przerywana wyglądała jak makieta) */
 .demo-banner { max-width: 42rem; margin-top: var(--space-5); padding: var(--space-4) var(--space-5); background: var(--color-surface); display: grid; gap: var(--space-1); }
 .demo-banner__title { font-size: var(--text-base); }
-.partner-panel { display: grid; gap: var(--space-5); }
+.partner-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 .partner-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); border-bottom: var(--border); }
 .partner-tabs button { border: 0; border-bottom: 3px solid transparent; background: none; padding: var(--space-2) var(--space-3); font-weight: var(--weight-medium); }
 .partner-tabs button[aria-selected="true"] { border-bottom-color: var(--color-text); }
-.partner-table-wrap { overflow-x: auto; max-width: 100%; }
+.partner-table-wrap { position: relative; overflow-x: auto; max-width: 100%; }
 .partner-table { width: 100%; min-width: 52rem; font-size: var(--text-sm); }
 .partner-table th, .partner-table td { text-align: left; padding: var(--space-2); border-bottom: var(--border); vertical-align: middle; }
 .partner-table td.num, .partner-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -444,7 +470,7 @@ fieldset.field { border: 0; padding: 0; }
 /* ---------- Zgody cookies ---------- */
 .consent {
   position: fixed; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); z-index: var(--z-consent);
-  max-width: 36rem; padding: var(--space-5); display: grid; gap: var(--space-3);
+  max-width: 36rem; max-height: calc(100dvh - 2 * var(--space-4)); overflow-y: auto; padding: var(--space-5); display: grid; gap: var(--space-3);
   background: var(--color-bg); border: var(--border); box-shadow: var(--shadow-overlay);
 }
 .consent__title { font-size: var(--text-lg); }

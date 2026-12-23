@@ -13,7 +13,7 @@ export async function llmsTxt(): Promise<string> {
   L.push('# Liveo Meble', '');
   L.push('> Liveo Meble sp. z o.o. (dawniej BOG-FRAN) to polski producent mebli skrzyniowych i systemowych z Raniżowa (Podkarpacie).');
   L.push('> Meble są projektowane w kolekcjach: szafka RTV, komoda, witryna czy szafa z jednej kolekcji mają te same kolory.');
-  L.push('> Liveo nie ma własnych salonów i nie sprzedaje mebli na tej stronie: meble kupuje się w salonach partnerskich, które podają ostateczną cenę i termin dostawy. Ceny na stronach mebli pochodzą ze sklepu liveomeble.pl.', '');
+  L.push('> Liveo nie ma własnych salonów i nie sprzedaje mebli na tej stronie: meble kupuje się w salonach partnerskich, które podają ostateczną cenę i termin dostawy. Ceny na stronach mebli podaje Liveo.', '');
   if (DEMO) L.push(`Uwaga: ${site.footer.demoNotice}`, '');
   L.push('## Jak kupić');
   L.push(`- [Gdzie kupić](${abs('/gdzie-kupic/')}): wyszukiwarka salonów partnerskich po kodzie pocztowym.`, '');
@@ -31,7 +31,7 @@ export async function llmsTxt(): Promise<string> {
   L.push(`- [O nas](${abs('/o-nas/')}): kim jest Liveo i dlaczego meble w kolekcjach.`);
   L.push(`- [Kontakt](${abs('/kontakt/')}): dane producenta; zakup i reklamacje załatwia sklep partnerski.`);
   L.push(`- [Dla partnerów](${abs('/dla-partnerow/')}): współpraca dla sklepów meblowych.`);
-  L.push(`- [Doradca wnętrz](${abs('/doradca-wnetrz/')}): asystent AI, który dobiera komplet z jednej kolekcji do zdjęcia pokoju i pokazuje wybrane meble na tym zdjęciu; kolory odczytuje przeglądarka, a zdjęcie trafia do modelu AI tylko po zgodzie, gdy ktoś prosi o wizualizację.`);
+  L.push(`- [Doradca wnętrz](${abs('/doradca-wnetrz/')}): asystent AI, który dobiera komplet z jednej kolekcji do zdjęcia pokoju i pokazuje wybrane meble na tym zdjęciu; kolory odczytuje przeglądarka, a gdy klient wybierze mebel do wstawienia, zdjęcie trafia za jego zgodą do modeli AI, które odczytują perspektywę pokoju, wstawiają meble i zaznaczają, gdzie stoją.`);
   L.push('', '## Optional');
   L.push(`- [Polityka prywatności](${abs('/polityka-prywatnosci/')})`);
   L.push(`- [Regulamin](${abs('/regulamin/')})`);
@@ -60,7 +60,7 @@ export async function llmsFullTxt(): Promise<string> {
   }
   L.push('## Artykuły z bloga', '');
   for (const a of articles) {
-    L.push(`### ${a.data.title}`, `Źródło: ${abs(`/blog/${a.data.slug}/`)}`, '', a.body?.trim() ?? '', '');
+    L.push(`### ${a.data.title}`, `Źródło: ${abs(`/blog/${a.data.slug}/`)}`, '', (a.body ?? '').trim().replace(/\]\(\//g, `](${SITE_URL}/`), '');
   }
   return L.join('\n') + '\n';
 }

@@ -74,7 +74,7 @@
       "id": "gdzie-zobaczyc",
       "type": "band",
       "title": "Zobacz kolekcję na żywo",
-      "text": "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie z wybraną kolekcją.",
+      "text": "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie i zaznaczymy te, które mają wybraną kolekcję w sklepie internetowym.",
       "cta": {
         "label": "Gdzie kupić",
         "href": "/gdzie-kupic/"
@@ -98,7 +98,7 @@
       },
       {
         "q": "Jak sprawdzić, który sklep ma daną kolekcję?",
-        "a": "Wpisz kod pocztowy na stronie [Gdzie kupić](/gdzie-kupic/) i wybierz kolekcję. Pokażemy najbliższe salony, które ją oferują. Ta sama wyszukiwarka jest na stronie każdej kolekcji i każdego mebla."
+        "a": "Wpisz kod pocztowy na stronie [Gdzie kupić](/gdzie-kupic/) i wybierz kolekcję. Pokażemy najbliższe salony partnerskie i zaznaczymy te, które mają ją w sklepie internetowym. W pozostałych zapytaj o nią przed wizytą. Ta sama wyszukiwarka jest na stronie każdej kolekcji i każdego mebla."
       },
       {
         "q": "Czy kolor mebla na zdjęciu zgadza się z rzeczywistym?",
@@ -118,7 +118,7 @@
     "seo": {
       "title": "Kolekcja {name}, meble {styleIn} | Liveo",
       "titleFallback": "Kolekcja mebli {name} | Liveo",
-      "description": "{tagline} Meble z kolekcji {name} do: {roomsList}. Sprawdź kolory, wymiary i salony partnerskie.",
+      "description": "Kolekcja {name} od producenta Liveo. {tagline} Sprawdź wymiary, kolory i salony partnerskie.",
       "jsonLd": [
         "CollectionPage",
         "ItemList",
@@ -214,8 +214,8 @@
       "items": [
         {
           "q": "Jakie meble są w kolekcji {name}?",
-          "a": "W kolekcji {name} są: {typePluralList}. Pełną listę z wymiarami i kolorami znajdziesz wyżej na tej stronie.",
-          "aNoDims": "W kolekcji {name} są: {typePluralList}. Pełną listę znajdziesz wyżej na tej stronie."
+          "a": "Rodzaje mebli w kolekcji {name}: {typePluralList}. Pełną listę z wymiarami i kolorami znajdziesz wyżej na tej stronie.",
+          "aNoDims": "Rodzaje mebli w kolekcji {name}: {typePluralList}. Pełną listę znajdziesz wyżej na tej stronie."
         },
         {
           "q": "W jakich kolorach jest kolekcja {name}?",
@@ -224,7 +224,7 @@
         },
         {
           "q": "Do jakich pomieszczeń pasuje kolekcja {name}?",
-          "a": "Kolekcja {name} ma meble do: {roomsList}."
+          "a": "Pomieszczenia, do których pasuje kolekcja {name}: {roomsList}."
         },
         {
           "q": "Gdzie kupić meble z kolekcji {name}?",

@@ -16,7 +16,7 @@ const { title, items, id = 'pytania', lead = 'Nie ma tu Twojego pytania? Napisz 
         <p class="faq__kicker">Pytania i odpowiedzi</p>
         <h2 class="faq__title" id={`${id}-tytul`}>{sierotki(title)}</h2>
         <p class="faq__lead">{lead}</p>
-        <p class="faq__contact"><a class="link" href={url.contact}>Kontakt z Liveo</a></p>
+        <p class="faq__contact"><a class="link" href={Astro.url.pathname === url.contact ? '#formularz' : url.contact}>Kontakt z Liveo</a></p>
       </div>
       <div class="faq__list" data-faq>
         {items.map((it, i) => (

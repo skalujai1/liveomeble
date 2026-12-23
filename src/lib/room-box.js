@@ -290,10 +290,10 @@ export function outline(V, box) {
 /**
  * Mebel w całości w kadrze: gdy wystaje bokiem albo dołem za zdjęcie, kotwica cofa się o tyle, ile wystaje (mebel przy
  * dolnej krawędzi stoi tuż przy aparacie, więc rośnie i ucina go kadr). Góra zostaje: wysoka szafa blisko aparatu może
- * sięgać nad kadr. Mebel szerszy niż zdjęcie tylko podnosi się nad dolną krawędź.
- * @param {View} V @param {Box} box @returns {Box}
+ * sięgać nad kadr. Mebel szerszy niż zdjęcie tylko podnosi się nad dolną krawędź. Mebel wiszący cofa się po ścianie, tylko w bok.
+ * @param {View} V @param {Box} box @param {Box[]} [others] inne meble (dla ścian, patrz wallsOf) @returns {Box}
  */
-export function keepInFrame(V, box) {
+export function keepInFrame(V, box, others = []) {
   let b = box;
   for (let i = 0; i < 4; i++) {
     const r = outline(V, b);
@@ -301,6 +301,12 @@ export function keepInFrame(V, box) {
     const dx = r.x1 - r.x0 > V.width ? 0 : r.x0 < 0 ? -r.x0 : r.x1 > V.width ? V.width - r.x1 : 0;
     const dy = r.y1 > V.height ? V.height - r.y1 : 0;
     if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) break;
+    if (box.e > 0) { // mebel wiszący zostaje na ścianie: w bok przesuwa się punkt, w którym wisi
+      const wp = wallPointOf(V, b);
+      if (!wp || Math.abs(dx) < 0.5) break;
+      b = placeOnWall(V, b, wp[0] + dx, wp[1], others);
+      continue;
+    }
     b = clampAnchor(V, { ...b, ax: b.ax + (dx / V.width) * 100, ay: b.ay + (dy / V.height) * 100 });
   }
   return b;

@@ -32,7 +32,7 @@ const body = cut > 0 ? html.slice(cut) : html;
 const related = [
   ...d.related.map(s => all.find(x => x.data.slug === s)).filter((x): x is Article => !!x),
   ...all.filter(x => x.data.slug !== d.slug && !d.related.includes(x.data.slug)),
-].filter(x => x.data.slug !== d.slug).slice(0, 2);
+].filter(x => x.data.slug !== d.slug).slice(0, 3);
 ---
 <BaseLayout
   title={d.seoTitle}

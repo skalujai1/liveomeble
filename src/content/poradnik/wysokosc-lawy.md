@@ -2,7 +2,7 @@
 title: "Jaka wysokość ławy do kanapy i w jakiej odległości ją postawić?"
 seoTitle: "Wysokość ławy do kanapy i odległość od sofy | Liveo"
 slug: "wysokosc-lawy"
-description: "Jaka wysokość ławy pasuje do kanapy i jak daleko ją postawić? Zasada siedziska, odstęp 40–45 cm, długość ok. 2/3 kanapy i wymiary 27 ław Liveo."
+description: "Jaka wysokość ławy pasuje do kanapy i jak daleko ją postawić? Zasada siedziska, odstęp 40–45 cm, długość ok. 2/3 kanapy i wymiary ław Liveo."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Redakcja Liveo"
@@ -20,7 +20,7 @@ links:
   room: "salon"
 faq:
   - q: "Jaka jest standardowa wysokość ławy?"
-    a: "Poradniki podają dla stolików kawowych zwykle ok. 40–46 cm. Ławy w katalogu Liveo mają 40–52 cm: 11 modeli ma 40–48 cm, a 16 modeli 49–52 cm. Najważniejsza jest jednak wysokość siedziska Twojej kanapy."
+    a: "Poradniki podają dla stolików kawowych zwykle ok. 40–46 cm. Ławy w katalogu Liveo mają 40–52 cm. Najważniejsza jest jednak wysokość siedziska Twojej kanapy."
   - q: "W jakiej odległości od kanapy postawić ławę?"
     a: "Postaw ławę ok. 40–45 cm od przedniej krawędzi siedziska. W małym salonie wystarczy ok. 35 cm, ale wtedy trudniej wstać i przejść między kanapą a ławą."
   - q: "Jak długa powinna być ława do kanapy?"
@@ -62,7 +62,7 @@ Jak zmierzyć siedzisko:
 | 50 cm | 45–50 cm | ARIS LA03 i BESTO BT30 (49 cm), FORREST FR11 (50 cm) |
 | 52 cm | 47–52 cm | ławy rozkładane, np. SNOBI SB13 (51,5 cm) i SANDY S10 (52 cm) |
 
-Ławy Liveo mają 40–52 cm wysokości, więc dobierzesz je do różnych kanap. Jedenaście z 27 modeli ma 40–48 cm i pasuje do kanap z typowym, niższym siedziskiem. Wyższe modele, w tym dziesięć ław rozkładanych (51,5–52 cm), pasują do kanap z wyższym siedziskiem i sprawdzają się, gdy przy ławie jesz albo spotykasz się z gośćmi: przy wyższym blacie mniej się schylasz, a blat da się wydłużyć.
+Ławy Liveo mają 40–52 cm wysokości, więc dobierzesz je do różnych kanap. Modele o wysokości 40–48 cm pasują do kanap z typowym, niższym siedziskiem. Wyższe, w tym ławy rozkładane (51,5–52 cm), pasują do kanap z wyższym siedziskiem i sprawdzają się, gdy przy ławie jesz albo spotykasz się z gośćmi: przy wyższym blacie mniej się schylasz, a blat da się wydłużyć.
 
 ## W jakiej odległości od kanapy postawić ławę?
 
@@ -133,7 +133,7 @@ Wybierz według tego, co chcesz trzymać pod blatem i ile osób zwykle siada prz
 
 ### Jaka jest standardowa wysokość ławy?
 
-Poradniki podają dla stolików kawowych zwykle ok. 40–46 cm. Ławy w katalogu Liveo mają 40–52 cm: 11 modeli ma 40–48 cm, a 16 modeli 49–52 cm. Najważniejsza jest jednak wysokość siedziska Twojej kanapy.
+Poradniki podają dla stolików kawowych zwykle ok. 40–46 cm. Ławy w katalogu Liveo mają 40–52 cm. Najważniejsza jest jednak wysokość siedziska Twojej kanapy.
 
 ### W jakiej odległości od kanapy postawić ławę?
 

@@ -56,7 +56,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .launcher:hover::before { background: var(--dark-hover); }
 .launcher svg { width: 22px; height: 22px; color: var(--brass); }
 .launcher:focus-visible { outline-offset: 3px; }
-.panel.open ~ .launcher { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.panel.open ~ .launcher { opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none; }
 
 /* ---------- panel ---------- */
 .panel {
@@ -70,6 +70,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   transform: translateY(12px) scale(.97); opacity: 0; visibility: hidden;
 }
 .panel.open { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+.panel:focus { outline: 0; } /* fokus na całym oknie (dotyk) tylko dla czytnika ekranu */
 
 /* Nagłówek na lnie, jak pas nagłówka strony */
 header.head { display: flex; align-items: center; gap: 4px; padding: 12px 8px 12px 16px; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
@@ -185,7 +186,7 @@ header.head { display: flex; align-items: center; gap: 4px; padding: 12px 8px 12
   animation: rise .45s var(--ease) both;
 }
 .card .pic { position: relative; aspect-ratio: 1; margin-bottom: 8px; border-radius: 0; background: var(--surface); display: grid; place-items: center; overflow: hidden; }
-.card .pic img { width: 100%; height: 100%; object-fit: contain; padding: 8%; display: block; mix-blend-mode: multiply; }
+.card .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 8%; display: block; mix-blend-mode: multiply; }
 .card:hover .name { text-decoration: underline; text-underline-offset: 3px; }
 .badge {
   position: absolute; top: 8px; left: 8px; padding: 3px 8px;
@@ -243,7 +244,7 @@ header.head { display: flex; align-items: center; gap: 4px; padding: 12px 8px 12
 .composer .attach:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .composer input[type="text"] {
   flex: 1; min-width: 0; height: 44px; border-radius: 0; border: 1px solid var(--faint);
-  background: var(--bg); padding: 0 14px; font: 15px var(--font); color: var(--ink); caret-color: var(--ink);
+  background: var(--bg); padding: 0 10px; font: 16px var(--font); color: var(--ink); caret-color: var(--ink);
 }
 .composer input[type="text"]::placeholder { color: var(--muted); opacity: 1; }
 .composer input[type="text"]:focus-visible { outline: 0; border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
@@ -269,6 +270,9 @@ header.head { display: flex; align-items: center; gap: 4px; padding: 12px 8px 12
   .launcher { --h: 48px; right: 16px; bottom: 16px; font-size: 14.5px; }
   .card { width: 140px; }
 }
+
+/* wysoki kontrast Windows: multiply na czarnym tle robi ze zdjęcia mebla czarny prostokąt */
+@media (forced-colors: active) { .card .pic img { mix-blend-mode: normal; } }
 
 /* ---------- animacje ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } }

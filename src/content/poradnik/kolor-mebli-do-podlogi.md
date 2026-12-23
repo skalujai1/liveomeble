@@ -108,9 +108,9 @@ Najszybciej w [doradcy wnętrz](/doradca-wnetrz/). Dodajesz zdjęcie pokoju, a d
 2. Sprawdź, jaki pokój rozpoznał doradca, i ustaw „Meble względem wnętrza”: „Jaśniejsze”, „Jak wnętrze” albo „Ciemniejsze”. Przy ciemnej podłodze zacznij od „Jaśniejsze”.
 3. Porównaj komplety. Najlepiej dopasowany jest pierwszy, niżej są inne kolekcje. Możesz też wpisać polecenie, np. „jaśniejsze” albo „biała komoda”.
 4. Jeśli chcesz, wybierz najwyżej 3 meble i wstaw je w zdjęcie swojego pokoju. Wizualizację tworzy model AI, więc jest poglądowa.
-5. W ostatnim kroku wpisz kod pocztowy i zobacz najbliższe salony z wybraną kolekcją.
+5. W ostatnim kroku wpisz kod pocztowy i zobacz najbliższe salony partnerskie. Te, które mają wybraną kolekcję w sklepie internetowym, są zaznaczone.
 
-Kolory zdjęcia odczytuje Twoja przeglądarka. Zdjęcie trafia do modelu AI tylko wtedy, gdy zaznaczysz zgodę i poprosisz o wizualizację. Kolor na ekranie zależy od wyświetlacza i światła, więc przed zakupem obejrzyj meble na żywo.
+Kolory odczytuje Twoja przeglądarka. Gdy wybierzesz mebel do wstawienia, zdjęcie trafia za Twoją zgodą do modeli AI, które odczytują perspektywę pokoju, wstawiają meble i zaznaczają, gdzie stoją. Kolor na ekranie zależy od wyświetlacza i światła, więc przed zakupem obejrzyj meble na żywo.
 
 ## Jakich błędów unikać?
 

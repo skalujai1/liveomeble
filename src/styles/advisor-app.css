@@ -80,6 +80,14 @@
 .adv .advisor-steps__check { width: 0.875rem; height: 0.875rem; stroke-width: 2.2; }
 .adv .advisor-steps__label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; padding-block: 0.25rem; }
 .adv .advisor-steps__now { display: none; }
+/* laptop: kroki zostają w jednym rzędzie (drugi wchodził pod nagłówek); gdy brak miejsca, nazwę ma tylko bieżący, jak na telefonie */
+@media (min-width: 64rem) {
+  .adv .advisor-steps { container: kroki / inline-size; }
+  @container kroki (max-width: 35rem) { .adv .advisor-steps__list { column-gap: 0.75rem; } }
+  @container kroki (max-width: 31rem) {
+    .adv .advisor-steps__btn:not([aria-current="step"]) .advisor-steps__label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+}
 
 /* ---------- Układ: ściana i pulpit (od 64rem obok siebie na wysokość okna; niżej ściana nad pulpitem) ---------- */
 .adv-app { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "side" "foot"; }
@@ -214,7 +222,7 @@
 .adv .advisor-studio__fix[hidden] { display: none; }
 .adv .advisor-studio__fix-input {
   flex: 1 1 12rem; min-width: 0; height: 2.5rem; padding: 0 0.875rem; border: 0; border-radius: 0;
-  box-shadow: inset 0 0 0 1px var(--color-line-strong); background: var(--adv-sheet); color: var(--color-text); font: inherit; font-size: 0.9375rem;
+  box-shadow: inset 0 0 0 1px var(--color-line-strong); background: var(--adv-sheet); color: var(--color-text); font: inherit; font-size: 1rem;
 }
 .adv .advisor-studio__fix-input::placeholder { color: var(--color-text-muted); }
 .adv .advisor-studio__fix-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
@@ -312,7 +320,8 @@
      więc pas zostaje tej samej wysokości także z „Cofnij poprawkę” */
   .adv .adv-tools > .advisor-studio__fix { flex: 1 1 0; max-width: 40rem; flex-wrap: nowrap; }
   .adv .adv-tools > .advisor-studio__fix .advisor-studio__undo { margin-inline: 0; }
-  /* skrypt przenosi podpowiedź do kadru (placeCoach), więc mieści się w szerokości zdjęcia */
+  /* skrypt przenosi podpowiedź na górę ściany (placeCoach); „Cofnij” schodzi wtedy na dół zdjęcia, żeby się nie zasłaniały */
+  .adv .advisor-studio__back { top: auto; bottom: 0.5rem; }
   .adv .advisor-studio__coach {
     position: absolute; z-index: 12; top: 0.75rem; left: 50%; translate: -50% 0; width: min(34rem, calc(100% - 1.5rem));
     background: color-mix(in srgb, var(--adv-sheet) 94%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -368,15 +377,15 @@
 .adv-privacy { display: flex; gap: 0.5rem; margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--adv-rule); font-size: 0.75rem; line-height: 1.55; color: var(--color-text-muted); }
 .adv-privacy .ico { flex: none; width: 1rem; height: 1rem; margin-top: 0.0625rem; color: var(--color-text); }
 .adv-privacy a { color: var(--color-text); }
-.adv .advisor-consent { margin: 1rem 0 0; max-width: none; padding: 0.75rem 0.875rem; background: var(--adv-cream); color: var(--color-text-muted); }
+.adv .advisor-consent { margin: 1rem 0 0; scroll-margin-block: calc(var(--header-h) + 1rem) 7rem; max-width: none; padding: 0.75rem 0.875rem; background: var(--adv-cream); color: var(--color-text-muted); }
 .adv .advisor-consent a { color: var(--color-text); }
 /* pomieszczenia bez zdjęcia: małe zdjęcia z nazwą (jak style i światło w generatorze) */
-.adv-rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem 0.5rem; margin: 0; padding: 0; list-style: none; }
+.adv-rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr)); gap: 0.75rem 0.5rem; margin: 0; padding: 0; list-style: none; }
 .adv-room { display: grid; gap: 0.375rem; min-width: 0; color: var(--color-text-muted); text-decoration: none; }
 .adv-room .media { border-radius: 0; box-shadow: inset 0 0 0 1px rgb(31 25 21 / 0.12); transition: box-shadow var(--dur-fast) var(--ease-out); }
 .adv-room .media__img { filter: var(--photo-grade); }
 .adv-room .media__note { display: none; }
-.adv-room__name { overflow: hidden; font-size: 0.75rem; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; transition: color var(--dur-fast) var(--ease-out); }
+.adv-room__name { min-width: 0; font-size: 0.75rem; line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; text-wrap: balance; transition: color var(--dur-fast) var(--ease-out); }
 .adv-room:hover .media { box-shadow: 0 0 0 2px var(--adv-sheet), 0 0 0 3px var(--color-line-strong); }
 .adv-room:hover .adv-room__name { color: var(--color-text); }
 /* krok 2: co widzi doradca */
@@ -630,7 +639,7 @@
   .adv-step--sets .adv-side > .adv-note { order: 6; }
   /* aparat i galeria obok siebie: krótsze napisy, bez strzałek */
   .adv-foot__row:has(> [data-pick="camera"]:not([hidden])) .adv-go { justify-content: center; padding: 0 0.75rem; letter-spacing: 0.1em; text-align: center; }
-  .adv-foot__row:has(> [data-pick="camera"]:not([hidden])) .adv-go > span { flex: none; }
+  .adv-foot__row:has(> [data-pick="camera"]:not([hidden])) .adv-go > span { flex: 0 1 auto; }
   .adv-foot__row:has(> [data-pick="camera"]:not([hidden])) .adv-go::after { display: none; }
   .adv-foot {
     position: sticky; bottom: 0; z-index: 15; padding: 0.625rem 1rem calc(0.625rem + env(safe-area-inset-bottom));
@@ -643,12 +652,13 @@
   .adv .adv-go__hint { margin-top: 0.375rem; }
   .adv-tools { padding: 0 1rem; }
   .adv-dock { padding: 0.75rem 1rem 1rem; }
+  .adv .advisor-studio__offer { scroll-margin-bottom: 6rem; } /* przyklejony przycisk kroku */
 }
 @media (max-width: 37.5rem) {
   .adv-chip span { min-height: 2.75rem; padding: 0 0.875rem; }
   .adv-link { min-height: 2.75rem; }
   .adv-act { min-height: 2.75rem; }
-  .adv-rooms { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem 0.375rem; }
+  .adv-rooms { gap: 0.625rem 0.375rem; }
   .adv .advisor-studio__offer-list { --offer-w: 6.25rem; }
 }
 

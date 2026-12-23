@@ -86,6 +86,7 @@ const shape = (w: number, h: number) => {
                 <p class="gen-canvas__kicker">Nowa aranżacja</p>
                 <p class="gen-empty__title">{nb('Zacznij od mebli')}</p>
                 <p class="gen-empty__lead">{nb(`Do ${MAX} mebli albo cała kolekcja z katalogu Liveo. Wnętrze, styl i światło ustawisz obok.`)}</p>
+                <p class="gen-empty__note" data-gen-team hidden>{nb('Narzędzie zespołu Liveo. Chcesz zobaczyć meble w swoim pokoju?')} <a href="/doradca-wnetrz/">Otwórz doradcę wnętrz</a></p>
                 <button class="gen-btn gen-btn--dark" type="button" data-gen-open>
                   <span>Otwórz katalog</span>
                   <svg class="gen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
@@ -242,7 +243,7 @@ const shape = (w: number, h: number) => {
           </div>
           <form class="gen-key__form" data-gen-key-form novalidate>
             <label class="visually-hidden" for="gen-key-input">Klucz dostępu</label>
-            <input class="gen-key__input" id="gen-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Wklej klucz od administratora" />
+            <input class="gen-key__input" id="gen-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Klucz od administratora" />
             <button class="gen-btn gen-btn--line" type="submit">Zapisz</button>
           </form>
           <button class="gen-link gen-link--muted gen-key__cancel" type="button" data-gen-key-cancel hidden>Anuluj</button>

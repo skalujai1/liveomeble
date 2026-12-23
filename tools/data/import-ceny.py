@@ -132,6 +132,10 @@ def main():
     errors = [i for i in items if i.get('error')]
     items = [i for i in items if not i.get('error') and i['price'] is not None and (i['reference'] or i['model'])]
     items.sort(key=lambda i: (i['reference'] or '~', i['model'] or '', i['id_product']))
+    # sklep pod innym adresem albo częściowy odczyt: nie kasujemy po cichu cen, które strona już pokazuje
+    before = json.loads(OUT.read_text(encoding='utf-8'))['count'] if OUT.exists() else 0
+    if len(items) < 0.8 * before:
+        sys.exit(f'Odczytano {len(items)} cen, w pliku jest {before}. Nie nadpisuję {OUT.name}: sprawdź, czy {BASE} to nadal sklep.')
     OUT.write_text(json.dumps({
         'source': BASE,
         'fetchedAt': datetime.now(timezone.utc).astimezone().isoformat(timespec='seconds'),

@@ -51,7 +51,7 @@
     "accusative": "przedpokój",
     "locative": "w przedpokoju",
     "assistantKey": "przedpokoj",
-    "description": "Szafy, szafki na buty, wieszaki, lustra i komody do strefy wejścia.",
+    "description": "Szafy, szafki na buty, wieszaki i komody do strefy wejścia.",
     "order": 5
   },
   {
@@ -62,7 +62,7 @@
     "accusative": "domowe biuro",
     "locative": "w domowym biurze",
     "assistantKey": "biuro",
-    "description": "Biurka, regały, komody i półki do pracy w domu.",
+    "description": "Biurka do pracy i nauki w domu.",
     "order": 6
   },
   {

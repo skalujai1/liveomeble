@@ -33,7 +33,6 @@ export const FLY = {
   /** Strona kolekcji (od 19.12.2026, robocze nazwy z karty dodatkowej). */
   url: '/kolekcje/fly/' as string | null, // strona kolekcji (dane z tools/data/karty-dodatkowe.json)
   finish: { label: 'Dąb Mavuella', hex: ['#c8ae86'] },
-  note: 'Nazwy i wymiary robocze: czekamy na dane od Liveo.',
   products: [
     { n: '01', type: 'rtv', kind: 'Szafka RTV', info: '6 szuflad', rooms: DAY, dims: null, px480: [480, 221], px1000: [1000, 461] },
     { n: '02', type: 'komoda', kind: 'Komoda', info: '3 szuflady, troje drzwi', rooms: WITH_BEDROOM, dims: null, px480: [480, 321], px1000: [1000, 669] },

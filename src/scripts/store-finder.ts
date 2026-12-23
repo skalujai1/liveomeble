@@ -4,14 +4,14 @@
 
 import { REGION_API } from '../config';
 import { INTL, LOCALE } from '../i18n/locale.js';
-import { lookupCity, lookupPostcode, lookupPostcodeExact, nearestResellers, normalizePostcode } from '../lib/locator.js';
+import { lookupCity, lookupPostcode, lookupPostcodeExact, nearestResellers, postcodeIn } from '../lib/locator.js';
 import { rememberPostcode } from '../lib/postcode-guess';
 
 type Store = {
   id: string; name: string; address: string; city: string; district?: string; postcode: string; country: string; voivodeship: string;
-  lat: number; lng: number; phone: string | null; email: string | null; collections: string[]; offer: string[]; approx: boolean;
+  lat: number; lng: number; phone: string | null; email: string | null; collections: string[]; offer: string | null; approx: boolean;
   services: Record<string, boolean>; openingHours: string | null; distanceKm?: number;
-  /** Kolekcje ze sklepu internetowego salonu: kolekcja → karta produktu; no = wyszukiwanie nic nie znalazło. */
+  /** Kolekcje ze sklepu internetowego salonu: kolekcja → jej strona w sklepie ('' = nie znamy pewnego adresu); no = wyszukiwanie nic nie znalazło. */
   web?: { site: string; has: Record<string, string>; no: string[] };
 };
 type Texts = {
@@ -36,22 +36,19 @@ const readPieces = (sp: URLSearchParams, names: Record<string, string>): Piece[]
     const [c = '', name = '', url = ''] = v.split('|').map(x => x.trim());
     return { c: c.toLowerCase(), name: name.slice(0, 80), url: /^\/(?!\/)[\w\/-]{1,200}$/.test(url) ? url : '' }; // adres na tej stronie (też z przedrostkiem kopii i wersji językowej)
   }).filter(p => p.c in names && p.name);
-// Położenie kodów pocztowych okręgu (/data/kody/NN.json, ok. 7 kB): pobierane przy pierwszym wyszukaniu w okręgu.
-const codesCache = new Map<string, Promise<unknown>>();
-const loadCodes = (prefix: string) => {
-  if (!codesCache.has(prefix)) codesCache.set(prefix, fetch(`/data/kody/${prefix}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null));
-  return codesCache.get(prefix)!;
+/** Plik danych pobierany raz; po nieudanym pobraniu następna próba pobiera go od nowa. */
+const files = new Map<string, Promise<any>>();
+const load = (url: string) => {
+  if (!files.has(url)) files.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(`${r.status} ${url}`); return r.json(); }).catch(e => { files.delete(url); throw e; }));
+  return files.get(url)!;
 };
-/** Miejscowości z bazy kodów (ok. 30 kB): dopiero gdy ktoś wpisze nazwę zamiast kodu. Bez pliku zostają miasta z salonami. */
-let citiesPromise: Promise<{ city: string; lat: number; lng: number }[]> | null = null;
-const loadCities = () => (citiesPromise ??= fetch('/data/miasta.json').then(r => r.json())
-  .then((l: [string, number, number][]) => l.map(([city, lat, lng]) => ({ city, lat, lng }))).catch(() => { citiesPromise = null; return []; }));
-let dataPromise: Promise<{ stores: Store[]; postcodes: any }> | null = null;
-const loadData = () =>
-  (dataPromise ??= Promise.all([
-    fetch('/data/resellers.json').then(r => r.json()),
-    fetch('/data/postcodes.json').then(r => r.json()),
-  ]).then(([stores, postcodes]) => ({ stores, postcodes })));
+const loadStores = (): Promise<Store[]> => load('/data/resellers.json');
+const loadPostcodes = () => load('/data/postcodes.json');
+// Położenie kodów pocztowych okręgu (/data/kody/NN.json, ok. 7 kB): pobierane przy pierwszym wyszukaniu w okręgu.
+const loadCodes = (prefix: string) => load(`/data/kody/${prefix}.json`).catch(() => null);
+/** Miejscowości z bazy kodów (ok. 30 kB): dopiero gdy ktoś wpisze nazwę zamiast kodu. */
+const loadCities = (): Promise<{ city: string; lat: number; lng: number; codes?: number }[]> =>
+  load('/data/miasta.json').then((l: [string, number, number, number?][]) => l.map(([city, lat, lng, codes]) => ({ city, lat, lng, codes })));
 
 const PR = new Intl.PluralRules('pl');
 const fill = (tpl: string, v: Record<string, string | number>) => tpl.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m));
@@ -63,6 +60,8 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string,
   for (const c of children) if (c) node.append(c);
   return node;
 }
+/** Tekst, w którym kod pocztowy nie łamie się na myślniku („36-” i „130” w dwóch wierszach). */
+const withCode = (text: string) => text.split(/(\d{2}-\d{3})/).map((x, i) => (i % 2 ? el('span', { class: 'store-finder__code' }, x) : x));
 
 function setupFinder(root: HTMLElement) {
   const form = root.querySelector<HTMLFormElement>('[data-sf-form]')!;
@@ -91,7 +90,7 @@ function setupFinder(root: HTMLElement) {
 
   // Przycisk jest widoczny od razu (bez przesunięcia układu); bez JS ukrywa go CSS (.no-js), bez API — tutaj.
   if (geoWrap && !('geolocation' in navigator)) geoWrap.hidden = true;
-  const warm = () => { loadData().catch(() => {}); };
+  const warm = () => { Promise.all([loadStores(), loadPostcodes()]).catch(() => {}); };
   form.addEventListener('focusin', warm, { once: true });
   form.addEventListener('pointerenter', warm, { once: true });
 
@@ -119,12 +118,11 @@ function setupFinder(root: HTMLElement) {
       return span;
     };
     const web = s.web;
-    const proof = collection && web?.has[collection];
-    const mine = pieces.filter(p => web?.has[p.c]);
+    const mine = pieces.filter(p => web && p.c in web.has);
     const highlight = pieces.length ? (mine.length ? el('p', { class: 'store__highlight store__highlight--web' }, fill(it.piecesInStore, { list: mine.map(p => p.name).join(', ') })) : null)
       : !collection ? null
-      : proof ? el('p', { class: 'store__highlight store__highlight--web' }, `${fill(it.webHas, { collection: name(collection) })} `,
-        el('a', { href: proof, target: '_blank', rel: 'noopener' }, it.webProof))
+      : web && collection in web.has ? el('p', { class: 'store__highlight store__highlight--web' }, `${fill(it.webHas, { collection: name(collection) })} `,
+        web.has[collection] && el('a', { href: web.has[collection], target: '_blank', rel: 'noopener' }, it.webProof))
       : web?.no.includes(collection) ? el('p', { class: 'store__highlight store__highlight--no' }, fill(it.webNo, { collection: name(collection) }))
       : el('p', { class: 'store__highlight' }, fill(it.highlight, { collection: name(collection) }));
     const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr)}`;
@@ -132,8 +130,8 @@ function setupFinder(root: HTMLElement) {
       el(H, { class: 'store__name' }, s.name),
       s.distanceKm != null ? el('p', { class: 'store__distance' }, fill(it.distance, { km: km(s.distanceKm) })) : null,
       highlight,
-      el('p', { class: 'store__address' }, addr),
-      s.offer?.length ? el('p', { class: 'store__offer' }, `${it.offer}: ${s.offer.join(', ')}`) : null,
+      el('p', { class: 'store__address' }, ...withCode(addr)),
+      s.offer ? el('p', { class: 'store__offer' }, s.offer) : null,
       s.approx ? el('p', { class: 'store__approx' }, it.approx) : null,
       web ? el('p', { class: 'store__collections' }, `${it.webList}: `, linkList(Object.keys(web.has)), ' · ', el('a', { href: web.site, target: '_blank', rel: 'noopener' }, it.webSite))
         : s.collections.length < Object.keys(t.collectionNames).length ? el('p', { class: 'store__collections' }, `${it.collections}: `, linkList(s.collections)) : null,
@@ -173,7 +171,7 @@ function setupFinder(root: HTMLElement) {
   const planPieces = (stores: Store[]): Store[] => {
     if (!piecesBox) return stores;
     const it = t.item;
-    const has = (s: Store, c: string) => !!s.web?.has[c];
+    const has = (s: Store, c: string) => !!s.web && c in s.web.has;
     const near = stores.filter(s => s.distanceKm! <= PIECES_KM);
     const cols = [...new Set(pieces.map(p => p.c))];
     const best = near.find(s => cols.every(c => has(s, c))) ?? null;
@@ -184,13 +182,13 @@ function setupFinder(root: HTMLElement) {
       el('p', { class: 'store-finder__pieces-title' }, it.piecesTitle),
       el('p', { class: 'store-finder__pieces-lead' }, best ? fill(it.piecesAll, { name: best.name, city: best.city, km: km(best.distanceKm!) }) : fill(it.piecesSplit, { km: PIECES_KM })),
       el('ul', { class: 'store-finder__pieces-list' }, ...per.map(({ p, s }) => {
-        const li = el('li', {}, p.url ? el('a', { href: p.url }, p.name) : p.name, ': ');
-        if (!s) li.append(fill(it.pieceNone, { km: PIECES_KM, collection: t.collectionNames[p.c] ?? p.c.toUpperCase() }));
+        const li = el('li', {}, p.url ? el('a', { href: p.url }, p.name) : p.name);
+        if (!s) li.append(': ', fill(it.pieceNone, { km: PIECES_KM, collection: t.collectionNames[p.c] ?? p.c.toUpperCase() }));
         else {
           // jeden salon dla wszystkich: jego nazwa jest już w zdaniu wyżej, przy meblu tylko link do karty na stronie salonu
-          if (!best) li.append(el('b', {}, s.name), ` (${where(s)}) · `);
-          const proof = s.web?.has[p.c];
-          if (proof) li.append(el('a', { href: proof, target: '_blank', rel: 'noopener' }, it.webProof));
+          if (!best) li.append(': ', el('b', {}, s.name), ` (${where(s)})`);
+          const proof = s.web!.has[p.c];
+          if (proof) li.append(best ? ': ' : ' · ', el('a', { href: proof, target: '_blank', rel: 'noopener' }, it.webProof));
         }
         return li;
       })),
@@ -216,19 +214,15 @@ function setupFinder(root: HTMLElement) {
     if (focus) title.focus({ preventScroll: true });
   };
 
+  /** Zwraca true, gdy są wyniki. */
   const search = async (point: { lat: number; lng: number }, place: string, collection: string, kod = '') => {
+    let stores: Store[];
+    try { stores = await loadStores(); } catch { return fail(t.errors.loadFailed), false; }
     last = { point, place, kod };
-    let data;
-    try {
-      data = await loadData();
-    } catch {
-      say(t.errors.geoUnavailable);
-      return;
-    }
-    const withCollection = nearestResellers(data.stores, point, { collection: collection || undefined, limit: null }) as Store[];
+    const withCollection = nearestResellers(stores, point, { collection: collection || undefined, limit: null }) as Store[];
     note.hidden = true;
     if (collection && !withCollection.length) {
-      all = nearestResellers(data.stores, point, { limit: null }) as Store[];
+      all = nearestResellers(stores, point, { limit: null }) as Store[];
       note.textContent = fill(t.errors.noneAtAll, { collection: t.collectionNames[collection] ?? collection });
       note.hidden = false;
       collection = '';
@@ -240,19 +234,23 @@ function setupFinder(root: HTMLElement) {
       }
     }
     // Baza salonów (liveomeble.pl) nie podaje kolekcji salonu: przy wybranej kolekcji jasno, skąd wiemy (sklepy internetowe
-    // salonów) i że w pozostałych trzeba zapytać; do tego najbliższy salon, który ma ją w sklepie internetowym.
-    if (collection && note.hidden && t.item.collectionNote) {
-      const nearestWeb = all.find(s => s.web?.has[collection]);
+    // salonów) i że w pozostałych trzeba zapytać; do tego najbliższy salon, który ma ją w sklepie internetowym: do PIECES_KM
+    // pierwszy na liście (na karcie mebla są tylko 3 salony), dalszy tylko w zdaniu, a przy meblach z wizualizacji układa planPieces.
+    if (collection && note.hidden) {
+      const nearestWeb = all.find(s => s.web && collection in s.web.has);
+      const first = nearestWeb && !piecesBox && nearestWeb.distanceKm! <= PIECES_KM;
+      if (first) all = [nearestWeb, ...all.filter(s => s !== nearestWeb)];
+      const values = { collection: t.collectionNames[collection] ?? collection };
       note.textContent = [
-        fill(t.item.collectionNote, { collection: t.collectionNames[collection] ?? collection }),
-        nearestWeb && t.item.nearestWeb ? fill(t.item.nearestWeb, { collection: t.collectionNames[collection] ?? collection, name: nearestWeb.name, km: km(nearestWeb.distanceKm!) }) : '',
+        fill(t.item.collectionNote, values),
+        nearestWeb ? fill(first ? t.item.nearestWebFirst : t.item.nearestWeb, { ...values, name: nearestWeb.name, city: nearestWeb.city, km: km(nearestWeb.distanceKm!) }) : '',
       ].filter(Boolean).join(' ');
       note.hidden = false;
     }
     if (piecesBox) all = planPieces(all);
     list.replaceChildren();
     shown = 0;
-    title.textContent = place ? fill(t.titleWithPlace, { place }) : t.title;
+    title.replaceChildren(...withCode(place ? fill(t.titleWithPlace, { place }) : t.title));
     results.hidden = false;
     renderMore(collection);
     markMe(point.lat, point.lng);
@@ -266,6 +264,7 @@ function setupFinder(root: HTMLElement) {
     const n = all.filter(s => s.distanceKm! <= NEARBY_KM).length;
     const nearest = Math.min(...all.map(s => s.distanceKm!));
     if (all.length) say(fill(n ? t.resultsAnnounce : t.resultsAnnounceNone, { km: NEARBY_KM, distance: km(nearest), count: fill(t.stores[PR.select(n) as 'one'] ?? t.stores.many, { n }) }));
+    return true;
   };
 
   /** Błąd zabiera też wyniki poprzedniego szukania: inaczej pod komunikatem stały salony z innego miasta. */
@@ -276,33 +275,35 @@ function setupFinder(root: HTMLElement) {
     say('');
     input.focus();
   };
-  // pięć cyfr bez myślnika w obcej wersji strony to kod niemiecki albo hiszpański (10115 to Berlin, nie okolice Olsztyna)
-  const readCode = (v: string) => (LOCALE !== 'pl' && /^\s*\d{5}\s*$/.test(v) ? null : normalizePostcode(v));
+  /** Numer ostatniego szukania: spóźniona odpowiedź na wcześniejsze (wolna sieć, lokalizacja) nie nadpisuje nowszego. */
+  let turn = 0;
   /** Kod pocztowy albo miasto z pola. Zwraca true, gdy są wyniki. */
   const runPostcode = async () => {
-    const code = readCode(input.value);
+    const my = ++turn, text = input.value;
+    // kod po nazwie („Kąty 05-400”) też się liczy
+    const code = postcodeIn(text.replace(/^.*\D(?=\d{2}\s?[-–]\s?\d{3}(?!\d))/, ''), LOCALE !== 'pl');
     if (code) rememberPostcode(code); // po zgodzie w cookies: ten sam kod w polu pod wizualizacją doradcy
-    if (!code && !/\p{L}{2}/u.test(input.value)) return fail(t.errors.invalid), false;
-    let data;
-    try { data = await loadData(); } catch { say(t.errors.geoUnavailable); return false; }
+    if (!code && !/\p{L}{2}/u.test(text)) return fail(t.errors.invalid), false;
+    let stores, places;
+    try { [stores, places] = await Promise.all([loadStores(), code ? loadPostcodes() : loadCities()]); } catch { if (my === turn) fail(t.errors.loadFailed); return false; }
+    if (my !== turn) return false;
     if (!code) {
-      const town = lookupCity(input.value, data.stores) ?? lookupCity(input.value, await loadCities());
+      const town = lookupCity(text, stores, places);
       if (!town) return fail(t.errors.unknownCity), false;
       showError(null);
       input.value = town.city;
       syncAddress(town.city);
-      await search(town, town.city, select.value, town.city);
-      return true;
+      return search(town, town.city, select.value, town.city);
     }
     input.value = code;
-    const hit = lookupPostcode(code, data.postcodes);
+    const hit = lookupPostcode(code, places);
     if (!hit) return fail(t.errors.unknown), false;
     showError(null);
     // dokładne położenie miejscowości z kodu (plik okręgu); bez niego środek okręgu jak dawniej
     const exact = lookupPostcodeExact(code, await loadCodes(code.slice(0, 2)));
+    if (my !== turn) return false;
     syncAddress(code);
-    await search(exact ?? hit, exact?.place ? `${code} (${exact.place})` : `${code} (${hit.region})`, select.value, code);
-    return true;
+    return search(exact ?? hit, exact?.place ? `${code} (${exact.place})` : `${code} (${hit.region})`, select.value, code);
   };
 
   form.addEventListener('submit', e => {
@@ -315,22 +316,30 @@ function setupFinder(root: HTMLElement) {
     syncAddress(last.kod);
     void search(last.point, last.place, select.value, last.kod);
   });
-  moreBtn.addEventListener('click', () => renderMore(select.value));
+  moreBtn.addEventListener('click', () => {
+    const n = list.children.length;
+    renderMore(select.value);
+    // przycisk zjeżdża za nowe salony (na końcu listy znika): fokus na pierwszy z nich
+    const first = list.children[n] as HTMLElement | undefined;
+    if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
+  });
 
   geoBtn?.addEventListener('click', () => {
+    const my = ++turn;
     showError(null);
     say(t.geoLoading);
     geoBtn.disabled = true;
     navigator.geolocation.getCurrentPosition(
       pos => {
         geoBtn.disabled = false;
+        if (my !== turn) return;
         input.value = '';
         syncAddress(''); // w adresie nie zostaje kod z poprzedniego szukania
-        void search({ lat: pos.coords.latitude, lng: pos.coords.longitude }, t.myLocation, select.value).then(() => reveal(true));
+        void search({ lat: pos.coords.latitude, lng: pos.coords.longitude }, t.myLocation, select.value).then(ok => { if (ok) reveal(true); });
       },
       err => {
         geoBtn.disabled = false;
-        say(err.code === err.PERMISSION_DENIED ? t.errors.geoDenied : t.errors.geoUnavailable);
+        if (my === turn) say(err.code === err.PERMISSION_DENIED ? t.errors.geoDenied : t.errors.geoUnavailable);
       },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 },
     );

@@ -24,7 +24,8 @@ test('oświetlenie i stelaż', () => {
   assert.equal(light('W OPCJI', 'taśma LED COB ciepła'), 'w opcji, taśma LED COB, barwa biała ciepła');
   assert.equal(light('', 'taśma LED'), null);
   assert.equal(slats('tak', 'metalowy', 'lamelowy 2x24'), 'metalowy, lamelowy, 2 × 24 lamele');
-  assert.equal(slats('NIE', '', ''), null);
+  assert.equal(slats('NIE', '', ''), 'nie należy do zestawu');
+  assert.equal(slats('', 'METALOWY', 'LAMELOWY 2X24'), null);
   assert.equal(spacing('mdf18 mm/22 mm'), 'MDF 18 mm / 22 mm');
 });
 test('specyfikacje w danych: polskie znaki, bez kodów i bez dziesiątek zapisów tej samej cechy', () => {

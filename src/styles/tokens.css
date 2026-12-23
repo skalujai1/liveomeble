@@ -3,6 +3,10 @@
  * Kierunek wizualny C „Ciepłe popołudnie” (design/directions-v2/c) — wybrany przez klienta 26.10.2026
  * w miejsce kierunku A. Fonty: @font-face inline w <head> (BaseLayout), pliki w public/fonts (latin + polskie znaki).
  */
+/* Kroje zastępcze o szerokości i wysokości właściwych: zanim wczytają się pliki z /fonts, tekst zajmuje to samo miejsce. */
+@font-face { font-family: "Inter zast"; src: local("Arial"), local("Roboto"); size-adjust: 106%; ascent-override: 91.4%; descent-override: 22.8%; line-gap-override: 0%; }
+@font-face { font-family: "Gilda zast"; src: local("Georgia"); size-adjust: 100.8%; ascent-override: 88.3%; descent-override: 28.8%; line-gap-override: 0%; }
+@font-face { font-family: "Italiana zast"; src: local("Georgia"); size-adjust: 85.9%; ascent-override: 108.3%; descent-override: 29.1%; line-gap-override: 0%; }
 :root {
   /* Kolory — kierunek C: ciepła biel, len, orzech, las, wino (kontrasty w komentarzach: tekst na tle) */
   /* Kamienne neutralne zamiast żółtawego lnu (arena 30.11.2026). Przyciski zostają w orzechu (Michał 1.12.2026). */
@@ -44,10 +48,10 @@
 
   /* Typografia — Gilda Display (nagłówki) + Inter (tekst i interfejs) + Italiana (nazwy kolekcji; bez polskich znaków, nazwy są ASCII), self-hosted w /fonts.
      Michał 1.12.2026: po arenie zostają te kroje (Zodiak odrzucony). */
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Gilda Display", Didot, "Bodoni 72", Georgia, serif;
+  --font-sans: "Inter", "Inter zast", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Gilda Display", "Gilda zast", Didot, "Bodoni 72", Georgia, serif;
   /* Nazwy kolekcji (OLMO, TALVE…) — Didone w duchu Zary; tylko tam */
-  --font-name: "Italiana", Didot, "Bodoni 72", Georgia, serif;
+  --font-name: "Italiana", "Italiana zast", Didot, "Bodoni 72", Georgia, serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --text-xs: 0.8125rem;   /* 13 px — plakietki, Omnibus */

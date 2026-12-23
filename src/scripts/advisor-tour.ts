@@ -19,6 +19,7 @@ export function initAdvisorTour() {
   const skip = dlg.querySelector<HTMLElement>('[data-tour-skip]');
   const nextLabel = next.textContent?.trim() || '';
   const lastLabel = next.dataset.last || nextLabel;
+  const live = dlg.querySelector<HTMLElement>('[data-tour-live]')!;
   let at = 0;
   let opener: HTMLElement | null = null;
 
@@ -38,6 +39,8 @@ export function initAdvisorTour() {
     if (skip) skip.hidden = at !== 0;
     next.textContent = at === slides.length - 1 ? lastLabel : nextLabel;
     next.classList.toggle('is-last', at === slides.length - 1);
+    // przy otwarciu okno czyta się samo
+    live.textContent = dlg.open ? [...slides[at].querySelectorAll('.adv-tour__n, .adv-tour__step, .adv-tour__text')].map(el => el.textContent).join('. ') : '';
   };
 
   const open = (from: HTMLElement | null) => {

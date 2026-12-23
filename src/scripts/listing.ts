@@ -1,44 +1,51 @@
 // Filtry i sortowanie listy mebli w przeglądarce (dane w atrybutach data-* kart).
-// Parametry w adresie: pokoj, typ, kolekcja, front, korpus (wiele wartości po przecinku), dostawa=72h, sort.
+// Parametry w adresie: klucze ATTR (wiele wartości po przecinku), szer (szerokość do, w cm), sort.
 // Tylko atrybuty i kolejność węzłów — bez czytania układu.
 
-const MULTI = ['pokoj', 'typ', 'kolekcja', 'front', 'korpus'] as const;
-const FILTER_KEYS = [...MULTI, 'dostawa', 'sort'];
+/** Pole filtra → atrybut data-* karty; kolory frontu i korpusu są razem, parami, w data-finishes. */
+const ATTR: Record<string, string> = { rozmiar: 'size', pokoj: 'rooms', typ: 'type', kolekcja: 'collection', front: 'finishes', korpus: 'finishes', pojemnik: 'storage', dostawa: 'delivery' };
+const MULTI = Object.keys(ATTR);
+const FILTER_KEYS = [...MULTI, 'szer', 'sort'];
 
-type Filters = { multi: Record<string, string[]>; dostawa: boolean; sort: string };
+type Filters = { multi: Record<string, string[]>; width: number; sort: string };
+/** Szerokość wpisana ręcznie („92”, „92,5 cm”); 0 = bez ograniczenia. */
+const cm = (v: unknown) => Math.max(0, parseFloat(String(v ?? '').replace(',', '.')) || 0);
+const cmText = (n: number) => String(n).replace('.', ',');
 
 function readUrl(): Filters {
   const sp = new URLSearchParams(location.search);
   const multi: Record<string, string[]> = {};
   for (const k of MULTI) multi[k] = sp.getAll(k).flatMap(v => v.split(',')).map(s => s.trim()).filter(Boolean);
-  return { multi, dostawa: sp.get('dostawa') === '72h', sort: sp.get('sort') ?? '' };
+  return { multi, width: cm(sp.get('szer')), sort: sp.get('sort') ?? '' };
 }
 
 function readForm(form: HTMLFormElement): Filters {
   const fd = new FormData(form);
   const multi: Record<string, string[]> = {};
   for (const k of MULTI) multi[k] = fd.getAll(k).map(String);
-  return { multi, dostawa: fd.get('dostawa') === '72h', sort: String(fd.get('sort') ?? '') };
+  return { multi, width: cm(fd.get('szer')), sort: String(fd.get('sort') ?? '') };
 }
 
 function writeForm(form: HTMLFormElement, f: Filters) {
-  form.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach(i => {
-    i.checked = i.name === 'dostawa' ? f.dostawa : (f.multi[i.name] ?? []).includes(i.value);
-  });
+  form.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach(i => { i.checked = (f.multi[i.name] ?? []).includes(i.value); });
+  (form.elements.namedItem('szer') as HTMLInputElement).value = f.width ? cmText(f.width) : '';
   // zaznaczona opcja schowana pod „Więcej”: rozwiń tę grupę, żeby wybór był widoczny
   form.querySelectorAll<HTMLDetailsElement>('details.filters__more').forEach(d => { if (d.querySelector('input:checked')) d.open = true; });
   const sort = form.elements.namedItem('sort') as HTMLSelectElement | null; // pole stoi nad kartami, poza formularzem (form=)
   if (sort && f.sort && [...sort.options].some(o => o.value === f.sort)) sort.value = f.sort;
 }
 
+/** Wartości mebla w grupie filtrów; kolor frontu tylko z wariantów z wybranym korpusem i odwrotnie. */
+function values(el: HTMLElement, key: string, f: Filters) {
+  const all = (el.dataset[ATTR[key]] ?? '').split(' ');
+  if (ATTR[key] !== 'finishes') return all;
+  const i = key === 'front' ? 0 : 1, other = f.multi[i ? 'front' : 'korpus'];
+  return all.map(pair => pair.split('|')).filter(p => !other.length || other.includes(p[1 - i])).map(p => p[i]);
+}
+
 function matches(el: HTMLElement, f: Filters) {
-  const d = el.dataset;
-  const any = (attr: string | undefined, wanted: string[]) => !wanted.length || (attr ?? '').split(' ').some(x => wanted.includes(x));
-  return any(d.rooms, f.multi.pokoj)
-    && any(d.type, f.multi.typ)
-    && any(d.collection, f.multi.kolekcja)
-    && finishOk(d.finishes, f.multi.front, f.multi.korpus)
-    && (!f.dostawa || d.delivery === '72h');
+  return MULTI.every(k => !f.multi[k].length || values(el, k, f).some(v => f.multi[k].includes(v)))
+    && (!f.width || (!!el.dataset.width && Number(el.dataset.width) <= f.width)); // mebel bez podanych wymiarów odpada
 }
 
 /** Kolor frontu i korpusu w jednym wariancie mebla (pary „front|korpus” z karty). */
@@ -50,18 +57,17 @@ function finishOk(pairs: string | undefined, fronts: string[], bodies: string[])
   });
 }
 
-/** Cena z karty (z promocją); mebel bez ceny w sklepie idzie na koniec przy obu kierunkach. */
-const price = (el: HTMLElement) => (el.dataset.price ? Number(el.dataset.price) : null);
-const byPrice = (dir: 1 | -1) => (a: HTMLElement, b: HTMLElement) => {
-  const x = price(a), y = price(b);
+/** Cena (z promocją) albo szerokość z karty; mebel bez tej liczby idzie na koniec przy obu kierunkach. */
+const by = (key: 'price' | 'width', dir: 1 | -1) => (a: HTMLElement, b: HTMLElement) => {
+  const [x, y] = [a, b].map(el => (el.dataset[key] ? Number(el.dataset[key]) : null));
   return (x === null ? 1 : 0) - (y === null ? 1 : 0) || dir * ((x ?? 0) - (y ?? 0)) || SORTERS.polecane(a, b);
 };
 const SORTERS: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
   polecane: (a, b) => Number(a.dataset.order) - Number(b.dataset.order),
-  cena: byPrice(1),
-  'cena-malejaco': byPrice(-1),
-  szerokosc: (a, b) => Number(a.dataset.width) - Number(b.dataset.width) || SORTERS.polecane(a, b),
-  'szerokosc-malejaco': (a, b) => Number(b.dataset.width) - Number(a.dataset.width) || SORTERS.polecane(a, b),
+  cena: by('price', 1),
+  'cena-malejaco': by('price', -1),
+  szerokosc: by('width', 1),
+  'szerokosc-malejaco': by('width', -1),
 };
 
 type Base = { src: string; srcset: string; alt: string; href: string; price: Element | null; dataPrice: string | undefined; promo: string | undefined; off: string; second: boolean };
@@ -132,7 +138,7 @@ function setupListing(root: HTMLElement) {
   if (!form || !list) return;
   const items = [...list.querySelectorAll<HTMLElement>('[data-listing-item]')];
   const forms = JSON.parse(count?.dataset.forms ?? '{}');
-  const T = JSON.parse(root.dataset.texts ?? '{}') as { open: string; apply: string; remove: string; status: string };
+  const T = JSON.parse(root.dataset.texts ?? '{}') as { open: string; apply: string; remove: string; status: string; clear: string; width: string };
   const countText = (n: number) => (forms[PR.select(n)] ?? forms.many ?? '{n}').replace('{n}', String(n));
   root.classList.add('listing--js');
 
@@ -140,16 +146,24 @@ function setupListing(root: HTMLElement) {
     toggle?.setAttribute('aria-expanded', String(open));
     form.classList.toggle('is-open', open);
   };
-  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    setOpen(open);
+    if (open) root.scrollIntoView({ block: 'start' }); // przycisk bywa przy dole ekranu, a panel otwiera się pod nim
+  });
+  /** Gdzie idzie fokus, gdy znika klikany przycisk: „Filtry” na telefonie, pierwsze pole filtrów na komputerze. */
+  const home = () => (toggle?.offsetParent ? toggle : form.querySelector<HTMLElement>('input[type=checkbox]:enabled'));
 
-  // Wybrane filtry nad kartami: nazwa i krzyżyk; przy kolorach także „front” albo „korpus”, bo nazwa dekoru bywa ta sama.
+  // Wybrane filtry nad kartami: nazwa i krzyżyk; przy kolorach i materacu także nazwa grupy, bo dekor bywa ten sam,
+  // a „140 cm” to nie szerokość mebla. Od dwóch filtrów także „Wyczyść filtry”.
   const chips = (inputs: HTMLInputElement[]) => {
     if (!active) return;
     active.hidden = !inputs.length;
     active.replaceChildren(...inputs.map(input => {
-      const name = input.closest('label')?.querySelector('span:last-child')?.textContent?.trim() ?? input.value;
+      const name = input.name === 'szer' ? T.width.replace('{n}', cmText(cm(input.value)))
+        : input.closest('label')?.querySelector('span:last-child')?.firstChild?.textContent?.trim() ?? input.value; // dalej w tym samym polu stoi liczba mebli
       const group = input.closest('fieldset')?.querySelector('legend')?.textContent?.trim();
-      const label = group && (input.name === 'front' || input.name === 'korpus') ? `${group}: ${name}` : name;
+      const label = group && /^(front|korpus|rozmiar)$/.test(input.name) ? `${group}: ${name}` : name;
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'listing__chip';
@@ -158,13 +172,36 @@ function setupListing(root: HTMLElement) {
       chip.insertAdjacentHTML('beforeend', '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>');
       chip.addEventListener('click', () => {
         const i = [...active.children].indexOf(chip);
-        input.checked = false;
+        if (input.name === 'szer') input.value = ''; else input.checked = false;
         apply(readForm(form));
-        // fokus zostaje na pasku: następny filtr albo licznik mebli
-        ((active.children[Math.min(i, active.children.length - 1)] ?? (toggle && toggle.offsetParent ? toggle : form.querySelector('input'))) as HTMLElement | null)?.focus({ preventScroll: true });
+        // fokus zostaje na pasku: następny filtr
+        const left = active.querySelectorAll<HTMLElement>('.listing__chip');
+        (left[Math.min(i, left.length - 1)] ?? home())?.focus({ preventScroll: true });
       });
       return chip;
     }));
+    if (inputs.length < 2) return;
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'btn btn--text';
+    all.textContent = T.clear;
+    all.addEventListener('click', () => { clear(); home()?.focus({ preventScroll: true }); });
+    active.append(all);
+  };
+
+  /** Liczby przy opcjach: ile mebli zostanie, gdy w tej grupie wybrać tylko tę opcję. Bez mebli: opcja wyłączona. */
+  const counts = (f: Filters) => {
+    for (const key of MULTI) {
+      const boxes = form.querySelectorAll<HTMLInputElement>(`input[name="${key}"]`);
+      if (!boxes.length) continue;
+      const rest = { ...f, multi: { ...f.multi, [key]: [] } }, n = new Map<string, number>();
+      for (const el of items) if (matches(el, rest)) for (const v of new Set(values(el, key, f))) n.set(v, (n.get(v) ?? 0) + 1);
+      boxes.forEach(box => {
+        const c = n.get(box.value) ?? 0;
+        box.closest('label')!.querySelector('small')!.textContent = String(c);
+        box.disabled = !c && !box.checked && box !== document.activeElement; // wyłączone pole gubi fokus
+      });
+    }
   };
 
   // „Pokaż więcej”: lista pokazuje po PAGE pasujących mebli (wcześniej wszystkie naraz: 469 kart na /meble/).
@@ -194,7 +231,9 @@ function setupListing(root: HTMLElement) {
     first?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
   });
 
+  let last: Filters;
   const apply = (f: Filters, { updateUrl = true } = {}) => {
+    last = f;
     let shown = 0;
     matched = new Set();
     for (const el of items) {
@@ -209,7 +248,10 @@ function setupListing(root: HTMLElement) {
     const text = countText(shown);
     if (count && count.textContent !== text) count.textContent = text;
     if (submit) { submit.textContent = T.apply.replace('{count}', text); submit.disabled = !shown; }
-    const on = [...form.querySelectorAll<HTMLInputElement>('input[type=checkbox]:checked')];
+    // po wyborze najpierw nowa lista na ekranie, liczby przy opcjach zaraz po niej: na telefonie dotknięcie nie czeka na liczenie
+    if (updateUrl) requestAnimationFrame(() => setTimeout(() => { if (f === last) counts(f); }));
+    else counts(f);
+    const on = [...form.querySelectorAll<HTMLInputElement>('input')].filter(i => (i.name === 'szer' ? f.width : i.checked));
     chips(on);
     const label = toggle?.querySelector('[data-listing-toggle-label]');
     if (label) label.textContent = on.length ? `${T.open} (${on.length})` : T.open;
@@ -218,7 +260,7 @@ function setupListing(root: HTMLElement) {
       const sp = new URLSearchParams(location.search);
       FILTER_KEYS.forEach(k => sp.delete(k));
       for (const k of MULTI) if (f.multi[k].length) sp.set(k, f.multi[k].join(','));
-      if (f.dostawa) sp.set('dostawa', '72h');
+      if (f.width) sp.set('szer', String(f.width));
       if (f.sort && f.sort !== 'polecane') sp.set('sort', f.sort);
       const qs = sp.toString().replace(/%2C/g, ',');
       history.replaceState({ ...history.state, limit }, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
@@ -236,7 +278,15 @@ function setupListing(root: HTMLElement) {
     markNoindex(true);
   }
 
-  form.addEventListener('change', () => apply(readForm(form)));
+  form.addEventListener('change', e => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'szer') return; // liczy się przy wpisywaniu; drugi raz przy wyjściu z pola podmieniłby pasek filtrów pod palcem
+    apply(readForm(form));
+    // Komputer: kolumna filtrów jest dużo dłuższa niż wyniki; gdy zostały nad oknem, wróć do nich (nie przy wyborze klawiaturą)
+    if (!toggle?.offsetParent && !t.matches(':focus-visible') && list.getBoundingClientRect().bottom < innerHeight / 2) root.scrollIntoView({ block: 'start' });
+  });
+  let typing = 0;
+  (form.elements.namedItem('szer') as HTMLInputElement).addEventListener('input', () => { clearTimeout(typing); typing = window.setTimeout(() => apply(readForm(form)), 400); });
   root.querySelector('[data-listing-sort]')?.addEventListener('change', () => apply(readForm(form)));
   // „Pokaż N mebli” w panelu na telefonie: zwija filtry i wraca do początku listy
   form.addEventListener('submit', e => {
@@ -249,10 +299,15 @@ function setupListing(root: HTMLElement) {
   const clear = () => {
     form.reset();
     // reset() przywraca stan z HTML — jawnie kolejność „Polecane”
-    writeForm(form, { multi: { pokoj: [], typ: [], kolekcja: [], front: [], korpus: [] }, dostawa: false, sort: 'polecane' });
+    writeForm(form, { multi: {}, width: 0, sort: 'polecane' });
     apply(readForm(form));
   };
-  root.querySelectorAll('[data-listing-clear]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); clear(); }));
+  root.querySelectorAll('[data-listing-clear]').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault();
+    clear();
+    // przycisk z pustej listy właśnie zniknął
+    if (empty?.contains(b)) (toggle?.offsetParent ? toggle : list.querySelector<HTMLElement>('[data-listing-item]:not([hidden]) .product-card__link'))?.focus();
+  }));
 }
 
 /** Adres z parametrami filtrów nie powinien trafić do indeksu (canonical i tak wskazuje stronę bazową). */

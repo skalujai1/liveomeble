@@ -54,6 +54,7 @@ strong, b { font-weight: var(--weight-bold); }
 .site-header__row { display: flex; align-items: center; gap: 0.25rem; min-height: 3.75rem; }
 .site-header__logo { flex: none; display: block; margin-right: auto; }
 .site-header__logo img { height: 2rem; width: auto; }
+.no-js .site-header__toggle { display: none; }
 .site-header__toggle {
   order: 3; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0 0.625rem;
   border: 0; border-radius: var(--radius); background: none; font-weight: var(--weight-medium); white-space: nowrap;
@@ -164,7 +165,7 @@ strong, b { font-weight: var(--weight-bold); }
   .site-header__search .ico { width: 1.375rem; height: 1.375rem; stroke-width: 1.8; }
   .site-header__finder:popover-open {
     display: grid; gap: 0.625rem; position: fixed; inset: auto; top: var(--header-h); right: calc(max(0px, (100vw - 100rem) / 2) + var(--gutter));
-    width: 22rem; margin: 0; padding: 1.25rem; border: 0; background: var(--color-bg); color: var(--color-text);
+    width: 22rem; height: auto; max-height: calc(100vh - var(--header-h)); margin: 0; padding: 1.25rem; border: 0; background: var(--color-bg); color: var(--color-text); /* height: fit-content z przeglądarki daje w Safari całe okno */
     box-shadow: var(--shadow-overlay);
   }
   .site-header__finder-label { font-size: 0.875rem; font-weight: var(--weight-medium); }
@@ -279,7 +280,7 @@ main { padding-bottom: 0; }
 .section__more--text { display: block; }
 .page-home .section__more a, .section__more--btn a {
   display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.625rem;
-  text-decoration: none; box-shadow: inset 0 0 0 1px var(--color-text); font-size: 0.9375rem;
+  text-decoration: none; box-shadow: inset 0 0 0 1px var(--color-text); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase;
 }
 .page-home .section__more a:hover, .section__more--btn a:hover { background: var(--color-text); color: var(--color-bg); }
 
@@ -288,6 +289,8 @@ main { padding-bottom: 0; }
 .page-header__title { font-size: var(--text-3xl); line-height: 1.08; }
 .page-header__lead { font-size: var(--text-base); line-height: 1.6; color: var(--color-text-muted); }
 .page-header__media.media { border-radius: var(--radius-xl); }
+/* Telefon, kategoria: bez zdjęcia nagłówka pierwsze meble z listy widać od razu */
+@media (max-width: 47.9rem) { .page-category .page-header__media { display: none; } }
 @media (min-width: 64rem) {
   .page-header--media .page-header__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--space-7); }
   .page-header--media .page-header__title { font-size: clamp(2.25rem, 1.5rem + 1.9vw, 3.25rem); }
@@ -441,7 +444,7 @@ main { padding-bottom: 0; }
 /* ---------- Formularze ---------- */
 .field__control { min-height: 3rem; border-radius: var(--radius-field); padding: 0.5rem 1rem; font-size: 1rem; }
 .field__control:focus-visible { outline-offset: 1px; }
-select.field__control { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232a2420' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.875rem center; padding-right: 2.5rem; }
+select.field__control { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232a2420' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.875rem center; padding-right: 2.5rem; overflow: hidden; } /* overflow: w Safari długa wybrana opcja poszerzała całą stronę */
 .check input { accent-color: var(--color-walnut); }
 .filters { border-radius: var(--radius-lg); }
 /* Telefon: lista 32 kolekcji w filtrach w dwóch–trzech kolumnach zamiast jednej długiej */
@@ -458,7 +461,7 @@ select.field__control { appearance: none; background: #fff url("data:image/svg+x
 .section--alt .store, .section--band .store { background: var(--color-bg); }
 .store__name { font: var(--weight-medium) 1.125rem/1.35 var(--font-sans); }
 .store__distance { color: var(--color-text-muted); }
-.page-home .store-finder { max-width: 52rem; margin-inline: auto; }
+.page-home .store-finder { max-width: 52rem; }
 
 /* ---------- FAQ ---------- */
 
@@ -675,13 +678,14 @@ select.field__control { appearance: none; background: #fff url("data:image/svg+x
 .store-finder__quick a:hover { background: var(--color-line); }
 .store-finder__count { font-size: var(--text-sm); color: var(--color-text-muted); }
 .store-finder--map .poland-map { max-width: 34rem; width: 100%; justify-self: center; }
-@media (min-width: 64rem) {
+@media (min-width: 60rem) {
   .store-finder--map { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-7); align-items: start; }
-  /* Formularz stoi tu w połowie szerokości: dwa pola w rzędzie, przycisk pod nimi (select nie ucina nazwy kolekcji) */
-  .store-finder--map .store-finder__form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  /* Formularz stoi tu w połowie szerokości: jedno pole pod drugim, od 80rem dwa w rzędzie i przycisk pod nimi (select nie ucina nazwy kolekcji) */
+  .store-finder--map .store-finder__form { grid-template-columns: minmax(0, 1fr); }
   .store-finder--map .store-finder__submit { grid-column: 1 / -1; justify-self: start; }
   .store-finder--map .store-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
 }
+@media (min-width: 80rem) { .store-finder--map .store-finder__form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
 /* ---------- Formularz w karcie + kontakt obok (Dla partnerów) ---------- */
 .form-layout { display: grid; gap: var(--space-6); align-items: start; }
@@ -805,6 +809,7 @@ select.field__control { appearance: none; background: #fff url("data:image/svg+x
 .partner-table code { white-space: nowrap; font-size: 0.75rem; letter-spacing: 0.01em; }
 .partner-table td.is-promo { color: var(--color-promo); font-weight: var(--weight-medium); }
 .partner-table .btn { min-height: 2.25rem; padding-inline: 0.875rem; }
+.partner-table .btn--secondary { min-width: 8.5rem; } /* „Dodaj” i „Dodano” tej samej szerokości, też po niemiecku */
 .stock { display: inline-flex; align-items: baseline; gap: 0.4rem; }
 .stock::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-line-strong); transform: translateY(-0.05em); }
 .stock--dostepny::before { background: var(--color-new); }
@@ -877,7 +882,6 @@ select.field__control { appearance: none; background: #fff url("data:image/svg+x
 
 /* Krok 1: jasne zdjęcie wnętrza z przykładem propozycji i lniany panel z polem zdjęcia (zaprasza, nie przytłacza);
    pod nimi rząd zdjęć pomieszczeń */
-.advisor-start { display: grid; gap: var(--space-6); }
 .advisor-drop { position: relative; display: grid; background: var(--color-surface); color: var(--color-text); }
 .advisor-drop__photo { position: relative; }
 .advisor-drop__bg.media { border-radius: 0; }
@@ -1044,7 +1048,7 @@ select.field__control { appearance: none; background: #fff url("data:image/svg+x
 .advisor-ask__row { display: flex; gap: 0.5rem; }
 .advisor-ask__row .field__control { flex: 1; min-width: 0; min-height: 2.75rem; background-color: var(--color-bg); }
 .advisor-ask__row .btn { flex: none; padding-inline: 1rem; }
-.advisor-ask[aria-busy="true"] .btn { opacity: 0.6; cursor: progress; }
+.advisor-ask[aria-busy="true"] .adv-btn { opacity: 0.6; cursor: progress; }
 .advisor-ask__reply { padding: 0.625rem 0.75rem; border-radius: 0; background: var(--color-bg); font-size: var(--text-sm); line-height: 1.5; }
 .advisor-ask__ai { font-weight: var(--weight-bold); }
 .advisor-cheaper { font-weight: var(--weight-medium); }

@@ -2,6 +2,8 @@
 // Błędy przy polach (aria-invalid + aria-describedby) i podsumowanie z linkami do pól.
 // Pole-pułapka: wypełnione → udajemy sukces i niczego nie wysyłamy.
 // Bez FORM_ENDPOINT: po poprawnej walidacji komunikat wersji demonstracyjnej (nic nie jest wysyłane).
+import { LOCALE } from '../i18n/locale.js';
+import { normalizePostcode } from '../lib/locator.js';
 
 type Texts = {
   messages: Record<string, string>;
@@ -11,16 +13,25 @@ type Texts = {
 const RX = {
   email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
   phone: /^\+?[\d\s()-]{9,20}$/,
-  postcode: /^\d{2}-?\d{3}$/,
-  url: /^https?:\/\/[^\s.]+\.[^\s]{2,}$/i,
+  url: /^(https?:\/\/)?([^\s.@/]+\.)+[^\s.@/]{2,}(\/\S*)?$/i,
 };
 
-function validNip(v: string) {
-  const d = v.replace(/[\s-]/g, '');
+function validNip(d: string) {
   if (!/^\d{10}$/.test(d)) return false;
   const w = [6, 5, 7, 2, 3, 4, 5, 6, 7];
   const sum = w.reduce((a, x, i) => a + x * Number(d[i]), 0);
   return sum % 11 === Number(d[9]);
+}
+
+/** Czy wpisana wartość pasuje do rodzaju pola. W wersjach językowych (abroad) sklep może być spoza Polski:
+ *  wtedy przechodzi też numer VAT i kod pocztowy innego kraju, a 10 cyfr to dalej polski NIP. */
+export function isValid(kind: string, v: string, abroad = LOCALE !== 'pl'): boolean {
+  if (kind === 'nip') {
+    const d = v.replace(/[\s.-]/g, '').replace(/^PL/i, '');
+    return validNip(d) || (abroad && !/^\d{10}$/.test(d) && /^(?=.*\d)[A-Z\d]{8,15}$/i.test(d));
+  }
+  if (kind === 'postcode') return !!normalizePostcode(v) || (abroad && /^(?=.*\d)[A-Z\d][A-Z\d -]{2,9}$/i.test(v));
+  return RX[kind as keyof typeof RX].test(v);
 }
 
 function setupForm(form: HTMLFormElement) {
@@ -55,50 +66,44 @@ function setupForm(form: HTMLFormElement) {
     const max = Number(c.getAttribute('maxlength'));
     if (max && v.length > max) return m.tooLong.replace('{max}', String(max));
     const kind = c.dataset.validate;
-    if (kind === 'nip') return validNip(v) ? null : m.nip;
-    if (kind && kind in RX && !RX[kind as keyof typeof RX].test(v)) return m[kind];
-    return null;
+    return kind && !isValid(kind, v) ? m[kind] : null;
   };
 
-  const boxes = () => [...form.querySelectorAll<HTMLElement>('[data-field]')];
-
-  // Po pierwszej próbie wysyłki pole sprawdza się na bieżąco przy opuszczeniu.
-  let tried = false;
-  form.addEventListener('focusout', e => {
-    if (!tried) return;
-    const box = (e.target as Element).closest<HTMLElement>('[data-field]');
-    if (box) setError(box.dataset.field!, checkField(box));
+  // Błąd znika w trakcie poprawiania pola, nie przy jego opuszczeniu: formularz skróciłby się wtedy w chwili
+  // naciśnięcia „Wyślij” i przycisk uciekłby spod palca.
+  form.addEventListener('input', e => {
+    const c = e.target as Element;
+    const box = c.closest<HTMLElement>('[data-field]');
+    if (box && c.hasAttribute('aria-invalid')) setError(box.dataset.field!, checkField(box));
   });
+
+  /** Błędy przy polach i podsumowanie z linkami do nich. Zwraca liczbę błędów. */
+  const showErrors = (errorOf: (box: HTMLElement) => string | null) => {
+    const items: HTMLElement[] = [];
+    for (const box of form.querySelectorAll<HTMLElement>('[data-field]')) {
+      const msg = errorOf(box);
+      setError(box.dataset.field!, msg);
+      if (!msg) continue;
+      const control = box.querySelector<HTMLElement>('input, select, textarea')!;
+      const label = (box.querySelector('.field__label, legend')?.textContent || box.querySelector('label span')?.textContent || '').trim().replace(/\.$/, '');
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${control.id}`;
+      a.textContent = `${label}: ${msg}`;
+      a.addEventListener('click', ev => { ev.preventDefault(); control.focus(); });
+      li.append(a);
+      items.push(li);
+    }
+    summary.querySelector('ul')!.replaceChildren(...items);
+    summary.hidden = items.length === 0;
+    if (items.length) summary.focus();
+    return items.length;
+  };
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    tried = true;
     result.hidden = true;
-    const errors: { name: string; label: string; msg: string; id: string }[] = [];
-    for (const box of boxes()) {
-      const msg = checkField(box);
-      setError(box.dataset.field!, msg);
-      if (msg) {
-        const control = box.querySelector<HTMLElement>('input, select, textarea')!;
-        const label = (box.querySelector('.field__label, legend')?.textContent || box.querySelector('label span')?.textContent || '').trim();
-        errors.push({ name: box.dataset.field!, label, msg, id: control.id });
-      }
-    }
-    const list = summary.querySelector('ul')!;
-    list.replaceChildren(...errors.map(er => {
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = `#${er.id}`;
-      a.textContent = `${er.label}: ${er.msg}`;
-      a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById(er.id)?.focus(); });
-      li.append(a);
-      return li;
-    }));
-    summary.hidden = errors.length === 0;
-    if (errors.length) {
-      summary.focus();
-      return;
-    }
+    if (showErrors(checkField)) return;
 
     const data = Object.fromEntries(
       [...new FormData(form).entries()].reduce((map, [k, v]) => {
@@ -144,7 +149,7 @@ function setupForm(form: HTMLFormElement) {
       const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       if (res.status === 422) {
         const j = await res.json().catch(() => ({}));
-        for (const [name, msg] of Object.entries<string>(j.errors || {})) setError(name, msg);
+        if (showErrors(box => j.errors?.[box.dataset.field!] || null)) return;
         throw new Error('walidacja');
       }
       if (!res.ok) throw new Error(String(res.status));

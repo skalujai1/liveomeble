@@ -22,16 +22,18 @@
       "items": [
         {
           "q": "Ile kosztują {pluralLower} Liveo?",
-          "a": "{plural} Liveo kosztują {priceRange}. To ceny ze sklepu liveomeble.pl, razem z bieżącymi promocjami. Cenę każdego koloru zobaczysz na karcie mebla, a kupisz go w salonie partnerskim: na stronie mebla wyszukasz najbliższy salon z jego kolekcją.",
-          "aNoPrice": "Cenę podaje salon partnerski. Liveo sprzedaje meble przez salony w całej Polsce, a na stronie każdego mebla wyszukasz najbliższy salon z jego kolekcją."
+          "a": "{plural} Liveo kosztują {priceRange}, z uwzględnieniem bieżących promocji. Cenę każdego koloru zobaczysz na stronie mebla. Ostateczną cenę, termin dostawy i koszt montażu poda salon partnerski: najbliższy wyszukasz na stronie mebla.",
+          "aNoPrice": "Cenę podaje salon partnerski. Liveo sprzedaje meble przez salony w całej Polsce, a najbliższy wyszukasz na stronie każdego mebla."
         },
         {
           "q": "W jakich kolekcjach są {pluralLower}?",
-          "a": "{plural} mamy w kolekcjach: {collectionsList}. Meble z jednej kolekcji mają te same kolory, więc łatwo dobrać do nich resztę pokoju."
+          "a": "{plural} mamy w kolekcjach: {collectionsList}. Meble z jednej kolekcji mają te same kolory, więc łatwo dobrać do nich resztę pokoju.",
+          "aOneCollection": "{plural} znajdziesz w kolekcji {collectionsList}. Meble z jednej kolekcji mają te same kolory, więc łatwo dobrać do nich resztę pokoju."
         },
         {
           "q": "Jakie wymiary mają {pluralLower} Liveo?",
-          "a": "{plural} Liveo mają od {minWidth} do {maxWidth} cm szerokości. Wysokość i głębokość każdego mebla podajemy na jego stronie."
+          "a": "{plural} Liveo mają od {minWidth} do {maxWidth} cm szerokości. Wysokość i głębokość każdego mebla podajemy na jego stronie.",
+          "aOneWidth": "{plural} Liveo mają {minWidth} cm szerokości. Wysokość i głębokość każdego mebla podajemy na jego stronie."
         },
         {
           "q": "Jak dopasować {pluralLower} do reszty mebli?",
@@ -131,10 +133,10 @@
       "type": "stol",
       "slug": "stoly",
       "seo": {
-        "title": "Stoły do jadalni, także rozkładane | Liveo",
-        "description": "Stoły Liveo do jadalni i salonu, stałe i rozkładane, z blatem w dekorze drewna. Sprawdź wymiary blatu i kolory."
+        "title": "Stoły rozkładane do jadalni i salonu | Liveo",
+        "description": "Stoły rozkładane Liveo do jadalni i salonu, z blatem w dekorze drewna. Sprawdź wymiary blatu i kolory."
       },
-      "intro": "Stół wybiera się do liczby osób i wielkości jadalni. Przy każdym podajemy wymiary blatu, a przy rozkładanych także długość po rozłożeniu.",
+      "intro": "Stół wybiera się do liczby osób i wielkości jadalni. Przy każdym podajemy wymiary po złożeniu. Wszystkie nasze stoły się rozkładają.",
       "tips": [
         "Na jedną osobę przy stole przyjmuje się zwykle ok. 60 cm długości blatu.",
         "Wokół stołu zostaw co najmniej ok. 80 cm, żeby swobodnie odsunąć krzesło i wstać."
@@ -157,10 +159,10 @@
       "type": "lozko",
       "slug": "lozka",
       "seo": {
-        "title": "Łóżka 120, 140, 160 i 180 cm, także z pojemnikiem | Liveo",
-        "description": "Łóżka Liveo do sypialni i pokoju młodzieżowego: na materace 120, 140, 160 i 180 cm, z pojemnikiem na pościel lub bez. Sprawdź wymiary i kolory."
+        "title": "Łóżka 90, 120, 140, 160 i 180 cm, też z pojemnikiem | Liveo",
+        "description": "Łóżka Liveo do sypialni i pokoju młodzieżowego: na materace 90, 120, 140, 160 i 180 cm, z pojemnikiem na pościel lub bez. Sprawdź wymiary."
       },
-      "intro": "Liczba w nazwie łóżka to szerokość materaca. Samo łóżko jest kilka centymetrów szersze i dłuższe, a dokładne wymiary podajemy przy każdym modelu.",
+      "intro": "Liczba w nazwie łóżka to szerokość materaca. Rama jest szersza od materaca o 5 do 23 cm, więc przed zakupem sprawdź wymiary modelu.",
       "tips": [
         "Z boku łóżka zostaw przejście. Wygodnie, gdy ma ok. 60 cm.",
         "W małej sypialni łóżko z pojemnikiem zastąpi komodę na pościel."
@@ -212,7 +214,7 @@
       "slug": "lustra",
       "seo": {
         "title": "Lustra na ścianę do przedpokoju i sypialni | Liveo",
-        "description": "Lustra Liveo w kolorach kolekcji. Dobierz je do komody, toaletki lub szafki na buty z tej samej kolekcji."
+        "description": "Lustra Liveo w kolorach kolekcji. Dobierz je do komody albo toaletki z tej samej kolekcji."
       },
       "intro": "Lustro optycznie powiększa wnętrze i odbija światło, dlatego dobrze sprawdza się w ciasnym przedpokoju.",
       "tips": [

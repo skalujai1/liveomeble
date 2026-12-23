@@ -7,9 +7,9 @@ import ProductListing from '../../components/ProductListing.astro';
 import CategoryTiles from '../../components/CategoryTiles.astro';
 import Faq from '../../components/Faq.astro';
 import { getArticles } from '../../lib/articles';
-import { typeSceneImage } from '../../lib/images';
+import { packshotFor, typeSceneImage } from '../../lib/images';
 import { faqPage, itemList, webPage } from '../../lib/jsonld';
-import { collectionNames, collectionsAZ as collections, formatPrice, num, pages, priceAt, products, productsByType, rooms, types, url, type FurnitureType } from '../../lib/site';
+import { collectionNames, collectionsAZ as collections, defaultVariant, formatPrice, num, pages, priceAt, products, productsByType, rooms, types, url, type FurnitureType } from '../../lib/site';
 import { fill, lowerFirst } from '../../lib/text';
 
 export function getStaticPaths() {
@@ -34,16 +34,23 @@ const vars = {
   priceRange: minPrice == null ? '' : minPrice === maxPrice ? formatPrice(minPrice) : `od ${formatPrice(minPrice)} do ${formatPrice(maxPrice!)}`,
 };
 const h1 = fill(tpl.h1, vars);
-const faq = tpl.faq.items.map((it: { q: string; a: string; aNoPrice?: string }) => ({ q: fill(it.q, vars), a: fill(!vars.priceRange && it.aNoPrice ? it.aNoPrice : it.a, vars) }));
+const faq = tpl.faq.items.map((it: { q: string; a: string; aNoPrice?: string; aOneCollection?: string; aOneWidth?: string }) => ({
+  q: fill(it.q, vars),
+  a: fill((!vars.priceRange && it.aNoPrice) || (colls.length === 1 && it.aOneCollection) || (vars.minWidth === vars.maxWidth && it.aOneWidth) || it.a, vars),
+}));
 const guide = item.guide ? (await getArticles()).find(a => a.data.slug === item.guide) : null;
 const typeRooms = rooms.filter(r => t.rooms.includes(r.slug));
 const headImg = typeSceneImage(t.id, products);
+// Podgląd linku: pierwszy mebel z własnym zdjęciem (tylko takie mają plik w og/[...slug].jpg.ts), a bez niego jego kolekcja.
+const ogProduct = list.find(p => { const img = packshotFor(p, defaultVariant(p)); return img && !img.approximate; });
 ---
 <BaseLayout
   title={item.seo.title}
   description={item.seo.description}
   {path}
   pageClass="page-category"
+  ogImage={ogProduct ? `/og/produkty/${ogProduct.slug}.jpg` : `/og/kolekcje/${colls[0].slug}.jpg`}
+  ogImageAlt={ogProduct?.name ?? `Kolekcja ${colls[0].name}, aranżacja`}
   breadcrumbs={[{ name: 'Meble', url: url.products }, { name: t.plural, url: path }]}
   jsonLd={[
     webPage('CollectionPage', { path, title: item.seo.title, description: item.seo.description, hasBreadcrumb: true }),

@@ -5,7 +5,8 @@ Doradca ma dwie formy:
 - **Mały czat** (`widget/`) na każdej stronie. To szybki podgląd: klient wysyła zdjęcie pokoju albo wybiera pomieszczenie i dostaje jeden komplet mebli z jednej kolekcji, dopasowany kolorystycznie. Przycisk „Otwórz pełnego doradcę” przenosi zdjęcie, analizę i ostatni komplet na podstronę (`sessionStorage` `lv-advisor` + `?pokoj=`).
 - **Pełny doradca** na stronie `/doradca-wnetrz/` (`src/components/AdvisorTool.astro`, `src/scripts/advisor.ts`). Działa w czterech krokach: zdjęcie, pokój i kolory, porównanie kilku kolekcji z filtrami (ton, budżet, rodzaj mebla, polecenie tekstowe), gdzie kupić. Korzysta z tych samych modułów `engine.js` i `recommender.js`.
 
-- **Zdjęcia** analizuje przeglądarka klienta (model MobileCLIP + paleta barw). Zdjęcie nie wychodzi z urządzenia.
+- **Kolory, styl i rodzaj pokoju** odczytuje ze zdjęcia przeglądarka klienta (model MobileCLIP + paleta barw). Mały czat nigdy nie wysyła zdjęcia.
+- **Meble na zdjęciu klienta** (pełny doradca): za zgodą klienta zdjęcie idzie przez Worker i OpenRouter do modeli AI, najpierw po perspektywę pokoju (`/wizualizacja/kamera`), potem po wizualizację (`/wizualizacja`) i kropki z nazwami mebli (`/wizualizacja/kropki`).
 - **Rozmowa tekstowa** idzie przez Cloudflare Worker do OpenRouter (model językowy). Klucz OpenRouter jest tylko w Workerze.
 - **Produkty** zawsze pochodzą z lokalnego katalogu (`data/catalog.json`). Model wybiera tylko akcję, np. „pokaż komody do sypialni”, a karty i ceny układa widżet. Model nie może wymyślić produktu ani ceny.
 - **Bez Workera** (pusty `chatUrl` albo awaria) widżet działa w trybie lokalnym: rozumie proste polecenia bez AI.
@@ -44,7 +45,7 @@ Doradca ma dwie formy:
 
 ## Uruchomienie Workera (pierwszy raz)
 
-1. **OpenRouter:** utwórz klucz API na koncie z kredytami i ustaw na nim **limit wydatków**. To twarda ochrona przed nadużyciem; limit zapytań w Workerze działa w trybie „best effort”.
+1. **OpenRouter:** utwórz klucz API na koncie z kredytami i ustaw na nim **limit wydatków odnawiany codziennie**. To twarda ochrona przed nadużyciem; limity zapytań w Workerze działają w trybie „best effort”. W ustawieniach prywatności konta wyłącz dostawców, którzy trenują na danych (obejmuje to czat i model obrazów, których kod nie ogranicza).
 2. **Cloudflare:** utwórz token API z uprawnieniem „Edit Cloudflare Workers” i skopiuj ID konta.
 3. **GitHub → Settings → Secrets and variables → Actions:** dodaj sekrety `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` i `OPENROUTER_API_KEY`.
 4. **Wdrożenie:** push zmian w `liveo-assistant/worker/` na `main` albo ręczne uruchomienie akcji „Doradca wnętrz – Worker”.
@@ -53,7 +54,9 @@ Doradca ma dwie formy:
 
 Ustawienia w `worker/wrangler.toml`:
 - `ALLOWED_ORIGINS`: domeny, z których widżet może pytać Workera.
-- `MODELS`: łańcuch modeli. Pierwszy to główny, kolejne są zapasowe przy błędach 429/5xx. Przy braku kredytów (402) Worker od razu przestaje próbować.
+- `MODELS`: łańcuch modeli. Pierwszy to główny, kolejne są zapasowe przy błędach 429/5xx, braku odpowiedzi i wycofanym modelu (404). Na wszystkie razem jest 27 s, bo strona czeka 30 s. Przy braku kredytów (402) i wyczerpanym limicie klucza (403 z `limit_source`) Worker od razu przestaje próbować.
+- `[[ratelimits]]` (`BURST`): najwyżej 5 zapytań ze zdjęciem na minutę z jednego adresu. Limity godzinne (6 wizualizacji, 30 odczytów kamery i kropek razem) i 20 zapytań na minutę liczy Worker w pamięci; w IPv6 wspólnie dla sieci /64.
+- `[observability.logs]`: `invocation_logs = false`, bo dzienniki zapytań Cloudflare zawierają adres IP klienta.
 - `KNOWLEDGE_URL`: opcjonalnie adres aktualnej bazy wiedzy na stronie (cache 5 min). Bez tego Worker używa `data/wiedza.txt` z chwili wdrożenia.
 
 ## Lokalnie
@@ -78,6 +81,8 @@ cd worker && npm test
 
 ## Prywatność i AI Act
 
-- Do OpenRouter trafia tylko tekst rozmowy oraz skrót katalogu, bez zdjęć i danych osobowych zbieranych przez widżet. Ten przepływ trzeba opisać w polityce prywatności strony.
-- Worker nie loguje treści rozmów. W logach są tylko model, status i czas odpowiedzi.
+- Z czatu do OpenRouter trafia tekst rozmowy, skrót katalogu i stan rozmowy (pokój, ostatni komplet, limit ceny), bez zdjęć.
+- Zdjęcie pokoju trafia do OpenRouter tylko z pełnego doradcy i tylko przy zaznaczonej zgodzie (`consent: true`, bez niej Worker odpowiada 400): do odczytu perspektywy, wizualizacji i kropek. Worker nie zapisuje zdjęć ani wyników. Kamera i kropki idą tylko do dostawców, którzy nie gromadzą danych (`data_collection: deny`).
+- Oba przepływy muszą być opisane w polityce prywatności strony i w treści zgody.
+- Worker nie loguje treści rozmów, zdjęć, odczytu pokoju ani adresów IP. W logach są model, status, czas i koszt odpowiedzi, a przy błędzie także komunikat dostawcy.
 - Stopka widżetu informuje, że odpowiada asystent AI (art. 50 AI Act).

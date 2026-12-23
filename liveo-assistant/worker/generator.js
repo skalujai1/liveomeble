@@ -18,7 +18,10 @@ const IMAGES_URL = 'https://openrouter.ai/api/v1/images';
 // Limity na IP liczone w pamięci jednej instancji („best effort”); twardy limit kosztów to limit wydatków na kluczu OpenRouter.
 const GEN = {
   model: 'bytedance-seed/seedream-5-5,openai/gpt-image-2.6-sunburst', fallback: 'openai/gpt-image-2.6-sunburst', quality: 'high', maxItems: 10,
-  bodyBytes: 12_000_000, keyBodyBytes: 4000, imageBytes: 3_000_000, keyChars: 256, timeoutMs: 170_000,
+  bodyBytes: 12_000_000, keyBodyBytes: 4000, imageBytes: 3_000_000, keyChars: 256,
+  // strona czeka 240 s (TIMEOUT_MS w src/scripts/generator.ts): wszystkie próby razem krócej, a nowa nie rusza, gdy na obraz
+  // zostało za mało czasu (przerwana też jest liczona)
+  timeoutMs: 110_000, totalMs: 230_000, minMs: 60_000,
   limit: 40, windowMs: 60 * 60_000, keyLimit: 20, keyWindowMs: 10 * 60_000,
 };
 const DATA_URL = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/;
@@ -185,29 +188,53 @@ export async function sha256hex(value) {
 const keyOk = async (key, env) => typeof key === 'string' && key.length > 0 && key.length <= GEN.keyChars
   && await sha256hex(key) === String(env.GENERATOR_SHA256).trim().toLowerCase();
 
-async function readJson(req, max) {
-  if (Number(req.headers.get('Content-Length') || 0) > max) throw new Error('za duże zapytanie');
-  const raw = await req.text();
-  if (raw.length > max) throw new Error('za duże zapytanie');
+/** Treść JSON do `max` bajtów. Przeglądarka podaje Content-Length (dłuższej treści HTTP nie przepuści), więc czytamy naraz;
+ *  bez tego nagłówka liczymy w trakcie czytania, inaczej całość trafiłaby do pamięci (128 MB) przed sprawdzeniem. */
+export async function readJson(req, max) {
+  const declared = Number(req.headers.get('Content-Length') || 0);
+  if (declared > max) throw new Error('za duże zapytanie');
+  let source = req;
+  if (!declared) {
+    const parts = [];
+    let size = 0;
+    for await (const part of req.body ?? []) {
+      if ((size += part.byteLength) > max) throw new Error('za duże zapytanie');
+      parts.push(part);
+    }
+    source = new Blob(parts);
+  }
+  const raw = await source.text();
   try { return JSON.parse(raw); } catch { throw new Error('niepoprawny JSON'); }
 }
+
+/** Brak środków w OpenRouter: 402 albo 403 z wyczerpanym limitem klucza, konta lub zespołu (metadata.limit_source); inny model nic tu nie zmieni. */
+export const noCredits = (status, error) => status === 402 || (status === 403 && Boolean(error?.metadata?.limit_source));
 
 // ---------------------------------------------------------------------------
 // Limity na IP
 
-function limiter(limit, windowMs) {
+/** Klucz limitu: IPv4 w całości, z IPv6 sama sieć /64 (jedno łącze ma ich 2^64, więc każdy adres dostawałby nowy limit). */
+export function ipKey(ip) {
+  if (!ip.includes(':')) return ip;
+  const [a, b] = ip.split('::'), left = a ? a.split(':') : [], right = b ? b.split(':') : [];
+  const gap = b === undefined ? [] : Array(Math.max(0, 8 - left.length - right.length)).fill('0');
+  return [...left, ...gap, ...right].slice(0, 4).join(':');
+}
+
+export function limiter(limit, windowMs) {
   const hits = new Map();
-  const recent = ip => (hits.get(ip) || []).filter(t => Date.now() - t < windowMs);
+  const recent = key => (hits.get(key) || []).filter(t => Date.now() - t < windowMs);
   return {
-    full: ip => recent(ip).length >= limit,
+    full: ip => recent(ipKey(ip)).length >= limit,
     take(ip) {
-      const list = recent(ip);
-      if (list.length >= limit) { hits.set(ip, list); return false; }
+      const key = ipKey(ip), list = recent(key);
+      if (list.length >= limit) { hits.set(key, list); return false; }
       list.push(Date.now());
-      hits.set(ip, list);
+      hits.set(key, list);
       if (hits.size > 5000) hits.delete(hits.keys().next().value); // nie rośnij bez końca
       return true;
     },
+    giveBack: ip => { hits.get(ipKey(ip))?.pop(); },
   };
 }
 // Obrazy: 40 na godzinę. Próby klucza: 20 na 10 minut – każde zapytanie do /generator/klucz i każdy zły klucz
@@ -235,7 +262,7 @@ export async function generatorEndpoint(req, env, cors) {
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, cors.headers);
   if (!cors.allowed) return json({ error: 'origin_not_allowed' }, 403, cors.headers);
   if (!env.OPENROUTER_API_KEY || !env.GENERATOR_SHA256) return json({ error: 'not_configured' }, 503, cors.headers);
-  const ip = req.headers.get('CF-Connecting-IP') || 'local';
+  const ip = req.headers.get('CF-Connecting-IP') || 'local', end = Date.now() + GEN.totalMs;
   let body;
   try { body = await readJson(req, GEN.bodyBytes); } catch (err) { return json({ error: 'bad_request', message: err.message }, 400, cors.headers); }
   if (keyHits.full(ip)) return limited(cors);
@@ -249,7 +276,9 @@ export async function generatorEndpoint(req, env, cors) {
 
   let last = { error: 'unavailable', status: 503, detail: '' };
   for (const model of generatorModels(env)) {
-    const r = await attempt(model, input, env);
+    const left = end - Date.now();
+    if (left < GEN.minMs) break;
+    const r = await attempt(model, input, env, Math.min(GEN.timeoutMs, left));
     if (r.image) return json({ image: r.image, model, ms: r.ms }, 200, cors.headers);
     if (r.fail.error === 'no_credits') return json({ error: 'no_credits' }, 503, cors.headers);
     last = r.fail;
@@ -258,7 +287,7 @@ export async function generatorEndpoint(req, env, cors) {
 }
 
 /** Jedna próba modelu: { image, ms } albo { fail: { error, status, detail } }; jedna linia logu na próbę. */
-async function attempt(model, input, env) {
+async function attempt(model, input, env, timeoutMs) {
   const started = Date.now();
   const log = (event, status, extra) => console[event === 'generator' ? 'log' : 'error'](JSON.stringify({ event, model, status, ms: Date.now() - started, items: input.items.length, quality: input.quality, ...extra }));
   try {
@@ -271,7 +300,7 @@ async function attempt(model, input, env) {
         'X-Title': 'Liveo Generator aranzacji',
       },
       body: JSON.stringify(generatorBody(model, input)),
-      signal: AbortSignal.timeout(GEN.timeoutMs),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (res.ok) {
       const data = await res.json();
@@ -284,13 +313,14 @@ async function attempt(model, input, env) {
       return { fail: { error: 'unavailable', status: 503, detail: 'pusta odpowiedź modelu' } };
     }
     // powód odrzucenia (bez obrazów): parametr, format albo moderacja treści
-    const detail = String((await res.json().catch(() => null))?.error?.message || '').replace(/data:[^\s"]+/g, '[obraz]').slice(0, 300);
+    const error = (await res.json().catch(() => null))?.error;
+    const detail = String(error?.message || '').replace(/data:[^\s"]+/g, '[obraz]').slice(0, 300);
     log('generator_failed', res.status, { detail });
-    if (res.status === 402) return { fail: { error: 'no_credits', status: 503, detail: '' } };
+    if (noCredits(res.status, error)) return { fail: { error: 'no_credits', status: 503, detail: '' } };
     return { fail: res.status === 400 || res.status === 422 ? { error: 'rejected', status: 422, detail } : { error: 'unavailable', status: 503, detail } };
   } catch (err) {
     log('generator_failed', undefined, { detail: String(err?.name || 'error') });
-    return { fail: { error: 'unavailable', status: 503, detail: err?.name === 'TimeoutError' ? `przekroczony czas (${GEN.timeoutMs / 1000} s)` : 'brak odpowiedzi modelu' } };
+    return { fail: { error: 'unavailable', status: 503, detail: err?.name === 'TimeoutError' ? `przekroczony czas (${Math.round(timeoutMs / 1000)} s)` : 'brak odpowiedzi modelu' } };
   }
 }
 

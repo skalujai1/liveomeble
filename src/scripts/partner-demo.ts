@@ -11,7 +11,7 @@ type Boot = {
   rows: Row[]; vat: number; builtAt: string; addresses: string[];
   company: { name: string; nip: string; manager: string };
   t: {
-    delivery72: string; deliveryOther: string; statuses: Record<string, string>; plural: Record<string, string>;
+    delivery72: string; deliveryOther: string; statuses: Record<string, string>;
     addedAnnounce: string; remove: string; confirm: string; success: { title: string; text: string; demo: string };
     loginError: string; greeting: string; accountMeta: string; vatLabel: string; updated: string;
   };
@@ -28,7 +28,7 @@ const store = {
   del(s: Storage, k: string) { try { s.removeItem(k); } catch { /* */ } },
 };
 const fill = (tpl: string, v: Record<string, string | number>) => tpl.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m));
-const PR = new Intl.PluralRules('pl');
+const NONE = 'brak';
 const kg = (n: number) => `${(Math.round(n * 10) / 10).toLocaleString('pl-PL')} kg`;
 const DT = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Warsaw' });
 
@@ -78,6 +78,7 @@ export function initPartnerZone() {
     err.hidden = true;
     login();
   });
+  $<HTMLButtonElement>('[data-login-submit]').disabled = false;
   $('[data-demo-login]').addEventListener('click', login);
   $<HTMLInputElement>('[data-show-password]').addEventListener('change', e => {
     $<HTMLInputElement>('#pz-haslo').type = (e.target as HTMLInputElement).checked ? 'text' : 'password';
@@ -129,10 +130,16 @@ export function initPartnerZone() {
       const qty = h('input', { type: 'number', min: '1', max: '999', value: '1', id: qtyId, 'aria-label': `Ilość: ${r.name}, ${r.color}` }) as HTMLInputElement;
       const add = h('button', { type: 'button', class: 'btn btn--secondary' }, 'Dodaj') as HTMLButtonElement;
       add.setAttribute('aria-label', `Dodaj do zamówienia: ${r.name}, ${r.color}`);
-      add.addEventListener('click', () => addToCart(r.sku, Number(qty.value) || 1));
+      let back = 0;
+      add.addEventListener('click', () => {
+        addToCart(r.sku, Number(qty.value) || 1);
+        add.textContent = 'Dodano';
+        clearTimeout(back);
+        back = window.setTimeout(() => { add.textContent = 'Dodaj'; }, 2000);
+      });
       return h('tr', {},
         h('td', {}, h('code', {}, r.sku)), h('td', {}, r.name), h('td', {}, r.color),
-        h('td', {}, r.ean ? h('code', {}, r.ean) : '—'), h('td', { class: 'num' }, String(r.packages || '—')),
+        h('td', {}, r.ean ? h('code', {}, r.ean) : NONE), h('td', { class: 'num' }, String(r.packages || NONE)),
         h('td', {}, deliveryText(r)),
         h('td', {}, qty), h('td', {}, add));
     }));
@@ -184,7 +191,8 @@ export function initPartnerZone() {
     packages: lines.reduce((a, l) => a + (bySku.get(l.sku)?.packages ?? 0) * l.qty, 0),
     kg: lines.reduce((a, l) => a + (bySku.get(l.sku)?.grossKg ?? 0) * l.qty, 0),
   });
-  const itemsText = (n: number) => fill(B.t.plural[PR.select(n)] ?? B.t.plural.many, { n });
+  const orderTab = $('#tab-zamowienie');
+  const orderTabLabel = orderTab.textContent!;
   function renderOrder() {
     const empty = cart.length === 0;
     $('[data-order-empty]').hidden = !empty;
@@ -193,23 +201,37 @@ export function initPartnerZone() {
     $('[data-order-body]').replaceChildren(...cart.map(l => {
       const r = bySku.get(l.sku)!;
       const qty = h('input', { type: 'number', min: '1', max: '999', value: String(l.qty), 'aria-label': `Ilość: ${r.name}, ${r.color}` }) as HTMLInputElement;
+      const packs = h('td', { class: 'num' }, String(r.packages * l.qty || NONE));
       qty.addEventListener('change', () => {
         l.qty = Math.max(1, Math.min(999, Math.round(Number(qty.value) || 1)));
+        qty.value = String(l.qty);
+        packs.textContent = String(r.packages * l.qty || NONE);
         store.set(sessionStorage, CART, cart);
-        renderOrder();
+        renderTotals(); // bez rysowania wierszy od nowa: Tab z pola ilości gubiłby fokus
       });
       const rm = h('button', { type: 'button', class: 'btn btn--text', 'aria-label': fill(B.t.remove, { name: `${r.name}, ${r.color}` }) }, 'Usuń');
-      rm.addEventListener('click', () => { cart = cart.filter(x => x !== l); store.set(sessionStorage, CART, cart); renderOrder(); });
+      rm.addEventListener('click', () => {
+        cart = cart.filter(x => x !== l);
+        store.set(sessionStorage, CART, cart);
+        renderOrder();
+        (app!.querySelector<HTMLElement>('[data-order-body] button') ?? orderTab).focus();
+      });
       const lead = r.delivery72 ? null : h('span', { class: 'field__hint' }, ` · dostawa ${deliveryText(r)}`);
       return h('tr', {}, h('td', {}, `${r.name}, ${r.color} `, h('code', {}, r.sku), lead), h('td', {}, qty),
-        h('td', { class: 'num' }, String(r.packages || '—')), h('td', { class: 'num' }, String(r.packages * l.qty || '—')), h('td', {}, rm));
+        h('td', { class: 'num' }, String(r.packages || NONE)), packs, h('td', {}, rm));
     }));
+    renderTotals();
+  }
+  function renderTotals() {
+    setConfirming(false); // pytanie o wysłanie dotyczyło poprzedniej zawartości
+    orderErr.hidden = true;
     const t = totals(cart);
-    $('[data-sum-net]').textContent = itemsText(t.count);
+    orderTab.textContent = t.count ? `${orderTabLabel} (${t.count})` : orderTabLabel;
+    $('[data-sum-net]').textContent = String(t.count);
     $('[data-sum-vat-label]').textContent = B.t.vatLabel;
     $('[data-sum-vat]').textContent = String(t.packages);
     $('[data-sum-gross]').textContent = kg(t.kg);
-    $('[data-sum-items]').textContent = itemsText(cart.length);
+    $('[data-sum-items]').textContent = String(cart.length);
   }
 
   const addrSel = $<HTMLSelectElement>('[data-addresses]');
@@ -232,12 +254,13 @@ export function initPartnerZone() {
       return;
     }
     orderErr.hidden = true;
-    confirmBtn.textContent = fill(B.t.confirm, { gross: itemsText(totals(cart).count) });
+    confirmBtn.textContent = fill(B.t.confirm, { qty: totals(cart).count });
     setConfirming(true);
     confirmBtn.focus();
   });
   cancelBtn.addEventListener('click', () => { setConfirming(false); submitBtn.focus(); });
   confirmBtn.addEventListener('click', () => {
+    if (!cart.length) return;
     const t = totals(cart);
     const d = new Date();
     const id = `WWW-${d.toISOString().slice(0, 10).replace(/-/g, '')}-${String(Math.floor(Math.random() * 9000) + 1000)}`;
@@ -249,7 +272,6 @@ export function initPartnerZone() {
     cart = [];
     store.set(sessionStorage, CART, cart);
     orderForm.reset();
-    setConfirming(false);
     renderOrder();
     renderHistory();
     const res = $('[data-order-result]');
@@ -269,8 +291,8 @@ export function initPartnerZone() {
     $('[data-history-empty]').hidden = orders.length > 0;
     $('[data-history-wrap]').hidden = orders.length === 0;
     $('[data-history-body]').replaceChildren(...orders.map(o =>
-      h('tr', {}, h('td', {}, DT.format(new Date(o.date))), h('td', {}, o.webOrderId), h('td', {}, '— (DEMO)'),
-        h('td', { class: 'num' }, String(o.count ?? '—')), h('td', {}, B.t.statuses[o.status] ?? o.status))));
+      h('tr', {}, h('td', {}, DT.format(new Date(o.date))), h('td', {}, o.webOrderId), h('td', {}, 'DEMO'),
+        h('td', { class: 'num' }, String(o.count ?? NONE)), h('td', {}, B.t.statuses[o.status] ?? o.status))));
   }
 
   if (store.get(sessionStorage, SESSION, null)) showPanel(false);

@@ -108,7 +108,7 @@ Używaj wszystkich punktów mocowania pokazanych w instrukcji. Długą półkę 
 
 Tyle, ile podaje producent półki, i nie więcej, niż utrzymają kołki w ścianie. Liczy się słabsze z tych dwóch ogniw.
 
-W katalogu Liveo są 44 półki na ścianę. Ważą od ok. 4,6 do 11,5 kg i mają 78,5–165 cm szerokości. Przy 12 z nich karta produktu podaje dopuszczalne obciążenie: 3 albo 5 kg na półkę. To miejsce na zdjęcia, dekoracje i lżejsze drobiazgi. Książki ważą więcej, niż się wydaje, więc przy takim limicie postaw ich tylko kilka.
+Półki na ścianę Liveo ważą od ok. 4,6 do 11,5 kg i mają 78,5–165 cm szerokości. Przy części z nich karta produktu podaje dopuszczalne obciążenie: 3 albo 5 kg na półkę. To miejsce na zdjęcia, dekoracje i lżejsze drobiazgi. Książki ważą więcej, niż się wydaje, więc przy takim limicie postaw ich tylko kilka.
 
 Szafki wiszące są cięższe. [Szafka wisząca FORREST FR16](/produkt/szafka-wiszaca-forrest-fr16/) waży ok. 22 kg, a [witryna wisząca FORREST FR17](/produkt/witryna-wiszaca-forrest-fr17/) ok. 32 kg, zanim cokolwiek do nich włożysz. Ich szklane półki mają dopuszczalne obciążenie 2,5 kg.
 

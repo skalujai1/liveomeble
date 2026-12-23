@@ -29,7 +29,7 @@ html.cat-open { overflow: hidden; }
 @keyframes cat-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
 @keyframes cat-fade { from { opacity: 0; } }
 @keyframes cat-view { from { opacity: 0; transform: translateY(8px); } }
-.cat__sheet { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+.cat__sheet { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
 .cat-ico { width: 1.25rem; height: 1.25rem; }
 
 /* Nagłówek okna */
@@ -43,10 +43,10 @@ html.cat-open { overflow: hidden; }
 .cat-search__ico { position: absolute; left: 0; top: 50%; translate: 0 -50%; color: var(--color-text-muted); pointer-events: none; }
 .cat-search__input {
   width: 100%; min-height: 2.75rem; padding: 0 0.25rem 0 2rem; border: 0; border-bottom: 1px solid var(--color-line-strong);
-  border-radius: 0; background: transparent; font-size: 0.9375rem; -webkit-appearance: none; appearance: none;
+  border-radius: 0; background: transparent; font-size: 1rem; -webkit-appearance: none; appearance: none;
 }
 .cat-search__input::placeholder { color: color-mix(in srgb, var(--color-text-muted) 85%, transparent); }
-.cat-search__input::-webkit-search-cancel-button, .cat-search__input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+.cat-search__input::-webkit-search-cancel-button, .cat-search__input::-webkit-search-decoration { display: none; }
 .cat-search__clear {
   position: absolute; right: 0; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 0;
   border-radius: 50%; background: none; color: var(--color-text-muted); cursor: pointer;
@@ -142,8 +142,6 @@ html.cat-open { overflow: hidden; }
 .cat-cover--hero { align-self: stretch; aspect-ratio: auto; height: 100%; background: transparent; }
 .cat-cover--hero::after { bottom: 14%; }
 .cat-cover--hero .cat-cover__row { inset: 12% 8% 14%; }
-.cat-note { display: flex; gap: 0.75rem; margin-top: 1rem; padding: 0.75rem 1rem; background: color-mix(in srgb, var(--color-brass) 14%, var(--cat-paper)); font-size: 0.8125rem; color: var(--color-brass-ink); }
-.cat-note::before { content: ""; flex: none; width: 2px; background: var(--color-brass); }
 .cat-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.25rem 0; border-bottom: 1px solid var(--cat-rule); }
 .cat-finishes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; min-width: 0; }
 .cat-label { margin-right: 0.5rem; font: var(--weight-medium) 0.6875rem/1.2 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); }
@@ -215,7 +213,7 @@ html.cat-open { overflow: hidden; }
 
 /* Tacka z wyborem */
 .cat-tray {
-  position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem 2rem;
+  position: relative; z-index: 3; display: grid; grid-template-columns: minmax(min(20.5rem, 40%), 1fr) auto; align-items: center; gap: 0.75rem 2rem;
   padding: 0.875rem var(--cat-pad) 1rem; background: var(--cat-sheet);
   box-shadow: 0 -1px 0 var(--cat-rule), 0 -18px 36px -24px rgb(31 25 21 / 0.28);
 }
@@ -242,10 +240,12 @@ html.cat-open { overflow: hidden; }
 .cat-thumb__x:hover { background: var(--color-error); }
 .cat-tray__note { grid-column: 1 / -1; min-height: 1.125rem; font-size: 0.75rem; color: var(--color-text-muted); }
 .cat-tray__note:empty { display: none; }
+.cat-tray__note .cat-link { position: relative; min-height: 0; font-size: inherit; color: var(--color-text); }
+.cat-tray__note .cat-link::before { content: ""; position: absolute; inset: -0.625rem; }
 .cat-tray__actions { display: flex; gap: 0.5rem; }
 .cat-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3rem; padding: 0 1.375rem; border: 0;
-  font: var(--weight-medium) 0.75rem/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3rem; padding: 0.5rem 1.375rem; border: 0;
+  font: var(--weight-medium) 0.75rem/1.25 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; text-wrap: balance; cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 .cat-btn .cat-ico { width: 1.125rem; height: 1.125rem; }
@@ -274,6 +274,7 @@ html.cat-open { overflow: hidden; }
   .cat-card__name { font-size: 1.0625rem; }
   .cat-card__size { font-size: 0.75rem; }
   .cat-dots { margin-left: -0.75rem; }
+  .cat-add { padding-inline: 0.5rem; letter-spacing: 0.08em; }
   .cat-dot { width: 2.75rem; height: 2.75rem; }
   .cat-az__btn { min-width: 2.75rem; height: 2.75rem; }
   .cat-crumbs__back, .cat-link, .cat-tray__clear { min-height: 2.75rem; }
@@ -288,10 +289,17 @@ html.cat-open { overflow: hidden; }
   .cat-finish { min-height: 2.75rem; }
   .cat-sec { padding-top: 1.75rem; }
   .cat-sec__title { font-size: 1.375rem; }
-  .cat-tray { grid-template-columns: 1fr; gap: 0.625rem; padding: 0.625rem var(--cat-pad) calc(0.75rem + env(safe-area-inset-bottom)); }
+  .cat-tray { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; padding: 0.625rem var(--cat-pad) calc(0.75rem + env(safe-area-inset-bottom)); }
   .cat-tray__sel { grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 0.875rem; }
   .cat-tray__count { font-size: 1.375rem; }
   .cat-thumb { width: 3.25rem; height: 3.25rem; }
-  .cat-tray__actions { display: grid; grid-template-columns: 1fr 1fr; }
-  .cat-btn { min-height: 2.875rem; padding: 0 0.75rem; letter-spacing: 0.1em; }
+  .cat-tray__actions { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .cat-btn { min-height: 2.875rem; padding-inline: 0.625rem; letter-spacing: 0.08em; }
+  .cat-btn:only-child { grid-column: 1 / -1; }
+}
+/* Telefon poziomo: okno na cały ekran, niższa głowa i tacka, żeby jak najwięcej zostało na listę mebli */
+@media (max-height: 30rem) {
+  .cat { width: 100vw; height: 100vh; height: 100dvh; box-shadow: none; }
+  .cat__head, .cat-tray { padding-block: 0.375rem; }
+  .cat-thumb { width: 3rem; height: 3rem; }
 }

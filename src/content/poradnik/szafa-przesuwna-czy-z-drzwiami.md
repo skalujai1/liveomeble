@@ -58,7 +58,7 @@ Jeśli przed szafą zostaje mniej niż ok. 80 cm albo otwarte skrzydło uderzał
 | Obsługa | czysta dolna szyna i sprawne kółka | regulacja zawiasów, gdy drzwi opadną |
 | Cena przy tych samych wymiarach | zwykle wyższa | zwykle niższa |
 
-W katalogu Liveo jest 56 szaf. Drzwi przesuwne mają trzy z nich: [szafa DORIAN DN13](/produkt/szafa-dorian-dn13/), [szafa IRMA IM15](/produkt/szafa-irma-im15/) i [szafa YORK Y09](/produkt/szafa-york-y09/). Pozostałe 53 mają drzwi uchylne.
+W katalogu Liveo drzwi przesuwne mają trzy szafy: [szafa DORIAN DN13](/produkt/szafa-dorian-dn13/), [szafa IRMA IM15](/produkt/szafa-irma-im15/) i [szafa YORK Y09](/produkt/szafa-york-y09/). Pozostałe mają drzwi uchylne.
 
 ## Ile miejsca potrzeba przed szafą w sypialni?
 
@@ -90,7 +90,7 @@ Szafy przesuwne Liveo mają trzy skrzydła, więc przy szerokości 235 cm naraz 
 
 Mogą, ale tylko w miejscu, którego nie zasłania skrzydło zachodzące na sąsiednie. Szuflada ustawiona za łączeniem drzwi nie wysunie się do końca. W szafie z drzwiami uchylnymi ograniczeniem są tylko zawiasy, dlatego szuflady i wysuwane półki odsuwa się o kilka centymetrów od boku szafy.
 
-W katalogu Liveo szuflady ma 19 szaf i wszystkie mają drzwi uchylne. Na przykład [szafa DANTE DT17](/produkt/szafa-dante-dt17/) ma trzy szuflady na prowadnicach z hamulcem i samodociągiem, a [szafa FERRO FE11](/produkt/szafa-ferro-fe11/) cztery na prowadnicach kulkowych. Szafy przesuwne Liveo mają w środku drążki i półki.
+W katalogu Liveo szuflady mają tylko szafy z drzwiami uchylnymi. Na przykład [szafa DANTE DT17](/produkt/szafa-dante-dt17/) ma trzy szuflady na prowadnicach z hamulcem i samodociągiem, a [szafa FERRO FE11](/produkt/szafa-ferro-fe11/) cztery na prowadnicach kulkowych. Szafy przesuwne Liveo mają w środku drążki i półki.
 
 ## Lustro na drzwiach przesuwnych czy uchylnych?
 
@@ -98,7 +98,7 @@ W katalogu Liveo szuflady ma 19 szaf i wszystkie mają drzwi uchylne. Na przykł
 
 Szafy przesuwne Liveo mają lustro na prawie całą wysokość środkowych drzwi. W szafie DORIAN DN13 to jedna tafla 200 × 62,5 cm, a w szafach IRMA IM15 i YORK Y09 cztery tafle po 69,8 × 50 cm. Lustro przesuwa się razem z drzwiami, więc zawsze jest w jednej płaszczyźnie z frontem.
 
-Z drzwiami uchylnymi i lustrem jest w katalogu 16 szaf, np. [szafa MONTANA MT04](/produkt/szafa-montana-mt04/) z lustrem 141,8 × 29,1 cm. Skrzydło z lustrem możesz uchylić pod kątem i obejrzeć się z boku.
+Lustro ma też część szaf z drzwiami uchylnymi, np. [szafa MONTANA MT04](/produkt/szafa-montana-mt04/) z lustrem 141,8 × 29,1 cm. Skrzydło z lustrem możesz uchylić pod kątem i obejrzeć się z boku.
 
 ## Która szafa jest cichsza i łatwiejsza w utrzymaniu?
 

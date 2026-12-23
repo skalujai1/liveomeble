@@ -71,14 +71,14 @@ function colorProfile(finish, label) {
 const imgOf = v => {
   const pk = v.images?.packshot;
   if (!pk) return null;
-  const w = pk.widths.includes(480) ? 480 : Math.min(...pk.widths);
+  const w = pk.widths.find(x => x >= 480) ?? Math.max(...pk.widths);
   return `${pk.base}-${w}.webp`;
 };
 
-/** Większy packshot (pierwsza szerokość powyżej 480 px) do dużego kadru „wybrany mebel” w doradcy. */
+/** Większy packshot (pierwsza szerokość od 960 px) do dużego kadru „wybrany mebel” w doradcy. */
 const imgBigOf = v => {
   const pk = v.images?.packshot;
-  const w = pk?.widths.filter(x => x > 480).sort((a, b) => a - b)[0];
+  const w = pk?.widths.find(x => x >= 960) ?? pk?.widths.at(-1);
   return w ? `${pk.base}-${w}.webp` : imgOf(v);
 };
 

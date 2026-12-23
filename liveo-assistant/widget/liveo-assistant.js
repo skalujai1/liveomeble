@@ -15,7 +15,7 @@
 import { VisionEngine, loadImage } from './engine.js';
 import {
   ROOMS, TYPES, NEUTRAL, prefsFromAnalysis, recommendSets, recommendByType, explainSet, formatPrice,
-  parseQuery, catalogSummary, hasPrices,
+  parseQuery, catalogSummary, hasPrices, discountPercent,
 } from './recommender.js';
 
 const HERE = new URL('./', import.meta.url);
@@ -27,6 +27,7 @@ const CFG = {
   heroUrl: '',          // zdjęcie wnętrza w powitaniu (pobierane dopiero przy pierwszym otwarciu); puste = bez zdjęcia
   contactUrl: 'https://liveomeble.pl/kontakt',
   storesUrl: '/gdzie-kupic/',
+  promoUrl: '/promocje/',
   advisorUrl: '',       // podstrona pełnego doradcy; pusty = bez przycisku przejścia
   chatUrl: '',          // Worker z modelem językowym; pusty = tylko tryb lokalny
   chatTimeout: 30000,
@@ -36,6 +37,8 @@ const CFG = {
 
 /** Klucz sessionStorage, przez który czat przekazuje zdjęcie i wynik podstronie doradcy (src/scripts/advisor.ts). */
 const HANDOFF_KEY = 'lv-advisor';
+/** Klucz sessionStorage z rozmową: przetrwa wejście w kartę mebla i powrót (tekst, pokój, warunki; bez zdjęcia). */
+const CHAT_KEY = 'lv-czat';
 
 const unsplash = id => `https://images.unsplash.com/${id}?w=900&q=75&fm=jpg`;
 const SAMPLES = [
@@ -89,6 +92,7 @@ const md = text => text.split(/\n+/).map(p => `<p>${esc(p).replace(/\*\*(.+?)\*\
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const isTouch = matchMedia('(pointer: coarse)').matches;
+const FULL = matchMedia('(max-width: 520px)'); // okno na cały ekran, jak w liveo-assistant.css
 // "jasne, ciepłe" → "jasnych, ciepłych"
 const locative = words => words.map(w => w.replace(/e$/, 'ych')).join(', ');
 
@@ -130,14 +134,25 @@ class LiveoAssistant {
     this.host = h('div', { id: 'liveo-assistant', style: 'visibility:hidden' });
     const root = this.host.attachShadow({ mode: 'open' });
     const css = h('link', { rel: 'stylesheet', href: CFG.cssUrl });
-    css.addEventListener('load', () => this.host.style.removeProperty('visibility'));
+    // strona może otworzyć okno dopiero ze stylami: ukryte nie przyjmie fokusu
+    css.addEventListener('load', () => {
+      this.host.style.removeProperty('visibility');
+      window.LiveoAssistant = { open: opener => this.open(opener), close: () => this.close(), instance: this };
+    });
+    // zerwane połączenie: jedna ponowna próba, bo bez stylów okna nie da się pokazać
+    css.addEventListener('error', () => setTimeout(() => { css.href = `${CFG.cssUrl}?r=1`; }, 1500), { once: true });
     root.append(css, this.buildPanel(), this.buildLauncher());
     this.root = root;
     document.body.append(this.host);
 
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && this.isOpen) this.close(); });
     document.addEventListener('paste', e => this.isOpen && this.onPaste(e));
-    window.LiveoAssistant = { open: () => this.open(), close: () => this.close(), instance: this };
+    FULL.addEventListener('change', () => this.isOpen && this.syncFull());
+    // „Wstecz” na telefonie zamyka okno, a nie stronę; „Dalej” otwiera je z powrotem
+    addEventListener('popstate', () => {
+      if (history.state?.lvChat) this.open();
+      else if (this.isOpen && this.inHistory) this.close();
+    });
   }
 
   buildLauncher() {
@@ -160,7 +175,7 @@ class LiveoAssistant {
     this.sendBtn = h('button', { class: 'send', type: 'submit', 'aria-label': 'Wyślij', disabled: true, html: I.send });
     this.dropzone = h('div', { class: 'dropzone', html: `<div>${I.imagePlus}<b>Upuść zdjęcie tutaj</b><span>dobiorę do niego meble</span></div>` });
 
-    this.panel = h('section', { class: 'panel', id: 'lv-panel', role: 'dialog', 'aria-label': 'Doradca wnętrz Liveo' },
+    this.panel = h('section', { class: 'panel', id: 'lv-panel', role: 'dialog', 'aria-label': 'Doradca wnętrz Liveo', tabindex: '-1' },
       h('header', { class: 'head' },
         h('img', { class: 'logo', src: CFG.logoUrl, alt: 'Liveo Meble' }),
         h('div', { class: 'titles' }, h('h2', null, 'Doradca wnętrz'), this.status),
@@ -195,37 +210,97 @@ class LiveoAssistant {
   // ----- otwieranie -----------------------------------------------------------
   get isOpen() { return this.panel.classList.contains('open'); }
 
-  open() {
+  /** @param {Element} [opener] kliknięty przycisk strony: po zamknięciu fokus wraca na niego */
+  open(opener = document.activeElement) {
+    if (!this.isOpen) this.opener = opener;
     this.panel.classList.add('open');
+    this.host.setAttribute('data-open', ''); // strona nie chowa otwartego okna razem z przyciskiem (editorial.css .at-hero)
     this.launcher.setAttribute('aria-expanded', 'true');
-    if (matchMedia('(max-width: 520px)').matches) document.documentElement.style.overflow = 'hidden';
+    this.syncFull();
     if (!this.started) {
       this.started = true;
-      this.catalogReady = this.loadCatalog();
-      this.greet();
+      const saved = this.saved();
+      if (saved) this.restore(saved); else this.greet();
     }
-    if (!isTouch) setTimeout(() => this.input.focus({ preventScroll: true }), 300);
+    // na dotyku fokus dostaje okno, nie pole: klawiatura ekranowa nie wyskakuje
+    if (isTouch) this.panel.focus({ preventScroll: true });
+    else setTimeout(() => this.input.focus({ preventScroll: true }), 300);
   }
 
   close() {
     this.panel.classList.remove('open');
+    this.host.removeAttribute('data-open');
     this.launcher.setAttribute('aria-expanded', 'false');
-    document.documentElement.style.removeProperty('overflow');
-    this.launcher.focus({ preventScroll: true });
+    this.syncFull();
+    const o = this.opener;
+    (o?.isConnected && o !== document.body && o !== this.host ? o : this.launcher).focus({ preventScroll: true });
+    if (history.state?.lvChat) history.back();
+  }
+
+  /** Okno na cały ekran: strona pod nim się nie przewija i nie łapie fokusu, a „Wstecz” ma co zamknąć. */
+  syncFull() {
+    const full = this.isOpen && FULL.matches;
+    document.documentElement.style.overflow = full ? 'hidden' : '';
+    for (const el of document.body.children) if (el !== this.host) el.inert = full;
+    if (full) this.panel.setAttribute('aria-modal', 'true'); else this.panel.removeAttribute('aria-modal');
+    if (full && !history.state?.lvChat) history.pushState({ ...history.state, lvChat: true }, '');
+    this.inHistory = this.isOpen && !!history.state?.lvChat;
   }
 
   restart() {
     if (this.busy) return;
     this.messages.replaceChildren();
     Object.assign(this, { analysis: null, photoUrl: null, room: null, prefs: { ...NEUTRAL }, opts: {}, shown: new Set(), busy: false, history: [], current: null });
+    try { sessionStorage.removeItem(CHAT_KEY); } catch { /* pamięć zablokowana */ }
     this.greet();
   }
 
-  async loadCatalog() {
-    const res = await fetch(CFG.catalogUrl);
-    const data = await res.json();
-    this.products = data.products;
-    this.collections = data.collections || {};
+  /** Katalog pobieramy raz; po błędzie następne pytanie próbuje od nowa. */
+  loadCatalog() {
+    return this.catalogReady ??= fetch(CFG.catalogUrl)
+      .then(res => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
+      .then(data => { this.products = data.products; this.collections = data.collections || {}; })
+      .catch(err => { this.catalogReady = null; throw err; });
+  }
+
+  /** false = mebli nie ma skąd wziąć: klient dostaje komunikat i kafle, którymi spróbuje jeszcze raz. */
+  async hasCatalog() {
+    try { await this.loadCatalog(); return true; } catch (err) { console.warn('[Liveo]', err); }
+    await this.say('Nie udało się wczytać mebli. Sprawdź połączenie z internetem i spróbuj ponownie.');
+    this.chips(this.roomChips(undefined, [this.photoChip(false)]));
+    return false;
+  }
+
+  // ----- rozmowa po przejściu na inną stronę ------------------------------------------
+  save() {
+    const { history, room, prefs, opts, shown } = this;
+    try { sessionStorage.setItem(CHAT_KEY, JSON.stringify({ history, room, prefs, opts, shown: [...shown] })); } catch { /* pamięć pełna albo zablokowana: rozmowa działa dalej */ }
+  }
+
+  saved() {
+    try { const s = JSON.parse(sessionStorage.getItem(CHAT_KEY)); return s?.history?.length ? s : null; } catch { return null; }
+  }
+
+  /** Odtwarza teksty rozmowy, a pod właściwą wiadomością ostatnio pokazane meble. */
+  async restore(saved) {
+    this.busy = true; // do wczytania katalogu nowe pytanie wskoczyłoby przed starą rozmowę
+    const ok = await this.loadCatalog().then(() => true, () => false);
+    this.busy = false;
+    Object.assign(this, saved, { shown: new Set(saved.shown) });
+    const last = saved.history.at(-1), withItems = saved.history.filter(m => m.show).at(-1);
+    let el;
+    for (const m of saved.history) {
+      el = this.add(h('div', { class: `msg ${m.role === 'user' ? 'user' : 'bot'}`, html: md(m.content) }), { scroll: false });
+      if (!ok || m !== withItems) continue;
+      const { type, collection } = m.show;
+      if (type) this.typeResult(type, this.itemsOf(type));
+      else {
+        const set = recommendSets(this.products, this.room, this.prefs, this.opts).find(s => s.collection === collection);
+        if (set) this.setResult(this.current = set, false);
+      }
+    }
+    if (last !== withItems || !this.messages.querySelector('.chips')) this.runAction(null);
+    this.scrollTo(el);
   }
 
   setStatus(text) {
@@ -262,11 +337,12 @@ class LiveoAssistant {
     return this.add(h('div', { class: 'msg bot' }, h('div', { html }), extra));
   }
 
-  async say(text, extra) {
+  /** `show` = meble pod tą wiadomością ({ type } albo { collection }), do odtworzenia rozmowy. */
+  async say(text, extra, show) {
     const typing = this.add(h('div', { class: 'msg bot typing', 'aria-label': 'Doradca pisze' }, h('i'), h('i'), h('i')));
     await sleep(Math.min(900, 280 + text.length * 4));
     typing.remove();
-    this.remember('assistant', text);
+    this.remember('assistant', text, show);
     return this.bot(md(text), extra);
   }
 
@@ -275,9 +351,10 @@ class LiveoAssistant {
     this.add(h('div', { class: 'msg user' }, text));
   }
 
-  remember(role, content) {
-    this.history.push({ role, content: String(content).slice(0, 1000) });
+  remember(role, content, show) {
+    this.history.push({ role, content: String(content).slice(0, 1000), show });
     if (this.history.length > 16) this.history.splice(0, this.history.length - 16);
+    this.save();
   }
 
   userPhoto(src) {
@@ -327,7 +404,7 @@ class LiveoAssistant {
     this.add(this.buildUpload(), { scroll: false });
     // pokoje z katalogu – po jego wczytaniu (bez czekania, gdy katalog się nie wczyta)
     const showRooms = () => this.chips(this.roomChips(), 'Nie masz zdjęcia? Wybierz pomieszczenie');
-    (this.catalogReady || Promise.resolve()).then(showRooms, showRooms);
+    this.loadCatalog().then(showRooms, showRooms);
   }
 
   buildUpload() {
@@ -408,7 +485,7 @@ class LiveoAssistant {
       let analysis;
       const t0 = performance.now();
       try {
-        [analysis] = await Promise.all([this.engine.analyze(canvas), this.catalogReady]);
+        [analysis] = await Promise.all([this.engine.analyze(canvas), this.loadCatalog()]);
       } catch (err) {
         console.error('[Liveo]', err);
         p.el.remove();
@@ -483,7 +560,6 @@ class LiveoAssistant {
 
   // ----- propozycje -----------------------------------------------------------
   async showRoom(room, { analysis = null, alternatives = [], confidence = 1, confirmed = false, opts = {}, tone = 0 } = {}) {
-    await this.catalogReady;
     const r = ROOMS[room];
     this.room = room;
     this.analysis = analysis; // bez zdjęcia → neutralne preferencje
@@ -507,10 +583,17 @@ class LiveoAssistant {
   }
 
   async showSet({ first = false, cheaper = false, intro } = {}) {
+    if (!await this.hasCatalog()) return;
     const hasPhoto = !!this.analysis;
     let sets = recommendSets(this.products, this.room, this.prefs, { skip: this.shown, ...this.opts });
-    if (cheaper && this.current) sets = sets.filter(s => s.avg < this.current.avg).concat(sets.filter(s => s.avg >= this.current.avg));
+    const than = this.current?.avg ?? null; // null = nie ma z czym porównać: bieżący komplet nie ma żadnej ceny
+    if (cheaper) sets = sets.filter(s => s.complete && (than == null || s.avg < than));
     const set = sets[0];
+    if (!set && cheaper) {
+      if (this.current) this.shown.add(this.current.collection);
+      await this.say('Tańszego kompletu z podanymi cenami nie mam.');
+      return this.chips([{ label: 'Inna kolekcja', echo: 'Pokaż inną kolekcję', run: () => this.showSet() }, ...this.roomChips()]);
+    }
     if (!set) {
       if (this.shown.size) {
         await this.say('To już wszystkie kolekcje, które pasują do tych założeń. Zacząć od najlepiej dopasowanej?');
@@ -525,20 +608,24 @@ class LiveoAssistant {
     this.current = set;
 
     const r = ROOMS[this.room];
-    const color = set.color ? ` w kolorze **${set.color.label.toLowerCase()}**` : '';
-    const why = explainSet(set, this.prefs, hasPhoto);
     const limit = this.opts.maxPrice ? ` (każdy mebel do ${formatPrice(this.opts.maxPrice)})` : '';
-    const lead = intro || (cheaper ? `Tańsza propozycja: kolekcja **${set.collection}**${color}${limit}.` : first
+    const color = (set.color ? ` w kolorze **${set.color.label.toLowerCase()}**` : '') + limit;
+    const why = explainSet(set, this.prefs, hasPhoto);
+    const lead = intro || (cheaper ? `${than == null ? 'Komplet z podanymi cenami' : 'Tańsza propozycja'}: kolekcja **${set.collection}**${color}.` : first
       ? (hasPhoto ? `Proponuję meble z kolekcji **${set.collection}**${color}. ${why}`
                   : `Propozycja do ${r.gen}: kolekcja **${set.collection}**${color}. Meble z jednej kolekcji dobrze do siebie pasują.`)
       : `A może kolekcja **${set.collection}**${color}? ${why}`);
-    const msg = await this.say(lead);
+    const msg = await this.say(lead, null, { collection: set.collection });
+    this.setResult(set, first && !hasPhoto);
+    this.scrollTo(this.groupStart || msg);
+    this.groupStart = null;
+  }
+
+  setResult(set, suggestPhoto) {
     this.add(this.buildCards(set.items), { scroll: false });
     this.add(this.buildSetSummary(set), { scroll: false });
     if (CFG.advisorUrl) this.add(this.buildHandoff(), { scroll: false });
-    this.scrollTo(this.groupStart || msg);
-    this.groupStart = null;
-    this.setChips(first && !hasPhoto);
+    this.setChips(suggestPhoto);
   }
 
   setChips(suggestPhoto) {
@@ -562,20 +649,28 @@ class LiveoAssistant {
     await this.showSet({ intro: dir > 0 ? 'Oto jaśniejsza propozycja:' : 'Oto ciemniejsza, bardziej wyrazista propozycja:' });
   }
 
+  itemsOf(type) { return recommendByType(this.products, type, this.prefs, { ...this.opts, room: this.room }); }
+
   async showType(type) {
-    await this.catalogReady;
-    const items = recommendByType(this.products, type, this.prefs, { ...this.opts, room: this.room });
+    if (!await this.hasCatalog()) return;
+    const items = this.itemsOf(type);
     const name = TYPES[type][1][0].toLowerCase() + TYPES[type][1].slice(1); // „szafki RTV”, nie „szafki rtv”
     if (!items.length) {
       await this.say(`Nie znalazłem: ${name}${this.opts.maxPrice ? ` do ${formatPrice(this.opts.maxPrice)}` : ''}.`);
-      return this.chips([{ label: 'Pokaż bez limitu ceny', run: () => { delete this.opts.maxPrice; this.showType(type); } }, this.photoChip(false)]);
+      return this.chips(this.opts.maxPrice
+        ? [{ label: 'Pokaż bez limitu ceny', run: () => { delete this.opts.maxPrice; this.showType(type); } }, this.photoChip(false)]
+        : this.roomChips(undefined, [this.photoChip()]));
     }
     const budget = this.opts.maxPrice ? ` do ${formatPrice(this.opts.maxPrice)}` : '';
     const msg = await this.say(this.analysis
       ? `${cap(name)}${budget}, które najlepiej pasują do Twojego wnętrza:`
-      : `${cap(name)}${budget}, oto moje propozycje:`);
-    this.add(this.buildCards(items), { scroll: false });
+      : `${cap(name)}${budget}, oto moje propozycje:`, null, { type });
+    this.typeResult(type, items);
     this.scrollTo(msg);
+  }
+
+  typeResult(type, items) {
+    this.add(this.buildCards(items), { scroll: false });
     const others = (this.room ? ROOMS[this.room].types : []).filter(t => t !== type && this.products.some(p => p.type === t)).slice(0, 2);
     this.chips([
       this.room && { label: 'Pokaż cały komplet', run: () => { this.shown = new Set(); this.showSet({ first: true }); } },
@@ -603,7 +698,7 @@ class LiveoAssistant {
   }
 
   buildCard(p, i) {
-    const off = p.regular ? Math.round((1 - p.price / p.regular) * 100) : 0;
+    const off = discountPercent(p);
     const name = p.model !== p.collection ? p.model : p.name;
     return h('a', { class: 'card', href: p.url, title: p.name, style: `animation-delay:${i * 60}ms` },
       h('div', { class: 'pic' },
@@ -619,7 +714,7 @@ class LiveoAssistant {
   buildSetSummary(set) {
     const url = this.collections[set.collection] || ROOM_URLS[this.room];
     return h('div', { class: 'msg wide' }, h('div', { class: 'set-sum' },
-      set.total > 0
+      set.complete
         ? h('span', null, `${set.items.length} ${set.items.length < 5 ? 'meble' : 'mebli'} razem `, h('b', null, formatPrice(set.total)))
         : h('span', null, `${set.items.length} ${set.items.length < 5 ? 'meble' : 'mebli'} z kolekcji `, h('b', null, set.collection)),
       url && h('a', { href: url }, `Kolekcja ${set.collection}`)));
@@ -640,7 +735,7 @@ class LiveoAssistant {
     this.sendBtn.disabled = true;
     this.clearChips();
     this.user(text);
-    await this.catalogReady;
+    if (!await this.hasCatalog()) return;
     if (CFG.chatUrl) {
       const answer = await this.askAI();
       if (answer) return this.runAction(answer.action);
@@ -659,7 +754,7 @@ class LiveoAssistant {
       const res = await fetch(CFG.chatUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: this.history.slice(-12), context: this.aiContext() }),
+        body: JSON.stringify({ messages: this.history.slice(-12).map(({ role, content }) => ({ role, content })), context: this.aiContext() }),
         signal: ctrl.signal,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -696,6 +791,8 @@ class LiveoAssistant {
   /** Wykonuje akcję wybraną przez model – produkty zawsze pochodzą z lokalnego katalogu. */
   async runAction(a) {
     const roomFor = type => Object.keys(ROOMS).find(k => ROOMS[k].types.includes(type));
+    // starszy Worker podaje rodzaj, którego nie ma w katalogu
+    if (a?.furnitureType === 'zestaw_kuchenny') a = { ...a, furnitureType: 'kuchnia' };
     // bez cen w katalogu (karty Liveo ich nie mają) limit ceny od modelu niczego by nie zawęził, a dopisałby „do … zł”
     const priceOpts = a?.maxPrice && hasPrices(this.products) ? { maxPrice: a.maxPrice } : {};
     switch (a?.type) {
@@ -720,7 +817,7 @@ class LiveoAssistant {
       case 'photo':
         return this.chips([this.photoChip(), ...this.roomChips().slice(0, 3)]);
       case 'stores':
-        return this.chips([{ label: 'Znajdź sklep partnerski', href: CFG.storesUrl }, this.photoChip(false)]);
+        return this.chips([{ label: 'Znajdź salon', href: CFG.storesUrl }, this.photoChip(false)]);
       case 'contact':
         return this.chips([{ label: 'Kontakt z Liveo', href: CFG.contactUrl }, this.photoChip(false)]);
     }
@@ -731,6 +828,19 @@ class LiveoAssistant {
 
   // ----- tryb lokalny (bez modelu językowego) -------------------------------------
   async localReply(q) {
+    const service = async () => {
+      await this.say('Dostawę, montaż i reklamacje załatwia salon, w którym kupujesz mebel. Do Liveo napiszesz albo zadzwonisz przez stronę Kontakt.');
+      return this.chips([{ label: 'Znajdź salon', href: CFG.storesUrl }, { label: 'Kontakt z Liveo', href: CFG.contactUrl }]);
+    };
+    if (q.service) return service();
+    if (q.stores) {
+      await this.say('Meble Liveo kupisz w salonach partnerskich. Wpisz kod pocztowy albo miasto, a zobaczysz najbliższe.');
+      return this.runAction({ type: 'stores' });
+    }
+    if (q.promo) {
+      await this.say('Wszystkie przecenione meble są na stronie Promocje.');
+      return this.chips([{ label: 'Zobacz promocje', href: CFG.promoUrl }, this.photoChip(false)]);
+    }
     if (q.noPrice && !q.room && !q.type && !q.next && !q.lighter && !q.darker) {
       await this.say('Ceny podaje salon partnerski, więc nie dobieram mebli po cenie. Mogę pokazać komplet do pokoju, jaśniejsze albo ciemniejsze meble.');
       return this.chips(this.room ? [{ label: 'Inna kolekcja', run: () => this.showSet() }, this.photoChip(false)] : this.roomChips(undefined, [this.photoChip()]));
@@ -763,7 +873,7 @@ class LiveoAssistant {
     this.opts = opts;
     if (tone) this.adjustTone(tone);
     if (q.type) {
-      this.room ??= Object.keys(ROOMS).find(k => ROOMS[k].types.includes(q.type));
+      if (!ROOMS[this.room]?.types.includes(q.type)) this.room = Object.keys(ROOMS).find(k => ROOMS[k].types.includes(q.type));
       return this.showType(q.type);
     }
     if (q.next || q.budget || q.maxPrice || q.lighter || q.darker) {
@@ -772,12 +882,9 @@ class LiveoAssistant {
         return this.chips(this.roomChips(undefined, [this.photoChip()]));
       }
       if (!q.next) this.shown = new Set();
-      return this.showSet({ cheaper: q.budget });
+      return this.showSet({ cheaper: q.budget && !q.maxPrice });
     }
-    if (q.info) {
-      await this.say('W sprawach zamówień, dostawy, montażu i gwarancji najszybciej pomoże obsługa klienta Liveo. Ja pomagam dobrać meble do wnętrza.');
-      return this.chips([{ label: 'Kontakt z Liveo', href: CFG.contactUrl }, this.photoChip(false)]);
-    }
+    if (q.info) return service();
     if (q.greet) {
       await this.say('Dzień dobry. Wyślij zdjęcie pomieszczenia albo napisz, czego szukasz, np. „biała komoda do sypialni”.');
       return this.chips(this.roomChips(undefined, [this.photoChip()]));

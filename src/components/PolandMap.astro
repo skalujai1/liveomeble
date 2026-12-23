@@ -72,9 +72,13 @@ const dots = [...cells.values()].map(c => ({
   const openFromHash = () => {
     const el = location.hash.startsWith('#woj-') ? document.getElementById(location.hash.slice(1)) : null;
     if (el instanceof HTMLDetailsElement) { el.open = true; el.querySelector('summary')?.focus({ preventScroll: true }); }
+    return el;
   };
   document.querySelectorAll<SVGCircleElement>('.poland-map__store[data-region]').forEach(c =>
-    c.addEventListener('click', () => { location.hash = `woj-${c.dataset.region}`; }));
+    c.addEventListener('click', () => { location.hash = `woj-${c.dataset.region}`; openFromHash()?.scrollIntoView(); }));
+  // to samo województwo drugi raz: adres się nie zmienia, więc nie ma hashchange (przewija sama przeglądarka)
+  document.querySelectorAll<SVGAElement>('.poland-map__regions a').forEach(a =>
+    a.addEventListener('click', () => { if (a.getAttribute('href') === location.hash) setTimeout(openFromHash); }));
   addEventListener('hashchange', openFromHash);
   openFromHash();
   // Puls fabryki i „tu jesteś” tylko, gdy mapa jest na ekranie (editorial.css: .is-onscreen)

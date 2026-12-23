@@ -1620,24 +1620,6 @@
     "source": "https://liveomeble.pl/lionel/102-3400-lionel-li-11-dab-s-bialy-polka-wisz-kpl.html"
   },
   {
-    "id": "sklep-li12-140-bialy-kpl-lozko-140-lionel-li12",
-    "label": "Promocja",
-    "kind": "fixedPrice",
-    "value": 1875,
-    "scope": {
-      "skus": [
-        "LI12/140 BIALY KPL"
-      ],
-      "collections": [
-        "lionel"
-      ]
-    },
-    "startsAt": null,
-    "endsAt": null,
-    "lowest30": 2369,
-    "source": "https://liveomeble.pl/lionel/725-4327-lionel-li12-loze-140-z-pojemnikiem-na-posciel.html"
-  },
-  {
     "id": "sklep-li12-140-s-p-kpl-lozko-140-z-pojemnikiem-lionel-li12",
     "label": "Promocja",
     "kind": "fixedPrice",
@@ -1656,24 +1638,6 @@
     "source": "https://liveomeble.pl/lionel/725-4327-lionel-li12-loze-140-z-pojemnikiem-na-posciel.html"
   },
   {
-    "id": "sklep-li12-160-bialy-kpl-lozko-160-lionel-li12",
-    "label": "Promocja",
-    "kind": "fixedPrice",
-    "value": 1945,
-    "scope": {
-      "skus": [
-        "LI12/160 BIALY KPL"
-      ],
-      "collections": [
-        "lionel"
-      ]
-    },
-    "startsAt": null,
-    "endsAt": null,
-    "lowest30": 2459,
-    "source": "https://liveomeble.pl/lionel/726-4328-lionel-li12-loze-160-z-pojemnikiem-na-posciel.html"
-  },
-  {
     "id": "sklep-li12-160-s-p-kpl-lozko-160-z-pojemnikiem-lionel-li12",
     "label": "Promocja",
     "kind": "fixedPrice",
@@ -1690,24 +1654,6 @@
     "endsAt": null,
     "lowest30": 2459,
     "source": "https://liveomeble.pl/lionel/726-4328-lionel-li12-loze-160-z-pojemnikiem-na-posciel.html"
-  },
-  {
-    "id": "sklep-li12-180-bialy-kpl-lozko-180-lionel-li12",
-    "label": "Promocja",
-    "kind": "fixedPrice",
-    "value": 2079,
-    "scope": {
-      "skus": [
-        "LI12/180 BIALY KPL"
-      ],
-      "collections": [
-        "lionel"
-      ]
-    },
-    "startsAt": null,
-    "endsAt": null,
-    "lowest30": 2629,
-    "source": "https://liveomeble.pl/lionel/727-4329-lionel-li12-loze-160-z-pojemnikiem-na-posciel.html"
   },
   {
     "id": "sklep-li12-180-s-p-kpl-lozko-180-z-pojemnikiem-lionel-li12",
@@ -3222,24 +3168,6 @@
     "source": "https://liveomeble.pl/york/167-3553-york-y-17-dab-grandsongrafit-szafka-nocna-p-kpl.html"
   },
   {
-    "id": "sklep-y18-140-dab-gran-kpl-lozko-140-york-y18",
-    "label": "Promocja",
-    "kind": "fixedPrice",
-    "value": 1989,
-    "scope": {
-      "skus": [
-        "Y18/140 DĄB GRAN KPL"
-      ],
-      "collections": [
-        "york"
-      ]
-    },
-    "startsAt": null,
-    "endsAt": null,
-    "lowest30": 2399,
-    "source": "https://liveomeble.pl/york/730-3563-york-y18-loze-140-z-pojemnikiem-na-posciel.html"
-  },
-  {
     "id": "sklep-y18-140-dab-poj-kpl-lozko-140-z-pojemnikiem-york-y18",
     "label": "Promocja",
     "kind": "fixedPrice",
@@ -3258,24 +3186,6 @@
     "source": "https://liveomeble.pl/york/730-3563-york-y18-loze-140-z-pojemnikiem-na-posciel.html"
   },
   {
-    "id": "sklep-y18-160-dab-gran-kpl-lozko-160-york-y18",
-    "label": "Promocja",
-    "kind": "fixedPrice",
-    "value": 2072,
-    "scope": {
-      "skus": [
-        "Y18/160 DĄB GRAN KPL"
-      ],
-      "collections": [
-        "york"
-      ]
-    },
-    "startsAt": null,
-    "endsAt": null,
-    "lowest30": 2499,
-    "source": "https://liveomeble.pl/york/731-3564-york-y18-loze-160-z-pojemnikiem-na-posciel.html"
-  },
-  {
     "id": "sklep-y18-160-dab-poj-kpl-lozko-160-z-pojemnikiem-york-y18",
     "label": "Promocja",
     "kind": "fixedPrice",
@@ -3292,24 +3202,6 @@
     "endsAt": null,
     "lowest30": 2499,
     "source": "https://liveomeble.pl/york/731-3564-york-y18-loze-160-z-pojemnikiem-na-posciel.html"
-  },
-  {
-    "id": "sklep-y18-180-dab-gran-kpl-lozko-180-york-y18",
-    "label": "Promocja",
-    "kind": "fixedPrice",
-    "value": 2196,
-    "scope": {
-      "skus": [
-        "Y18/180 DĄB GRAN KPL"
-      ],
-      "collections": [
-        "york"
-      ]
-    },
-    "startsAt": null,
-    "endsAt": null,
-    "lowest30": 2649,
-    "source": "https://liveomeble.pl/york/732-3565-york-y18-loze-160-z-pojemnikiem-na-posciel.html"
   },
   {
     "id": "sklep-y18-180-dab-poj-kpl-lozko-180-z-pojemnikiem-york-y18",

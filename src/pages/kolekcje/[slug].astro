@@ -80,6 +80,7 @@ const pairs = [...big.slice(big.length >= 3 ? 3 : 0), ...rest.filter(i => !big.i
 const lastBig = pairs.length % 2 ? pairs.findLastIndex(i => isSharp(i.pub)) : -1;
 const gLast = lastBig < 0 ? null : pairs[lastBig];
 const gMore = pairs.filter(i => i !== gLast);
+// Opis alt ma pierwsze zdjęcie galerii, kolejne są bez opisu: czytnik ekranu powtarzałby przy każdym to samo zdanie.
 // Bez zdjęć aranżacji (FLY): nagłówek z rzędem mebli na lnie pod zwykłym paskiem nawigacji, bez galerii,
 // a podgląd linku to packshot mebla na lnie (og/[...slug].jpg.ts).
 const hasScene = !!collectionImage(c, 'cinema');
@@ -132,22 +133,22 @@ const ogShot = collectionShot(c, 'wide');
         )}
         {gDetail && (
           <figure class="collection-gallery__item collection-gallery__item--detail" data-reveal>
-            <Media image={gDetail} alt={`Kolekcja ${c.name}, kolejna aranżacja`} widths={[1280]} sizes="(min-width: 64rem) 31vw, 50vw" ratio="4 / 5" placeholderLabel={`Kolekcja ${c.name}`} />
+            <Media image={gDetail} alt="" widths={[1280]} sizes="(min-width: 64rem) 31vw, 50vw" ratio="4 / 5" placeholderLabel={`Kolekcja ${c.name}`} />
           </figure>
         )}
         {gAngle && (
           <figure class="collection-gallery__item collection-gallery__item--angle" data-reveal style="--d: 120ms">
-            <Media image={gAngle} alt={`Kolekcja ${c.name}, kolejna aranżacja`} widths={[1280, 2400]} sizes="(min-width: 64rem) 52vw, 100vw" ratio="3 / 2" placeholderLabel={`Kolekcja ${c.name}`} />
+            <Media image={gAngle} alt="" widths={[1280, 2400]} sizes="(min-width: 64rem) 52vw, 100vw" ratio="3 / 2" placeholderLabel={`Kolekcja ${c.name}`} />
           </figure>
         )}
-        {gMore.map(g => (
+        {gMore.map((g, i) => (
           <figure class="collection-gallery__item collection-gallery__item--more" data-reveal>
-            <Media image={g} alt={`Kolekcja ${c.name}, aranżacja`} widths={[1280]} sizes="(min-width: 64rem) 38vw, 100vw" ratio="3 / 2" placeholderLabel={`Kolekcja ${c.name}`} />
+            <Media image={g} alt={gWide || i ? '' : `Kolekcja ${c.name} w aranżacji`} widths={[1280]} sizes="(min-width: 64rem) 38vw, 100vw" ratio="3 / 2" placeholderLabel={`Kolekcja ${c.name}`} />
           </figure>
         ))}
         {gLast && (
           <figure class="collection-gallery__item collection-gallery__item--wide" data-reveal>
-            <Media image={gLast} alt={`Kolekcja ${c.name}, aranżacja`} widths={[1280, 2400]} sizes="(min-width: 80rem) 76rem, 100vw" ratio="16 / 9" placeholderLabel={`Kolekcja ${c.name}`} />
+            <Media image={gLast} alt={gWide || gMore.length ? '' : `Kolekcja ${c.name} w aranżacji`} widths={[1280, 2400]} sizes="(min-width: 80rem) 76rem, 100vw" ratio="16 / 9" placeholderLabel={`Kolekcja ${c.name}`} />
           </figure>
         )}
         <p class="collection-gallery__caption">Aranżacje z materiałów Liveo. Kolory na ekranie mogą nieco różnić się od rzeczywistych.</p>

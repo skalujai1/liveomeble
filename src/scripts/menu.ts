@@ -6,11 +6,11 @@ export function initMenu() {
   const menu = document.querySelector<HTMLElement>('[data-menu]');
   if (!toggle || !menu) return;
   const label = toggle.querySelector<HTMLElement>('[data-menu-label]');
-  toggle.hidden = false;
 
   const setOpen = (open: boolean, { focusToggle = false } = {}) => {
     toggle.setAttribute('aria-expanded', String(open));
     document.documentElement.classList.toggle('menu-open', open);
+    document.querySelectorAll<HTMLElement>('main, .site-footer').forEach(e => { e.inert = open; }); // Tab nie wchodzi pod menu
     if (label) label.textContent = (open ? label.dataset.close : label.dataset.open) ?? label.textContent;
     if (open) menu.scrollTop = 0; // każde otwarcie zaczyna od góry listy, nie od miejsca, w którym ktoś ją zostawił
     if (!open && focusToggle) toggle.focus();

@@ -3,6 +3,11 @@
 # PageSpeed (18.12.2026) liczy plik jako dobrze przechowywany dopiero od ok. 97 dni, stąd rok.
 # _astro: nazwy z hashem treści (nowa wersja = nowy adres). Fonty, zdjęcia katalogu i logo: stałe adresy, zmieniają
 # się rzadko; po podmianie pliku pod tym samym adresem trzeba zmienić nazwę.
+# /*: strony nie wolno osadzić w cudzej ramce, a mikrofon jest niepotrzebny (nosniff i Referrer-Policy Cloudflare dodaje sam).
+# Bez CSP: strona ma skrypty w HTML, a doradca pobiera model z jsdelivr i huggingface.
+/*
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(self), camera=(self), microphone=()
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*

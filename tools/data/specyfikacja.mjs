@@ -101,11 +101,11 @@ export function light(availability, type) {
   return [when, kind, tone && `barwa ${tone}`].filter(Boolean).join(', ');
 }
 
-/** Stelaż łóżka: materiał i rodzaj z trzech pól karty bez powtórzeń. */
+/** Stelaż łóżka: materiał i rodzaj z trzech pól karty bez powtórzeń. Bez pola „STELAŻ” sam materiał nic nie mówi. */
 export function slats(yes, material, type) {
-  if (/^nie$/i.test(String(yes ?? '').trim())) return null;
+  if (!String(yes ?? '').trim()) return null;
+  if (/^nie$/i.test(yes.trim())) return 'nie należy do zestawu';
   const s = [yes, material, type].filter(Boolean).join(' ').toLowerCase();
-  if (!s) return null;
   const count = /(\d+)\s*x\s*(\d+)/.exec(s);
   const kind = /drewno/.test(s) ? 'metalowo-drewniany' : /metalow/.test(s) ? 'metalowy' : null;
   const out = [kind, /lamelow/.test(s) && 'lamelowy', count && `${count[1]} × ${count[2]} lamele`].filter(Boolean).join(', ');

@@ -10,7 +10,9 @@
 //   a11y       unikalne id, etykiety pól formularzy, nazwy przycisków, alt/width/height obrazów, lazy poza LCP
 //   sitemap    wszystkie strony indeksowane (i tylko one) z lastmod; robots.txt; llms.txt
 //   języki     teksty po polsku w /en/, /de/, /es/ (tools/i18n/polskie.mjs) = ostrzeżenie
-//   DEMO       przy DEMO = false znaczniki [do potwierdzenia] / [do uzupełnienia] na stronach indeksowanych = błąd
+//   _redirects 301 ze starego sklepu: limit Cloudflare Pages, istniejące cele, żadna reguła nie zasłania nowej strony
+//   DEMO       przy DEMO = false znaczniki [do potwierdzenia] / [do uzupełnienia] na stronach indeksowanych, formularze
+//              bez adresu wysyłki i pokazowa strefa partnera = błąd
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,6 +24,7 @@ const DIST = join(ROOT, 'dist');
 const CONFIG = readFileSync(join(ROOT, 'src/config.ts'), 'utf8');
 const SITE = /SITE_URL\s*=\s*'([^']+)'/.exec(CONFIG)[1];
 const DEMO = /export const DEMO\s*=\s*true/.test(CONFIG);
+const FORM_ENDPOINT = /export const FORM_ENDPOINT\s*=\s*'([^']*)'/.exec(CONFIG)?.[1];
 
 const errors = [];
 const warnings = [];
@@ -114,6 +117,7 @@ for (const [path, page] of pages) {
   const refresh = doc.querySelector('meta[http-equiv="refresh"]')?.getAttribute('content');
   if (refresh) {
     redirects++;
+    page.moved = true;
     const to = /url=(.+)$/i.exec(refresh)?.[1];
     if (!to || !resolveTarget(new URL(to, SITE).pathname)) err(path, `przekierowanie do nieistniejącej strony: ${to}`);
     if (!page.noindex) err(path, 'przekierowanie bez noindex');
@@ -355,6 +359,26 @@ for (const [loc, lastmod] of inSitemap) {
 }
 for (const [p, page] of pages) {
   if (!page.noindex && !inSitemap.has(SITE + p)) err('sitemap', `strona indeksowana poza mapą: ${p}`);
+}
+
+// ── przekierowania 301 ze starego sklepu (src/lib/redirects.mjs) ──
+if (!existsSync(join(DIST, '_redirects'))) err('_redirects', 'brak pliku (src/lib/redirects.mjs czyta tools/data/ceny-liveomeble.json)');
+else {
+  const rules = readFileSync(join(DIST, '_redirects'), 'utf8').trim().split('\n').map(l => l.split(' '));
+  const stars = rules.filter(([from]) => from.endsWith('*')).length;
+  if (rules.length - stars > 2000 || stars > 100) err('_redirects', `${rules.length - stars} reguł dokładnych i ${stars} z gwiazdką (limit Cloudflare Pages: 2000 i 100)`);
+  const live = [...pages].filter(([, p]) => !p.moved).map(([p]) => p);
+  for (const [from, to] of rules) {
+    if (!resolveTarget(to.replace(':splat', ''))) err('_redirects', `cel nie istnieje: ${from} → ${to}`);
+    const hidden = live.find(p => (from.endsWith('*') ? p.startsWith(from.slice(0, -1)) : p === from));
+    if (hidden) err('_redirects', `reguła ${from} zasłania stronę ${hidden}`);
+  }
+}
+
+// ── start bez trybu DEMO ──
+if (!DEMO) {
+  if (!FORM_ENDPOINT) err('formularze', 'DEMO = false, a FORM_ENDPOINT w src/config.ts jest pusty: formularze niczego nie wysyłają');
+  if (pages.has('/strefa-partnera/') && /DEMO/.test(readFileSync(pages.get('/strefa-partnera/').file, 'utf8'))) err('/strefa-partnera/', 'DEMO = false, a strona nadal pokazuje strefę demonstracyjną');
 }
 
 // ── robots.txt, llms.txt ──

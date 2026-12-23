@@ -4,7 +4,7 @@
   "status": "draft",
   "seo": {
     "title": "Doradca wnętrz | Dobierz meble do zdjęcia pokoju | Liveo",
-    "description": "Wyślij zdjęcie pokoju, a doradca wnętrz Liveo zaproponuje komplet mebli z jednej kolekcji dopasowany do kolorów wnętrza. Zdjęcie zostaje na urządzeniu.",
+    "description": "Doradca wnętrz Liveo dobierze do zdjęcia pokoju meble z jednej kolekcji. Kolory odczytuje przeglądarka, do modeli AI zdjęcie trafia tylko za Twoją zgodą.",
     "jsonLd": [
       "WebPage",
       "BreadcrumbList",
@@ -18,7 +18,7 @@
       "id": "hero",
       "type": "hero",
       "lead": "Wyślij zdjęcie pokoju, a dobierzemy meble z jednej kolekcji w jego kolorach.",
-      "privacy": "Kolory odczytuje Twoja przeglądarka. Zdjęcie wysyłamy do AI tylko, gdy poprosisz o wizualizację.",
+      "privacy": "Kolory odczytuje Twoja przeglądarka. Gdy wybierzesz mebel do wstawienia, zdjęcie trafia za Twoją zgodą do modeli AI, które odczytują perspektywę pokoju, wstawiają meble i zaznaczają, gdzie stoją.",
       "aiNote": "Odpowiada AI i może się pomylić.",
       "_notes": [
         "Narzędzie działa na tej stronie (src/components/AdvisorTool.astro + src/scripts/advisor.ts). Mały czat z liveo-assistant/ jest na pozostałych stronach i przenosi tu zdjęcie oraz wynik.",
@@ -87,7 +87,7 @@
         ]
       },
       "consent": {
-        "label": "Zgadzam się na przetwarzanie zdjęcia mojego pokoju: przeglądarka odczyta z niego kolory, a gdy kliknę „Wstaw do zdjęcia”, zdjęcie zostanie wysłane do modeli AI, które wstawią w nie wybrane meble i zaznaczą, gdzie stoją.",
+        "label": "Zgadzam się na przetwarzanie zdjęcia mojego pokoju: przeglądarka odczyta z niego kolory, a gdy wybiorę mebel do wstawienia, zdjęcie trafi do modeli AI, które odczytają perspektywę pokoju, wstawią meble i zaznaczą, gdzie stoją.",
         "link": "Co robimy ze zdjęciem",
         "href": "/polityka-prywatnosci/#wizualizacja-ai",
         "required": "Zaznacz zgodę na przetwarzanie zdjęcia, żeby dodać zdjęcie pokoju."
@@ -98,7 +98,7 @@
         "lead": "Dodaj zdjęcie pokoju, a wstawisz w nie wybrany mebel jednym kliknięciem. Potem możesz dodać jeszcze dwa meble Liveo.",
         "remove": "Usuń mebel",
         "loading": "Wczytuję mebel",
-        "studioHint": "Wybrany mebel jest już na liście. Kliknij „Wstaw do zdjęcia” albo dodaj jeszcze dwa meble z listy pod zdjęciem."
+        "studioHint": "Wybrany mebel jest już na liście. Kliknij „Wstaw do zdjęcia” albo dodaj kolejne meble z listy pod zdjęciem (razem do 3)."
       },
       "visual": {
         "loading": "Wstawiam meble do Twojego zdjęcia. To może chwilę potrwać.",
@@ -125,8 +125,12 @@
           "rate_limited": "Wykorzystano limit wizualizacji na teraz. Spróbuj ponownie za jakiś czas.",
           "rejected": "Model AI nie przygotował tej wizualizacji. Spróbuj z innym zdjęciem pokoju.",
           "bad_request": "Nie udało się wysłać zdjęcia. Dodaj zdjęcie jeszcze raz i spróbuj ponownie.",
+          "network": "Nie udało się połączyć. Sprawdź internet i spróbuj ponownie. Twoje ustawienie mebli zostało.",
+          "timeout": "Wizualizacja trwała za długo i została przerwana. Spróbuj ponownie. Twoje ustawienie mebli zostało.",
           "default": "Wizualizacja jest chwilowo niedostępna. Spróbuj ponownie później."
         },
+        "noteClose": "Zamknij komunikat",
+        "swappedOut": "Na zdjęciu mieszczą się 3 meble, więc „{in}” zastępuje „{out}”.",
         "studioTitle": "Twój pokój z meblami Liveo",
         "studioHint": "Wybierz do 3 mebli z listy pod zdjęciem i wstaw je do zdjęcia.",
         "add": "+ Dodaj do pokoju",
@@ -147,12 +151,12 @@
         "placeLabelTouch": "Dotknij, żeby postawić na zdjęciu",
         "placed": "Na zdjęciu · przesuń",
         "hintDrag": "Przeciągnij mebel na zdjęcie: stanie tam w swojej prawdziwej wielkości.",
-        "hintDragTouch": "Przeciągnij mebel z paska na zdjęcie albo dotknij go na liście niżej: stanie na zdjęciu w swojej prawdziwej wielkości.",
-        "hintMove": "Przesuń mebel tam, gdzie ma stać. Meble ustawione obok siebie same się dosuną.",
+        "hintDragTouch": "Przytrzymaj mebel w pasku i przeciągnij go na zdjęcie albo dotknij go na liście niżej: stanie na zdjęciu w swojej prawdziwej wielkości.",
+        "hintMove": "Przesuń mebel albo wskaż go, a potem miejsce na zdjęciu. Meble obok siebie same się dosuną.",
         "hintOptional": "To opcjonalne. Mebel bez wskazanego miejsca ustawimy sami.",
         "hintLift": "Chwyć mebel na zdjęciu i przeciągnij go w nowe miejsce.",
         "hintLiftTouch": "Przytrzymaj mebel palcem, a potem przesuń go w nowe miejsce.",
-        "hintLiftSub": "Kropka z numerem otwiera stronę mebla.",
+        "hintLiftSub": "Kropka z numerem pokazuje mebel i prowadzi na jego stronę.",
         "hintAgain": "Mebel przestawiony. Wybierz „Wstaw w nowym miejscu”, a pokażemy go tam na Twoim zdjęciu.",
         "goAgain": "Wstaw w nowym miejscu",
         "liftTip": "Przeciągnij mebel, żeby go przesunąć",
@@ -209,7 +213,7 @@
       },
       {
         "q": "Czy moje zdjęcie jest gdzieś wysyłane?",
-        "a": "Kolory zdjęcia odczytuje Twoja przeglądarka i do tego nic nie wysyłamy. Zdjęcie trafia do modelu AI tylko wtedy, gdy zaznaczysz zgodę i klikniesz „Wstaw do zdjęcia”: wtedy wysyłamy je razem ze zdjęciami wybranych mebli, żeby powstała wizualizacja. Nie zapisujemy zdjęć ani wizualizacji. Szczegóły są w polityce prywatności."
+        "a": "Kolory zdjęcia odczytuje Twoja przeglądarka i do tego nic nie wysyłamy. Gdy wybierzesz mebel do wstawienia, zdjęcie trafia za Twoją zgodą do modeli AI, które odczytują perspektywę pokoju, wstawiają meble i zaznaczają, gdzie stoją. Nie zapisujemy zdjęć ani wizualizacji. Szczegóły są w polityce prywatności."
       },
       {
         "q": "Czym jest wizualizacja mebli w moim pokoju?",

@@ -175,12 +175,12 @@ Długości tytułów i opisów są sprawdzone dla wszystkich stron statycznych; 
 - **Cel:** dać komplet informacji do decyzji (wygląd, kolor, wymiary, cena, dostępność) i poprowadzić do sklepu lub do reszty kompletu.
 - **Sekcje:**
   1. `galeria` — packshot wariantu, aranżacja, detale; zmiana koloru podmienia zdjęcia;
-  2. `podsumowanie` — kolekcja (link), wybór koloru (radio, `?kolor=` w adresie), wymiary, **cena z promocją i linią Omnibus**, dostępność, montaż, przyciski „Gdzie kupić” i „Zobacz komplet”;
+  2. `podsumowanie` — kolekcja (link), inny rozmiar albo wersja tego samego modelu (linki), wybór koloru (radio, `?kolor=` w adresie), wymiary, **cena z promocją i linią Omnibus**, dostępność, montaż, przyciski „Gdzie kupić” i „Zobacz komplet”;
   3. `opis`;
   4. `wymiary` — tabela + rysunek wymiarowy + link do poradnika o mierzeniu;
   5. `szczegoly` — `features[]`;
   6. `gdzie-kupic` — wyszukiwarka z ustawioną kolekcją, 3 najbliższe sklepy, link do pełnej listy;
-  7. `komplet` — do 6 mebli z tej samej kolekcji w tym samym kolorze;
+  7. `komplet` — do 4 mebli z tej samej kolekcji, osobno dla każdego koloru: najpierw ten sam kolor, potem ten sam korpus (`src/lib/komplet.js`);
   8. `doradca`;
   9. FAQ (5, generowane wyłącznie z pól mebla).
 - **Cena:** zawsze `priceFor()` z `src/lib/pricing.js`. W HTML — cena z dnia budowy; w przeglądarce — odświeżenie z `GET /api/prices` (fallback: wartość z HTML). Przy promocji: cena promocyjna, przekreślona cena regularna i **zawsze** „Najniższa cena z 30 dni przed obniżką”. Szczegóły: [`navireo-integracja.md`](navireo-integracja.md).
@@ -253,7 +253,7 @@ Długości tytułów i opisów są sprawdzone dla wszystkich stron statycznych; 
 - **Wydajność:** na tej stronie nie ładujemy małego czatu; katalog doradcy pobierany w czasie bezczynności, model analizy obrazu dopiero przy pierwszym zdjęciu.
 - **H1:** „Doradca wnętrz”
 - **Title:** „Doradca wnętrz — dobierz meble ze zdjęcia pokoju | Liveo” (56)
-- **Description:** „Wyślij zdjęcie pokoju, a doradca wnętrz Liveo zaproponuje komplet mebli z jednej kolekcji dopasowany do kolorów wnętrza. Zdjęcie zostaje na urządzeniu.” (151)
+- **Description:** „Doradca wnętrz Liveo dobierze do zdjęcia pokoju meble z jednej kolekcji. Kolory odczytuje przeglądarka, do modeli AI zdjęcie trafia tylko za Twoją zgodą.” (153)
 - **JSON-LD:** `WebPage`, `BreadcrumbList`, `FAQPage`. Bez `SoftwareApplication` z ocenami.
 - **Linki:** `/kolekcje/`, `/gdzie-kupic/`, `/polityka-prywatnosci/#doradca-wnetrz`. Wejście do doradcy jest też na stronie głównej, kolekcjach, pomieszczeniach, meblach i w poradnikach.
 
@@ -335,7 +335,7 @@ pod spodem: dane spółki [do potwierdzenia], linki prawne, „Ustawienia plikó
 | Meble | 16 kategorii, meble, promocje, doradca | zawężanie |
 | Kategoria | jej meble, pomieszczenia, kolekcje z tym typem, poradnik | zapytania „rodzaj mebla” |
 | Pomieszczenie | kolekcje i meble do pokoju, poradnik, doradca z pokojem | zapytania „meble do salonu” |
-| Mebel | kolekcja, kategoria, pomieszczenia, komplet (6), gdzie kupić z kolekcją, poradnik o mierzeniu, doradca | decyzja i dobór reszty kompletu |
+| Mebel | kolekcja, kategoria, pomieszczenia, komplet (4), inne rozmiary i wersje modelu, gdzie kupić z kolekcją, poradnik o mierzeniu, doradca | decyzja i dobór reszty kompletu |
 | Promocje | meble w promocji, kolekcje objęte promocją, gdzie kupić | zakup |
 | Artykuł | kategoria, pomieszczenie, doradca, gdzie kupić, 2 inne artykuły | z wiedzy do oferty |
 | Gdzie kupić | kolekcje sklepu, dla partnerów, poradnik o mierzeniu | przygotowanie do wizyty |
@@ -495,8 +495,11 @@ Przykład (początek):
 
 ## 8. Przekierowania ze starej strony
 
-Stara strona liveomeble.pl ma inną strukturę adresów. Przed startem: pełna lista adresów (crawl starej strony + adresy z Google Search Console) → mapa 301.
-Znane adresy kategorii (z kodu prototypu doradcy — [niezweryfikowane]):
+Stara strona liveomeble.pl (sklep PrestaShop) ma inną strukturę adresów. Pary kategorii i stron z menu sklepu są w `astro.config.mjs` (`OLD_URLS`),
+a `src/lib/redirects.mjs` składa z nich, z 858 adresów mebli z ceną (`tools/data/ceny-liveomeble.json`) i z reszty adresów z list sklepu (`tools/data/stare-adresy.json`: meble bez ceny
+i podstrony „kolekcja + pokój”) plik `dist/_redirects` z regułami 301 dla Cloudflare Pages.
+Limit: 2000 reguł dokładnych i 100 z gwiazdką, pilnują go `tools/check/run-all.mjs` i `tools/data/redirects.test.mjs`. Po przełączeniu domeny stary sklep
+zniknie, więc oba pliki muszą zostać w repozytorium. Przykłady:
 
 | Stary adres | Nowy adres |
 |---|---|
@@ -506,9 +509,11 @@ Znane adresy kategorii (z kodu prototypu doradcy — [niezweryfikowane]):
 | `/7-pokoj-mlodziezowy` | `/pomieszczenia/pokoj-mlodziezowy/` |
 | `/9-przedpokoj` | `/pomieszczenia/przedpokoj/` |
 | `/10-biuro` | `/pomieszczenia/biuro/` |
-| `/143-zestawy-kuchenne` | [do decyzji: kuchnie — `/kolekcje/` albo przyszła strona kuchni] |
+| `/143-zestawy-kuchenne` | `/meble/zestawy-kuchenne/` |
 | `/kontakt` | `/kontakt/` |
-| strony produktów | odpowiednik `/produkt/<slug>/` po imporcie danych; brak odpowiednika → kategoria |
+| strona mebla, np. `/irma/465-irma-im05-kredens-….html` (też z numerem koloru `465-5122-`) | ten sam mebel: `/produkt/kredens-irma-im05/` |
+| mebel, którego nie ma na nowej stronie | jego kolekcja, a gdy i jej nie ma: `/meble/` albo `/meble/zestawy-kuchenne/` |
+| materace, stelaże, oświetlenie LED, `/logowanie` | brak odpowiednika, zostaje 404 |
 
 ## 9. Rozbudowa w przyszłości
 

@@ -506,3 +506,16 @@ test('głębokość bez odczytanych ścian: mebel ciągnięty w górę zdjęcia 
   const o = rb.boxWorld(W, rb.moveBy(W, box, 0, -900));
   assert.ok(Math.hypot(o.x, o.z) > rb.MAX_DEPTH_CM);
 });
+
+test('w kadrze i w pokoju: mebel wiszący przy krawędzi zdjęcia zostaje cały na ścianie, a obrócony o 45° nie wchodzi w ścianę', () => {
+  const W = rb.view(1200, 900, { ...rb.DEFAULT_CAMERA, walls: { back: [50, 62], left: null, right: null } }), z = rb.wallsOf(W, []).zb;
+  const shelf = rb.placeOnWall(W, { ax: 50, ay: 70, turn: 0, w: 134, h: 22, d: 20, e: 120 }, 1190, 300, []);
+  assert.ok(rb.outline(W, shelf).x1 > 1210, 'przed: wystaje poza zdjęcie');
+  const kept = rb.keepInFrame(W, shelf), r = rb.outline(W, kept);
+  assert.ok(r.x1 <= 1201 && r.x0 >= -1, `obrys ${r.x0} do ${r.x1}`);
+  near(rb.wallPointOf(W, kept)[1], rb.wallPointOf(W, shelf)[1], 2, 'wysokość bez zmian');
+  const box = { ...anchorOf(W, 0, z - 20), turn: 45, w: 134, h: 50, d: 40, e: 0 }; // stał tyłem przy ścianie, obrócony w miejscu
+  const deep = (134 + 40) / 2 * Math.SQRT1_2;
+  assert.ok(boxWorld(W, box).z + deep > z + 20, 'przed: róg za ścianą');
+  assert.ok(boxWorld(W, rb.insideRoom(W, box, [])).z + deep <= z + 2);
+});

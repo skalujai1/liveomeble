@@ -163,6 +163,395 @@
         ]
       ],
       "powod": "Wiersz o jednym kolorze w opisie biurka, które ma pięć kolorów frontu (kolory pokazuje karta mebla)."
+    },
+    "IM16/140": {
+      "dims": {
+        "d": 205.5
+      },
+      "materials": {
+        "bedStorage": "NIE",
+        "slats": "NIE",
+        "slatsMaterial": null,
+        "slatsType": null
+      },
+      "powod": "Pojemnik i stelaż wpisane odwrotnie niż w karcie wersji z pojemnikiem; opis tej karty: „Łoże bez pojemnika”, stelaż nie należy do zestawu. Długość 201,5 cm nie zmieści materaca 200 cm. Rysunki producenta IM16 (140, 160 i 180): 2055 mm."
+    },
+    "IM16/140 P": {
+      "dims": {
+        "d": 205.5
+      },
+      "materials": {
+        "bedStorage": "TAK",
+        "slats": "TAK",
+        "slatsMaterial": "METALOWY",
+        "slatsType": "STELAŻ LAMELOWY"
+      },
+      "powod": "Pojemnik i stelaż wpisane odwrotnie niż w karcie wersji bez pojemnika; sklep liveomeble.pl: stelaż i pojemnik w standardzie. Długość 201,5 cm nie zmieści materaca 200 cm. Rysunki producenta IM16 (140, 160 i 180): 2055 mm."
+    },
+    "IM16/160": {
+      "dims": {
+        "d": 205.5
+      },
+      "materials": {
+        "bedStorage": "NIE",
+        "slats": "NIE",
+        "slatsMaterial": null,
+        "slatsType": null
+      },
+      "powod": "Pojemnik i stelaż wpisane odwrotnie niż w karcie wersji z pojemnikiem; opis tej karty: „Łoże bez pojemnika”, stelaż nie należy do zestawu. Długość 201,5 cm nie zmieści materaca 200 cm. Rysunki producenta IM16 (140, 160 i 180): 2055 mm."
+    },
+    "IM16/160 P": {
+      "dims": {
+        "d": 205.5
+      },
+      "materials": {
+        "bedStorage": "TAK",
+        "slats": "TAK",
+        "slatsMaterial": "METALOWY",
+        "slatsType": "STELAŻ LAMELOWY"
+      },
+      "powod": "Pojemnik i stelaż wpisane odwrotnie niż w karcie wersji bez pojemnika; sklep liveomeble.pl: stelaż i pojemnik w standardzie. Długość 201,5 cm nie zmieści materaca 200 cm. Rysunki producenta IM16 (140, 160 i 180): 2055 mm."
+    },
+    "IM16/180": {
+      "dims": {
+        "d": 205.5
+      },
+      "materials": {
+        "bedStorage": "NIE",
+        "slats": "NIE",
+        "slatsMaterial": null,
+        "slatsType": null
+      },
+      "powod": "Pojemnik i stelaż wpisane odwrotnie niż w karcie wersji z pojemnikiem; opis tej karty: „Łoże bez pojemnika”, stelaż nie należy do zestawu. Długość 201,5 cm nie zmieści materaca 200 cm. Rysunki producenta IM16 (140, 160 i 180): 2055 mm."
+    },
+    "IM16/180 P": {
+      "dims": {
+        "d": 205.5
+      },
+      "materials": {
+        "bedStorage": "TAK",
+        "slats": "TAK",
+        "slatsMaterial": "METALOWY",
+        "slatsType": "STELAŻ LAMELOWY"
+      },
+      "powod": "Pojemnik i stelaż wpisane odwrotnie niż w karcie wersji bez pojemnika; sklep liveomeble.pl: stelaż i pojemnik w standardzie. Długość 201,5 cm nie zmieści materaca 200 cm. Rysunki producenta IM16 (140, 160 i 180): 2055 mm."
+    },
+    "Y18/140": {
+      "materials": {
+        "slats": "NIE",
+        "slatsMaterial": null,
+        "slatsType": null
+      },
+      "powod": "Karta podaje materiał stelaża, ale pole STELAŻ jest puste, a opis mówi, że materac i stelaż nie należą do zestawu."
+    },
+    "Y18/160": {
+      "materials": {
+        "slats": "NIE",
+        "slatsMaterial": null,
+        "slatsType": null
+      },
+      "powod": "Karta podaje materiał stelaża, ale pole STELAŻ jest puste, a opis mówi, że materac i stelaż nie należą do zestawu."
+    },
+    "Y18/180": {
+      "materials": {
+        "slats": "NIE",
+        "slatsMaterial": null,
+        "slatsType": null
+      },
+      "powod": "Karta podaje materiał stelaża, ale pole STELAŻ jest puste, a opis mówi, że materac i stelaż nie należą do zestawu."
+    },
+    "LI12/140": {
+      "materials": {
+        "slats": "NIE"
+      },
+      "powod": "Pole STELAŻ jest puste, a opis karty mówi, że materac i stelaż nie należą do zestawu."
+    },
+    "LI12/160": {
+      "materials": {
+        "slats": "NIE"
+      },
+      "powod": "Pole STELAŻ jest puste, a opis karty mówi, że materac i stelaż nie należą do zestawu."
+    },
+    "LI12/180": {
+      "materials": {
+        "slats": "NIE"
+      },
+      "powod": "Pole STELAŻ jest puste, a opis karty mówi, że materac i stelaż nie należą do zestawu."
+    },
+    "FR19/160": {
+      "materials": {
+        "slats": "NIE"
+      },
+      "powod": "Pole STELAŻ jest puste, a opis karty mówi, że materac i stelaż nie należą do zestawu."
+    },
+    "FR19/180": {
+      "materials": {
+        "slats": "NIE"
+      },
+      "powod": "Pole STELAŻ jest puste, a opis karty mówi, że materac i stelaż nie należą do zestawu."
+    },
+    "LI12/140 P": {
+      "descriptions": [
+        [
+          "Materac i stelaż nie należą do zestawu",
+          "Materac nie należy do zestawu"
+        ]
+      ],
+      "powod": "Opis przepisany z wersji bez pojemnika. Pola karty, paczki i sklep liveomeble.pl: stelaż w standardzie. Do potwierdzenia przez Liveo."
+    },
+    "LI12/160 P": {
+      "descriptions": [
+        [
+          "Materac i stelaż nie należą do zestawu",
+          "Materac nie należy do zestawu"
+        ]
+      ],
+      "powod": "Opis przepisany z wersji bez pojemnika. Pola karty, paczki i sklep liveomeble.pl: stelaż w standardzie. Do potwierdzenia przez Liveo."
+    },
+    "LI12/180 P": {
+      "descriptions": [
+        [
+          "Materac i stelaż nie należą do zestawu",
+          "Materac nie należy do zestawu"
+        ]
+      ],
+      "powod": "Opis przepisany z wersji bez pojemnika. Pola karty, paczki i sklep liveomeble.pl: stelaż w standardzie. Do potwierdzenia przez Liveo."
+    },
+    "AT15/120 BS": {
+      "netKg": 65.05,
+      "grossKg": 68.1,
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 68,1 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+    },
+    "AT15/120 P": {
+      "netKg": 104.01,
+      "grossKg": 106.83,
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 110,35 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+    },
+    "AT15/140 BS": {
+      "netKg": 68.29,
+      "grossKg": 71.55,
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 72,3 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+    },
+    "AT15/140 P": {
+      "netKg": 110.69,
+      "grossKg": 116.85,
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 117,6 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+    },
+    "AT15/160 BS": {
+      "netKg": 73.19,
+      "grossKg": 76.65,
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 76,65 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+    },
+    "AT15/160 P": {
+      "netKg": 119.53,
+      "grossKg": 126.25,
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 126,25 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+    },
+    "AT15/180 BS": {
+      "netKg": 77.47,
+      "grossKg": 81.14,
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 81,54 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+    },
+    "AT15/180 P": {
+      "netKg": 126.85,
+      "grossKg": 134.14,
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 134,54 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+    },
+    "FR04": {
+      "dims": {
+        "h": 89.8
+      },
+      "powod": "Literówka w karcie (59,8 cm). Sklep liveomeble.pl: wysokość 89,8 cm, tak samo bliźniacza szafka FR05 i proporcje na zdjęciu."
+    },
+    "MI02": {
+      "packages": {
+        "5902505060754": {
+          "kg": 8.5
+        }
+      },
+      "powod": "Paczka 41 × 9 × 62,5 cm ma w karcie 98,5 kg. Przy 8,5 kg suma paczek to 41,05 kg, a waga brutto w karcie i w sklepie 41,1 kg."
+    },
+    "RM16": {
+      "packages": {
+        "5902505056740": {
+          "w": 90.5
+        }
+      },
+      "powod": "Przecinek przesunięty o jedno miejsce (9,05 cm przy 72 cm i 12,8 kg). Lustro z tej paczki ma na rysunku 838 × 650 mm."
+    },
+    "DT22": {
+      "packages": {
+        "5902505064578": {
+          "kg": 10.55
+        }
+      },
+      "grossKg": 22.35,
+      "powod": "Paczka 51 × 63 × 8 cm ma w karcie 1,55 kg, przez co paczki ważą mniej niż mebel (20,87 kg netto). Sklep liveomeble.pl: 22,35 kg brutto, czyli dokładnie suma paczek przy 10,55 kg."
+    },
+    "FE18/160 P": {
+      "packages": {
+        "5902505062437": {
+          "w": null,
+          "h": null,
+          "d": null
+        }
+      },
+      "powod": "Karta podaje paczkę 1,097 × 7 × 60 cm o wadze 34,4 kg. W łóżku 140 ma ona 159 cm, w 180 199 cm, więc tu najpewniej 179 cm: do potwierdzenia przez Liveo, do tego czasu bez wymiarów."
+    },
+    "AN05": {
+      "kind": "WITRYNA LEWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Nazwa w sklepie liveomeble.pl: witryna lewostronna."
+    },
+    "AN06": {
+      "kind": "WITRYNA PRAWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Nazwa w sklepie liveomeble.pl: witryna prawostronna."
+    },
+    "AN07": {
+      "kind": "REGAŁ LEWY",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "AN08": {
+      "kind": "REGAŁ PRAWY",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "AN09": {
+      "kind": "SZAFKA LEWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "AN10": {
+      "kind": "SZAFKA PRAWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "DN06": {
+      "kind": "WITRYNA LEWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "DN07": {
+      "kind": "WITRYNA PRAWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "IV06": {
+      "kind": "WITRYNA LEWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "IV07": {
+      "kind": "WITRYNA PRAWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "LI14": {
+      "kind": "SZAFKA NOCNA LEWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "LI15": {
+      "kind": "SZAFKA NOCNA PRAWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "NE05": {
+      "kind": "WITRYNA LEWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "NE06": {
+      "kind": "WITRYNA PRAWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "SB08": {
+      "kind": "WITRYNA LEWA",
+      "packages": {
+        "5902505051073": {
+          "kg": 12.3
+        }
+      },
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty. Paczka bez wagi: do brutto 47,05 kg (karta i sklep) brakuje dokładnie 12,3 kg, tyle waży ta sama paczka w bliźniaczej SB09."
+    },
+    "SB09": {
+      "kind": "WITRYNA PRAWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "Y16": {
+      "kind": "SZAFKA NOCNA LEWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "Y17": {
+      "kind": "SZAFKA NOCNA PRAWA",
+      "powod": "Rodzaj w karcie nie mówi, która to strona. Strona z początku opisu tej samej karty."
+    },
+    "DN08": {
+      "oldName": "Komoda DORIAN DN08",
+      "powod": "Nazwa z rodzaju w karcie: bieliźniarka. Adres strony zostaje (oldName)."
+    },
+    "MR08": {
+      "oldName": "Komoda MARCO MR08",
+      "powod": "Nazwa z rodzaju w karcie: bieliźniarka. Adres strony zostaje (oldName)."
+    },
+    "VN06": {
+      "oldName": "Komoda VENA VN06",
+      "powod": "Nazwa z rodzaju w karcie: bieliźniarka. Adres strony zostaje (oldName)."
+    },
+    "FERRO ST10": {
+      "labels": {
+        "Dąb cremona": "Dąb cremona torro"
+      },
+      "powod": "Ten sam stół co MILTON ST10 (EAN 5902505062819), tam z pełną nazwą dekoru: dąb cremona torro, jak reszta kolekcji FERRO."
+    },
+    "SL05": {
+      "description": null,
+      "powod": "Opis przepisany z kredensu S-LINE SL04. Opis witryny: opisy-mebli.json."
+    },
+    "DT19": {
+      "description": null,
+      "powod": "Karta toaletki opisuje biurko („Biurko Dante DT19”). Opis toaletki: opisy-mebli.json."
+    },
+    "DT17": {
+      "descriptions": [
+        [
+          "cztery praktyczne szuflady",
+          "trzy praktyczne szuflady"
+        ],
+        [
+          "Szafa DT17, który stworzy",
+          "Szafa DT17 stworzy"
+        ],
+        [
+          "Szafa Dante 7D – centrum",
+          "Szafa Dante 7D: centrum"
+        ],
+        [
+          "lub gabinetu – tam, gdzie",
+          "lub gabinetu, wszędzie tam, gdzie"
+        ]
+      ],
+      "powod": "Szafa ma trzy szuflady: pole karty, zdjęcie i nazwa handlowa 7D (cztery drzwi i trzy szuflady)."
+    },
+    "MI09": {
+      "descriptions": [
+        [
+          "Szafa",
+          "Szafka"
+        ]
+      ],
+      "powod": "Rodzaj w karcie i nazwa na stronie: szafka (opis mówi o szafie)."
+    },
+    "MI14": {
+      "descriptions": [
+        [
+          "Szafa",
+          "Szafka"
+        ],
+        [
+          "szafa",
+          "szafka"
+        ]
+      ],
+      "powod": "Rodzaj w karcie i nazwa na stronie: szafka (opis mówi o szafie)."
+    },
+    "PA04": {
+      "descriptions": [
+        [
+          "Szafka Pandora 3D3S",
+          "Kredens Pandora PA04"
+        ]
+      ],
+      "powod": "Opis nazywa kredens szafką i podaje symbol handlowy zamiast kodu mebla."
     }
   }
 }

@@ -5,12 +5,11 @@
   "status": "draft",
   "_notes": [
     "Strona zbiorcza /pomieszczenia/ oraz teksty stron /pomieszczenia/{slug}/ — slugi z src/data/rooms.json.",
-    "Układ strony pomieszczenia: H1 → wstęp → kolekcje do tego pomieszczenia → meble (lista z ustawionym filtrem pokoju, grupowana po rodzaju) → „Na co zwrócić uwagę” → doradca (wejście z ustawionym pokojem) → FAQ.",
-    "Kuchnia: brak strony, dopóki klient nie zdecyduje o kuchniach (docs/do-potwierdzenia.md)."
+    "Układ strony pomieszczenia: H1 → wstęp → kolekcje do tego pomieszczenia → meble (lista z ustawionym filtrem pokoju, grupowana po rodzaju) → „Na co zwrócić uwagę” → doradca (wejście z ustawionym pokojem) → FAQ."
   ],
   "seo": {
     "title": "Meble według pomieszczenia, od salonu po przedpokój | Liveo",
-    "description": "Wybierz pokój, który urządzasz: salon, jadalnia, sypialnia, pokój młodzieżowy, przedpokój albo domowe biuro. Pokażemy pasujące meble i kolekcje.",
+    "description": "Wybierz pokój, który urządzasz: salon, jadalnia, sypialnia, pokój młodzieżowy, przedpokój, domowe biuro albo kuchnia. Pokażemy pasujące meble.",
     "jsonLd": [
       "CollectionPage",
       "BreadcrumbList"
@@ -39,7 +38,7 @@
       "items": [
         {
           "q": "Gdzie kupić meble Liveo do {roomGenitive}?",
-          "a": "Meble Liveo do {roomGenitive} kupisz w salonach partnerskich, bo Liveo nie ma własnych sklepów. Wpisz kod pocztowy na stronie [Gdzie kupić](/gdzie-kupic/), a pokażemy najbliższe salony z wybraną kolekcją."
+          "a": "Meble Liveo do {roomGenitive} kupisz w salonach partnerskich, bo Liveo nie ma własnych sklepów. Wpisz kod pocztowy na stronie [Gdzie kupić](/gdzie-kupic/), a pokażemy najbliższe salony partnerskie i zaznaczymy te, które mają wybraną kolekcję w sklepie internetowym."
         },
         {
           "q": "Czy doradca wnętrz pomoże urządzić {roomAccusative}?",
@@ -121,7 +120,7 @@
         },
         {
           "q": "Która kolekcja Liveo ma meble do jadalni?",
-          "a": "Meble do jadalni mają kolekcje: {collectionsList}. W każdej znajdziesz stół albo kredens dopasowany do pozostałych mebli."
+          "a": "Meble do jadalni mają kolekcje: {collectionsList}."
         }
       ]
     },
@@ -158,7 +157,7 @@
         },
         {
           "q": "Która kolekcja Liveo ma meble do sypialni?",
-          "a": "Meble do sypialni mają kolekcje: {collectionsList}. W każdej znajdziesz łóżko, szafki nocne i meble na ubrania w tych samych kolorach."
+          "a": "Meble do sypialni mają kolekcje: {collectionsList}. Nie każda kolekcja ma łóżko: sprawdzisz to na stronie kolekcji."
         }
       ],
       "guide": "jak-urzadzic-mala-sypialnie"
@@ -205,9 +204,9 @@
       "h1": "Meble do przedpokoju",
       "seo": {
         "title": "Meble do przedpokoju: szafy, szafki na buty | Liveo",
-        "description": "Meble do przedpokoju z kolekcji Liveo: szafy, szafki na buty, wieszaki, lustra i komody. Płytkie i pojemne. Sprawdź wymiary i kolory."
+        "description": "Meble do przedpokoju z kolekcji Liveo: szafy, szafki na buty, wieszaki i komody. Sprawdź wymiary, kolory i salony partnerskie."
       },
-      "intro": "Przedpokój bywa wąski, a musi pomieścić kurtki, buty i klucze. Płytkie szafki na buty, wieszak i lustro z jednej kolekcji porządkują wejście bez zabierania przejścia.",
+      "intro": "Przedpokój bywa wąski, a musi pomieścić kurtki, buty i klucze. Szafa, szafka na buty albo wieszak porządkują wejście bez zabierania przejścia.",
       "tips": [
         {
           "title": "Zmierz przejście",
@@ -242,8 +241,8 @@
       "slug": "biuro",
       "h1": "Meble do domowego biura",
       "seo": {
-        "title": "Meble do domowego biura: biurka, regały | Liveo",
-        "description": "Meble do pracy w domu z kolekcji Liveo: biurka z szufladami, regały, komody i półki. Sprawdź wymiary blatu, kolory i salony."
+        "title": "Meble do domowego biura: biurka do pracy | Liveo",
+        "description": "Biurka Liveo do pracy i nauki w domu, w kolorach mebli z tej samej kolekcji. Sprawdź wymiary blatu, kolory i salony partnerskie."
       },
       "intro": "Domowe biuro bywa osobnym pokojem albo kątem w salonie. Biurko i regał w kolorach reszty mieszkania sprawią, że miejsce pracy nie wygląda jak wypożyczone z biurowca.",
       "tips": [
@@ -279,10 +278,10 @@
       "slug": "kuchnia",
       "h1": "Meble kuchenne",
       "seo": {
-        "title": "Zestawy kuchenne Liveo 180–260 cm | Liveo",
-        "description": "Gotowe zestawy kuchenne Liveo o długości od 180 do 260 cm, w kilku wersjach kolorystycznych. Sprawdź wymiary i salony partnerskie."
+        "title": "Meble do kuchni: gotowe zestawy na jedną ścianę | Liveo",
+        "description": "Urządzasz kuchnię? Zmierz ścianę, sprawdź miejsce przyłączy i wybierz gotowy zestaw Liveo na jedną ścianę. Podpowiadamy, od czego zacząć."
       },
-      "intro": "Gotowy zestaw kuchenny to szafki górne i dolne dobrane do jednej długości ściany. Wybierasz długość zabudowy i kolor frontów, a resztę dobiera producent.",
+      "intro": "Kuchnię na jednej ścianie urządzisz gotowym zestawem: szafki górne i dolne są już do siebie dobrane. Wybierasz długość zabudowy i kolor frontów.",
       "tips": [
         {
           "title": "Zmierz ścianę",

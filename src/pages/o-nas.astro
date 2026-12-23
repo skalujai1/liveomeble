@@ -25,7 +25,7 @@ const heroAlt = heroImg?.title ? `Aranżacja: ${heroImg.title}` : '';
 // kolaż kolekcji: trzy różne kolekcje z dużym zdjęciem aranżacji
 const pick = (slug: string) => collections.find(c => c.slug === slug);
 const collage = ['milton', 'ate', 'remi'].map(pick).filter(Boolean).map(c => ({ c: c!, img: collectionImage(c!, 'wide') }));
-const sellImg = roomImage('salon', 'wide', 2);
+const sellImg = roomImage('salon', 'wide', 5);
 const b2bImg = roomImage('sypialnia', 'wide', 1);
 
 const delivery = products.filter((p: any) => p.delivery72).length;
