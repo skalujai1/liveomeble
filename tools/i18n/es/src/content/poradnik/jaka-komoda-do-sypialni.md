@@ -39,7 +39,7 @@ Una cómoda en el dormitorio suele tener dos funciones. Guarda ropa doblada, rop
 
 ## ¿Qué tamaño tiene una cómoda para el dormitorio?
 
-En la gama Liveo hay 87 cómodas. Sus medidas dan una buena idea de lo que puedes elegir:
+Las medidas de las cómodas Liveo dan una buena idea de lo que puedes elegir:
 
 - **ancho:** de 54,5 a 188 cm,
 - **alto:** de 75,4 a 193,8 cm, y la mitad no supera los 87,5 cm,

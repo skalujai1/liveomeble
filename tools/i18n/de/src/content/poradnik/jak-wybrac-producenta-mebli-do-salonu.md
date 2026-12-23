@@ -28,7 +28,7 @@ faq:
     a: "Füllen Sie das Formular auf der Seite Für Partner aus. Ein Liveo-Vertriebsmitarbeiter ruft Sie zurück und bespricht die Konditionen der Zusammenarbeit."
 factCheck:
   - "Liveo-Daten aus den Produktdatenblättern (Navireo-Export, 28.10.2026): 32 Kollektionen, 469 Möbelstücke, 666 Farbvarianten, EAN-Code bei 656 Varianten, Montageanleitung als PDF bei 461 Möbelstücken (funktionierende Datei bei 457), Animation bei 236 (funktionierende Datei bei 67, geprüft am 23.11.2026), Kennzeichnung „Lieferung in 72 h“ bei 460 Möbelstücken, alle zur Selbstmontage."
-  - "Möbelhaussuche auf liveomeble: 448 Partner-Möbelhäuser (443 in Polen, 5 in Slowenien), Stand der Möbelhaus-Datenbank: November 2026."
+  - "Möbelhaussuche auf liveomeble: 446 Partner-Möbelhäuser (441 in Polen, 5 in Slowenien), Stand der Möbelhaus-Datenbank: Dezember 2026."
 ---
 
 Für ein Möbelhaus ist der Möbelhersteller ein Partner auf Jahre. Von ihm hängt ab, ob Kunden im Geschäft ein Set für den ganzen Raum finden, ob die Ware pünktlich kommt und ob sich eine Reklamation ohne wochenlangen E-Mail-Verkehr erledigen lässt. Im Folgenden haben wir die Fragen zusammengestellt, die Sie jedem Hersteller vor der Vertragsunterzeichnung stellen sollten. Bei jeder Frage zeigen wir, wie es bei Liveo aussieht.
@@ -39,13 +39,13 @@ Für ein Möbelhaus ist der Möbelhersteller ein Partner auf Jahre. Von ihm hän
 
 Kunden richten selten ihr ganzes Zuhause auf einmal ein. Zuerst kaufen sie ein TV-Lowboard, ein Jahr später eine Kommode, dann einen Kleiderschrank fürs Schlafzimmer. Wenn die Möbel eines Herstellers Kollektionen in denselben Farben und mit denselben Griffen bilden, kommen dieselben Kunden für die nächsten Möbel in Ihr Möbelhaus zurück. Das ist ein einfacherer Verkauf, als neue Kunden zu gewinnen.
 
-**Bei Liveo:** 32 Kollektionen und 469 Möbelstücke. Die Kollektionen decken Wohnzimmer, Esszimmer, Schlafzimmer, Flur, Jugendzimmer und Arbeitszimmer ab, und die Möbel gibt es in insgesamt 666 Farbvarianten.
+**Bei Liveo:** Die Möbel bilden Kollektionen für das ganze Zuhause: für Wohnzimmer, Esszimmer, Schlafzimmer, Flur, Jugendzimmer und Arbeitszimmer. Alle finden Sie auf der Seite [Kollektionen](/kolekcje/).
 
 ## 2. Wie schnell sind die Möbel verfügbar?
 
 Fragen Sie nach der Lieferzeit für eine typische Bestellung und danach, ob der Hersteller die Verfügbarkeit laufend angibt. Kunden im Möbelhaus möchten einen Termin hören und nicht „Wir rufen Sie an“.
 
-**Bei Liveo:** In den Produktdatenblättern sind 460 der 469 Möbelstücke mit „Lieferung in 72 Stunden“ gekennzeichnet. Die Einzelheiten der Lieferungen an Ihr Möbelhaus bespricht der Vertriebsmitarbeiter mit Ihnen.
+**Bei Liveo:** Die meisten Möbel sind im Produktdatenblatt mit „Lieferung in 72 Stunden“ gekennzeichnet. Die Einzelheiten der Lieferungen an Ihr Möbelhaus bespricht der Vertriebsmitarbeiter mit Ihnen.
 
 ## 3. Wie sieht es mit Ausstellung und Mindestbestellung aus?
 
@@ -63,7 +63,7 @@ Ohne gute Daten lassen sich Lager, Onlineshop und Kundenservice nur schwer führ
 - Produktfotos auf weißem Hintergrund und Raumfotos,
 - Montageanleitungen als PDF.
 
-**Bei Liveo:** Die Produktdatenblätter enthalten Maße, Pakete mit Gewicht und EAN-Codes (656 der 666 Varianten haben einen Code), Materialien und Maßzeichnungen. Eine Montageanleitung als PDF gibt es für 457 Möbelstücke, eine Animation des Möbelstücks für 67.
+**Bei Liveo:** Die Produktdatenblätter enthalten Maße, Pakete mit Gewicht und EAN-Codes, Materialien und bei den meisten Möbeln auch eine Montageanleitung als PDF. Bei einem Teil gibt es außerdem Maßzeichnungen und Animationen.
 
 ## 5. Wie werden die Möbel verpackt und montiert?
 
@@ -75,7 +75,7 @@ Möbel zur Selbstmontage kommen in Paketen. Fragen Sie, aus wie vielen Paketen e
 
 Fragen Sie, ob Sie per E-Mail, telefonisch oder über ein Online-System bestellen. Prüfen Sie, ob Sie dort Ihre Preisliste, die Verfügbarkeit und Ihre Bestellhistorie sehen. Jedes Abtippen einer Bestellung aus einer E-Mail birgt das Risiko eines Fehlers.
 
-**Bei Liveo:** Partner haben einen Partnerbereich. Was er enthält, beschreiben wir auf der Seite [Für Partner](/dla-partnerow/).
+**Bei Liveo:** Sie bestellen bei Ihrem Vertriebsmitarbeiter, und wie Sie bestellen, vereinbaren wir bei der Vertragsunterzeichnung. Mehr dazu auf der Seite [Für Partner](/dla-partnerow/).
 
 ## 7. Wie werden Reklamationen und fehlende Teile abgewickelt?
 
@@ -85,7 +85,7 @@ Fragen Sie, wer fehlende Beschläge verschickt, wie schnell und was der Herstell
 
 Viele Kunden beginnen ihren Einkauf auf der Website des Herstellers. Hat diese Website eine Händlersuche, landen Kunden aus Ihrer Umgebung direkt bei Ihnen.
 
-**Bei Liveo:** Die Website hat eine Möbelhaussuche nach Postleitzahl und eine Karte mit 448 Partner-Möbelhäusern. Kunden sehen die nächstgelegenen Möbelhäuser mit der gewählten Kollektion.
+**Bei Liveo:** Die Website hat eine Möbelhaussuche nach Postleitzahl und eine Karte der Partner-Möbelhäuser. Kunden sehen die nächstgelegenen Möbelhäuser, und die, die die gewählte Kollektion im Onlineshop führen, sind markiert.
 
 ## 9. Wie prüfen Sie die Qualität vor der Vertragsunterzeichnung?
 

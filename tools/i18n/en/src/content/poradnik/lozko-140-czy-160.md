@@ -30,7 +30,7 @@ faq:
   - q: "Is a 200 cm long bed long enough for a tall person?"
     a: "Usually yes, for people up to approx. 180–185 cm tall. Mattress retailers advise that the mattress should be approx. 15–20 cm longer than the tallest sleeper. If you are taller, lie on the bed before you buy it and check that your feet do not stick out beyond the mattress."
 factCheck:
-  - "Liveo bed dimensions (src/data/products.json, as of 17.12.2026): frame width of 140 cm beds: 145–163 cm (14 models), 160 cm: 165–183 cm (15 models), 180 cm: 185–203 cm (14 models), so the frame is 5–23 cm wider than the mattress; frame length 201.5–220 cm. VENA VN10: width 145.8 and 165.8 cm, length 217.6 cm (swapped in the data sheet, corrected from the drawing). ARIS AS14: 165 cm (160) and 185 cm (180)."
+  - "Liveo bed dimensions (src/data/products.json, as of 17.12.2026): frame width of 140 cm beds: 145–163 cm (14 models), 160 cm: 165–183 cm (15 models), 180 cm: 185–203 cm (14 models), so the frame is 5–23 cm wider than the mattress; frame length 204.5–220 cm. VENA VN10: width 145.8 and 165.8 cm, length 217.6 cm (swapped in the data sheet, corrected from the drawing). ARIS AS14: 165 cm (160) and 185 cm (180)."
   - "Space per person: calculation (mattress width divided between two people). Single beds of 80 × 200 and 90 × 200 cm are standard mattress sizes in Europe (IKEA, mattress categories ‘80x200 cm mattresses’ and ‘90x200 cm’)."
   - "Better Sleep Council (consumer education organisation of the US mattress industry), ‘Mattress Sizes’, bettersleep.org/mattress-sizes: a full mattress is 53 in (approx. 135 cm) wide and gives each partner 27 in (approx. 69 cm), ‘about the width of a crib’; it recommends a queen (60 in, approx. 152 cm) or larger for couples."
   - "Which?, ‘UK bed sizes: bed and mattress size guide’, which.co.uk: both people should be able to lie on their backs with their hands behind their heads without their elbows touching each other or the edge of the bed."
@@ -100,7 +100,7 @@ A mattress topper the full size of the bed, e.g. 160 × 200 cm, will cover the g
 
 For most people, yes. A standard mattress is 200 cm long. Mattress retailers advise that it should be approx. 15–20 cm longer than the tallest sleeper. So if you are taller than approx. 180–185 cm, lie on the bed before you buy it and check that your feet do not stick out.
 
-On your room plan, use the length of the frame, not of the mattress. In the Liveo catalogue bed frames are 201.5–220 cm long. If you walk past the foot of the bed or there is a wardrobe there, leave at least approx. 60 cm in front of it.
+On your room plan, use the length of the frame, not of the mattress. In the Liveo catalogue bed frames are 204.5–220 cm long. If you walk past the foot of the bed or there is a wardrobe there, leave at least approx. 60 cm in front of it.
 
 ## How can you check the bed width before you buy?
 

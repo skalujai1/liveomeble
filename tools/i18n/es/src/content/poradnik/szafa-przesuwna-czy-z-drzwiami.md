@@ -58,7 +58,7 @@ Si delante del armario quedan menos de unos 80 cm, o una puerta abierta chocarí
 | Mantenimiento | guía inferior limpia y ruedas en buen estado | ajustar las bisagras cuando las puertas bajan |
 | Precio con las mismas medidas | normalmente más alto | normalmente más bajo |
 
-Hay 56 armarios en la oferta de Liveo. Tres de ellos tienen puertas correderas: el [armario DORIAN DN13](/produkt/szafa-dorian-dn13/), el [armario IRMA IM15](/produkt/szafa-irma-im15/) y el [armario YORK Y09](/produkt/szafa-york-y09/). Los otros 53 tienen puertas batientes.
+En la oferta de Liveo, tres armarios tienen puertas correderas: el [armario DORIAN DN13](/produkt/szafa-dorian-dn13/), el [armario IRMA IM15](/produkt/szafa-irma-im15/) y el [armario YORK Y09](/produkt/szafa-york-y09/). Los demás tienen puertas batientes.
 
 ## ¿Cuánto espacio hace falta delante de un armario en el dormitorio?
 
@@ -90,7 +90,7 @@ Los armarios de puertas correderas de Liveo tienen tres puertas, así que, con u
 
 Sí, pero solo en un sitio que no quede tapado por una puerta que se solapa con la de al lado. Un cajón colocado detrás del punto donde se juntan las puertas no se abrirá del todo. En un armario de puertas batientes, la única limitación son las bisagras, por eso los cajones y las bandejas extraíbles van retranqueados unos centímetros respecto al lateral del armario.
 
-En la oferta de Liveo, 19 armarios tienen cajones, y todos son de puertas batientes. Por ejemplo, el [armario DANTE DT17](/produkt/szafa-dante-dt17/) tiene tres cajones con guías de cierre suave y autocierre, y el [armario FERRO FE11](/produkt/szafa-ferro-fe11/), cuatro con guías de bolas. Los armarios de puertas correderas de Liveo tienen barras y estantes en el interior.
+En la oferta de Liveo, solo tienen cajones los armarios de puertas batientes. Por ejemplo, el [armario DANTE DT17](/produkt/szafa-dante-dt17/) tiene tres cajones con guías de cierre suave y autocierre, y el [armario FERRO FE11](/produkt/szafa-ferro-fe11/), cuatro con guías de bolas. Los armarios de puertas correderas de Liveo tienen barras y estantes en el interior.
 
 ## ¿Espejo en puertas correderas o batientes?
 
@@ -98,7 +98,7 @@ Para verte de la cabeza a los pies, un espejo tiene que medir al menos la mitad 
 
 Los armarios de puertas correderas de Liveo tienen un espejo casi en toda la altura de la puerta central. En el armario DORIAN DN13 es un solo panel de 200 × 62,5 cm, y en los armarios IRMA IM15 y YORK Y09, cuatro paneles de 69,8 × 50 cm cada uno. El espejo se desliza con las puertas, así que siempre queda enrasado con el frente.
 
-En la oferta hay 16 armarios con puertas batientes y espejo, por ejemplo el [armario MONTANA MT04](/produkt/szafa-montana-mt04/), con un espejo de 141,8 × 29,1 cm. La puerta con espejo se puede abrir en ángulo para verte de lado.
+También llevan espejo algunos armarios de puertas batientes, por ejemplo el [armario MONTANA MT04](/produkt/szafa-montana-mt04/), con un espejo de 141,8 × 29,1 cm. La puerta con espejo se puede abrir en ángulo para verte de lado.
 
 ## ¿Qué armario es más silencioso y más fácil de mantener?
 

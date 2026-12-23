@@ -1369,7 +1369,7 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .advisor-studio__front { stroke: var(--color-brass); stroke-width: 2.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity 160ms ease; }
 .advisor-studio__box-svg.is-selected .advisor-studio__front, .advisor-studio__box:focus-visible .advisor-studio__front { opacity: 1; }
 .advisor-studio__box-svg.is-pictured .advisor-studio__edge { stroke: var(--color-brass); stroke-width: 1.75px; opacity: 0; transition: opacity 200ms ease; }
-.advisor-studio__box-svg.is-pictured.is-turning .advisor-studio__edge { opacity: 1; }
+.advisor-studio__box-svg.is-pictured:is(.is-turning, .is-turned) .advisor-studio__edge { opacity: 1; }
 .advisor-studio__box-svg.is-tinted .advisor-studio__shape .advisor-studio__face { fill: var(--lv-side); fill-opacity: 0.94; stroke-width: 2.5px; }
 .advisor-studio__box-svg.is-tinted .advisor-studio__shape .advisor-studio__face.is-front { fill: var(--lv-front); }
 .advisor-studio__box-svg.is-tinted .advisor-studio__shape .advisor-studio__face.is-top { fill: var(--lv-top); }
@@ -1437,7 +1437,7 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 @keyframes studio-box-in { from { opacity: 0; } }
 .advisor-studio.is-busy .advisor-studio__boxes { opacity: 0.6; }
 .advisor-studio.is-busy :is(.advisor-studio__hit, .advisor-studio__chip) { pointer-events: none; }
-.advisor-studio.is-busy .advisor-studio__chip-btn { display: none; }
+.advisor-studio.is-busy .advisor-studio__chip { display: none; }
 /* miniatura w drodze z listy: zdjęcie przygasa, dostaje mosiężną ramkę i napis, gdzie upuścić; nad zdjęciem napis znika */
 .advisor-studio__frame::before {
   content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(31 25 21 / 0.36); box-shadow: inset 0 0 0 2px var(--color-brass);

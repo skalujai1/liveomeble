@@ -47,7 +47,7 @@ Modular furniture is a range of separate pieces designed to be combined. They ha
 
 Shops also call it system furniture or furniture units. Unlike an old-style wall unit, you do not buy a ready-made set in a single layout. Each piece has its own price, its own dimensions and its own assembly instructions, so you only buy what you need.
 
-A range usually includes a TV cabinet, chests of drawers, display cabinets, bookcases, wall shelves and a coffee table, and often a table, a wardrobe and a bed as well. The whole Liveo range works this way: 509 pieces of furniture in 36 collections. More than half of the collections have at least 13 pieces, and the largest, [ATE](/kolekcje/ate/), has 25, from the living room to the bedroom and home office.
+A range usually includes a TV cabinet, chests of drawers, display cabinets, bookcases, wall shelves and a coffee table, and often a table, a wardrobe and a bed as well. The whole Liveo range works this way. More than half of the collections have at least 13 pieces, and one of the largest, [ATE](/kolekcje/ate/), covers everything from the living room to the bedroom and home office.
 
 ## How can you tell that furniture works as a system?
 
@@ -71,7 +71,7 @@ What this means in practice:
 - The display cabinets, bookcases and wardrobe are all 198 cm high, so their top edges form one line.
 - The TV cabinet, chests of drawers, display cabinets and bookcases are 38.5 cm deep, so when placed side by side their fronts are flush.
 
-This is not an exception. In all 27 Liveo collections that have at least two tall display cabinets, bookcases or cabinets, these pieces are the same height. In 27 of the 31 collections with a TV cabinet and a chest of drawers, the TV cabinet is as wide as one of the chests of drawers. In 27 of 33 collections, the TV cabinet, chests of drawers, display cabinets, sideboards and bookcases have the same depth, between 38.5 and 40.5 cm. Compare these three things on the product pages of any range before you buy it.
+This is not an exception. Tall display cabinets, bookcases and cabinets from one Liveo collection are the same height. In most collections, the TV cabinet is as wide as one of the chests of drawers, and the TV cabinet, chests of drawers, display cabinets, sideboards and bookcases have the same depth, between 38.5 and 40.5 cm. Compare these three things on the product pages of any range before you buy it.
 
 ## Modular or made-to-measure furniture: which should you choose?
 
@@ -163,4 +163,4 @@ Usually yes, but there is no guarantee that the collection and colour will still
 - [Collections](/kolekcje/): all Liveo collections with room sets, colours and a list of the furniture.
 - [Living room furniture](/pomieszczenia/salon/): TV cabinets, chests of drawers, display cabinets and bookcases from the same collections.
 - [Interior adviser](/doradca-wnetrz/): send a photo of your room and we will suggest a set from a single collection.
-- [Where to buy](/gdzie-kupic/): enter your postcode and see the collection you have chosen in a partner showroom.
+- [Where to buy](/gdzie-kupic/): enter your postcode and find the nearest partner showroom.

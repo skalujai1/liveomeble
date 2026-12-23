@@ -116,7 +116,7 @@ function inlineScript(outDir, src) {
 export function bindShortWords(html) {
   if (!/<html\b[^>]*\blang="pl"/i.test(html)) return html;
   return html.replace(/<!--[\s\S]*?-->|<(script|style|textarea|title|pre|code|select|template)\b[\s\S]*?<\/\1>|<[^>]*>|[^<]+/gi,
-    m => (m[0] === '<' ? m : m.replace(/(?<=^|[\s(„])([aiouwzAIOUWZ])[ \n]+(?=\S|$)/g, '$1\u00a0')));
+    m => (m[0] === '<' ? m : m.replace(/(?<=^|[\s(„])([aiouwzAIOUWZ]|[Dd]o|[Oo]d|[Zz]e|[Nn]a|[Ww]e|[Pp]o|[Zz]a|[Pp]od)[ \n]+(?=\S|$)/g, '$1\u00a0')));
 }
 
 function tuneHtml(html, vocab, prune, outDir) {

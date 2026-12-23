@@ -223,7 +223,7 @@ plan.forEach((x, ci) => {
         <p class="products__n">${list.length > PER_PAGE ? (chunk.length === 1 ? `Mebel ${i + 1} z ${list.length}` : `Meble ${i + 1}–${i + chunk.length} z ${list.length}`) : plural(list.length, 'mebel', 'meble', 'mebli')}</p>
       </header>
       <div class="grid">${cards}${fill ? `<figure class="filler"><img src="${fill}" alt=""></figure>` : ''}</div>
-      ${foot(n, `Kolekcja ${c.name}`, `Sugerowane ceny detaliczne brutto · stan na ${DATE_SHORT}`)}
+      ${foot(n, `Kolekcja ${c.name}`, `Ceny brutto · stan na ${DATE_SHORT}`)}
     </section>`);
   }
   if (x.extra.length) {
@@ -250,7 +250,7 @@ pages.push(`<section class="page back">
   <img class="back__logo" src="${file('/brand/liveo-logo.svg')}" alt="Liveo Meble">
   <h2>Meble Liveo kupisz w&nbsp;salonach partnerskich</h2>
   <p>Salon blisko siebie, ceny i dostępność kolorów sprawdzisz na <b>liveomeble.pl</b>. Tam też zobaczysz każdy mebel w swoim pokoju dzięki doradcy wnętrz.</p>
-  <p class="back__note">Ceny: sugerowane ceny detaliczne brutto z liveomeble.pl, stan na ${esc(DATE)}. Ostateczną cenę, termin dostawy i koszt montażu poda salon. Kolory na zdjęciach mogą się nieco różnić od rzeczywistych, a wizualizacje pokazują przykładowe aranżacje.</p>
+  <p class="back__note">Ceny brutto, stan na ${esc(DATE)}. Ostateczną cenę, termin dostawy i koszt montażu poda salon. Kolory na zdjęciach mogą się nieco różnić od rzeczywistych, a wizualizacje pokazują przykładowe aranżacje.</p>
 </section>`);
 
 const css = `

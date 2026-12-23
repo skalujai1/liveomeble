@@ -16,8 +16,10 @@ interface Props {
   placeholderLabel?: string;
   /** Dopisek pod przyciskami (np. „Odpowiada asystent AI…”). */
   note?: string;
+  /** Telefon chowa zdjęcie nagłówka, więc też go nie pobiera. */
+  desktopOnly?: boolean;
 }
-const { h1, lead, ctas = [], image, imageAlt = '', placeholderLabel = '', note } = Astro.props;
+const { h1, lead, ctas = [], image, imageAlt = '', placeholderLabel = '', note, desktopOnly } = Astro.props;
 const hasMedia = image !== undefined;
 ---
 <header class:list={['page-header', { 'page-header--media': hasMedia }]}>
@@ -46,6 +48,7 @@ const hasMedia = image !== undefined;
         ratio="16 / 10"
         placeholderLabel={placeholderLabel}
         priority
+        {desktopOnly}
         class="page-header__media"
       />
     )}

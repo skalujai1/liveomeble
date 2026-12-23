@@ -17,8 +17,11 @@ interface Props {
   /** Podpis placeholdera (np. „Szafka RTV”). */
   placeholderLabel: string;
   class?: string;
+  /** Zdjęcie ukryte na telefonie (CSS): telefon nie pobiera pliku. */
+  desktopOnly?: boolean;
 }
-const { image, alt, widths, sizes, priority = false, ratio = '4 / 3', fit = 'cover', placeholderLabel, class: cls } = Astro.props;
+const { image, alt, widths, sizes, priority = false, ratio = '4 / 3', fit = 'cover', placeholderLabel, class: cls, desktopOnly = false } = Astro.props;
+const Wrap = desktopOnly ? 'picture' : Fragment;
 const src = image?.src;
 const format = src?.format;
 const fitted = src ? widths.filter(w => w <= src.width) : [];
@@ -40,7 +43,7 @@ const lean = /vw/.test(sized) ? `(max-width: 40rem) and (min-resolution: 2.5dppx
 ---
 <div class:list={['media', `media--${fit}`, { 'media--placeholder': !image, 'media--approx': image?.approximate }, cls]} style={`--media-ratio: ${ratio}`}>
   {pub ? (
-    <img
+    <Wrap>{desktopOnly && <source media="(max-width: 47.9rem)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />}<img
       class:list={['media__img', { 'media__img--native': native }]}
       src={srcOf(pub, Math.max(...widths.filter(w => w <= 1400)))}
       srcset={srcsetOf(pub)}
@@ -53,7 +56,7 @@ const lean = /vw/.test(sized) ? `(max-width: 40rem) and (min-resolution: 2.5dppx
       fetchpriority={priority ? 'high' : 'auto'}
       style={image?.focus ? `object-position: ${image.focus[0]}% ${image.focus[1]}%`
         : native ? `max-width: ${pub.w}px; max-height: ${pub.h}px` : undefined}
-    />
+    /></Wrap>
   ) : src ? (
     <Picture
       src={src}

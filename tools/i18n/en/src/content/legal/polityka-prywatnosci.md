@@ -6,7 +6,7 @@ description: "How Liveo Meble processes personal data on its website: forms, the
 status: "wzor"
 legalReview: "wymagana"
 version: "0.1 (draft)"
-updated: "2026-11-22"
+updated: "2026-12-23"
 effectiveFrom: "[do uzupełnienia]"
 ---
 
@@ -39,9 +39,9 @@ When you open the website, the server and the content delivery network [do uzupe
 
 <h3 id="wyszukiwarka-sklepow">Store finder (‘Where to buy’)</h3>
 
-- **The postcode** you enter in the store finder is processed only in your browser; we do not send it to our server and we do not store it.
+- **The postcode or town** you enter in the store finder: your browser calculates the distances. The postcode or town is visible in the address of the results page, so it may end up in the server logs. If you give your consent in the cookie settings, we remember the postcode in your browser so that we can suggest it next time.
 - **Location from your browser**: only if you click ‘Use my location’ and give your consent in the browser window. The coordinates are used only to sort the stores starting from the nearest one; they are processed in your browser and are not stored anywhere. You can withdraw your consent at any time in your browser settings.
-- **Region suggestion based on your IP address**: [do uzupełnienia: CDN provider] determines the approximate region your device is connecting from, and we show it as a suggestion. We do not store the IP address or the region. Legal basis: our legitimate interest: making it easier to find a store (Art. 6(1)(f) GDPR).
+- **Postcode suggestion based on your IP address**: only if you give your consent in the cookie settings. [do uzupełnienia: CDN provider] then determines the approximate location of your device, and we suggest the nearest postcode. We do not store the IP address or the location. Legal basis: your consent (Art. 6(1)(a) GDPR) [do weryfikacji przez prawnika].
 
 The details of partner stores shown in the store finder are published with their consent [do uzupełnienia: confirm the basis for publishing partners' details].
 
@@ -72,7 +72,7 @@ Orders placed in the partner zone are transferred to our ERP system (Navireo) [d
 
 The interior adviser is an assistant based on artificial intelligence. It works in two parts:
 
-- **The photo of your room** is analysed by a model that runs in your browser. To read the colours, the photo is not sent to our server or to anyone else, and it is not stored. We send the photo only if you yourself ask for an AI visualisation (described below). Your browser downloads the model files from [do uzupełnienia: our server or the name of an external provider]; during this download the provider sees your device's IP address.
+- **The photo of your room** is analysed by a model that runs in your browser. To read the colours, the photo is not sent to our server or to anyone else, and it is not stored. When you choose a piece of furniture to place, the photo is sent, with your consent, to AI models that read the perspective of the room, place the furniture and mark where each piece stands (described below). Your browser downloads the model files from [do uzupełnienia: our server or the name of an external provider]; during this download the provider sees your device's IP address.
 - **The text of the conversation** (the messages you type) is sent via our intermediary server [do uzupełnienia: Cloudflare Workers] to the [do uzupełnienia: OpenRouter, Inc., USA] service, which passes it to the language model provider [do uzupełnienia: provider name and country] to generate a reply. Together with the text, we send a summary of our furniture catalogue. We do not send photos or your contact details.
 - **We do not store the content of conversations.** Our server records only technical data: the model name, the status and the response time. Data retention rules of OpenRouter and the model provider: [do uzupełnienia: check the account settings and contracts].
 - **Do not enter personal data in the chat**: the adviser does not need it.
@@ -82,13 +82,13 @@ Every reply from the adviser is labelled as a reply from an AI assistant.
 
 <h3 id="wizualizacja-ai">AI visualisation (furniture in your photo)</h3>
 
-The visualisation feature in the interior adviser places selected Liveo furniture (up to 3 pieces at a time) into a photo of your room and marks on the finished image where each piece stands. It is optional: it works only if you tick the box consenting to the processing of your photo and click ‘Place in photo’. Without consent, you can still use the adviser by choosing a room instead of a photo.
+The visualisation feature in the interior adviser places selected Liveo furniture (up to 3 pieces at a time) into a photo of your room and marks on the finished image where each piece stands. It is optional: it works only if you tick the box consenting to the processing of your photo. We send the photo when you choose a piece of furniture to place (to read the perspective of the room), and then when you click ‘Place in photo’ or ‘Fix’. Without consent, you can still use the adviser by choosing a room instead of a photo.
 
 - **What data:** a photo of your room, reduced in your browser to no more than 1024 pixels on the longer side, and the photos, names and dimensions of the selected furniture from our catalogue. We do not need your name, e-mail address or any other contact details.
 - **The photo may contain personal data:** for example images of people, documents, family photos or the view from a window. **Before you send a photo, make sure it does not show any people or things you do not want to show.**
 - **Purpose:** preparing an illustrative visualisation of the furniture in your interior, at your request.
-- **Legal basis:** your consent (Art. 6(1)(a) GDPR). Consent is voluntary. You can withdraw it at any time: untick the consent box in the adviser or simply do not use the visualisation. Withdrawing consent does not affect the lawfulness of processing carried out before its withdrawal.
-- **How it works:** your browser sends the photo of your room and the photos of the furniture to our intermediary server (Cloudflare Workers, Cloudflare, Inc.). The server passes them to the OpenRouter service (OpenRouter, Inc., USA), which passes them to the provider of the model that creates the image (currently OpenAI, the GPT Image model; if it refuses, Google's Gemini model as a fallback). The finished image is then sent, also via OpenRouter, to Google's Gemini model, which reads where in the image each piece of furniture stands, so that dots with their names can be shown. The finished image and the furniture positions are returned to your browser. If we change the model provider, we will update this information.
+- **Legal basis:** your consent (Art. 6(1)(a) GDPR). Consent is voluntary. You can withdraw it at any time: untick the consent box in the first step of the adviser or simply do not use the visualisation. From that moment, the photo is no longer sent. Withdrawing consent does not affect the lawfulness of processing carried out before its withdrawal.
+- **How it works:** when you choose the first piece of furniture, your browser sends the photo of your room to our intermediary server (Cloudflare Workers, Cloudflare, Inc.). The server passes it to the OpenRouter service (OpenRouter, Inc., USA), which passes it to a model that reads the perspective of the room: the height and angle of the camera, the walls, doors and windows (currently OpenAI, a GPT model; if it does not respond, Google's Gemini model as a fallback). This is how the furniture in the photo gets the right size. When you click ‘Place in photo’, your browser sends the photo of your room and the photos of the furniture by the same route to the provider of the model that creates the image (currently OpenAI, the GPT Image model; if it refuses, Google's Gemini model as a fallback). The finished image is then sent, also via OpenRouter, to Google's Gemini model, which reads where in the image each piece of furniture stands, so that dots with their names can be shown. The finished image and the furniture positions are returned to your browser. If we change the model provider, we will update this information.
 - **How long:** we do not store photos or visualisations on our servers and we do not link them to any profile. Our server records only technical data: the model name, the status and the response time, without photos. The visualisation exists only in your browser: so that you can come back to it after viewing a piece of furniture, the browser keeps it, together with the photo, in this tab's storage (`sessionStorage`) until you close the tab or click ‘Start again’. The period for which OpenRouter and the model providers may keep the data sent (for example, to detect abuse) is set out in their terms [do uzupełnienia: check the OpenRouter account settings, including the zero data retention mode, and the data processing agreements].
 - **Recipients:** the entities listed above, which process data on our behalf (section 3).
 - **Transfer outside the EEA:** OpenRouter, OpenAI and Google are based in the USA. We transfer data on the terms described in section 4 [do weryfikacji przez prawnika].
@@ -99,7 +99,7 @@ The visualisation feature in the interior adviser places selected Liveo furnitur
 
 <h3 id="pliki-cookie-i-pamiec-przegladarki">Cookies and browser storage</h3>
 
-The website uses your browser's storage (cookies, `localStorage`) as follows:
+The website uses your browser's storage (cookies, `localStorage`, `sessionStorage`) as follows:
 
 | Purpose | Type | Is consent required? |
 |---|---|---|
@@ -107,9 +107,11 @@ The website uses your browser's storage (cookies, `localStorage`) as follows:
 | Remembering settings (e.g. dismissed messages, selected list view), only in your browser | `localStorage` | no, essential for a feature you request [do weryfikacji] |
 | Sample orders in the DEMO version of the partner zone | `localStorage` | no, works only in your browser |
 | Returning to the interior adviser after viewing a piece of furniture: the room photo, the selected furniture and the visualisation, only in this browser tab, deleted when you close the tab or click ‘Start again’ | `sessionStorage` | no, essential for a feature you request [do weryfikacji] |
-| Visit statistics (Google Analytics 4) | `_ga`, `_ga_*` cookies | yes, only after you give consent |
+| Your chat with the adviser (the text of the messages, the selected room, the price limit and colours, without the photo), only in this browser tab, until you close it or click ‘Start again’ | `sessionStorage` | no, essential for a feature you request [do weryfikacji] |
+| Remembering your postcode so that we can suggest it next time | `localStorage` | yes, only after you give consent |
+| Visit statistics (Google Analytics 4), currently switched off | `_ga`, `_ga_*` cookies | yes, only after you give consent |
 
-You can change your consent to cookies that require consent at any time in ‘Cookie settings’ in the website footer. You can also delete cookies and website data in your browser settings. These rules follow from the Electronic Communications Law (Prawo komunikacji elektronicznej) [do weryfikacji: current provision].
+At present the website does not use cookies that require consent, so it does not ask for it. When we switch on statistics, we will ask for your consent, and a ‘Cookie settings’ button will appear in the footer, where you can change it at any time. You can also delete cookies and website data in your browser settings. These rules follow from the Electronic Communications Law (Prawo komunikacji elektronicznej) [do weryfikacji: current provision].
 
 <h2 id="3-komu-przekazujemy-dane">3. Who do we share data with?</h2>
 

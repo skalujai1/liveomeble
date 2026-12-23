@@ -58,7 +58,7 @@ Bleiben vor dem Schrank weniger als etwa 80 cm oder würde ein geöffneter Türf
 | Pflege | saubere untere Laufschiene und intakte Rollen | Scharniere nachstellen, wenn die Türen absacken |
 | Preis bei gleichen Maßen | meist höher | meist niedriger |
 
-Im Liveo-Katalog gibt es 56 Kleiderschränke. Drei davon haben Schwebetüren: der [Kleiderschrank DORIAN DN13](/produkt/szafa-dorian-dn13/), der [Kleiderschrank IRMA IM15](/produkt/szafa-irma-im15/) und der [Kleiderschrank YORK Y09](/produkt/szafa-york-y09/). Die übrigen 53 haben Drehtüren.
+Im Liveo-Katalog haben drei Kleiderschränke Schwebetüren: der [Kleiderschrank DORIAN DN13](/produkt/szafa-dorian-dn13/), der [Kleiderschrank IRMA IM15](/produkt/szafa-irma-im15/) und der [Kleiderschrank YORK Y09](/produkt/szafa-york-y09/). Die übrigen haben Drehtüren.
 
 ## Wie viel Platz braucht man vor dem Kleiderschrank im Schlafzimmer?
 
@@ -90,7 +90,7 @@ Die Schwebetürenschränke von Liveo haben drei Türen, bei 235 cm Breite legen 
 
 Ja, aber nur an einer Stelle, die nicht von einem überlappenden Türflügel verdeckt wird. Eine Schublade hinter der Stelle, an der sich die Türen treffen, lässt sich nicht ganz herausziehen. Bei einem Drehtürenschrank schränken nur die Scharniere ein, deshalb setzt man Schubladen und Auszüge einige Zentimeter von der Seitenwand ab.
 
-Im Liveo-Katalog haben 19 Kleiderschränke Schubladen, und alle haben Drehtüren. So hat der [Kleiderschrank DANTE DT17](/produkt/szafa-dante-dt17/) drei Schubladen auf Führungen mit Dämpfung und Selbsteinzug und der [Kleiderschrank FERRO FE11](/produkt/szafa-ferro-fe11/) vier auf Kugelführungen. Die Schwebetürenschränke von Liveo haben innen Kleiderstangen und Einlegeböden.
+Im Liveo-Katalog haben nur Kleiderschränke mit Drehtüren Schubladen. So hat der [Kleiderschrank DANTE DT17](/produkt/szafa-dante-dt17/) drei Schubladen auf Führungen mit Dämpfung und Selbsteinzug und der [Kleiderschrank FERRO FE11](/produkt/szafa-ferro-fe11/) vier auf Kugelführungen. Die Schwebetürenschränke von Liveo haben innen Kleiderstangen und Einlegeböden.
 
 ## Spiegel an Schwebetüren oder an Drehtüren?
 
@@ -98,7 +98,7 @@ Um sich von Kopf bis Fuß zu sehen, muss ein Spiegel mindestens halb so hoch sei
 
 Die Schwebetürenschränke von Liveo haben einen Spiegel über fast die ganze Höhe der mittleren Tür. Beim DORIAN DN13 ist es eine Spiegelfläche von 200 × 62,5 cm, bei IRMA IM15 und YORK Y09 sind es vier Spiegel von je 69,8 × 50 cm. Der Spiegel wird mit der Tür verschoben und liegt daher immer bündig mit der Front.
 
-Mit Drehtüren und Spiegel gibt es im Katalog 16 Kleiderschränke, z. B. den [Kleiderschrank MONTANA MT04](/produkt/szafa-montana-mt04/) mit einem Spiegel von 141,8 × 29,1 cm. Den Türflügel mit Spiegel können Sie schräg öffnen und sich so von der Seite betrachten.
+Einen Spiegel hat auch ein Teil der Kleiderschränke mit Drehtüren, z. B. der [Kleiderschrank MONTANA MT04](/produkt/szafa-montana-mt04/) mit einem Spiegel von 141,8 × 29,1 cm. Den Türflügel mit Spiegel können Sie schräg öffnen und sich so von der Seite betrachten.
 
 ## Welcher Schrank ist leiser und pflegeleichter?
 

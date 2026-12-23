@@ -586,3 +586,5 @@ html.gen-zoomed { overflow: hidden; }
   .gen-thumb__open { height: 3.5rem; }
   .gen-thumb--new .gen-thumb__open { width: 3.5rem; }
 }
+
+@media (forced-colors: active) { .gen-tile__media img, .gen-canvas .gen-pieces, .gen-room { mix-blend-mode: normal; } .btn { border: 1px solid ButtonText; } }

@@ -72,10 +72,10 @@ const stats = [
       <p><a class="btn btn--dark" href={why.cta.href}>{why.cta.label}</a></p>
     </div>
     <ul class="about-collage" aria-label="Przykładowe kolekcje">
-      {collage.map(({ c, img }) => (
+      {collage.map(({ c, img }, i) => (
         <li>
           <a href={url.collection(c.slug)}>
-            <Media image={img} alt="" widths={[640, 1000]} sizes="(min-width: 64rem) 30vw, 50vw" ratio="4 / 3" placeholderLabel={`Kolekcja ${c.name}`} />
+            <Media image={img} alt="" widths={[640, 1000]} sizes={i ? '(min-width: 64rem) 30vw, 50vw' : '(min-width: 64rem) 46vw, 100vw'} ratio="4 / 3" placeholderLabel={`Kolekcja ${c.name}`} />
             <span class="about-collage__name">{c.name}</span>
           </a>
         </li>
@@ -96,7 +96,7 @@ const stats = [
   </section>
 
   <section class="about-band" aria-labelledby="o-nas-b2b">
-    <Media image={b2bImg} alt="" widths={[1600, 2400]} sizes="100vw" ratio="21 / 7" class="about-band__bg" placeholderLabel="Aranżacja" />
+    <Media image={b2bImg} alt="" widths={[1600, 2400]} sizes="(min-width: 48rem) 100vw, 170vw" ratio="21 / 7" class="about-band__bg" placeholderLabel="Aranżacja" />
     <div class="container about-band__inner">
       <h2 id="o-nas-b2b" class="about-band__title">{b2b.title}</h2>
       <p class="about-band__text">{b2b.text}</p>

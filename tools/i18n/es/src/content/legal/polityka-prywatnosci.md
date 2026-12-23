@@ -6,7 +6,7 @@ description: "Cómo trata Liveo Meble los datos personales en su web: formulario
 status: "wzor"
 legalReview: "wymagana"
 version: "0.1 (borrador)"
-updated: "2026-11-22"
+updated: "2026-12-23"
 effectiveFrom: "[do uzupełnienia]"
 ---
 
@@ -39,9 +39,9 @@ Cuando abres la web, el servidor y la red de distribución de contenidos [do uzu
 
 <h3 id="wyszukiwarka-sklepow">Buscador de tiendas («Dónde comprar»)</h3>
 
-- **El código postal** que introduces en el buscador de tiendas se trata solo en tu navegador; no lo enviamos a nuestro servidor ni lo guardamos.
+- **El código postal o la ciudad** que introduces en el buscador: las distancias las calcula tu navegador. El código postal o la ciudad aparecen en la dirección de la página de resultados, por lo que pueden quedar en los registros del servidor. Si das tu consentimiento en los ajustes de cookies, recordamos el código postal en tu navegador para sugerírtelo la próxima vez.
 - **La ubicación de tu navegador**: solo si haces clic en «Usar mi ubicación» y das tu consentimiento en la ventana del navegador. Las coordenadas se usan únicamente para ordenar las tiendas empezando por la más cercana; se tratan en tu navegador y no se guardan en ningún sitio. Puedes retirar tu consentimiento en cualquier momento en los ajustes del navegador.
-- **Sugerencia de zona a partir de tu dirección IP**: [do uzupełnienia: proveedor de CDN] determina la zona aproximada desde la que se conecta tu dispositivo, y la mostramos como sugerencia. No guardamos la dirección IP ni la zona. Base jurídica: nuestro interés legítimo: facilitar la búsqueda de una tienda (art. 6, apartado 1, letra f, del RGPD).
+- **Sugerencia de código postal a partir de tu dirección IP**: solo si das tu consentimiento en los ajustes de cookies. En ese caso, [do uzupełnienia: proveedor de CDN] determina la ubicación aproximada de tu dispositivo y te sugerimos el código postal más cercano. No guardamos la dirección IP ni la ubicación. Base jurídica: tu consentimiento (art. 6, apartado 1, letra a, del RGPD) [do weryfikacji przez prawnika].
 
 Los datos de las tiendas asociadas que se muestran en el buscador se publican con su consentimiento [do uzupełnienia: confirmar la base para publicar los datos de los socios].
 
@@ -72,7 +72,7 @@ Los pedidos realizados en la zona de socios se transfieren a nuestro sistema ERP
 
 El asesor de interiores es un asistente basado en inteligencia artificial. Funciona en dos partes:
 
-- **La foto de tu estancia** la analiza un modelo que se ejecuta en tu navegador. Para leer los colores, la foto no se envía a nuestro servidor ni a nadie más, y no se guarda. Solo enviamos la foto si tú mismo pides una visualización con IA (descrita más abajo). Tu navegador descarga los archivos del modelo desde [do uzupełnienia: nuestro servidor o el nombre de un proveedor externo]; durante esa descarga, el proveedor ve la dirección IP de tu dispositivo.
+- **La foto de tu estancia** la analiza un modelo que se ejecuta en tu navegador. Para leer los colores, la foto no se envía a nuestro servidor ni a nadie más, y no se guarda. Cuando eliges un mueble para colocarlo, la foto se envía, con tu consentimiento, a modelos de IA que leen la perspectiva de la estancia, colocan los muebles y marcan dónde está cada uno (descrito más abajo). Tu navegador descarga los archivos del modelo desde [do uzupełnienia: nuestro servidor o el nombre de un proveedor externo]; durante esa descarga, el proveedor ve la dirección IP de tu dispositivo.
 - **El texto de la conversación** (los mensajes que escribes) se envía a través de nuestro servidor intermediario [do uzupełnienia: Cloudflare Workers] al servicio [do uzupełnienia: OpenRouter, Inc., EE. UU.], que lo transmite al proveedor del modelo de lenguaje [do uzupełnienia: nombre y país del proveedor] para generar una respuesta. Junto con el texto, enviamos un resumen de nuestro catálogo de muebles. No enviamos fotos ni tus datos de contacto.
 - **No guardamos el contenido de las conversaciones.** Nuestro servidor solo registra datos técnicos: el nombre del modelo, el estado y el tiempo de respuesta. Normas de conservación de datos de OpenRouter y del proveedor del modelo: [do uzupełnienia: comprobar los ajustes de la cuenta y los contratos].
 - **No introduzcas datos personales en el chat**: el asesor no los necesita.
@@ -82,13 +82,13 @@ Cada respuesta del asesor está identificada como respuesta de un asistente de I
 
 <h3 id="wizualizacja-ai">Visualización con IA (los muebles en tu foto)</h3>
 
-La función de visualización del asesor de interiores coloca los muebles Liveo elegidos (hasta 3 a la vez) en una foto de tu estancia y marca en la imagen final dónde está cada uno. Es opcional: solo funciona si marcas la casilla de consentimiento al tratamiento de tu foto y haces clic en «Colocar en la foto». Sin consentimiento, puedes seguir usando el asesor eligiendo una estancia en lugar de una foto.
+La función de visualización del asesor de interiores coloca los muebles Liveo elegidos (hasta 3 a la vez) en una foto de tu estancia y marca en la imagen final dónde está cada uno. Es opcional: solo funciona si marcas la casilla de consentimiento al tratamiento de tu foto. Enviamos la foto cuando eliges un mueble para colocarlo (para leer la perspectiva de la estancia) y, después, cuando haces clic en «Colocar en la foto» o «Corregir». Sin consentimiento, puedes seguir usando el asesor eligiendo una estancia en lugar de una foto.
 
 - **Qué datos:** una foto de tu estancia, reducida en tu navegador a un máximo de 1024 píxeles en el lado más largo, y las fotos, los nombres y las medidas de los muebles elegidos de nuestro catálogo. No necesitamos tu nombre, tu correo electrónico ni ningún otro dato de contacto.
 - **La foto puede contener datos personales:** por ejemplo, imágenes de personas, documentos, fotos familiares o la vista desde una ventana. **Antes de enviar una foto, asegúrate de que no aparecen personas ni cosas que no quieras mostrar.**
 - **Finalidad:** preparar, a petición tuya, una visualización orientativa de los muebles en tu interior.
-- **Base jurídica:** tu consentimiento (art. 6, apartado 1, letra a, del RGPD). El consentimiento es voluntario. Puedes retirarlo en cualquier momento: desmarca la casilla de consentimiento en el asesor o simplemente no uses la visualización. Retirar el consentimiento no afecta a la licitud del tratamiento realizado antes de la retirada.
-- **Cómo funciona:** tu navegador envía la foto de tu estancia y las fotos de los muebles a nuestro servidor intermediario (Cloudflare Workers, Cloudflare, Inc.). El servidor las transmite al servicio OpenRouter (OpenRouter, Inc., EE. UU.), que las transmite al proveedor del modelo que crea la imagen (actualmente OpenAI, el modelo GPT Image; si lo rechaza, como alternativa el modelo Gemini de Google). La imagen final se envía después, también a través de OpenRouter, al modelo Gemini de Google, que identifica dónde está cada mueble en la imagen para poder mostrar los puntos con sus nombres. La imagen final y las posiciones de los muebles vuelven a tu navegador. Si cambiamos de proveedor de modelos, actualizaremos esta información.
+- **Base jurídica:** tu consentimiento (art. 6, apartado 1, letra a, del RGPD). El consentimiento es voluntario. Puedes retirarlo en cualquier momento: desmarca la casilla de consentimiento en el primer paso del asesor o simplemente no uses la visualización. A partir de ese momento, la foto ya no se envía. Retirar el consentimiento no afecta a la licitud del tratamiento realizado antes de la retirada.
+- **Cómo funciona:** cuando eliges el primer mueble, tu navegador envía la foto de tu estancia a nuestro servidor intermediario (Cloudflare Workers, Cloudflare, Inc.). El servidor la transmite al servicio OpenRouter (OpenRouter, Inc., EE. UU.), y este, a un modelo que lee la perspectiva de la estancia: la altura y el ángulo de la cámara, las paredes, las puertas y las ventanas (actualmente OpenAI, un modelo GPT; si no responde, como alternativa Google, el modelo Gemini). Gracias a ello, los muebles de la foto tienen el tamaño correcto. Cuando haces clic en «Colocar en la foto», el navegador envía por la misma vía la foto de la estancia y las fotos de los muebles al proveedor del modelo que crea la imagen (actualmente OpenAI, el modelo GPT Image; si lo rechaza, como alternativa el modelo Gemini de Google). La imagen final se envía después, también a través de OpenRouter, al modelo Gemini de Google, que identifica dónde está cada mueble en la imagen para poder mostrar los puntos con sus nombres. La imagen final y las posiciones de los muebles vuelven a tu navegador. Si cambiamos de proveedor de modelos, actualizaremos esta información.
 - **Plazo:** no guardamos fotos ni visualizaciones en nuestros servidores y no las vinculamos a ningún perfil. Nuestro servidor solo registra datos técnicos: el nombre del modelo, el estado y el tiempo de respuesta, sin fotos. La visualización existe solo en tu navegador: para que puedas volver a ella después de ver un mueble, el navegador la conserva, junto con la foto, en el almacenamiento de esta pestaña (`sessionStorage`) hasta que cierras la pestaña o haces clic en «Empezar de nuevo». El plazo durante el que OpenRouter y los proveedores de modelos pueden conservar los datos enviados (por ejemplo, para detectar abusos) está establecido en sus condiciones [do uzupełnienia: comprobar los ajustes de la cuenta de OpenRouter, incluido el modo de retención cero de datos, y los contratos de tratamiento de datos].
 - **Destinatarios:** las entidades indicadas más arriba, que tratan los datos por cuenta nuestra (apartado 3).
 - **Transferencia fuera del EEE:** OpenRouter, OpenAI y Google tienen su sede en EE. UU. Transferimos los datos en las condiciones descritas en el apartado 4 [do weryfikacji przez prawnika].
@@ -99,7 +99,7 @@ La función de visualización del asesor de interiores coloca los muebles Liveo 
 
 <h3 id="pliki-cookie-i-pamiec-przegladarki">Cookies y almacenamiento del navegador</h3>
 
-La web usa el almacenamiento de tu navegador (cookies, `localStorage`) de la siguiente manera:
+La web usa el almacenamiento de tu navegador (cookies, `localStorage`, `sessionStorage`) de la siguiente manera:
 
 | Finalidad | Tipo | ¿Hace falta consentimiento? |
 |---|---|---|
@@ -107,9 +107,11 @@ La web usa el almacenamiento de tu navegador (cookies, `localStorage`) de la sig
 | Recordar ajustes (por ejemplo, mensajes cerrados o la vista de lista elegida), solo en tu navegador | `localStorage` | no, imprescindible para una función que solicitas [do weryfikacji] |
 | Pedidos de ejemplo en la versión DEMO de la zona de socios | `localStorage` | no, funciona solo en tu navegador |
 | Volver al asesor de interiores después de ver un mueble: la foto de la estancia, los muebles elegidos y la visualización, solo en esta pestaña del navegador, se borran al cerrar la pestaña o al hacer clic en «Empezar de nuevo» | `sessionStorage` | no, imprescindible para una función que solicitas [do weryfikacji] |
-| Estadísticas de visitas (Google Analytics 4) | cookies `_ga`, `_ga_*` | sí, solo después de que des tu consentimiento |
+| Conversación con el asesor en el chat (contenido de los mensajes, estancia elegida, límite de precio y colores, sin la foto), solo en esta pestaña del navegador, hasta que la cierras o haces clic en «Empezar de nuevo» | `sessionStorage` | no, imprescindible para una función que solicitas [do weryfikacji] |
+| Recordar el código postal para sugerírtelo la próxima vez | `localStorage` | sí, solo después de que des tu consentimiento |
+| Estadísticas de visitas (Google Analytics 4), hoy desactivadas | cookies `_ga`, `_ga_*` | sí, solo después de que des tu consentimiento |
 
-Puedes cambiar en cualquier momento tu consentimiento a las cookies que lo requieren en «Ajustes de cookies», en el pie de la web. También puedes borrar las cookies y los datos de la web en los ajustes de tu navegador. Estas normas derivan de la Ley polaca de comunicaciones electrónicas (Prawo komunikacji elektronicznej) [do weryfikacji: disposición vigente].
+Hoy la web no usa cookies que requieran consentimiento, así que no te lo pide. Cuando activemos las estadísticas, te pediremos el consentimiento y en el pie de la web aparecerá el botón «Ajustes de cookies», donde podrás cambiarlo en cualquier momento. También puedes borrar las cookies y los datos de la web en los ajustes de tu navegador. Estas normas derivan de la Ley polaca de comunicaciones electrónicas (Prawo komunikacji elektronicznej) [do weryfikacji: disposición vigente].
 
 <h2 id="3-komu-przekazujemy-dane">3. ¿Con quién compartimos los datos?</h2>
 

@@ -108,9 +108,9 @@ Am schnellsten mit dem [Einrichtungsberater](/doradca-wnetrz/). Sie fügen ein F
 2. Prüfen Sie, welchen Raum der Berater erkannt hat, und stellen Sie „Möbel im Vergleich zum Raum“ ein: „Heller“, „Wie der Raum“ oder „Dunkler“. Bei einem dunklen Boden beginnen Sie mit „Heller“.
 3. Vergleichen Sie die Sets. Das am besten passende steht oben, darunter folgen weitere Kollektionen. Sie können auch einen Wunsch eintippen, etwa „heller“ oder „weiße Kommode“.
 4. Wenn Sie möchten, wählen Sie bis zu 3 Möbel und setzen Sie sie in das Foto Ihres Raums ein. Die Visualisierung erstellt ein KI-Modell, sie dient also nur zur Orientierung.
-5. Geben Sie im letzten Schritt Ihre Postleitzahl ein und sehen Sie die nächstgelegenen Möbelhäuser mit der gewählten Kollektion.
+5. Geben Sie im letzten Schritt Ihre Postleitzahl ein und sehen Sie die nächstgelegenen Partner-Möbelhäuser. Die, die die gewählte Kollektion im Onlineshop führen, sind markiert.
 
-Die Farben des Fotos liest Ihr Browser aus. Das Foto geht nur dann an ein KI-Modell, wenn Sie einwilligen und eine Visualisierung anfordern. Die Farbe auf dem Bildschirm hängt vom Display und vom Licht ab, sehen Sie sich die Möbel deshalb vor dem Kauf vor Ort an.
+Die Farben liest Ihr Browser aus. Wenn Sie ein Möbelstück zum Einsetzen auswählen, geht das Foto mit Ihrer Einwilligung an KI-Modelle, die die Perspektive des Raums erkennen, die Möbel einsetzen und markieren, wo sie stehen. Die Farbe auf dem Bildschirm hängt vom Display und vom Licht ab, sehen Sie sich die Möbel deshalb vor dem Kauf vor Ort an.
 
 ## Welche Fehler sollten Sie vermeiden?
 

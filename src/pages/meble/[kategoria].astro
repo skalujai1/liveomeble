@@ -58,7 +58,7 @@ const ogProduct = list.find(p => { const img = packshotFor(p, defaultVariant(p))
     faqPage(path, faq),
   ]}
 >
-  <PageHeader {h1} lead={item.intro} image={headImg} imageAlt={headImg?.title ? `Aranżacja: ${headImg.title}` : ''} placeholderLabel={t.plural} />
+  <PageHeader {h1} lead={item.intro} image={headImg} imageAlt={headImg?.title ? `Aranżacja: ${headImg.title}` : ''} placeholderLabel={t.plural} desktopOnly />
 
   <Section id="lista" title={`${t.plural}: lista`} titleHidden>
     <ProductListing products={list} action={path} hide={['typ']} />

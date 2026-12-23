@@ -6,7 +6,7 @@ description: "AGB zur Nutzung der Website von Liveo Meble: Möbelkatalog, Händl
 status: "wzor"
 legalReview: "wymagana"
 version: "0.1 (Entwurf)"
-updated: "2026-10-20"
+updated: "2026-12-23"
 effectiveFrom: "[do uzupełnienia]"
 ---
 
@@ -49,7 +49,7 @@ Diese deutsche Fassung ist eine Übersetzung zu Informationszwecken. Rechtlich v
 <h2 id="5-jak-traktowac-informacje-o-meblach">§ 5. Wie sind die Informationen zu den Möbeln zu verstehen?</h2>
 
 1. Die Website dient der Information. **Liveo verkauft über die Website keine Möbel.** Möbel können in Partnergeschäften gekauft werden; den Kaufvertrag schließen Sie mit dem Partnergeschäft, das Ihnen gegenüber für die Vertragsmäßigkeit des Möbelstücks haftet.
-2. Die Möbelpreise auf der Website stammen aus dem Shop liveomeble.pl und können von den Preisen in den Partnergeschäften abweichen. Endpreis, Verfügbarkeit sowie die Kosten für Lieferung und Montage nennt das Partnergeschäft. Die Informationen zu den Möbeln auf der Website stellen kein Angebot im Sinne des Zivilgesetzbuchs (Kodeks cywilny) dar [do weryfikacji przez prawnika].
+2. Die Möbelpreise auf der Website gibt Liveo an; sie können von den Preisen in den Partnergeschäften abweichen. Endpreis, Verfügbarkeit sowie die Kosten für Lieferung und Montage nennt das Partnergeschäft. Die Informationen zu den Möbeln auf der Website stellen kein Angebot im Sinne des Zivilgesetzbuchs (Kodeks cywilny) dar [do weryfikacji przez prawnika].
 3. Die Informationen zu den Möbeln (Maße, Materialien, Farben, Fotos) stammen aus den Liveo-Produktdatenblättern.
 4. Die Farben der Möbel auf dem Bildschirm können von den tatsächlichen Farben abweichen, da sie von den Bildschirmeinstellungen und der Beleuchtung abhängen. Maße geben wir in Zentimetern als Außenmaße des Möbelstücks an [do uzupełnienia: zulässige Maßtoleranzen, falls Liveo sie angeben möchte].
 5. Die Liste der Partnergeschäfte, ihre Adressen, Öffnungszeiten und Kollektionen dienen der Information. Die Entfernung zum Geschäft wird näherungsweise berechnet.
@@ -60,7 +60,7 @@ Diese deutsche Fassung ist eine Übersetzung zu Informationszwecken. Rechtlich v
 1. Der Einrichtungsberater ist ein System künstlicher Intelligenz. Darauf weisen wir im Beraterfenster bei jeder Antwort hin.
 2. Der Berater schlägt Möbel aus dem Liveo-Katalog anhand eines Raumfotos oder des Gesprächsinhalts vor. Die Vorschläge sind ein allgemeiner Hinweis und weder eine Einrichtungsplanung noch eine fachliche Beratung. Der Berater kann sich irren, insbesondere bei den Farben und der Art des Raums. Prüfen Sie vor dem Kauf die Maße und Farben der Möbel.
 3. Der Berater misst den Raum nicht aus, prüft keine Bestände in den Geschäften und nimmt weder Bestellungen noch Reklamationen entgegen.
-4. Das Foto wird im Browser des Nutzers analysiert und nicht an Liveo übermittelt. Der Gesprächstext wird gemäß der Datenschutzerklärung an den Anbieter des Sprachmodells weitergegeben.
+4. Die Farben des Fotos liest der Browser des Nutzers aus. Wenn der Nutzer ein Möbelstück zum Einsetzen auswählt, geht das Foto mit seiner Einwilligung an KI-Modelle, die die Perspektive des Raums erkennen, die Möbel einsetzen und markieren, wo sie stehen. Der Gesprächstext wird gemäß der Datenschutzerklärung an den Anbieter des Sprachmodells weitergegeben.
 5. Es ist nicht gestattet, an den Berater rechtswidrige Inhalte, Fotos, die andere Personen ohne deren Einwilligung zeigen, oder personenbezogene Daten zu senden.
 6. Liveo kann den Berater vorübergehend abschalten oder die Anzahl der Anfragen begrenzen, z. B. bei Störungen, technischen Arbeiten oder Missbrauch.
 

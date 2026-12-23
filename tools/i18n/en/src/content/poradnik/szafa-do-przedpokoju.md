@@ -42,7 +42,7 @@ The hallway is usually the narrowest room in a flat, yet the wardrobe there has 
 
 The depth depends on how the clothes hang. On a rail, hangers sit perpendicular to the doors. Guides say this kind of hanging needs approx. **60 cm** of depth, while **50–55 cm** is enough for lighter clothes such as shirts and blouses. Thick coats and down jackets need more room than a blazer.
 
-There are 50 wardrobes in the Liveo range. Most are **52–57.5 cm** deep externally. Wardrobes with sliding doors are deeper, at 62 cm, because the doors run on tracks in front of the carcass. When choosing, check on the product page whether the wardrobe has a rail or shelves, and compare its depth with the thickest coat in your home.
+Most Liveo wardrobes are **52–57.5 cm** deep externally. Wardrobes with sliding doors are deeper, at 62 cm, because the doors run on tracks in front of the carcass. When choosing, check on the product page whether the wardrobe has a rail or shelves, and compare its depth with the thickest coat in your home.
 
 ## How much of a walkway will be left in the hallway?
 
@@ -75,7 +75,7 @@ It is worth fixing a tall wardrobe to the wall. In the hallway this is especiall
 
 A wardrobe rarely stands on its own. These are useful too:
 
-- **a mirror on the wardrobe door:** 18 wardrobes in the Liveo range have a mirror, so you do not need a separate one,
+- **a mirror on the wardrobe door:** some Liveo wardrobes have a mirror, so you do not need a separate one,
 - **a shoe cabinet:** a shallow one, e.g. the [REMI RM11 shoe cabinet](/produkt/szafka-na-buty-remi-rm11/), which is 30 cm deep,
 - **a coat rack with a shelf:** for the coats you wear every day, e.g. the [MATI MI15 coat rack](/produkt/wieszak-mati-mi15/) or the lower [YORK Y13 coat rack](/produkt/wieszak-york-y13/), which is 24.5 cm deep,
 - **a set from one collection:** [MONTANA](/kolekcje/montana/) wardrobes come in widths of 80, 120 and 160 cm, so they are easy to fit to your wall.

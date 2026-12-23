@@ -126,7 +126,9 @@ export default defineConfig({
   },
   devToolbar: { enabled: false },
   // Bez podanych wersji minifikator CSS usuwa -webkit-backdrop-filter, a Safari przed 18 zna tylko zapis z przedrostkiem.
-  vite: { build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] } },
+  // kopie językowe (build-locales.mjs) mają wspólne node_modules: własna pamięć podręczna, żeby mogły budować się równolegle
+  ...(process.env.LIVEO_PUBLIC ? { cacheDir: './.cache' } : {}),
+  vite: { ...(process.env.LIVEO_PUBLIC ? { cacheDir: './.cache/vite' } : {}), build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] } },
   markdown: {
     processor: satteri({
       // Teksty mają polskie cudzysłowy „…” — bez automatycznej typografii (FAQ musi być słowo w słowo jak w JSON-LD).

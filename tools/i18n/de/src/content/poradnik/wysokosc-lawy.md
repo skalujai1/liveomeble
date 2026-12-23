@@ -2,7 +2,7 @@
 title: "Welche Couchtisch-Höhe passt zum Sofa, und wie weit sollte er entfernt stehen?"
 seoTitle: "Couchtisch-Höhe und Abstand zum Sofa | Liveo"
 slug: "wysokosc-lawy"
-description: "Welche Couchtisch-Höhe passt zum Sofa und wie weit weg sollte er stehen? Sitzhöhen-Regel, 40–45 cm Abstand, zwei Drittel der Sofalänge, 27 Liveo-Modelle."
+description: "Welche Couchtisch-Höhe passt zum Sofa? Sitzhöhen-Regel, 40–45 cm Abstand, zwei Drittel der Sofalänge und Maße der Liveo-Modelle."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Liveo-Redaktion"
@@ -20,7 +20,7 @@ links:
   room: "salon"
 faq:
   - q: "Wie hoch ist ein Couchtisch normalerweise?"
-    a: "Ratgeber nennen für Couchtische meist ca. 40–46 cm. Die Couchtische im Liveo-Sortiment sind 40–52 cm hoch: 11 Modelle haben 40–48 cm, 16 Modelle 49–52 cm. Am wichtigsten ist jedoch die Sitzhöhe Ihres Sofas."
+    a: "Ratgeber nennen für Couchtische meist ca. 40–46 cm. Die Couchtische im Liveo-Sortiment sind 40–52 cm hoch. Am wichtigsten ist jedoch die Sitzhöhe Ihres Sofas."
   - q: "Wie weit sollte der Couchtisch vom Sofa entfernt stehen?"
     a: "Stellen Sie den Couchtisch ca. 40–45 cm von der Vorderkante der Sitzfläche entfernt auf. In einem kleinen Wohnzimmer reichen ca. 35 cm, dann ist es aber schwieriger, aufzustehen und zwischen Sofa und Tisch hindurchzugehen."
   - q: "Wie lang sollte ein Couchtisch zum Sofa sein?"
@@ -62,7 +62,7 @@ So messen Sie die Sitzfläche:
 | 50 cm | 45–50 cm | ARIS LA03 und BESTO BT30 (49 cm), FORREST FR11 (50 cm) |
 | 52 cm | 47–52 cm | ausziehbare Couchtische, z. B. SNOBI SB13 (51,5 cm) und SANDY S10 (52 cm) |
 
-Die Couchtische von Liveo sind 40–52 cm hoch, sodass Sie für unterschiedliche Sofas den passenden finden. Elf der 27 Modelle haben 40–48 cm und passen zu Sofas mit typischer, niedrigerer Sitzhöhe. Die höheren Modelle, darunter die zehn ausziehbaren Couchtische (51,5–52 cm), passen zu Sofas mit höherer Sitzfläche und bewähren sich, wenn Sie am Tisch essen oder Besuch haben: An einer höheren Tischplatte bücken Sie sich weniger, und die Platte lässt sich verlängern.
+Die Couchtische von Liveo sind 40–52 cm hoch, sodass Sie für unterschiedliche Sofas den passenden finden. Modelle mit 40–48 cm Höhe passen zu Sofas mit typischer, niedrigerer Sitzhöhe. Die höheren Modelle, darunter die ausziehbaren Couchtische (51,5–52 cm), passen zu Sofas mit höherer Sitzfläche und bewähren sich, wenn Sie am Tisch essen oder Besuch haben: An einer höheren Tischplatte bücken Sie sich weniger, und die Platte lässt sich verlängern.
 
 ## Wie weit sollte der Couchtisch vom Sofa entfernt stehen?
 
@@ -133,7 +133,7 @@ Entscheiden Sie danach, was Sie unter der Tischplatte aufbewahren möchten und w
 
 ### Wie hoch ist ein Couchtisch normalerweise?
 
-Ratgeber nennen für Couchtische meist ca. 40–46 cm. Die Couchtische im Liveo-Sortiment sind 40–52 cm hoch: 11 Modelle haben 40–48 cm, 16 Modelle 49–52 cm. Am wichtigsten ist jedoch die Sitzhöhe Ihres Sofas.
+Ratgeber nennen für Couchtische meist ca. 40–46 cm. Die Couchtische im Liveo-Sortiment sind 40–52 cm hoch. Am wichtigsten ist jedoch die Sitzhöhe Ihres Sofas.
 
 ### Wie weit sollte der Couchtisch vom Sofa entfernt stehen?
 

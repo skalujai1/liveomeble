@@ -34,7 +34,7 @@ const sceneNat = scene?.pub && !isSharp(scene.pub) ? scene.pub : null;
 // Telefon: kadr 4:5 na całą szerokość, zdjęcie poziome wychodzi poza ramkę, więc potrzebny plik jest szerszy niż ekran.
 const sceneSizes = sceneNat
   ? `(min-width: 60rem) min(52vw, ${sceneNat.w}px), 100vw`
-  : scene?.pub ? `(max-width: 47.9rem) ${Math.ceil(125 * scene.pub.w / scene.pub.h)}vw, 100vw` : '100vw';
+  : scene?.pub ? `(min-width: 48rem) 100vw, ${Math.ceil(125 * scene.pub.w / scene.pub.h)}vw` : '100vw';
 const t = typeOf(p);
 const path = url.product(p.slug);
 const dv = defaultVariant(p);
@@ -49,7 +49,7 @@ const kompletDla = (v: Variant) => kompletFor(rodzina, v, p.type);
 const siblingTypes = [...new Set(kompletDla(dv).map(x => lowerFirst(typeOf(x.product).plural)))];
 
 const packages = (p.packages ?? []) as { ean: string | null; w: number | null; h: number | null; d: number | null; kg: number | null }[];
-const packagesGross = packages.reduce((a, x) => a + (x.kg ?? 0), 0);
+const packagesGross = packages.every(x => x.kg) ? packages.reduce((a, x) => a + x.kg!, 0) : 0;
 const packagesCount = plural(sec('wymiary').packages, packages.length);
 const packagesText = !packages.length ? '' : packagesGross
   ? fill(sec('wymiary').packagesWeight, { packages: packagesCount, kg: num(Math.round(packagesGross * 10) / 10) }) : packagesCount;
@@ -118,7 +118,7 @@ const variants = p.variants.map(v => {
 });
 const descriptions = [...new Set(p.variants.map(v => v.description).filter(Boolean))];
 // Obraz OG: packshot wariantu domyślnego na lnianym tle 1200×630 (src/pages/og).
-const ogImage = variants[0].ldImage ? `/og/produkty/${p.slug}.jpg` : null;
+const ogImage = variants[0].ldImage ? `/og/produkty/${p.slug}.jpg` : `/og/kolekcje/${c.slug}.jpg`;
 
 const ld: VariantLd[] = variants.map(({ v, ldImage }) => {
   const pr = priceAt(p, v.code);
@@ -155,7 +155,7 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
   pageClass="page-product"
   ogType="product"
   {ogImage}
-  ogImageAlt={variants[0].alt}
+  ogImageAlt={variants[0].ldImage ? variants[0].alt : `Kolekcja ${c.name}, aranżacja`}
   breadcrumbs={[{ name: 'Meble', url: url.products }, { name: t.plural, url: url.category(t.slug) }, { name: p.name, url: path }]}
   jsonLd={[
     webPage('ItemPage', { path, title, description, hasBreadcrumb: true, extra: { mainEntity: { '@id': `${abs(path)}#product` } } }),
@@ -407,7 +407,7 @@ const dimRows = dimsSec.rows.filter((r: any) => vars[r.key] != null && vars[r.ke
         return (
           <div data-variant-only data-variant={v.code} hidden={v.code !== dv.code}>
             <ul class="product-grid product-grid--4">
-              {komplet.map((x, i) => <ProductCard product={x.product} code={x.look.code} order={i} />)}
+              {komplet.map((x, i) => <ProductCard product={x.product} code={x.look.code} order={i} sizes="(min-width: 75rem) 18rem, (min-width: 60rem) 23vw, 46vw" />)}
             </ul>
             <p class="section__more"><a href={fill(more.href, { ...vars, front: v.finish.front, body: bodyOf(v) })}>{fill(more.label, vars)}</a></p>
           </div>

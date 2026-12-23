@@ -86,7 +86,7 @@ Wählen Sie Möbel mit geringer Tiefe, schmal und hoch. Sie brauchen wenig Boden
 
 | Möbel | Maße im Liveo-Sortiment | Was Sie für ein kleines Wohnzimmer wählen |
 |---|---|---|
-| TV-Lowboard | Breite 115–190 cm, Tiefe 37–49,5 cm | ein wenig tiefes: 30 von 38 Lowboards sind bis 40 cm tief, [REMI RM01](/produkt/szafka-rtv-remi-rm01/) nur 37 cm |
+| TV-Lowboard | Breite 115–190 cm, Tiefe 37–49,5 cm | ein wenig tiefes: die meisten Lowboards sind bis 40 cm tief, [REMI RM01](/produkt/szafka-rtv-remi-rm01/) nur 37 cm |
 | hohe Vitrine | Breite 47,5–93 cm, Höhe 192–200 cm | eine schmale, etwa 55–60 cm; die schmalste, [REMI RM07](/produkt/witryna-remi-rm07/), ist 47,5 cm breit |
 | Regal | Breite 54,5–71,5 cm, Höhe 192–198 cm | mit offenen und geschlossenen Fächern statt einer zweiten Kommode |
 | Wandregal | Tiefe etwa 20–26,5 cm | über dem TV-Lowboard, für Bücher und Dekoration |

@@ -889,7 +889,7 @@
   "{name} w kolorze {colorLabel}": "{name} in {colorLabel}",
   "{name}, {colorLabel} | Liveo": "{name}, {colorLabel} | Liveo",
   "+ Dodaj do pokoju": "+ Add to room",
-  "10 cyfr, bez kresek.": "10 digits, no dashes.",
+  "10 cyfr, bez kresek.": "With the country code, e.g. DE123456789, or a 10-digit Polish NIP.",
   "2 szt. 1158x440 mm": "2 pcs 1158x440 mm",
   "3 lustra 543x432 mm": "3 mirrors 543x432 mm",
   "4 lustra 698x500 mm": "4 mirrors 698x500 mm",
@@ -1427,7 +1427,7 @@
   "W sklepie internetowym salonu nie znaleźliśmy kolekcji {collection}. Zapytaj przed wizytą, czy salon ją zamówi.": "We didn't find the {collection} collection in the showroom's online shop. Before you visit, ask whether they can order it.",
   "W sklepie internetowym salonu": "In the showroom's online shop",
   "Sklep internetowy salonu": "Showroom's online shop",
-  "Kolekcje sprawdziliśmy w sklepach internetowych salonów, które je mają (stan na 19.12.2026). W pozostałych salonach zapytaj o kolekcję {collection} przed wizytą.": "We checked collections in the online shops of showrooms that have one (as of 19.12.2026). At other showrooms, ask about the {collection} collection before you visit.",
+  "Kolekcje sprawdziliśmy w sklepach internetowych salonów, które je mają (stan na 19.12.2026). W pozostałych salonach zapytaj o kolekcję {collection} przed wizytą.": "We checked collections in the online shops of showrooms that have one (as of 19 December 2026). At other showrooms, ask about the {collection} collection before you visit.",
   "Najbliższy salon z kolekcją {collection} w sklepie internetowym: {name}, {km} km.": "Nearest showroom with the {collection} collection in its online shop: {name}, {km} km.",
   "Wymiary: zapytaj w salonie": "Dimensions: ask the showroom"
 }

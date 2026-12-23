@@ -105,7 +105,7 @@ Strona korzysta z pamięci Twojej przeglądarki (pliki cookie, `localStorage`, `
 | Zapamiętanie ustawień (np. zamknięte komunikaty, wybrany widok listy), tylko w Twojej przeglądarce | `localStorage` | nie, niezbędny do działania funkcji, o którą prosisz [do weryfikacji] |
 | Przykładowe zamówienia w wersji DEMO strefy partnera | `localStorage` | nie, działa tylko w Twojej przeglądarce |
 | Powrót do doradcy wnętrz po obejrzeniu mebla: zdjęcie pokoju, wybrane meble i wizualizacja, tylko w tej karcie przeglądarki, usuwane po jej zamknięciu albo kliknięciu „Zacznij od nowa” | `sessionStorage` | nie, niezbędny do działania funkcji, o którą prosisz [do weryfikacji] |
-| Rozmowa z doradcą na czacie, tylko w tej karcie przeglądarki, do jej zamknięcia albo kliknięcia „Zacznij od nowa” | `sessionStorage` | nie, niezbędny do działania funkcji, o którą prosisz [do weryfikacji] |
+| Rozmowa z doradcą na czacie (treść wiadomości, wybrane pomieszczenie, limit ceny i kolory, bez zdjęcia), tylko w tej karcie przeglądarki, do jej zamknięcia albo kliknięcia „Zacznij od nowa” | `sessionStorage` | nie, niezbędny do działania funkcji, o którą prosisz [do weryfikacji] |
 | Zapamiętanie kodu pocztowego, żeby podpowiedzieć go następnym razem | `localStorage` | tak, tylko po wyrażeniu zgody |
 | Statystyki odwiedzin (Google Analytics 4), dziś wyłączone | pliki cookie `_ga`, `_ga_*` | tak, tylko po wyrażeniu zgody |
 

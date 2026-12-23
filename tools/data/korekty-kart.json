@@ -320,42 +320,90 @@
     "AT15/120 BS": {
       "netKg": 65.05,
       "grossKg": 68.1,
-      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 68,1 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 68,1 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto. Opis wymienia cztery rozmiary, a pisał o trzech.",
+      "descriptions": [
+        [
+          "trzech wymiarach: 120 cm",
+          "czterech wymiarach: 120 cm"
+        ]
+      ]
     },
     "AT15/120 P": {
       "netKg": 104.01,
       "grossKg": 106.83,
-      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 110,35 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 110,35 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto. Opis wymienia cztery rozmiary, a pisał o trzech.",
+      "descriptions": [
+        [
+          "trzech wymiarach: 120 cm",
+          "czterech wymiarach: 120 cm"
+        ]
+      ]
     },
     "AT15/140 BS": {
       "netKg": 68.29,
       "grossKg": 71.55,
-      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 72,3 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 72,3 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto. Opis wymienia cztery rozmiary, a pisał o trzech.",
+      "descriptions": [
+        [
+          "trzech wymiarach: 120 cm",
+          "czterech wymiarach: 120 cm"
+        ]
+      ]
     },
     "AT15/140 P": {
       "netKg": 110.69,
       "grossKg": 116.85,
-      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 117,6 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 117,6 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto. Opis wymienia cztery rozmiary, a pisał o trzech.",
+      "descriptions": [
+        [
+          "trzech wymiarach: 120 cm",
+          "czterech wymiarach: 120 cm"
+        ]
+      ]
     },
     "AT15/160 BS": {
       "netKg": 73.19,
       "grossKg": 76.65,
-      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 76,65 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 76,65 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto. Opis wymienia cztery rozmiary, a pisał o trzech.",
+      "descriptions": [
+        [
+          "trzech wymiarach: 120 cm",
+          "czterech wymiarach: 120 cm"
+        ]
+      ]
     },
     "AT15/160 P": {
       "netKg": 119.53,
       "grossKg": 126.25,
-      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 126,25 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 126,25 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto. Opis wymienia cztery rozmiary, a pisał o trzech.",
+      "descriptions": [
+        [
+          "trzech wymiarach: 120 cm",
+          "czterech wymiarach: 120 cm"
+        ]
+      ]
     },
     "AT15/180 BS": {
       "netKg": 77.47,
       "grossKg": 81.14,
-      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 81,54 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 81,54 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto. Opis wymienia cztery rozmiary, a pisał o trzech.",
+      "descriptions": [
+        [
+          "trzech wymiarach: 120 cm",
+          "czterech wymiarach: 120 cm"
+        ]
+      ]
     },
     "AT15/180 P": {
       "netKg": 126.85,
       "grossKg": 134.14,
-      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 134,54 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto."
+      "powod": "Wagi wersji bez stelaża i wersji z pojemnikiem zamienione w karcie miejscami. Suma paczek tej wersji to 134,54 kg; sklep liveomeble.pl podaje dla AT15/160 z pojemnikiem 126,25 kg brutto. Opis wymienia cztery rozmiary, a pisał o trzech.",
+      "descriptions": [
+        [
+          "trzech wymiarach: 120 cm",
+          "czterech wymiarach: 120 cm"
+        ]
+      ]
     },
     "FR04": {
       "dims": {
@@ -552,6 +600,39 @@
         ]
       ],
       "powod": "Opis nazywa kredens szafką i podaje symbol handlowy zamiast kodu mebla."
+    },
+    "IV13": {
+      "dims": {
+        "d": 90
+      },
+      "powod": "Karta nie podaje szerokości blatu, sklep liveomeble.pl: 90 cm (23.12.2026)."
+    },
+    "DT02": {
+      "descriptions": [
+        [
+          "Cztery drzwiowe szafki",
+          "Trzy szafki z drzwiami"
+        ]
+      ],
+      "powod": "Karta: układ 3D2S, na zdjęciu troje drzwi, a opis mówił o czterech."
+    },
+    "FE14": {
+      "descriptions": [
+        [
+          "FR14",
+          "FE14"
+        ]
+      ],
+      "powod": "Opis podawał kod kolekcji FORREST."
+    },
+    "FE15": {
+      "descriptions": [
+        [
+          "FR15",
+          "FE15"
+        ]
+      ],
+      "powod": "Opis podawał kod kolekcji FORREST."
     }
   }
 }

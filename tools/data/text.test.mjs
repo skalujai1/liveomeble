@@ -42,5 +42,6 @@ test('bindShortWords: pojedyncze litery nie zostają na końcu wiersza, bez rusz
   assert.equal(bindShortWords(page('<p title="z a">ściany z telewizorem i <b>ława</b></p><script>const a = "w x";</script>')),
     page('<p title="z a">ściany z\u00a0telewizorem i\u00a0<b>ława</b></p><script>const a = "w x";</script>'));
   assert.equal(bindShortWords(page('<p>to samo (w salonie)</p>')), page('<p>to samo (w\u00a0salonie)</p>'));
+  assert.equal(bindShortWords(page('<p>Materiały do sprzedaży, co i na co</p>')), page('<p>Materiały do\u00a0sprzedaży, co i\u00a0na\u00a0co</p>'));
   assert.equal(bindShortWords('<html lang="en-GB"><p>a table</p></html>'), '<html lang="en-GB"><p>a table</p></html>');
 });

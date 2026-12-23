@@ -90,12 +90,12 @@
   "Kolekcja {col.name} we wnętrzu": "{col.name} collection in an interior"
  },
  "src/components/Form.astro": {
-  "Wpisz pełny adres strony, np. https://sklep.pl.": "Enter the full website address, e.g. https://example.com.",
   "Zaznacz, że znasz zasady przetwarzania danych.": "Tick the box to confirm you’ve read how we process your data.",
-  "adres z zakładki Kontakt": "the address on our Contact page",
   "Wersja demonstracyjna: dane są poprawne, ale formularz niczego nie wysłał.": "Demo version: your details are valid, but the form hasn’t sent anything.",
   "Nie wypełniaj tego pola": "Leave this field blank",
-  "Zapoznałem(-am) się z informacją o przetwarzaniu danych osobowych.": "I have read the information on how my personal data is processed."
+  "Zapoznałem(-am) się z informacją o przetwarzaniu danych osobowych.": "I have read the information on how my personal data is processed.",
+  "Wpisz adres strony, np. www.sklep.pl.": "Enter the website address, e.g. www.example.com.",
+  "Wybierz kolekcje (${opts.length})": "Choose collections (${opts.length})"
  },
  "src/components/HomeHero.astro": {
   "Meble z kolekcji ${c.name} w aranżacji": "${c.name} collection furniture in a room setting",
@@ -107,7 +107,8 @@
   "Kolekcje Liveo": "Liveo collections",
   "Wybierz kolekcję": "Choose a collection",
   "Zobacz kolekcję {s.c.name}": "See the {s.c.name} collection",
-  "slajd": "slide"
+  "slajd": "slide",
+  "karuzela": "carousel"
  },
  "src/components/LangSwitch.astro": {
   "Język · Language · Sprache": "Język · Language · Sprache"
@@ -166,7 +167,7 @@
   "Szukaj mebla albo salonu": "Search for furniture or a showroom",
   "Szukaj": "Search",
   "Gdzie kupić": "Where to buy",
-  "np. DT04, biała komoda, 35-060": "e.g. DT04, white chest of drawers, 35-060",
+  "np. DT04, biała komoda, 35-060": "e.g. DT04, desk, 35-060",
   "Zamknij wyszukiwarkę": "Close search"
  },
  "src/components/StoreDirectory.astro": {
@@ -182,7 +183,7 @@
   "Meble Przykładowe s.c. (DEMO)": "Sample Furniture Ltd (DEMO)"
  },
  "src/layouts/BaseLayout.astro": {
-  "Liveo Meble — kolekcje mebli do całego domu": "Liveo Meble — furniture collections for the whole home"
+  "Liveo Meble: kolekcje mebli do całego domu": "Liveo Meble: furniture collections for the whole home"
  },
  "src/lib/articles.ts": {
   "Poradnik ${a.id}: slug \"${a.data.slug}\" musi być równy nazwie pliku": "Guide ${a.id}: slug \"${a.data.slug}\" must match the file name"
@@ -191,7 +192,7 @@
   "${img.base}-${w}.webp ${w}w": "${img.base}-${w}.webp ${w}w",
   "Kolekcja ${c.name} w aranżacji": "${c.name} collection in a room setting",
   "Kolekcja ${c.name} ${roomLocative(roomSlug)}": "${c.name} collection ${roomLocative(roomSlug)}",
-  "[images] ROOM_PICKS: brak aranżacji „${pick.name}” dla pomieszczenia ${roomSlug} — po zmianie kart popraw nazwę pliku": "[images] ROOM_PICKS: no room setting “${pick.name}” for room ${roomSlug} — fix the file name after the product sheets change",
+  "[images] ROOM_PICKS: brak aranżacji „${pick.name}” dla pomieszczenia ${roomSlug} — po zmianie kart popraw nazwę pliku": "[images] ROOM_PICKS: no room setting “${pick.name}” for room ${roomSlug}, fix the file name after the product sheets change",
   "Kolekcja REMI w pokoju młodzieżowym": "REMI collection in the teen room",
   "Biurko z kolekcji KUBO": "KUBO collection desk",
   "w salonie": "in the living room",
@@ -223,7 +224,9 @@
   "Kontakt": "Contact",
   "## Najczęstsze pytania": "## Frequently asked questions",
   "## Artykuły z bloga": "## Blog articles",
-  "Źródło: ${abs(": "Source: ${abs("
+  "Źródło: ${abs(": "Source: ${abs(",
+  "> Liveo nie ma własnych salonów i nie sprzedaje mebli na tej stronie: meble kupuje się w salonach partnerskich, które podają ostateczną cenę i termin dostawy. Ceny na stronach mebli podaje Liveo.": "> Liveo has no showrooms of its own and does not sell furniture on this website: furniture is bought at partner showrooms, which give the final price and delivery time. Prices on product pages are given by Liveo.",
+  "- [Doradca wnętrz](${abs('/doradca-wnetrz/')}): asystent AI, który dobiera komplet z jednej kolekcji do zdjęcia pokoju i pokazuje wybrane meble na tym zdjęciu; kolory odczytuje przeglądarka, a gdy klient wybierze mebel do wstawienia, zdjęcie trafia za jego zgodą do modeli AI, które odczytują perspektywę pokoju, wstawiają meble i zaznaczają, gdzie stoją.": "- [Interior adviser](${abs('/doradca-wnetrz/')}): an AI assistant that matches a set from one collection to a photo of a room and shows the chosen furniture in that photo; the browser reads the colours, and when the customer chooses a piece to place, the photo is sent, with their consent, to AI models that read the perspective of the room, place the furniture and mark where each piece stands."
  },
  "src/lib/pricing.js": {
   "${neg ? '−' : ''}${grouped}${dec === '00' ? '' : ',' + dec}${NBSP}zł": "${neg ? '−' : ''}${grouped}${dec === '00' ? '' : ',' + dec}${NBSP}zł"
@@ -234,7 +237,7 @@
  },
  "src/pages/[legal].astro": {
   "Strona prawna ${doc.id}: slug \"${doc.data.slug}\" musi być równy nazwie pliku": "Legal page ${doc.id}: slug \"${doc.data.slug}\" must match the file name",
-  "Strona prawna ${doc.id} ma status \"${doc.data.status}\" — do publikacji potrzebny „zatwierdzony” (weryfikacja prawnika).": "Legal page ${doc.id} has status \"${doc.data.status}\" — publishing requires status “zatwierdzony” (approved after legal review).",
+  "Strona prawna ${doc.id} ma status \"${doc.data.status}\" — do publikacji potrzebny „zatwierdzony” (weryfikacja prawnika).": "Legal page ${doc.id} has status \"${doc.data.status}\", publishing requires status “zatwierdzony” (approved after legal review).",
   "Spis treści": "Contents",
   "Wersja {d.version}": "Version {d.version}",
   "Aktualizacja: {dateLong(d.updated)}": "Updated: {dateLong(d.updated)}",
@@ -272,12 +275,12 @@
   "Wszystkie kolekcje": "All collections",
   "Wszystkie meble": "All furniture",
   "Pokaż pokój, a dobierzemy komplet": "Show us your room and we’ll match a set",
-  "Doradca wnętrz rozpozna pomieszczenie i jego kolory, a potem zaproponuje meble z jednej kolekcji, które do nich pasują. Zdjęcie zostaje na Twoim urządzeniu.": "The interior adviser recognises the room and its colours, then suggests furniture from a single collection to match them. The photo stays on your device.",
   "Otwórz doradcę wnętrz": "Open the interior adviser",
   "Jak to działa": "How it works",
   "Polecane meble": "Recommended furniture",
   "Znajdź salon partnerski": "Find a partner showroom",
-  "Meble kupisz w salonach partnerskich, gdzie poznasz termin dostawy i koszt montażu.": "You can buy the furniture in partner showrooms, where you will find out the delivery date and assembly cost."
+  "Meble kupisz w salonach partnerskich, gdzie poznasz termin dostawy i koszt montażu.": "You can buy the furniture in partner showrooms, where you will find out the delivery date and assembly cost.",
+  "Doradca wnętrz rozpozna pomieszczenie i jego kolory, a potem zaproponuje meble z jednej kolekcji, które do nich pasują. Kolory odczytuje Twoja przeglądarka. Gdy wybierzesz mebel do wstawienia, zdjęcie trafia za Twoją zgodą do modeli AI, które odczytują perspektywę pokoju, wstawiają meble i zaznaczają, gdzie stoją.": "The interior adviser recognises the room and its colours, then suggests furniture from a single collection to match them. Your browser reads the colours. When you choose a piece to place, the photo is sent, with your consent, to AI models that read the perspective of the room, place the furniture and mark where each piece stands."
  },
  "src/pages/kolekcje/[slug].astro": {
   "wszystkie meble": "all pieces",
@@ -285,7 +288,6 @@
   "Kolekcje": "Collections",
   "Kolekcja ${c.name} w aranżacji": "${c.name} collection in a room setting",
   "Kolekcja ${c.name}": "${c.name} collection",
-  "Kolekcja ${c.name}, kolejna aranżacja": "${c.name} collection, another room setting",
   "W kolekcji: ${productCount(list.length)}.": "In the collection: ${productCount(list.length)}.",
   "Więcej sklepów z tą kolekcją": "More shops with this collection",
   "Aranżacje z materiałów Liveo. Kolory na ekranie mogą nieco różnić się od rzeczywistych.": "Room settings from Liveo’s materials. On-screen colours may differ slightly from the real ones.",
@@ -315,7 +317,8 @@
   "od ${formatPrice(minPrice)} do ${formatPrice(maxPrice!)}": "from ${formatPrice(minPrice)} to ${formatPrice(maxPrice!)}",
   "Meble do {r.genitive}": "Furniture for the {r.genitive}",
   "{t.plural} w kolekcjach": "{t.plural} by collection",
-  "${t.plural}: lista": "${t.plural}: list"
+  "${t.plural}: lista": "${t.plural}: list",
+  "Kolekcja ${colls[0].name}, aranżacja": "${colls[0].name} collection, room setting"
  },
  "src/pages/meble/index.astro": {
   "Meble": "Furniture"
@@ -375,12 +378,13 @@
   "${p.name}, aranżacja kolekcji ${c.name}": "${p.name}, ${c.name} collection in a room setting",
   "Zobacz całą kolekcję {c.name}": "See the whole {c.name} collection",
   "(otwiera się w nowej karcie)": "(opens in a new tab)",
-  "{name} przychodzi w {n} {word}{weight}. Wymiary paczek są w sekcji „Wymiary”.": "{name} comes in {n} {word}{weight}. Package dimensions are in the “Dimensions” section.",
+  "{name} przychodzi w {n} {word}{weight}. Wymiary paczek są w sekcji „Wymiary”.": "The {name} comes in {n} {word}{weight}. Package dimensions are in the “Dimensions” section.",
   "paczce": "package",
-  "paczkach": "packages"
+  "paczkach": "packages",
+  "Kolekcja ${c.name}, aranżacja": "${c.name} collection, room setting"
  },
  "src/pages/robots.txt.ts": {
-  "# Liveo Meble — ${SITE_URL}\nUser-agent: *\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# Boty wyszukiwania AI (odpowiedzi z cytowaniem źródła)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# [do decyzji klienta] boty trenujące modele (GPTBot, ClaudeBot, Google-Extended, CCBot):\n# aby zablokować, dopisz dla każdego:  User-agent: GPTBot  +  Disallow: /\n\nSitemap: ${SITE_URL}/sitemap-index.xml\n": "# Liveo Meble — ${SITE_URL}\nUser-agent: *\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# AI search bots (answers that cite their sources)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# [do decyzji klienta] model-training bots (GPTBot, ClaudeBot, Google-Extended, CCBot):\n# to block them, add for each one:  User-agent: GPTBot  +  Disallow: /\n\nSitemap: ${SITE_URL}/sitemap-index.xml\n"
+  "# Liveo Meble — ${SITE_URL}\nUser-agent: *\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# Boty wyszukiwania AI (odpowiedzi z cytowaniem źródła)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# [do decyzji klienta] boty trenujące modele (GPTBot, ClaudeBot, Google-Extended, CCBot):\n# aby zablokować, dopisz dla każdego:  User-agent: GPTBot  +  Disallow: /\n\nSitemap: ${SITE_URL}/sitemap-index.xml\n": "# Liveo Meble: ${SITE_URL}\nUser-agent: *\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# AI search bots (answers that cite their sources)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# [do decyzji klienta] model-training bots (GPTBot, ClaudeBot, Google-Extended, CCBot):\n# to block them, add for each one:  User-agent: GPTBot  +  Disallow: /\n\nSitemap: ${SITE_URL}/sitemap-index.xml\n"
  },
  "src/pages/strefa-partnera.astro": {
   "Salon Meblowy Przykład (DEMO)": "Sample Furniture Showroom (DEMO)",
@@ -415,7 +419,6 @@
   "Twoje zdjęcie pokoju": "Photo of your room",
   "Analizuję zdjęcie w Twojej przeglądarce…": "Analysing the photo in your browser…",
   "Bez zdjęcia doradca dobiera meble w uniwersalnej, jasnej kolorystyce. Zdjęcie możesz dodać w każdej chwili.": "Without a photo, the adviser picks furniture in versatile, light colours. You can add a photo at any time.",
-  "Widzę **kuchnię**${styleTxt}${pal}. Do kuchni z częścią jadalną pasują meble z jadalni, czyli stoły i kredensy, więc zaznaczyłem jadalnię.": "I can see a **kitchen**${styleTxt}${pal}. Dining room furniture, such as tables and sideboards, suits a kitchen with a dining area, so I’ve selected the dining room.",
   "To **puste pomieszczenie**${pal}. Wybierz, czym ma być.": "This is an **empty room**${pal}. Choose what it should be.",
   "Nie mam pewności, jakie to pomieszczenie. Wybierz je poniżej.": "I’m not sure what room this is. Choose it below.",
   "Widzę na zdjęciu pojedynczy mebel. Najlepiej działam ze zdjęciem całego pomieszczenia, ale mogę dobrać meble w podobnej kolorystyce. Wybierz pomieszczenie.": "I can see a single piece of furniture in the photo. I work best with a photo of the whole room, but I can match furniture in similar colours. Choose a room.",
@@ -454,13 +457,12 @@
   "Meble z jednej kolekcji ${forWhom}.": "Furniture from a single collection ${forWhom}.",
   "Kolekcja ${s.collection}": "${s.collection} collection",
   "pusta odpowiedź": "empty response",
-  "[Liveo] asystent AI niedostępny — tryb lokalny": "[Liveo] AI assistant unavailable — local mode",
+  "[Liveo] asystent AI niedostępny — tryb lokalny": "[Liveo] AI assistant unavailable: local mode",
   "Kontakt z Liveo": "Contact Liveo",
   "Ceny podaje salon partnerski, więc doradca nie dobiera mebli po cenie.": "Prices are set by partner showrooms, so the adviser doesn’t pick furniture by price.",
   "W ofercie Liveo nie ma mebli łazienkowych.": "Liveo doesn’t make bathroom furniture.",
   "Do garażu nasze meble raczej się nie sprawdzą.": "Our furniture probably isn’t right for a garage.",
   "Liveo tworzy meble do wnętrz i nie ma w ofercie mebli ogrodowych ani balkonowych.": "Liveo makes indoor furniture and doesn’t offer garden or balcony furniture.",
-  "W sprawach zamówień, dostawy, montażu i gwarancji pomoże obsługa klienta Liveo.": "For orders, delivery, assembly and warranty, Liveo customer service can help.",
   "do ${formatPrice(q.maxPrice)} za mebel": "up to ${formatPrice(q.maxPrice)} per piece",
   "najpierw tańsze": "cheaper first",
   "jaśniejsze meble": "lighter furniture",
@@ -511,7 +513,18 @@
   "Zastąp innym meblem": "Replace with another piece",
   "Zastąp": "Replace",
   "Zastąp i wstaw do zdjęcia": "Replace and add to the photo",
-  "do ${formatPrice(S.maxPrice)}": "up to ${formatPrice(S.maxPrice)}"
+  "do ${formatPrice(S.maxPrice)}": "up to ${formatPrice(S.maxPrice)}",
+  "Analiza trwa dłużej niż zwykle. Możesz poczekać albo wybrać pomieszczenie poniżej.": "The analysis is taking longer than usual. You can wait or choose a room below.",
+  "Pokaż komplety": "Show sets",
+  "Wybierz pomieszczenie": "Choose a room",
+  "Wybierz meble": "Choose furniture",
+  "brak zgody": "no consent",
+  "Zamknij komunikat": "Close message",
+  "Dostawę, montaż i reklamacje załatwia salon, w którym kupujesz mebel. Do Liveo napiszesz albo zadzwonisz przez stronę Kontakt.": "Delivery, assembly and complaints are handled by the showroom where you buy the furniture. You can write to or call Liveo via the Contact page.",
+  "Meble Liveo kupisz w salonach partnerskich. Wpisz kod pocztowy albo miasto, a zobaczysz najbliższe.": "You can buy Liveo furniture at partner showrooms. Enter a postcode or town to see the nearest ones.",
+  "Znajdź salon": "Find a showroom",
+  "Meble w niższych cenach są na stronie Promocje.": "You’ll find furniture at reduced prices on the Offers page.",
+  "Zobacz promocje": "View offers"
  },
  "src/scripts/analytics.ts": {
   "kod pocztowy": "kod pocztowy"
@@ -537,13 +550,17 @@
   "Usuń": "Remove",
   " · dostawa ${deliveryText(r)}": " · delivery ${deliveryText(r)}",
   "Dodaj co najmniej jedną pozycję z katalogu.": "Add at least one item from the catalogue.",
-  "W wersji produkcyjnej zamówienie trafi do Navireo, a jego numer i status zobaczysz w zakładce „Zamówienia”.": "In the live version, the order will go to Navireo, and you’ll see its number and status in the “Orders” tab."
+  "W wersji produkcyjnej zamówienie trafi do Navireo, a jego numer i status zobaczysz w zakładce „Zamówienia”.": "In the live version, the order will go to Navireo, and you’ll see its number and status in the “Orders” tab.",
+  "Dodano": "Added",
+  "brak": "none"
  },
  "src/scripts/search.ts": {
   "Pokaż salony przy ${q}": "View showrooms near ${q}",
   "Brak mebli dla „${q}”. Wpisz nazwę kolekcji, rodzaj albo symbol, np. DT04, albo kod pocztowy.": "No furniture found for “${q}”. Enter a collection name, furniture type or product code, e.g. DT04, or a postcode.",
   "Pokaż salony: ${c}": "View showrooms: ${c}",
-  "Pokaż wszystkie: ${countText(hits.length)}": "Show all: ${countText(hits.length)}"
+  "Pokaż wszystkie: ${countText(hits.length)}": "Show all: ${countText(hits.length)}",
+  "Nie udało się wczytać mebli. Spróbuj ponownie.": "We couldn’t load the furniture. Please try again.",
+  "Zobacz wszystkie meble": "See all furniture"
  },
  "src/content/pages/poradnik.json": {
   "Opublikowano: {date}": "Published: {date}",
@@ -619,11 +636,14 @@
   "kolorów": "colours",
   "kolekcja": "collection",
   "kolekcje": "collections",
-  "kolekcji": "collections"
+  "kolekcji": "collections",
+  "Cofnij": "Undo",
+  "Kolekcja ${c.name} zastąpiła poprzedni wybór. Wybrane meble: ${draft.length}.": "The ${c.name} collection has replaced your previous selection. Selected pieces: ${draft.length}.",
+  "Przywrócono poprzedni wybór. Wybrane meble: ${draft.length}.": "Previous selection restored. Selected pieces: ${draft.length}.",
+  "Kolekcja zastąpiła poprzedni wybór.": "The collection has replaced your previous selection."
  },
  "src/lib/generator-fly.ts": {
   "Dąb Mavuella": "Mavuella oak",
-  "Nazwy i wymiary robocze: czekamy na dane od Liveo.": "Working names and dimensions: we are waiting for data from Liveo.",
   "Szafka RTV": "TV cabinet",
   "Komoda": "Chest of drawers",
   "Komoda z witryną": "Chest of drawers with display section",
@@ -727,7 +747,6 @@
   "2,4 km": "2.4 km",
   "5,1 km": "5.1 km",
   "Znajdź salon w pobliżu": "Find a showroom near you",
-  "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie z wybraną kolekcją.": "Enter your postcode and we will show you the nearest partner showrooms with the chosen collection.",
   "Kroki samouczka": "Guide steps",
   "Krok 1": "Step 1",
   "Krok 2": "Step 2",
@@ -736,17 +755,36 @@
   "Pomiń": "Skip",
   "Wstecz": "Back",
   "Dalej": "Next",
-  "Zaczynam": "Let’s start"
+  "Zaczynam": "Let’s start",
+  "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie i zaznaczymy te, które mają wybraną kolekcję w sklepie internetowym.": "Enter your postcode and we’ll show you the nearest partner showrooms and highlight those with the chosen collection in their online shop."
  },
  "src/components/PromoSection.astro": {
   "Kolekcja ${c.name}": "${c.name} collection"
  },
  "src/pages/data/szukaj.json.ts": {
-  "z lustrem lustro": "with mirror mirrored",
-  "podświetlenie oświetlenie LED": "LED lighting lights illuminated",
   "z pojemnikiem na pościel": "with storage ottoman bed storage",
   "rozkładany rozkładana": "extendable extending",
-  "Kolekcja ${col.name} · ${p.variants.length > 1 ? colorCount(p) : p.variants[0].colorLabel}": "${col.name} collection · ${p.variants.length > 1 ? colorCount(p) : p.variants[0].colorLabel}"
+  "z lustrem z lustrami lustro lustrzana": "with mirror with mirrors mirrored",
+  "podświetlenie oświetlenie LED podświetlana podświetlany": "LED lighting lights illuminated",
+  "Kolekcja ${c.name}": "${c.name} collection",
+  "szer. ${num(p.dims.w)} cm": "W ${num(p.dims.w)} cm",
+  "ze stelażem": "with bed base",
+  "szafka pod telewizor, szafka TV, stolik RTV": "TV stand, TV unit, TV bench",
+  "biblioteczka, regał na książki": "bookshelf, shelving unit",
+  "stolik nocny": "nightstand, bedside cabinet",
+  "stolik kawowy, stolik, ławka": "occasional table, side table",
+  "stół do jadalni": "dining table",
+  "garderoba": "coat stand, hallway rack",
+  "Promocje": "Offers",
+  "promocje, promocja, wyprzedaż, przecena, rabat": "offers, offer, sale, reduced, discount",
+  "Wszystkie meble": "All furniture",
+  "meble, mebel, wszystkie": "furniture, all",
+  "Wszystkie kolekcje": "All collections",
+  "kolekcje": "collections",
+  "Doradca wnętrz": "Interior adviser",
+  "doradca wnętrz, wizualizacja": "interior adviser, visualisation",
+  "Gdzie kupić": "Where to buy",
+  "gdzie kupić, salony, sklepy, salon meblowy": "where to buy, showrooms, shops, stores, furniture shop"
  },
  "src/scripts/product.ts": {
   "Zamknij powiększenie": "Close the enlarged photo",

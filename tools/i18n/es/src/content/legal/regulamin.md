@@ -6,7 +6,7 @@ description: "Condiciones de uso de la web de Liveo Meble: catálogo, buscador d
 status: "wzor"
 legalReview: "wymagana"
 version: "0.1 (borrador)"
-updated: "2026-10-20"
+updated: "2026-12-23"
 effectiveFrom: "[do uzupełnienia]"
 ---
 
@@ -49,7 +49,7 @@ Esta versión en español es una traducción ofrecida para tu comodidad. La vers
 <h2 id="5-jak-traktowac-informacje-o-meblach">§ 5. ¿Cómo deben entenderse los datos sobre los muebles?</h2>
 
 1. La Web tiene fines informativos. **Liveo no vende muebles a través de la Web.** Los muebles se compran en tiendas asociadas; el contrato de compraventa lo celebras con la tienda asociada, que responde ante ti de la conformidad de los muebles con el contrato.
-2. Los precios de los muebles de la Web proceden de la tienda liveomeble.pl y pueden diferir de los precios de las tiendas asociadas. El precio final, la disponibilidad y el coste de la entrega y el montaje los facilita la tienda asociada. La información sobre los muebles de la Web no constituye una oferta en el sentido del Código Civil polaco (Kodeks cywilny) [do weryfikacji przez prawnika].
+2. Los precios de los muebles de la Web los indica Liveo y pueden diferir de los precios de las tiendas asociadas. El precio final, la disponibilidad y el coste de la entrega y el montaje los facilita la tienda asociada. La información sobre los muebles de la Web no constituye una oferta en el sentido del Código Civil polaco (Kodeks cywilny) [do weryfikacji przez prawnika].
 3. La información sobre los muebles (medidas, materiales, colores, fotos) procede de las fichas de producto de Liveo.
 4. Los colores de los muebles en pantalla pueden diferir de los reales, ya que dependen de los ajustes de la pantalla y de la iluminación. Las medidas en centímetros son las medidas exteriores de los muebles [do uzupełnienia: tolerancias dimensionales admisibles, si Liveo quiere indicarlas].
 5. La lista de tiendas asociadas, sus direcciones, horarios y colecciones tienen carácter informativo. La distancia a una tienda se calcula de forma aproximada.
@@ -60,7 +60,7 @@ Esta versión en español es una traducción ofrecida para tu comodidad. La vers
 1. El Asesor de interiores es un sistema de inteligencia artificial. Lo indicamos en la ventana del asesor con cada respuesta.
 2. El asesor propone muebles del catálogo de Liveo a partir de la foto de una estancia o del contenido de la conversación. Las propuestas son sugerencias generales, no un proyecto de interiorismo ni un asesoramiento profesional. El asesor puede equivocarse, en particular con los colores y el tipo de estancia. Comprueba las medidas y los colores de los muebles antes de comprar.
 3. El asesor no mide la estancia, no comprueba las existencias de las tiendas y no acepta pedidos ni reclamaciones.
-4. La foto se analiza en el navegador del Usuario y no se envía a Liveo. El texto de la conversación se transmite al proveedor del modelo de lenguaje de acuerdo con la Política de privacidad.
+4. Los colores de la foto los lee el navegador del Usuario. Cuando el Usuario elige un mueble para colocarlo, la foto se envía, con su consentimiento, a modelos de IA que leen la perspectiva de la estancia, colocan los muebles y marcan dónde está cada uno. El texto de la conversación se transmite al proveedor del modelo de lenguaje de acuerdo con la Política de privacidad.
 5. No debes enviar al Asesor contenidos ilícitos, fotos en las que aparezcan otras personas sin su consentimiento ni datos personales.
 6. Liveo puede desactivar temporalmente el Asesor o limitar el número de consultas, por ejemplo en caso de avería, trabajos técnicos o abuso.
 

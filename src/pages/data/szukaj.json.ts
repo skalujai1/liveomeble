@@ -43,7 +43,7 @@ export const GET: APIRoute = () =>
   new Response(
     JSON.stringify({
       // „Kraków” w wyszukiwarce prowadzi do najbliższych salonów: miasta z salonem i większe miasta
-      miasta: [...new Set([...places.filter(p => p.town).sort((a, b) => b.codes - a.codes).map(p => p.city), ...resellers.map(r => r.city)])],
+      miasta: [...new Set([...places.filter(p => p.town && !/^(Biała|Czarne|Wysoka)$/.test(p.city)).sort((a, b) => b.codes - a.codes).map(p => p.city), ...resellers.map(r => r.city)])],
       strony,
       meble: productsSorted.map(p => {
         const img = packshotFor(p, p.variants[0]);

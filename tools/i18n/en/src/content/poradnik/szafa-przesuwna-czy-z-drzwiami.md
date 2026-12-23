@@ -58,7 +58,7 @@ If less than about 80 cm is left in front of the wardrobe, or an open door would
 | Maintenance | a clean bottom track and working wheels | hinge adjustment when the doors drop |
 | Price for the same dimensions | usually higher | usually lower |
 
-There are 56 wardrobes in the Liveo range. Three of them have sliding doors: the [DORIAN DN13 wardrobe](/produkt/szafa-dorian-dn13/), the [IRMA IM15 wardrobe](/produkt/szafa-irma-im15/) and the [YORK Y09 wardrobe](/produkt/szafa-york-y09/). The other 53 have hinged doors.
+In the Liveo range, three wardrobes have sliding doors: the [DORIAN DN13 wardrobe](/produkt/szafa-dorian-dn13/), the [IRMA IM15 wardrobe](/produkt/szafa-irma-im15/) and the [YORK Y09 wardrobe](/produkt/szafa-york-y09/). The others have hinged doors.
 
 ## How much space do you need in front of a wardrobe in the bedroom?
 
@@ -90,7 +90,7 @@ Liveo sliding-door wardrobes have three doors, so with a width of 235 cm you ope
 
 Yes, but only in a place that is not covered by a door overlapping the next one. A drawer placed behind the point where the doors meet will not open fully. In a hinged-door wardrobe the only limitation is the hinges, which is why drawers and pull-out shelves are set back a few centimetres from the side of the wardrobe.
 
-In the Liveo range, 19 wardrobes have drawers, and all of them have hinged doors. For example, the [DANTE DT17 wardrobe](/produkt/szafa-dante-dt17/) has three drawers on soft-close, self-closing runners, and the [FERRO FE11 wardrobe](/produkt/szafa-ferro-fe11/) has four on ball-bearing runners. Liveo sliding-door wardrobes have rails and shelves inside.
+In the Liveo range, only wardrobes with hinged doors have drawers. For example, the [DANTE DT17 wardrobe](/produkt/szafa-dante-dt17/) has three drawers on soft-close, self-closing runners, and the [FERRO FE11 wardrobe](/produkt/szafa-ferro-fe11/) has four on ball-bearing runners. Liveo sliding-door wardrobes have rails and shelves inside.
 
 ## Mirror on sliding or hinged doors?
 
@@ -98,7 +98,7 @@ To see yourself from head to toe, a mirror must be at least half your height, re
 
 Liveo sliding-door wardrobes have a mirror running almost the full height of the middle door. On the DORIAN DN13 wardrobe it is a single 200 × 62.5 cm panel, and on the IRMA IM15 and YORK Y09 wardrobes four panels of 69.8 × 50 cm each. The mirror slides with the doors, so it is always flush with the front.
 
-There are 16 wardrobes in the range with hinged doors and a mirror, e.g. the [MONTANA MT04 wardrobe](/produkt/szafa-montana-mt04/) with a 141.8 × 29.1 cm mirror. You can open the mirrored door at an angle and see yourself from the side.
+Some wardrobes with hinged doors also have a mirror, e.g. the [MONTANA MT04 wardrobe](/produkt/szafa-montana-mt04/) with a 141.8 × 29.1 cm mirror. You can open the mirrored door at an angle and see yourself from the side.
 
 ## Which wardrobe is quieter and easier to maintain?
 

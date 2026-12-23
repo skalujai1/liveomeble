@@ -28,7 +28,7 @@ faq:
     a: "Wypełnij formularz na stronie Dla partnerów. Handlowiec Liveo oddzwoni i omówi warunki współpracy."
 factCheck:
   - "Dane Liveo z kart produktu (eksport Navireo, 28.10.2026): 32 kolekcje, 469 mebli, 666 wariantów kolorystycznych, kod EAN przy 656 wariantach, instrukcja montażu PDF przy 461 meblach (działający plik przy 457), animacja przy 236 (działający plik przy 67, sprawdzone 23.11.2026), oznaczenie dostawy w 72 h przy 460 meblach, wszystkie do samodzielnego montażu."
-  - "Wyszukiwarka salonów na liveomeble: 448 salonów partnerskich (443 w Polsce, 5 w Słowenii), stan bazy salonów z listopada 2026."
+  - "Wyszukiwarka salonów na liveomeble: 446 salonów partnerskich (441 w Polsce, 5 w Słowenii), stan bazy salonów z grudnia 2026."
 ---
 
 Producent mebli to dla salonu partner na lata. Od niego zależy, czy klient znajdzie w sklepie komplet do całego pokoju, czy towar przyjdzie na czas i czy reklamację da się załatwić bez tygodni maili. Poniżej zebraliśmy pytania, które warto zadać każdemu producentowi przed podpisaniem umowy. Przy każdym podajemy, jak to wygląda w Liveo.
@@ -75,7 +75,7 @@ Meble do samodzielnego montażu przychodzą w paczkach. Zapytaj, ile paczek ma t
 
 Zapytaj, czy zamówienia składasz mailem, telefonicznie czy w systemie online. Sprawdź, czy widzisz w nim swój cennik, dostępność i historię zamówień. Każde przepisywanie zamówienia z maila to ryzyko pomyłki.
 
-**W Liveo:** partnerzy mają strefę partnera. Co w niej jest, opisujemy na stronie [Dla partnerów](/dla-partnerow/).
+**W Liveo:** zamówienia składasz u handlowca, a sposób zamawiania ustalamy przy podpisaniu umowy. Więcej na stronie [Dla partnerów](/dla-partnerow/).
 
 ## 7. Jak wygląda reklamacja i brakujące części?
 

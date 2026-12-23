@@ -51,7 +51,7 @@
         {
           "label": "Gdzie kupić",
           "title": "Zobacz meble na żywo",
-          "text": "Wpisz kod pocztowy, a pokażemy najbliższe sklepy partnerskie z wybraną kolekcją."
+          "text": "Wpisz kod pocztowy, a pokażemy najbliższe sklepy partnerskie i zaznaczymy te, które mają wybraną kolekcję w sklepie internetowym."
         }
       ],
       "drop": {
@@ -106,7 +106,7 @@
         "caption": "Wizualizacja poglądowa wygenerowana przez sztuczną inteligencję. Kolory, proporcje, rozmiar i ustawienie mebla mogą różnić się od rzeczywistości. Przed zakupem sprawdź wymiary na stronie mebla i obejrzyj go w salonie partnerskim.",
         "download": "Pobierz obraz",
         "fixLabel": "Co poprawić na wizualizacji",
-        "fixHint": "Co poprawić? Np. przesuń komodę bliżej okna",
+        "fixHint": "Np. komoda bliżej okna",
         "fixGo": "Popraw",
         "fixEmpty": "Napisz jednym zdaniem, co poprawić na wizualizacji.",
         "fixLoading": "Poprawiam wizualizację. To może chwilę potrwać.",
@@ -122,7 +122,7 @@
         "buyGuessed": "Kod podpowiedziany z przybliżonej lokalizacji. Możesz go zmienić.",
         "buyInvalid": "Wpisz kod pocztowy w formacie 00-000, np. 35-060.",
         "errors": {
-          "rate_limited": "Wykorzystano limit wizualizacji na teraz. Spróbuj ponownie za jakiś czas.",
+          "rate_limited": "Wykorzystano limit wizualizacji. Spróbuj ponownie najpóźniej za godzinę.",
           "rejected": "Model AI nie przygotował tej wizualizacji. Spróbuj z innym zdjęciem pokoju.",
           "bad_request": "Nie udało się wysłać zdjęcia. Dodaj zdjęcie jeszcze raz i spróbuj ponownie.",
           "network": "Nie udało się połączyć. Sprawdź internet i spróbuj ponownie. Twoje ustawienie mebli zostało.",
@@ -233,7 +233,7 @@
       },
       {
         "q": "Czy mogę kupić meble przez doradcę?",
-        "a": "Nie. Doradca pomaga wybrać meble, a kupisz je w salonie partnerskim. W ostatnim kroku pokażemy najbliższe salony z wybraną kolekcją."
+        "a": "Nie. Doradca pomaga wybrać meble, a kupisz je w salonie partnerskim. W ostatnim kroku pokażemy najbliższe salony i zaznaczymy te, które mają wybraną kolekcję w sklepie internetowym."
       },
       {
         "q": "Czy doradca działa na telefonie?",

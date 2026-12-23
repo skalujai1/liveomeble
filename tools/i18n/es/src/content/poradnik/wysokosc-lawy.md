@@ -2,7 +2,7 @@
 title: "¿Qué altura de mesa de centro va con tu sofá y a qué distancia ponerla?"
 seoTitle: "Altura de la mesa de centro y distancia al sofá | Liveo"
 slug: "wysokosc-lawy"
-description: "¿Qué altura de mesa de centro va con tu sofá y a qué distancia ponerla? La regla del asiento, 40–45 cm de separación y 27 modelos de Liveo."
+description: "¿Qué altura de mesa de centro va bien con el sofá? La regla del asiento, 40–45 cm de distancia, dos tercios del sofá y medidas de Liveo."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Equipo editorial de Liveo"
@@ -20,7 +20,7 @@ links:
   room: "salon"
 faq:
   - q: "¿Cuál es la altura estándar de una mesa de centro?"
-    a: "Las guías suelen indicar unos 40–46 cm. Las mesas de centro de la oferta de Liveo miden 40–52 cm de alto: 11 modelos miden 40–48 cm y 16 modelos, 49–52 cm. Sin embargo, lo que más importa es la altura del asiento de tu sofá."
+    a: "Las guías suelen indicar unos 40–46 cm. Las mesas de centro de la oferta de Liveo miden 40–52 cm de alto. Sin embargo, lo que más importa es la altura del asiento de tu sofá."
   - q: "¿A qué distancia del sofá debe estar la mesa de centro?"
     a: "Coloca la mesa de centro a unos 40–45 cm del borde delantero del asiento. En un salón pequeño bastan unos 35 cm, pero entonces cuesta más levantarse y pasar entre el sofá y la mesa."
   - q: "¿Qué largo debe tener la mesa de centro para tu sofá?"
@@ -62,7 +62,7 @@ Cómo medir el asiento:
 | 50 cm | 45–50 cm | ARIS LA03 y BESTO BT30 (49 cm), FORREST FR11 (50 cm) |
 | 52 cm | 47–52 cm | mesas de centro extensibles, por ejemplo SNOBI SB13 (51,5 cm) y SANDY S10 (52 cm) |
 
-Las mesas de centro de Liveo miden 40–52 cm de alto, así que puedes encontrar una para sofás distintos. Once de los 27 modelos miden 40–48 cm y van con sofás de asiento típico, más bajo. Los modelos más altos, incluidas las diez mesas de centro extensibles (51,5–52 cm), van con sofás de asiento más alto y funcionan bien cuando comes en la mesa o tienes invitados: con un tablero más alto te inclinas menos, y el tablero se puede extender.
+Las mesas de centro de Liveo miden 40–52 cm de alto, así que puedes encontrar una para sofás distintos. Los modelos de 40–48 cm de alto van con sofás de asiento típico, más bajo. Los más altos, incluidas las mesas de centro extensibles (51,5–52 cm), van con sofás de asiento más alto y funcionan bien cuando comes en la mesa o tienes invitados: con un tablero más alto te inclinas menos, y el tablero se puede extender.
 
 ## ¿A qué distancia del sofá debe estar la mesa de centro?
 
@@ -133,7 +133,7 @@ Elige según lo que quieras guardar bajo el tablero y cuántas personas suelen s
 
 ### ¿Cuál es la altura estándar de una mesa de centro?
 
-Las guías suelen indicar unos 40–46 cm. Las mesas de centro de la oferta de Liveo miden 40–52 cm de alto: 11 modelos miden 40–48 cm y 16 modelos, 49–52 cm. Sin embargo, lo que más importa es la altura del asiento de tu sofá.
+Las guías suelen indicar unos 40–46 cm. Las mesas de centro de la oferta de Liveo miden 40–52 cm de alto. Sin embargo, lo que más importa es la altura del asiento de tu sofá.
 
 ### ¿A qué distancia del sofá debe estar la mesa de centro?
 

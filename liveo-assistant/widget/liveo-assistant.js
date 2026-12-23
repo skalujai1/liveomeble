@@ -378,7 +378,11 @@ class LiveoAssistant {
           } }, c.icon && h('span', { html: c.icon, style: 'display:contents' }), c.label);
       box.append(el);
     }
-    return this.add(box, { scroll: false });
+    this.add(box, { scroll: false });
+    // przyciski w widoku, ale początek ostatniej odpowiedzi nie ucieka za górną krawędź
+    const m = this.messages, bots = m.querySelectorAll('.msg.bot'), last = bots[bots.length - 1];
+    m.scrollTop = Math.max(m.scrollTop, Math.min(m.scrollHeight - m.clientHeight, last ? last.offsetTop - 12 : Infinity));
+    return box;
   }
 
   /** Pomieszczenia, do których katalog ma meble (przed wczytaniem katalogu – wszystkie). */
@@ -738,6 +742,7 @@ class LiveoAssistant {
     if (!await this.hasCatalog()) return;
     if (CFG.chatUrl) {
       const answer = await this.askAI();
+      if (answer && !answer.action && parseQuery(text).promo) return this.chips([{ label: 'Zobacz promocje', href: CFG.promoUrl }, this.photoChip(false)]);
       if (answer) return this.runAction(answer.action);
     }
     return this.localReply(parseQuery(text, { prices: hasPrices(this.products) }));

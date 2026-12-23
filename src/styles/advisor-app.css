@@ -29,7 +29,7 @@
 }
 .adv { position: relative; padding: 0; scroll-margin-top: var(--header-h); }
 /* okruszki zostają w HTML (BreadcrumbList i kontrola), ale nie rozbijają ekranu narzędzia */
-.page-advisor .breadcrumbs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page-advisor .breadcrumbs { visibility: hidden; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .adv :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .adv-noscript { padding: 1rem var(--gutter); background: var(--adv-cream); }
 
@@ -331,9 +331,9 @@
   .adv .advisor-studio__coach-text b { font-size: 0.875rem; }
   /* stała wysokość kafli (karty kolekcji i meble), więc kadr nad paskiem się nie zmienia */
   .adv .advisor-studio__offer-list { --offer-w: 5.75rem; }
-  .adv .advisor-studio__offer-list > li { height: calc(var(--offer-w) + 1.5rem); }
+  .adv .advisor-studio__offer-list > li { height: calc(var(--offer-w) + 2.375rem); }
   .adv .advisor-offer { padding: 0.3125rem 0.3125rem 0.4375rem; gap: 0.3125rem; }
-  .adv .advisor-offer__name { -webkit-line-clamp: 1; font-size: 0.75rem; }
+  .adv .advisor-offer__name { -webkit-line-clamp: 2; font-size: 0.75rem; line-height: 1.25; }
   .adv .advisor-offer__state { top: 0.5rem; right: 0.5rem; width: 1.5rem; height: 1.5rem; }
   .adv .advisor-offer--more { min-height: 0; }
 }
@@ -638,9 +638,9 @@
   .adv-step--sets .adv-side > .advisor-filters { order: 5; }
   .adv-step--sets .adv-side > .adv-note { order: 6; }
   /* aparat i galeria obok siebie: krótsze napisy, bez strzałek */
-  .adv-foot__row:has(> [data-pick="camera"]:not([hidden])) .adv-go { justify-content: center; padding: 0 0.75rem; letter-spacing: 0.1em; text-align: center; }
-  .adv-foot__row:has(> [data-pick="camera"]:not([hidden])) .adv-go > span { flex: 0 1 auto; }
-  .adv-foot__row:has(> [data-pick="camera"]:not([hidden])) .adv-go::after { display: none; }
+  .adv-foot__row .adv-go { justify-content: center; padding: 0 0.75rem; letter-spacing: 0.1em; text-align: center; }
+  .adv-foot__row .adv-go > span { flex: 0 1 auto; }
+  .adv-foot__row .adv-go::after { display: none; }
   .adv-foot {
     position: sticky; bottom: 0; z-index: 15; padding: 0.625rem 1rem calc(0.625rem + env(safe-area-inset-bottom));
     background: color-mix(in srgb, var(--adv-sheet) 90%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
@@ -680,3 +680,12 @@
 @keyframes adv-in { from { opacity: 0; } }
 @keyframes adv-rise { from { opacity: 0; transform: translateY(0.75rem); } }
 @keyframes adv-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* aparat tylko na urządzeniach dotykowych; na myszy zostaje jeden przycisk */
+@media not (pointer: coarse) { .page-advisor [data-pick="camera"] { display: none; } }
+
+/* wysoki kontrast systemu: bez mnożenia zdjęć, zaznaczenie widoczne */
+@media (forced-colors: active) {
+  .adv .advisor-pick__frame { mix-blend-mode: normal; }
+  .adv-chip input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}

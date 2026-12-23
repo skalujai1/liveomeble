@@ -1,5 +1,5 @@
 {
- "Podpowiedź z IP (np. nagłówek CF-IPCountry/request.cf z Cloudflare Workera) — tylko gdy kraj = PL i znany region; nigdy nie wypełniamy pola kodu automatycznie i nie sortujemy bez kliknięcia.": "Hinweis aus der IP-Adresse (z. B. Header CF-IPCountry / request.cf aus einem Cloudflare Worker) – nur wenn das Land PL ist und die Region bekannt ist; wir füllen das Postleitzahlfeld nie automatisch aus und sortieren nie ohne Klick.",
+ "Podpowiedź z IP (np. nagłówek CF-IPCountry/request.cf z Cloudflare Workera) — tylko gdy kraj = PL i znany region; nigdy nie wypełniamy pola kodu automatycznie i nie sortujemy bez kliknięcia.": "Hinweis aus der IP-Adresse (z. B. Header CF-IPCountry / request.cf aus einem Cloudflare Worker), nur wenn das Land PL ist und die Region bekannt ist; wir füllen das Postleitzahlfeld nie automatisch aus und sortieren nie ohne Klick.",
  "IP nie jest zapisywane ani logowane przez naszą aplikację.": "Ihre IP-Adresse wird von unserer Anwendung weder gespeichert noch protokolliert.",
  "Zadzwoń": "Anrufen",
  "Napisz": "Schreiben",
@@ -37,8 +37,6 @@
  "DEMO: formularz sprawdza dane, ale niczego nie wysyła.": "DEMO: Das Formular prüft die Angaben, sendet aber nichts.",
  "Wpisz adres e-mail w formacie nazwa@domena.pl.": "Geben Sie eine E-Mail-Adresse im Format name@domain.de ein.",
  "Wpisz numer telefonu, same cyfry, np. {#1}.": "Geben Sie eine Telefonnummer ein, nur Ziffern, z. B. {#1}.",
- "Wpisz kod pocztowy w formacie {#1}-{#2}, np. {#3}-{#4}.": "Geben Sie eine polnische Postleitzahl im Format {#1}-{#2} ein, z. B. {#3}-{#4}.",
- "Wpisz {#1} cyfr NIP, bez kresek.": "Geben Sie die {#1}-stellige NIP (polnische Steuernummer) ohne Bindestriche ein.",
  "Ciemniejsze": "Dunkler",
  "Wszystkie": "Alle",
  "Opiekun handlowy (DEMO)": "Kundenbetreuer (DEMO)",
@@ -100,5 +98,8 @@
  "{#1} h": "{#1} h",
  "Wizualizacja AI": "KI-Visualisierung",
  "WIZUALIZACJA AI": "KI-VISUALISIERUNG",
- "Kontakt | Liveo Meble, Raniżów": "Kontakt zum Hersteller | Liveo Meble, Raniżów"
+ "Kontakt | Liveo Meble, Raniżów": "Kontakt zum Hersteller | Liveo Meble, Raniżów",
+ "Sprawdź NIP: powinien mieć 10 cyfr i poprawną cyfrę kontrolną.": "Bitte prüfen Sie die Nummer: USt-IdNr. mit Länderkürzel, z. B. DE123456789, oder die 10-stellige polnische NIP.",
+ "NIP": "USt-IdNr. oder polnische NIP",
+ "Wpisz kod pocztowy w formacie 00-000, np. 35-060.": "Bitte geben Sie die Postleitzahl Ihres Geschäfts ein, z. B. 10115 oder 35-060."
 }

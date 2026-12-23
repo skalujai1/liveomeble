@@ -155,3 +155,6 @@ Na stronie jest 446 salonów: 441 w Polsce i 5 w Słowenii. Poprawki są w `tool
 71. **Dwa wpisy pod jednym adresem**: jeden salon czy dwa? AMAK-MEBLE, Zajęcza 14 B w Rzeszowie (dwie spółki); Supermeble24 i Handel Meblami Marcin Błoch, Sportowa 11 w Ostrzeszowie;
     dwie firmy Karbownik, Jastrzębska 192 w Wodzisławiu Śląskim (kody 44-300 i 44-304). Podwójny wpis Synak Meble w Świeciu już usunęliśmy.
 72. **Niepełne albo niepewne zapisy**: Piastowska „/37” w Sierpcu, „Ostrołęcka Dylewo /4” w Kadzidle, Zawadka „26A/-” w Irządzach, Ljubljanska Cesta „/95” w Novo Mesto. Jaki jest poprawny zapis?
+73. **MILTON LA11**: karta ma netto 22,34 i brutto 20,82 kg, a ta sama ława w FERRO odwrotnie. **MATI MI18/160**: netto 106,5 kg jest takie samo jak w MI18/140, a brutto o 9 kg większe. Prosimy o właściwe wagi.
+74. **NAOMI NA04**: karta podaje 3 szuflady, a opis, układ 4D1S i zdjęcie jedną. **VENA VN08**: półka wisząca ma w karcie nóżki. **KUBO KB10**: karta podaje brak pojemnika, a opis szufladę na pościel. Co jest poprawne?
+75. **MONTANA MT05 i MT06** (półki do szafy): opisy szaf je polecają, ale nie mamy ich kart. Czy są w sprzedaży?

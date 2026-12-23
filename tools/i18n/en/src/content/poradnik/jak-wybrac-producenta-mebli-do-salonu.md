@@ -28,7 +28,7 @@ faq:
     a: "Fill in the form on the For partners page. A Liveo sales representative will call you back and discuss the terms of working together."
 factCheck:
   - "Liveo data from product pages (Navireo export, 28.10.2026): 32 collections, 469 pieces of furniture, 666 colour variants, EAN code for 656 variants, PDF assembly instructions for 461 pieces (working file for 457), animation for 236 (working file for 67, checked 23.11.2026), 72-hour delivery label for 460 pieces, all for self-assembly."
-  - "Showroom finder on liveomeble: 448 partner showrooms (443 in Poland, 5 in Slovenia), showroom database as of November 2026."
+  - "Showroom finder on liveomeble: 446 partner showrooms (441 in Poland, 5 in Slovenia), showroom database as of December 2026."
 ---
 
 For a showroom, a furniture manufacturer is a partner for years to come. It determines whether customers can find a set for a whole room in your shop, whether stock arrives on time and whether a complaint can be resolved without weeks of emails. Below we have gathered the questions worth asking every manufacturer before signing a contract. For each one, we explain how it works at Liveo.
@@ -39,13 +39,13 @@ For a showroom, a furniture manufacturer is a partner for years to come. It dete
 
 Customers rarely furnish the whole home at once. First they buy a TV cabinet, a year later a chest of drawers, then a bedroom wardrobe. If a manufacturer's furniture forms collections in the same colours and with the same handles, the same customer comes back to your showroom for the next piece. That is an easier sale than finding a new customer.
 
-**At Liveo:** 32 collections and 469 pieces of furniture. The collections cover the living room, dining room, bedroom, hallway, teenager's room and home office, and the furniture comes in a total of 666 colour variants.
+**At Liveo:** the furniture forms collections for the whole home: for the living room, dining room, bedroom, hallway, teenager's room and home office. You can see them all on the [Collections](/kolekcje/) page.
 
 ## 2. How quickly is the furniture available?
 
 Ask about the lead time for a typical order and whether the manufacturer provides up-to-date availability. A customer in your showroom wants to hear a date, not ‘we’ll call you’.
 
-**At Liveo:** on the product pages, 460 of the 469 pieces are marked for delivery within 72 hours. Your sales representative will go through the details of deliveries to your showroom.
+**At Liveo:** most pieces are marked on their product page for delivery within 72 hours. Your sales representative will go through the details of deliveries to your showroom.
 
 ## 3. What are the display requirements and the minimum order?
 
@@ -63,7 +63,7 @@ Without good data, it is hard to run a warehouse, an online shop and customer se
 - photos of the furniture on a white background and room-setting photos,
 - assembly instructions in PDF.
 
-**At Liveo:** product pages list the dimensions, packages with their weights and EAN codes (656 of the 666 variants have a code), materials and dimension drawings. 457 pieces have PDF assembly instructions, and 67 have an animation.
+**At Liveo:** product pages list the dimensions, packages with their weights and EAN codes, materials and, for most pieces, PDF assembly instructions. Some also have dimension drawings and animations.
 
 ## 5. How is the furniture packed and assembled?
 
@@ -75,7 +75,7 @@ Self-assembly furniture arrives in packages. Ask how many packages a typical pie
 
 Ask whether you place orders by email, by phone or through an online system. Check whether it shows your price list, availability and order history. Every time an order is retyped from an email, there is a risk of mistakes.
 
-**At Liveo:** partners have a partner zone. We describe what it includes on the [For partners](/dla-partnerow/) page.
+**At Liveo:** you place orders with your sales representative, and we agree how you place them when the agreement is signed. Find out more on the [For partners](/dla-partnerow/) page.
 
 ## 7. How are complaints and missing parts handled?
 
@@ -85,7 +85,7 @@ Ask who sends out missing fittings, how quickly, and what the manufacturer needs
 
 Many customers start shopping on the manufacturer's website. If that website has a shop finder, customers in your area come straight to you.
 
-**At Liveo:** the website has a showroom finder that searches by postcode and a map with 448 partner showrooms. Customers can see the nearest showrooms that stock the collection they have chosen.
+**At Liveo:** the website has a showroom finder that searches by postcode and a map of partner showrooms. Customers can see the nearest showrooms, and those with the chosen collection in their online shop are highlighted.
 
 ## 9. How can you check quality before signing a contract?
 

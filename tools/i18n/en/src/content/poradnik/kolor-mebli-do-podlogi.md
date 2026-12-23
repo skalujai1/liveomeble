@@ -108,9 +108,9 @@ The quickest way is the [interior adviser](/doradca-wnetrz/). You add a photo of
 2. Check which room the adviser has recognised, and set ‘Furniture compared with the room’ to ‘Lighter’, ‘Match the room’ or ‘Darker’. With a dark floor, start with ‘Lighter’.
 3. Compare the sets. The best-matching one comes first, with other collections below. You can also type a request, such as ‘lighter’ or ‘white chest of drawers’.
 4. If you like, choose up to 3 pieces and place them in the photo of your room. The visualisation is created by an AI model, so it is indicative only.
-5. In the last step, enter your postcode and see the nearest showrooms with the chosen collection.
+5. In the last step, enter your postcode and see the nearest partner showrooms. Those with the chosen collection in their online shop are highlighted.
 
-The colours of the photo are read by your browser. The photo is only sent to an AI model if you give your consent and ask for a visualisation. The colour on screen depends on the display and the light, so see the furniture in person before you buy.
+The colours are read by your browser. When you choose a piece to place, the photo is sent, with your consent, to AI models that read the perspective of the room, place the furniture and mark where each piece stands. The colour on screen depends on the display and the light, so see the furniture in person before you buy.
 
 ## What mistakes should you avoid?
 

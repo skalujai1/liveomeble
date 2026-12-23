@@ -108,9 +108,9 @@ Lo más rápido es el [asesor de interiores](/doradca-wnetrz/). Añades una foto
 2. Comprueba qué estancia ha reconocido el asesor y ajusta «Muebles respecto a la habitación» a «Más claros», «Como la habitación» o «Más oscuros». Con un suelo oscuro, empieza por «Más claros».
 3. Compara los conjuntos. El que mejor encaja aparece primero, y debajo hay otras colecciones. También puedes escribir una petición, como «más claro» o «cómoda blanca».
 4. Si quieres, elige hasta 3 muebles y colócalos en la foto de tu estancia. La visualización la crea un modelo de IA, así que es solo orientativa.
-5. En el último paso, introduce tu código postal y mira las tiendas más cercanas con la colección elegida.
+5. En el último paso, introduce tu código postal y mira las tiendas asociadas más cercanas. Las que tienen la colección elegida en su tienda online aparecen señaladas.
 
-Los colores de la foto los lee tu navegador. La foto solo se envía a un modelo de IA si das tu consentimiento y pides una visualización. El color en pantalla depende del monitor y de la luz, así que mira los muebles en persona antes de comprarlos.
+Los colores los lee tu navegador. Cuando eliges un mueble para colocarlo, la foto se envía, con tu consentimiento, a modelos de IA que leen la perspectiva de la estancia, colocan los muebles y marcan dónde está cada uno. El color en pantalla depende del monitor y de la luz, así que mira los muebles en persona antes de comprarlos.
 
 ## ¿Qué errores conviene evitar?
 

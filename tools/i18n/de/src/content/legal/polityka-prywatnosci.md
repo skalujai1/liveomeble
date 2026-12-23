@@ -6,7 +6,7 @@ description: "Wie Liveo Meble personenbezogene Daten auf der Website verarbeitet
 status: "wzor"
 legalReview: "wymagana"
 version: "0.1 (Entwurf)"
-updated: "2026-11-22"
+updated: "2026-12-23"
 effectiveFrom: "[do uzupełnienia]"
 ---
 
@@ -39,9 +39,9 @@ Wenn Sie die Website öffnen, verarbeiten der Server und das Content-Delivery-Ne
 
 <h3 id="wyszukiwarka-sklepow">Händlersuche („Wo kaufen“)</h3>
 
-- Die **Postleitzahl**, die Sie in die Händlersuche eingeben, wird ausschließlich in Ihrem Browser verarbeitet; wir senden sie nicht an unseren Server und speichern sie nicht.
+- **Postleitzahl oder Ort**, die Sie in die Händlersuche eingeben: Die Entfernungen berechnet Ihr Browser. Postleitzahl oder Ort stehen in der Adresse der Ergebnisseite und können daher in die Serverprotokolle gelangen. Nach Ihrer Einwilligung in den Cookie-Einstellungen merken wir uns die Postleitzahl in Ihrem Browser, um sie beim nächsten Mal vorzuschlagen.
 - **Standort aus dem Browser**: nur wenn Sie auf „Meinen Standort verwenden“ klicken und im Browserfenster zustimmen. Die Koordinaten dienen nur dazu, die Geschäfte nach Entfernung zu sortieren, beginnend mit dem nächstgelegenen; sie werden im Browser verarbeitet und nirgends gespeichert. Ihre Einwilligung können Sie jederzeit in den Browsereinstellungen widerrufen.
-- **Regionsvorschlag anhand der IP-Adresse**: [do uzupełnienia: CDN-Anbieter] ermittelt die ungefähre Region, aus der sich Ihr Gerät verbindet, und wir zeigen sie als Vorschlag an. Wir speichern weder die IP-Adresse noch die Region. Rechtsgrundlage: unser berechtigtes Interesse: leichteres Auffinden eines Geschäfts (Art. 6 Abs. 1 lit. f DSGVO).
+- **Postleitzahlvorschlag anhand der IP-Adresse**: nur nach Ihrer Einwilligung in den Cookie-Einstellungen. [do uzupełnienia: CDN-Anbieter] ermittelt dann den ungefähren Standort Ihres Geräts, und wir schlagen die nächstgelegene Postleitzahl vor. Wir speichern weder die IP-Adresse noch den Standort. Rechtsgrundlage: Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) [do weryfikacji przez prawnika].
 
 Die in der Händlersuche angezeigten Daten der Partnergeschäfte veröffentlichen wir mit deren Zustimmung [do uzupełnienia: Grundlage für die Veröffentlichung der Partnerdaten bestätigen].
 
@@ -72,7 +72,7 @@ Im Partnerbereich aufgegebene Bestellungen übermitteln wir an unser ERP-System 
 
 Der Einrichtungsberater ist ein auf künstlicher Intelligenz basierender Assistent. Er arbeitet in zwei Teilen:
 
-- Das **Foto Ihres Raums** analysiert ein Modell, das in Ihrem Browser läuft. Zum Auslesen der Farben wird das Foto weder an unseren Server noch an Dritte gesendet und auch nicht gespeichert. Das Foto senden wir nur, wenn Sie selbst eine KI-Visualisierung anfordern (Beschreibung unten). Die Modelldateien lädt der Browser von [do uzupełnienia: unser Server oder Name des externen Anbieters] herunter; bei diesem Download sieht der Anbieter die IP-Adresse Ihres Geräts.
+- Das **Foto Ihres Raums** analysiert ein Modell, das in Ihrem Browser läuft. Zum Auslesen der Farben wird das Foto weder an unseren Server noch an Dritte gesendet und auch nicht gespeichert. Wenn Sie ein Möbelstück zum Einsetzen auswählen, geht das Foto mit Ihrer Einwilligung an KI-Modelle, die die Perspektive des Raums erkennen, die Möbel einsetzen und markieren, wo sie stehen (Beschreibung unten). Die Modelldateien lädt der Browser von [do uzupełnienia: unser Server oder Name des externen Anbieters] herunter; bei diesem Download sieht der Anbieter die IP-Adresse Ihres Geräts.
 - Den **Gesprächstext** (die Nachrichten, die Sie eingeben) übermitteln wir über unseren Zwischenserver [do uzupełnienia: Cloudflare Workers] an den Dienst [do uzupełnienia: OpenRouter, Inc., USA], der ihn an den Anbieter des Sprachmodells [do uzupełnienia: Name des Anbieters und Land] weitergibt, um eine Antwort zu erzeugen. Zusammen mit dem Text übermitteln wir eine Zusammenfassung unseres Möbelkatalogs. Wir übermitteln weder Fotos noch Ihre Kontaktdaten.
 - **Wir speichern die Inhalte der Gespräche nicht.** Unser Server protokolliert nur technische Daten: Modellname, Status und Antwortzeit. Regeln zur Datenspeicherung bei OpenRouter und beim Modellanbieter: [do uzupełnienia: Kontoeinstellungen und Verträge prüfen].
 - **Geben Sie im Chat keine personenbezogenen Daten ein**: Der Berater benötigt sie nicht.
@@ -82,13 +82,13 @@ Jede Antwort des Beraters ist als Antwort eines KI-Assistenten gekennzeichnet.
 
 <h3 id="wizualizacja-ai">KI-Visualisierung (Möbel in Ihrem Foto)</h3>
 
-Die Visualisierungsfunktion im Einrichtungsberater setzt ausgewählte Liveo-Möbel (bis zu 3 gleichzeitig) in das Foto Ihres Raums ein und markiert im fertigen Bild, wo sie stehen. Sie ist freiwillig: Sie funktioniert nur, wenn Sie die Einwilligung zur Verarbeitung des Fotos ankreuzen und auf „Ins Foto einsetzen“ klicken. Ohne Einwilligung können Sie den Berater nutzen, indem Sie einen Raum statt eines Fotos auswählen.
+Die Visualisierungsfunktion im Einrichtungsberater setzt ausgewählte Liveo-Möbel (bis zu 3 gleichzeitig) in das Foto Ihres Raums ein und markiert im fertigen Bild, wo sie stehen. Sie ist freiwillig: Sie funktioniert nur, wenn Sie die Einwilligung zur Verarbeitung des Fotos ankreuzen. Wir senden das Foto, wenn Sie ein Möbelstück zum Einsetzen auswählen (Erkennung der Raumperspektive), und danach, wenn Sie auf „Ins Foto einsetzen“ oder „Ändern“ klicken. Ohne Einwilligung können Sie den Berater nutzen, indem Sie einen Raum statt eines Fotos auswählen.
 
 - **Welche Daten:** das Foto Ihres Raums, im Browser auf höchstens 1024 Pixel an der längeren Seite verkleinert, sowie Fotos, Namen und Maße der ausgewählten Möbel aus unserem Katalog. Wir benötigen weder Ihren Namen noch Ihre E-Mail-Adresse oder andere Kontaktdaten.
 - **Das Foto kann personenbezogene Daten enthalten:** zum Beispiel Abbildungen von Personen, Dokumente, Familienfotos oder den Blick aus dem Fenster. **Bevor Sie ein Foto senden, vergewissern Sie sich, dass darauf keine Personen oder Dinge zu sehen sind, die Sie nicht zeigen möchten.**
 - **Zweck:** Erstellung einer Beispielvisualisierung des Möbelstücks in Ihrem Raum, auf Ihre Bitte hin.
-- **Rechtsgrundlage:** Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Die Einwilligung ist freiwillig. Sie können sie jederzeit widerrufen: Entfernen Sie das Häkchen im Einwilligungsfeld des Beraters oder nutzen Sie die Visualisierung einfach nicht. Der Widerruf der Einwilligung berührt nicht die Rechtmäßigkeit der Verarbeitung, die vor dem Widerruf erfolgt ist.
-- **So funktioniert es:** Ihr Browser sendet das Foto des Raums und die Möbelfotos an unseren Zwischenserver (Cloudflare Workers, Cloudflare, Inc.). Der Server leitet sie an den Dienst OpenRouter (OpenRouter, Inc., USA) weiter und dieser an den Anbieter des Modells, das das Bild erstellt (derzeit OpenAI, Modell GPT Image; lehnt dieses ab, ersatzweise Google, Modell Gemini). Anschließend gelangt das fertige Bild, ebenfalls über OpenRouter, an das Modell Google Gemini, das erkennt, an welcher Stelle im Bild jedes Möbelstück steht, damit Punkte mit den Namen angezeigt werden können. Das fertige Bild und die Positionen der Möbel gehen an Ihren Browser zurück. Wenn wir den Modellanbieter wechseln, aktualisieren wir diese Information.
+- **Rechtsgrundlage:** Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Die Einwilligung ist freiwillig. Sie können sie jederzeit widerrufen: Entfernen Sie das Häkchen im Einwilligungsfeld im ersten Schritt des Beraters oder nutzen Sie die Visualisierung einfach nicht. Ab diesem Moment wird das Foto nicht mehr gesendet. Der Widerruf der Einwilligung berührt nicht die Rechtmäßigkeit der Verarbeitung, die vor dem Widerruf erfolgt ist.
+- **So funktioniert es:** Wenn Sie das erste Möbelstück auswählen, sendet Ihr Browser das Foto des Raums an unseren Zwischenserver (Cloudflare Workers, Cloudflare, Inc.). Der Server leitet es an den Dienst OpenRouter (OpenRouter, Inc., USA) weiter und dieser an das Modell, das die Perspektive des Raums erkennt: Höhe und Winkel der Kamera, Wände, Türen und Fenster (derzeit OpenAI, Modell GPT; antwortet dieses nicht, ersatzweise Google, Modell Gemini). Dadurch haben die Möbel im Foto die richtige Größe. Wenn Sie auf „Ins Foto einsetzen“ klicken, sendet der Browser das Foto des Raums und die Möbelfotos auf demselben Weg an den Anbieter des Modells, das das Bild erstellt (derzeit OpenAI, Modell GPT Image; lehnt dieses ab, ersatzweise Google, Modell Gemini). Anschließend gelangt das fertige Bild, ebenfalls über OpenRouter, an das Modell Google Gemini, das erkennt, an welcher Stelle im Bild jedes Möbelstück steht, damit Punkte mit den Namen angezeigt werden können. Das fertige Bild und die Positionen der Möbel gehen an Ihren Browser zurück. Wenn wir den Modellanbieter wechseln, aktualisieren wir diese Information.
 - **Speicherdauer:** Wir speichern weder Fotos noch Visualisierungen auf unseren Servern und verknüpfen sie mit keinem Profil. Unser Server protokolliert nur technische Daten: Modellname, Status und Antwortzeit, ohne Fotos. Die Visualisierung befindet sich nur in Ihrem Browser: Damit Sie nach dem Ansehen eines Möbelstücks zu ihr zurückkehren können, hält der Browser sie zusammen mit dem Foto im Speicher dieses Tabs (`sessionStorage`), bis Sie den Tab schließen oder auf „Neu beginnen“ klicken. Wie lange OpenRouter und die Modellanbieter die übermittelten Daten speichern dürfen (zum Beispiel zur Erkennung von Missbrauch), regeln deren Bedingungen [do uzupełnienia: Kontoeinstellungen von OpenRouter prüfen, einschließlich des Modus ohne Datenspeicherung, sowie die Auftragsverarbeitungsverträge].
 - **Empfänger:** die oben genannten Stellen, die Daten in unserem Auftrag verarbeiten (Abschnitt 3).
 - **Übermittlung in Länder außerhalb des EWR:** OpenRouter, OpenAI und Google haben ihren Sitz in den USA. Wir übermitteln die Daten nach den in Abschnitt 4 beschriebenen Grundsätzen [do weryfikacji przez prawnika].
@@ -99,7 +99,7 @@ Die Visualisierungsfunktion im Einrichtungsberater setzt ausgewählte Liveo-Möb
 
 <h3 id="pliki-cookie-i-pamiec-przegladarki">Cookies und Browserspeicher</h3>
 
-Die Website nutzt den Speicher Ihres Browsers (Cookies, `localStorage`) wie folgt:
+Die Website nutzt den Speicher Ihres Browsers (Cookies, `localStorage`, `sessionStorage`) wie folgt:
 
 | Wofür | Art | Einwilligung erforderlich? |
 |---|---|---|
@@ -107,9 +107,11 @@ Die Website nutzt den Speicher Ihres Browsers (Cookies, `localStorage`) wie folg
 | Speichern von Einstellungen (z. B. geschlossene Hinweise, gewählte Listenansicht), nur in Ihrem Browser | `localStorage` | nein, notwendig für eine Funktion, die Sie anfordern [do weryfikacji] |
 | Beispielbestellungen in der DEMO-Version des Partnerbereichs | `localStorage` | nein, funktioniert nur in Ihrem Browser |
 | Rückkehr zum Einrichtungsberater nach dem Ansehen eines Möbelstücks: Foto des Raums, ausgewählte Möbel und Visualisierung, nur in diesem Browser-Tab, gelöscht beim Schließen des Tabs oder beim Klick auf „Neu beginnen“ | `sessionStorage` | nein, notwendig für eine Funktion, die Sie anfordern [do weryfikacji] |
-| Besuchsstatistiken (Google Analytics 4) | Cookies `_ga`, `_ga_*` | ja, nur nach Ihrer Einwilligung |
+| Gespräch mit dem Berater im Chat (Inhalt der Nachrichten, ausgewählter Raum, Preislimit und Farben, ohne Foto), nur in diesem Browser-Tab, bis zum Schließen des Tabs oder zum Klick auf „Neu beginnen“ | `sessionStorage` | nein, notwendig für eine Funktion, die Sie anfordern [do weryfikacji] |
+| Speichern der Postleitzahl, um sie beim nächsten Mal vorzuschlagen | `localStorage` | ja, nur nach Ihrer Einwilligung |
+| Besuchsstatistiken (Google Analytics 4), derzeit deaktiviert | Cookies `_ga`, `_ga_*` | ja, nur nach Ihrer Einwilligung |
 
-Ihre Einwilligung in einwilligungspflichtige Cookies können Sie jederzeit in den „Cookie-Einstellungen“ in der Fußzeile der Website ändern. Sie können Cookies und Websitedaten auch in den Browsereinstellungen löschen. Diese Regeln ergeben sich aus den Vorschriften des Gesetzes über elektronische Kommunikation (Prawo komunikacji elektronicznej) [do weryfikacji: aktuelle Vorschrift].
+Derzeit verwendet die Website keine einwilligungspflichtigen Cookies und fragt daher nicht nach einer Einwilligung. Wenn wir die Statistiken aktivieren, bitten wir um Ihre Einwilligung, und in der Fußzeile erscheint die Schaltfläche „Cookie-Einstellungen“, über die Sie sie jederzeit ändern können. Sie können Cookies und Websitedaten auch in den Browsereinstellungen löschen. Diese Regeln ergeben sich aus den Vorschriften des Gesetzes über elektronische Kommunikation (Prawo komunikacji elektronicznej) [do weryfikacji: aktuelle Vorschrift].
 
 <h2 id="3-komu-przekazujemy-dane">3. An wen geben wir Daten weiter?</h2>
 

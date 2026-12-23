@@ -6,7 +6,7 @@ description: "Terms of use of the Liveo Meble website: furniture catalogue, stor
 status: "wzor"
 legalReview: "wymagana"
 version: "0.1 (draft)"
-updated: "2026-10-20"
+updated: "2026-12-23"
 effectiveFrom: "[do uzupełnienia]"
 ---
 
@@ -49,7 +49,7 @@ This English version is a translation provided for convenience. The Polish versi
 <h2 id="5-jak-traktowac-informacje-o-meblach">§ 5. How should information about furniture be treated?</h2>
 
 1. The Website is for information purposes. **Liveo does not sell furniture through the Website.** Furniture can be bought in partner stores; you conclude the sales contract with the partner store, which is liable to you for the furniture's conformity with the contract.
-2. Furniture prices on the Website come from the liveomeble.pl shop and may differ from the prices in partner stores. The final price, availability and the cost of delivery and assembly are provided by the partner store. Information about furniture on the Website does not constitute an offer within the meaning of the Civil Code (Kodeks cywilny) [do weryfikacji przez prawnika].
+2. Furniture prices on the Website are given by Liveo and may differ from the prices in partner stores. The final price, availability and the cost of delivery and assembly are provided by the partner store. Information about furniture on the Website does not constitute an offer within the meaning of the Civil Code (Kodeks cywilny) [do weryfikacji przez prawnika].
 3. Information about furniture (dimensions, materials, colours, photos) comes from Liveo product data sheets.
 4. The colours of furniture on screen may differ from the actual colours, as they depend on screen settings and lighting. We give dimensions in centimetres as the external dimensions of the furniture [do uzupełnienia: permissible dimensional tolerances, if Liveo wishes to state them].
 5. The list of partner stores, their addresses, opening hours and collections are for information purposes. The distance to a store is calculated approximately.
@@ -60,7 +60,7 @@ This English version is a translation provided for convenience. The Polish versi
 1. The Interior adviser is an artificial intelligence system. We state this in the adviser window with every reply.
 2. The adviser suggests furniture from the Liveo catalogue based on a photo of a room or the content of the conversation. The suggestions are general tips, not an interior design project or professional advice. The adviser may make mistakes, in particular about colours and the type of room. Check the dimensions and colours of the furniture before buying.
 3. The adviser does not measure the room, does not check stock levels in stores and does not accept orders or complaints.
-4. The photo is analysed in the User's browser and is not sent to Liveo. The text of the conversation is passed to the language model provider in accordance with the Privacy policy.
+4. The colours in the photo are read by the User's browser. When the User chooses a piece of furniture to place, the photo is sent, with the User's consent, to AI models that read the perspective of the room, place the furniture and mark where each piece stands. The text of the conversation is passed to the language model provider in accordance with the Privacy policy.
 5. You must not send the Adviser unlawful content, photos showing other people without their consent, or personal data.
 6. Liveo may temporarily switch off the Adviser or limit the number of queries, e.g. in the event of a failure, technical work or abuse.
 

@@ -39,7 +39,7 @@ Eine Kommode im Schlafzimmer hat meist zwei Aufgaben. Sie nimmt gefaltete Kleidu
 
 ## Welche Maße hat eine Kommode fürs Schlafzimmer?
 
-Im Liveo-Katalog gibt es 87 Kommoden. Ihre Maße zeigen gut, welche Auswahl Sie haben:
+Die Maße der Liveo-Kommoden zeigen gut, welche Auswahl Sie haben:
 
 - **Breite:** von 54,5 bis 188 cm,
 - **Höhe:** von 75,4 bis 193,8 cm, wobei die Hälfte der Kommoden höchstens 87,5 cm hoch ist,

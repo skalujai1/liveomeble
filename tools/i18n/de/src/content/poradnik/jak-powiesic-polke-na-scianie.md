@@ -108,7 +108,7 @@ Nutzen Sie alle Befestigungspunkte, die die Anleitung zeigt. Ein langes Regal l�
 
 So viel, wie der Hersteller des Regals angibt, und nicht mehr, als die Dübel in der Wand halten. Es zählt das schwächere der beiden Glieder.
 
-Im Liveo-Sortiment gibt es 44 Wandregale. Sie wiegen ca. 4,6 bis 11,5 kg und sind 78,5–165 cm breit. Bei 12 davon gibt das Produktdatenblatt eine zulässige Belastung an: 3 oder 5 kg pro Fachboden. Das reicht für Fotos, Dekoration und leichtere Kleinigkeiten. Bücher wiegen mehr, als man denkt, stellen Sie bei einer solchen Grenze also nur wenige darauf.
+Die Wandregale von Liveo wiegen ca. 4,6 bis 11,5 kg und sind 78,5–165 cm breit. Bei einem Teil davon gibt das Produktdatenblatt eine zulässige Belastung an: 3 oder 5 kg pro Fachboden. Das reicht für Fotos, Dekoration und leichtere Kleinigkeiten. Bücher wiegen mehr, als man denkt, stellen Sie bei einer solchen Grenze also nur wenige darauf.
 
 Hängeschränke sind schwerer. Der [Hängeschrank FORREST FR16](/produkt/szafka-wiszaca-forrest-fr16/) wiegt ca. 22 kg und die [Hängevitrine FORREST FR17](/produkt/witryna-wiszaca-forrest-fr17/) ca. 32 kg, bevor Sie etwas hineinstellen. Ihre Glasböden haben eine zulässige Belastung von 2,5 kg.
 

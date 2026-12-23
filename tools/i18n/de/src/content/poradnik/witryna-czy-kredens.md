@@ -20,7 +20,7 @@ links:
   room: "jadalnia"
 faq:
   - q: "Was ist besser fürs Esszimmer: Vitrine oder Sideboard?"
-    a: "Ein Sideboard, wenn Sie viel Stauraum und eine Abstellfläche nahe am Tisch brauchen. Eine Vitrine, wenn Sie Gläser und Porzellan zeigen möchten, aber wenig Bodenfläche haben. 17 Liveo-Kollektionen haben beide Möbel, Sie können sie also nebeneinanderstellen."
+    a: "Ein Sideboard, wenn Sie viel Stauraum und eine Abstellfläche nahe am Tisch brauchen. Eine Vitrine, wenn Sie Gläser und Porzellan zeigen möchten, aber wenig Bodenfläche haben. Viele Liveo-Kollektionen haben beide Möbel, Sie können sie also nebeneinanderstellen."
   - q: "Vitrine oder Regal für Bücher?"
     a: "Für viele Bücher eignet sich ein Regal oder eine Vitrine mit Böden aus Spanplatte besser, denn Glasböden sind bei Liveo-Möbeln nur bis 2,5–3 kg belastbar. Ein Boden aus Spanplatte trägt meist bis 5 kg, verteilen Sie schwere Bildbände also auf mehrere Böden. Hinter dem Glas einer Vitrine verstauben Bücher weniger."
   - q: "Wie viel darf man auf einen Glasboden in der Vitrine stellen?"
@@ -48,7 +48,7 @@ Vitrine oder Sideboard? Diese Frage stellt sich beim Einrichten fast jedes Esszi
 
 Eine Vitrine ist hoch und schmal, hat Glastüren und dient vor allem dazu, Dinge zu zeigen. Ein Sideboard ist niedriger und breiter, verbirgt mehr hinter geschlossenen Türen und hat eine Abdeckplatte. Ein Regal hat offene Böden, manchmal mit einem geschlossenen Schrankfach.
 
-Im Handel verschwimmen diese Grenzen. Im Liveo-Katalog haben 19 von 20 Sideboards einen verglasten Teil in der Front, und eine niedrige Vitrine hat ähnliche Proportionen wie ein Sideboard. Achten Sie deshalb nicht nur auf den Namen, sondern auch auf die Proportionen, den Glasanteil und darauf, was sich hinter den geschlossenen Türen verbirgt.
+Im Handel verschwimmen diese Grenzen. Im Liveo-Katalog haben fast alle Sideboards einen verglasten Teil in der Front, und eine niedrige Vitrine hat ähnliche Proportionen wie ein Sideboard. Achten Sie deshalb nicht nur auf den Namen, sondern auch auf die Proportionen, den Glasanteil und darauf, was sich hinter den geschlossenen Türen verbirgt.
 
 | Merkmal | Vitrine | Sideboard | Regal |
 |---|---|---|---|
@@ -60,15 +60,15 @@ Im Handel verschwimmen diese Grenzen. Im Liveo-Katalog haben 19 von 20 Sideboard
 
 ## Welche Maße haben Vitrine, Sideboard und Regal?
 
-Alle drei sind ähnlich tief, ca. 40 cm. Sie unterscheiden sich in Höhe und Breite, also darin, wie viel Wand- und Bodenfläche sie belegen. Im Liveo-Katalog gibt es 71 Vitrinen, 20 Sideboards und 18 [Regale](/meble/regaly/). Ihre Maße sehen so aus:
+Alle drei sind ähnlich tief, ca. 40 cm. Sie unterscheiden sich in Höhe und Breite, also darin, wie viel Wand- und Bodenfläche sie belegen. So sehen die Maße der Vitrinen, Sideboards und [Regale](/meble/regaly/) im Liveo-Katalog aus:
 
-| Möbel (Anzahl der Modelle) | Breite | Höhe | Tiefe |
+| Möbel | Breite | Höhe | Tiefe |
 |---|---|---|---|
-| Hohe Vitrine (52) | 47,5–93 cm | 191,4–200,4 cm | 37–41,5 cm |
-| Niedrige Vitrine (18) | 83–128 cm | 127,4–160,5 cm | 38,5–40,5 cm |
-| Hohes Sideboard (12) | 90–128 cm | 130–147 cm | 39–40 cm |
-| Niedriges Sideboard (8) | 144,4–159,5 cm | 84–104,6 cm | 39,5–41,5 cm |
-| Regal (18) | 54,5–71,5 cm | 192–198 cm | 38,5–40 cm |
+| Hohe Vitrine | 47,5–93 cm | 191,4–200,4 cm | 37–41,5 cm |
+| Niedrige Vitrine | 83–128 cm | 127,4–160,5 cm | 38,5–40,5 cm |
+| Hohes Sideboard | 90–128 cm | 130–147 cm | 39–40 cm |
+| Niedriges Sideboard | 144,4–159,5 cm | 84–104,6 cm | 39,5–41,5 cm |
+| Regal | 54,5–71,5 cm | 192–198 cm | 38,5–40 cm |
 
 Daraus folgt ein einfacher Schluss. Eine schmale Vitrine mit 55 cm Breite belegt ca. 0,2 m² Boden, ein niedriges Sideboard mit 150 cm Breite ca. 0,6 m², also fast dreimal so viel. Dafür bietet das Sideboard eine Abdeckplatte in ca. 85–105 cm Höhe, auf die Sie beim Essen eine Lampe oder eine Servierplatte stellen können.
 
@@ -82,7 +82,7 @@ Entscheidend ist die Belastbarkeit der Böden. Laut den Liveo-Produktdatenblätt
 
 Auch Bücher gehören auf Böden aus Spanplatte. Hinter dem Glas einer Vitrine verstauben sie weniger, im offenen Regal sind sie griffbereit.
 
-Für Besteck und Tischdecken brauchen Sie Schubladen, und die haben Sideboards nicht immer. Im Liveo-Katalog haben 3 von 20 Sideboards Schubladen, zum Beispiel das [Sideboard NAOMI NA04](/produkt/kredens-naomi-na04/) mit drei Schubladen. Hat das gewählte Sideboard keine, stellen Sie eine Kommode aus derselben Kollektion dazu.
+Für Besteck und Tischdecken brauchen Sie Schubladen, und die haben Sideboards nicht immer. Im Liveo-Katalog haben nur wenige Sideboards Schubladen, zum Beispiel das [Sideboard NAOMI NA04](/produkt/kredens-naomi-na04/) mit drei Schubladen. Hat das gewählte Sideboard keine, stellen Sie eine Kommode aus derselben Kollektion dazu.
 
 Bei Liveo-Vitrinen ist die Front meist aus gehärtetem Sicherheitsglas mit 4–5 mm Stärke. Bricht es, zerfällt es in kleine, stumpfe Stücke. Getöntes Glas in Graphit oder Bronze lässt weniger vom Inhalt sehen und verzeiht daher, wenn nicht alles akkurat steht. Eine LED-Beleuchtung ist bei den meisten Liveo-Vitrinen optional erhältlich.
 
@@ -134,7 +134,7 @@ Verwenden Sie Dübel, die zur Wandart passen: Für Beton und Ziegel brauchen Sie
 
 ### Was ist besser fürs Esszimmer: Vitrine oder Sideboard?
 
-Ein Sideboard, wenn Sie viel Stauraum und eine Abstellfläche nahe am Tisch brauchen. Eine Vitrine, wenn Sie Gläser und Porzellan zeigen möchten, aber wenig Bodenfläche haben. 17 Liveo-Kollektionen haben beide Möbel, Sie können sie also nebeneinanderstellen.
+Ein Sideboard, wenn Sie viel Stauraum und eine Abstellfläche nahe am Tisch brauchen. Eine Vitrine, wenn Sie Gläser und Porzellan zeigen möchten, aber wenig Bodenfläche haben. Viele Liveo-Kollektionen haben beide Möbel, Sie können sie also nebeneinanderstellen.
 
 ### Vitrine oder Regal für Bücher?
 

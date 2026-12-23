@@ -30,7 +30,7 @@ faq:
     a: "Algunas tiendas asociadas ofrecen montaje. El coste y la fecha del montaje los acuerdas directamente con la tienda donde compras los muebles."
 factCheck:
   - "Datos de Liveo de las fichas de producto (src/data/products.json, a 17.12.2026): 509 muebles, todos «para montar en casa»; instrucciones de montaje en PDF para 497 muebles, incluidos los 56 armarios, las 87 cómodas y las 48 camas; el campo «incluido» enumera instrucciones y herrajes de montaje para 490 muebles y solo instrucciones para 19 (colecciones PANDORA y PRISCO); los datos no indican si se incluyen tacos."
-  - "Bultos (products.json): armarios de 2–7 bultos (lo más habitual 3, 26 de 56), bulto más pesado de 18,25–51,9 kg, el más largo de 185–244 cm, peso neto del armario de 42,63–191,9 kg; cómodas de 1–4 bultos (lo más habitual 3, 44 de 87), bulto más pesado de 15,1–34,6 kg, el más largo de 93–200 cm; camas de 2–7 bultos (lo más habitual 6, 20 de 48), bulto más pesado de 23,6–39,1 kg, el más largo de 205–221 cm; camas con arcón para la ropa de cama de 65,05–132,55 kg netos; patas regulables en 34 de los 391 muebles con descripción de las patas."
+  - "Bultos (products.json): armarios de 2–7 bultos (lo más habitual 3, 26 de 53), bulto más pesado de 18,25–51,9 kg, el más largo de 185–244 cm, peso neto del armario de 42,63–191,9 kg; cómodas de 1–4 bultos (lo más habitual 3, 44 de 87), bulto más pesado de 15,1–34,6 kg, el más largo de 93–200 cm; camas de 2–7 bultos (lo más habitual 6, 20 de 48), bulto más pesado de 23,6–39,1 kg, el más largo de 205–221 cm; camas con arcón para la ropa de cama de 66,8–132,55 kg netos; patas regulables en 34 de los 391 muebles con descripción de las patas."
   - "Atornillador: par bajo en el embrague, velocidad más lenta, atornillador alineado con el tornillo, un par demasiado alto puede agrietar el tablero (Media Expert, «Jak prawidłowo używać wkrętarki?»); apriete final de las piezas delicadas, como las bisagras, con un destornillador manual (Castorama, «Jak skręcać meble?», castorama.pl/jak-skrecac-meble-ins-66152.html)."
   - "Orden de montaje del cuerpo: pernos de las excéntricas, cuerpo sobre una superficie plana, diagonales iguales y luego la trasera de HDF clavada en todo el contorno (instrucciones de montaje de muebles modulares, p. ej. b2b-partner.pl/file/39757/1261152_pl.pdf); puertas torcidas y movimiento por una mala geometría del cuerpo y por excéntricas y tornillos confirmat flojos (cenauslug.pl, «Dlaczego szafa chwieje się po złożeniu?», «Dlaczego drzwi w nowo złożonej szafie są krzywe?»); no mover los muebles terminados tirando de las patas (instrucciones de los fabricantes)."
   - "Bisagras ocultas: ajuste en tres dimensiones (Blum, CLIP top, montaje y ajuste, blum.com); ajuste gradual, comprobando con las puertas cerradas (Castorama, «Jak wyregulować zawiasy»). Niveladores regulables cuando las patas no son regulables (Castorama, «Szafki stojące i wiszące: jak je odpowiednio wypoziomować»)."
@@ -61,11 +61,11 @@ Los armarios y las cómodas suelen llegar en tres bultos, y las camas, en seis. 
 
 | Muebles Liveo | Número de bultos | Bulto más pesado | Bulto más largo |
 |---|---|---|---|
-| Armarios (56) | 2–7, lo más habitual 3 | 18–52 kg | 185–244 cm |
+| Armarios (53) | 2–7, lo más habitual 3 | 18–52 kg | 185–244 cm |
 | Cómodas (87) | 1–4, lo más habitual 3 | 15–35 kg | 93–200 cm |
 | Camas (48) | 2–7, lo más habitual 6 | 24–39 kg | 205–221 cm |
 
-El número, las medidas y el peso de los bultos de cada mueble los indicamos en su ficha de producto, en el apartado «Bultos». Viene bien para subirlos por la escalera y meterlos en el ascensor. Lleva los bultos largos y pesados entre dos personas. Un armario Liveo montado pesa de unos 43 a 192 kg, y una cama con arcón, de unos 65 a 133 kg.
+El número, las medidas y el peso de los bultos de cada mueble los indicamos en su ficha de producto, en el apartado «Bultos». Viene bien para subirlos por la escalera y meterlos en el ascensor. Lleva los bultos largos y pesados entre dos personas. Un armario Liveo montado pesa de unos 43 a 192 kg, y una cama con arcón, de unos 67 a 133 kg.
 
 ## ¿Qué herramientas hacen falta para montar muebles?
 
@@ -103,7 +103,7 @@ Antes de empezar, comprueba la altura de la habitación. Al levantarlo, el later
 - Monta el armario junto al sitio donde irá. Necesitas una zona de suelo libre algo más larga que la altura del armario.
 - Mide las diagonales antes de fijar la trasera, igual que con la cómoda. Un cuerpo que no está a escuadra significa puertas torcidas después.
 - Levanta el armario entre dos personas y no lo muevas tirando de las patas ni del zócalo.
-- Comprueba con un nivel de burbuja que está recto en ambas direcciones. En la oferta de Liveo, 34 de los 391 muebles con descripción de las patas tienen patas regulables. En un suelo irregular, ayudan los calzos o los niveladores regulables.
+- Comprueba con un nivel de burbuja que está recto en ambas direcciones. Solo algunos muebles Liveo tienen patas regulables. En un suelo irregular, ayudan los calzos o los niveladores regulables.
 - Cuelga las puertas solo cuando el cuerpo esté nivelado.
 - Fija el armario a la pared antes de meter la ropa.
 

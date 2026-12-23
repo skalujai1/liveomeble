@@ -90,12 +90,12 @@
   "Kolekcja {col.name} we wnętrzu": "Colección {col.name} en un interior"
  },
  "src/components/Form.astro": {
-  "Wpisz pełny adres strony, np. https://sklep.pl.": "Escribe la dirección completa de la web, p. ej. https://tienda.es.",
   "Zaznacz, że znasz zasady przetwarzania danych.": "Marca la casilla para confirmar que conoces cómo tratamos tus datos.",
-  "adres z zakładki Kontakt": "la dirección de la página de Contacto",
   "Wersja demonstracyjna: dane są poprawne, ale formularz niczego nie wysłał.": "Versión de demostración: los datos son correctos, pero el formulario no ha enviado nada.",
   "Nie wypełniaj tego pola": "No rellenes este campo",
-  "Zapoznałem(-am) się z informacją o przetwarzaniu danych osobowych.": "He leído la información sobre el tratamiento de mis datos personales."
+  "Zapoznałem(-am) się z informacją o przetwarzaniu danych osobowych.": "He leído la información sobre el tratamiento de mis datos personales.",
+  "Wpisz adres strony, np. www.sklep.pl.": "Escribe la dirección de la web, p. ej. www.tienda.es.",
+  "Wybierz kolekcje (${opts.length})": "Elige colecciones (${opts.length})"
  },
  "src/components/HomeHero.astro": {
   "Meble z kolekcji ${c.name} w aranżacji": "Muebles de la colección ${c.name} en un ambiente",
@@ -107,7 +107,8 @@
   "Kolekcje Liveo": "Colecciones Liveo",
   "Wybierz kolekcję": "Elige una colección",
   "Zobacz kolekcję {s.c.name}": "Ver la colección {s.c.name}",
-  "slajd": "diapositiva"
+  "slajd": "diapositiva",
+  "karuzela": "carrusel"
  },
  "src/components/LangSwitch.astro": {
   "Język · Language · Sprache": "Idioma · Language · Język"
@@ -166,7 +167,7 @@
   "Szukaj mebla albo salonu": "Busca un mueble o una tienda",
   "Szukaj": "Buscar",
   "Gdzie kupić": "Dónde comprar",
-  "np. DT04, biała komoda, 35-060": "p. ej. DT04, cómoda blanca, 35-060",
+  "np. DT04, biała komoda, 35-060": "p. ej. DT04, cama, 35-060",
   "Zamknij wyszukiwarkę": "Cerrar el buscador"
  },
  "src/components/StoreDirectory.astro": {
@@ -182,7 +183,7 @@
   "Meble Przykładowe s.c. (DEMO)": "Muebles de Ejemplo S.L. (DEMO)"
  },
  "src/layouts/BaseLayout.astro": {
-  "Liveo Meble — kolekcje mebli do całego domu": "Liveo Meble — colecciones de muebles para toda la casa"
+  "Liveo Meble: kolekcje mebli do całego domu": "Liveo Meble: colecciones de muebles para toda la casa"
  },
  "src/lib/articles.ts": {
   "Poradnik ${a.id}: slug \"${a.data.slug}\" musi być równy nazwie pliku": "Guía ${a.id}: el slug \"${a.data.slug}\" debe coincidir con el nombre del archivo"
@@ -191,7 +192,7 @@
   "${img.base}-${w}.webp ${w}w": "${img.base}-${w}.webp ${w}w",
   "Kolekcja ${c.name} w aranżacji": "Colección ${c.name} en un ambiente",
   "Kolekcja ${c.name} ${roomLocative(roomSlug)}": "Colección ${c.name} ${roomLocative(roomSlug)}",
-  "[images] ROOM_PICKS: brak aranżacji „${pick.name}” dla pomieszczenia ${roomSlug} — po zmianie kart popraw nazwę pliku": "[images] ROOM_PICKS: no hay ambiente «${pick.name}» para la estancia ${roomSlug} — corrige el nombre del archivo cuando cambien las fichas",
+  "[images] ROOM_PICKS: brak aranżacji „${pick.name}” dla pomieszczenia ${roomSlug} — po zmianie kart popraw nazwę pliku": "[images] ROOM_PICKS: no hay ambiente «${pick.name}» para la estancia ${roomSlug}, corrige el nombre del archivo cuando cambien las fichas",
   "Kolekcja REMI w pokoju młodzieżowym": "Colección REMI en la habitación juvenil",
   "Biurko z kolekcji KUBO": "Escritorio de la colección KUBO",
   "w salonie": "en el salón",
@@ -223,7 +224,9 @@
   "Kontakt": "Contacto",
   "## Najczęstsze pytania": "## Preguntas frecuentes",
   "## Artykuły z bloga": "## Artículos del blog",
-  "Źródło: ${abs(": "Fuente: ${abs("
+  "Źródło: ${abs(": "Fuente: ${abs(",
+  "> Liveo nie ma własnych salonów i nie sprzedaje mebli na tej stronie: meble kupuje się w salonach partnerskich, które podają ostateczną cenę i termin dostawy. Ceny na stronach mebli podaje Liveo.": "> Liveo no tiene tiendas propias ni vende muebles en esta web: los muebles se compran en tiendas asociadas, que indican el precio final y el plazo de entrega. Los precios de las fichas de producto los indica Liveo.",
+  "- [Doradca wnętrz](${abs('/doradca-wnetrz/')}): asystent AI, który dobiera komplet z jednej kolekcji do zdjęcia pokoju i pokazuje wybrane meble na tym zdjęciu; kolory odczytuje przeglądarka, a gdy klient wybierze mebel do wstawienia, zdjęcie trafia za jego zgodą do modeli AI, które odczytują perspektywę pokoju, wstawiają meble i zaznaczają, gdzie stoją.": "- [Asesor de interiores](${abs('/doradca-wnetrz/')}): asistente de IA que elige un conjunto de una sola colección para la foto de una estancia y muestra los muebles elegidos en esa foto; el navegador lee los colores y, cuando la persona elige un mueble para colocarlo, la foto se envía, con su consentimiento, a modelos de IA que leen la perspectiva de la estancia, colocan los muebles y marcan dónde está cada uno."
  },
  "src/lib/pricing.js": {
   "${neg ? '−' : ''}${grouped}${dec === '00' ? '' : ',' + dec}${NBSP}zł": "${neg ? '−' : ''}${grouped}${dec === '00' ? '' : ',' + dec}${NBSP}zł"
@@ -234,7 +237,7 @@
  },
  "src/pages/[legal].astro": {
   "Strona prawna ${doc.id}: slug \"${doc.data.slug}\" musi być równy nazwie pliku": "Página legal ${doc.id}: el slug \"${doc.data.slug}\" debe coincidir con el nombre del archivo",
-  "Strona prawna ${doc.id} ma status \"${doc.data.status}\" — do publikacji potrzebny „zatwierdzony” (weryfikacja prawnika).": "La página legal ${doc.id} tiene el estado \"${doc.data.status}\" — para publicarla hace falta el estado «zatwierdzony» (aprobado tras revisión legal).",
+  "Strona prawna ${doc.id} ma status \"${doc.data.status}\" — do publikacji potrzebny „zatwierdzony” (weryfikacja prawnika).": "La página legal ${doc.id} tiene el estado \"${doc.data.status}\", para publicarla hace falta el estado «zatwierdzony» (aprobado tras revisión legal).",
   "Spis treści": "Índice",
   "Wersja {d.version}": "Versión {d.version}",
   "Aktualizacja: {dateLong(d.updated)}": "Actualización: {dateLong(d.updated)}",
@@ -272,11 +275,11 @@
   "Wszystkie kolekcje": "Todas las colecciones",
   "Wszystkie meble": "Todos los muebles",
   "Pokaż pokój, a dobierzemy komplet": "Enséñanos tu habitación y te proponemos un conjunto",
-  "Doradca wnętrz rozpozna pomieszczenie i jego kolory, a potem zaproponuje meble z jednej kolekcji, które do nich pasują. Zdjęcie zostaje na Twoim urządzeniu.": "El asesor de interiores reconoce la estancia y sus colores y después propone muebles de una sola colección que combinan con ellos. La foto se queda en tu dispositivo.",
   "Otwórz doradcę wnętrz": "Abrir el asesor de interiores",
   "Jak to działa": "Cómo funciona",
   "Polecane meble": "Muebles recomendados",
-  "Znajdź salon partnerski": "Encuentra una tienda asociada"
+  "Znajdź salon partnerski": "Encuentra una tienda asociada",
+  "Doradca wnętrz rozpozna pomieszczenie i jego kolory, a potem zaproponuje meble z jednej kolekcji, które do nich pasują. Kolory odczytuje Twoja przeglądarka. Gdy wybierzesz mebel do wstawienia, zdjęcie trafia za Twoją zgodą do modeli AI, które odczytują perspektywę pokoju, wstawiają meble i zaznaczają, gdzie stoją.": "El asesor de interiores reconoce la estancia y sus colores y después propone muebles de una sola colección que combinan con ellos. Tu navegador lee los colores. Cuando elijas un mueble para colocarlo, la foto se enviará, con tu consentimiento, a modelos de IA que leen la perspectiva de la estancia, colocan los muebles y marcan dónde está cada uno."
  },
  "src/pages/kolekcje/[slug].astro": {
   "wszystkie meble": "todos los muebles",
@@ -284,7 +287,6 @@
   "Kolekcje": "Colecciones",
   "Kolekcja ${c.name} w aranżacji": "Colección ${c.name} en un ambiente",
   "Kolekcja ${c.name}": "Colección ${c.name}",
-  "Kolekcja ${c.name}, kolejna aranżacja": "Colección ${c.name}, otro ambiente",
   "W kolekcji: ${productCount(list.length)}.": "En la colección: ${productCount(list.length)}.",
   "Więcej sklepów z tą kolekcją": "Más tiendas con esta colección",
   "Aranżacje z materiałów Liveo. Kolory na ekranie mogą nieco różnić się od rzeczywistych.": "Ambientes de los materiales de Liveo. Los colores en pantalla pueden diferir ligeramente de los reales.",
@@ -314,7 +316,8 @@
   "od ${formatPrice(minPrice)} do ${formatPrice(maxPrice!)}": "de ${formatPrice(minPrice)} a ${formatPrice(maxPrice!)}",
   "Meble do {r.genitive}": "Muebles para {r.genitive}",
   "{t.plural} w kolekcjach": "{t.plural} por colección",
-  "${t.plural}: lista": "${t.plural}: lista"
+  "${t.plural}: lista": "${t.plural}: lista",
+  "Kolekcja ${colls[0].name}, aranżacja": "Colección ${colls[0].name}, ambiente"
  },
  "src/pages/meble/index.astro": {
   "Meble": "Muebles"
@@ -374,12 +377,13 @@
   "${p.name}, aranżacja kolekcji ${c.name}": "${p.name}, ambiente de la colección ${c.name}",
   "Zobacz całą kolekcję {c.name}": "Ver toda la colección {c.name}",
   "(otwiera się w nowej karcie)": "(se abre en una pestaña nueva)",
-  "{name} przychodzi w {n} {word}{weight}. Wymiary paczek są w sekcji „Wymiary”.": "{name} llega en {n} {word}{weight}. Las medidas de los bultos están en la sección «Medidas».",
+  "{name} przychodzi w {n} {word}{weight}. Wymiary paczek są w sekcji „Wymiary”.": "El modelo {name} llega en {n} {word}{weight}. Las medidas de los bultos están en la sección «Medidas».",
   "paczce": "bulto",
-  "paczkach": "bultos"
+  "paczkach": "bultos",
+  "Kolekcja ${c.name}, aranżacja": "Colección ${c.name}, ambiente"
  },
  "src/pages/robots.txt.ts": {
-  "# Liveo Meble — ${SITE_URL}\nUser-agent: *\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# Boty wyszukiwania AI (odpowiedzi z cytowaniem źródła)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# [do decyzji klienta] boty trenujące modele (GPTBot, ClaudeBot, Google-Extended, CCBot):\n# aby zablokować, dopisz dla każdego:  User-agent: GPTBot  +  Disallow: /\n\nSitemap: ${SITE_URL}/sitemap-index.xml\n": "# Liveo Meble — ${SITE_URL}\nUser-agent: *\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# Bots de búsqueda con IA (respuestas que citan la fuente)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# [do decyzji klienta] bots que entrenan modelos (GPTBot, ClaudeBot, Google-Extended, CCBot):\n# para bloquearlos, añade para cada uno:  User-agent: GPTBot  +  Disallow: /\n\nSitemap: ${SITE_URL}/sitemap-index.xml\n"
+  "# Liveo Meble — ${SITE_URL}\nUser-agent: *\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# Boty wyszukiwania AI (odpowiedzi z cytowaniem źródła)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# [do decyzji klienta] boty trenujące modele (GPTBot, ClaudeBot, Google-Extended, CCBot):\n# aby zablokować, dopisz dla każdego:  User-agent: GPTBot  +  Disallow: /\n\nSitemap: ${SITE_URL}/sitemap-index.xml\n": "# Liveo Meble: ${SITE_URL}\nUser-agent: *\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# Bots de búsqueda con IA (respuestas que citan la fuente)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# [do decyzji klienta] bots que entrenan modelos (GPTBot, ClaudeBot, Google-Extended, CCBot):\n# para bloquearlos, añade para cada uno:  User-agent: GPTBot  +  Disallow: /\n\nSitemap: ${SITE_URL}/sitemap-index.xml\n"
  },
  "src/pages/strefa-partnera.astro": {
   "Salon Meblowy Przykład (DEMO)": "Tienda de Muebles Ejemplo (DEMO)",
@@ -414,7 +418,6 @@
   "Twoje zdjęcie pokoju": "La foto de tu habitación",
   "Analizuję zdjęcie w Twojej przeglądarce…": "Analizando la foto en tu navegador…",
   "Bez zdjęcia doradca dobiera meble w uniwersalnej, jasnej kolorystyce. Zdjęcie możesz dodać w każdej chwili.": "Sin foto, el asesor elige muebles en colores claros y versátiles. Puedes añadir una foto en cualquier momento.",
-  "Widzę **kuchnię**${styleTxt}${pal}. Do kuchni z częścią jadalną pasują meble z jadalni, czyli stoły i kredensy, więc zaznaczyłem jadalnię.": "Veo una **cocina**${styleTxt}${pal}. A una cocina con zona de comedor le van bien muebles de comedor, como mesas y aparadores, así que he marcado el comedor.",
   "To **puste pomieszczenie**${pal}. Wybierz, czym ma być.": "Es una **habitación vacía**${pal}. Elige qué quieres que sea.",
   "Nie mam pewności, jakie to pomieszczenie. Wybierz je poniżej.": "No estoy seguro de qué estancia es. Elígela abajo.",
   "Widzę na zdjęciu pojedynczy mebel. Najlepiej działam ze zdjęciem całego pomieszczenia, ale mogę dobrać meble w podobnej kolorystyce. Wybierz pomieszczenie.": "Veo un solo mueble en la foto. Funciono mejor con una foto de toda la habitación, pero puedo elegir muebles en colores parecidos. Elige una estancia.",
@@ -453,13 +456,12 @@
   "Meble z jednej kolekcji ${forWhom}.": "Muebles de una sola colección ${forWhom}.",
   "Kolekcja ${s.collection}": "Colección ${s.collection}",
   "pusta odpowiedź": "respuesta vacía",
-  "[Liveo] asystent AI niedostępny — tryb lokalny": "[Liveo] asistente de IA no disponible — modo local",
+  "[Liveo] asystent AI niedostępny — tryb lokalny": "[Liveo] asistente de IA no disponible, modo local",
   "Kontakt z Liveo": "Contactar con Liveo",
   "Ceny podaje salon partnerski, więc doradca nie dobiera mebli po cenie.": "Los precios los fija la tienda asociada, así que el asesor no elige muebles por precio.",
   "W ofercie Liveo nie ma mebli łazienkowych.": "Liveo no fabrica muebles de baño.",
   "Do garażu nasze meble raczej się nie sprawdzą.": "Nuestros muebles no encajan bien en un garaje.",
   "Liveo tworzy meble do wnętrz i nie ma w ofercie mebli ogrodowych ani balkonowych.": "Liveo fabrica muebles de interior y no tiene muebles de jardín ni de terraza.",
-  "W sprawach zamówień, dostawy, montażu i gwarancji pomoże obsługa klienta Liveo.": "Para pedidos, entregas, montaje y garantía, te ayudará la atención al cliente de Liveo.",
   "do ${formatPrice(q.maxPrice)} za mebel": "hasta ${formatPrice(q.maxPrice)} por mueble",
   "najpierw tańsze": "primero los más baratos",
   "jaśniejsze meble": "muebles más claros",
@@ -510,7 +512,18 @@
   "Zastąp innym meblem": "Sustituir por otro mueble",
   "Zastąp": "Sustituir",
   "Zastąp i wstaw do zdjęcia": "Sustituir y colocar en la foto",
-  "do ${formatPrice(S.maxPrice)}": "hasta ${formatPrice(S.maxPrice)}"
+  "do ${formatPrice(S.maxPrice)}": "hasta ${formatPrice(S.maxPrice)}",
+  "Analiza trwa dłużej niż zwykle. Możesz poczekać albo wybrać pomieszczenie poniżej.": "El análisis está tardando más de lo habitual. Puedes esperar o elegir una estancia abajo.",
+  "Pokaż komplety": "Ver conjuntos",
+  "Wybierz pomieszczenie": "Elige una estancia",
+  "Wybierz meble": "Elige muebles",
+  "brak zgody": "sin consentimiento",
+  "Zamknij komunikat": "Cerrar el mensaje",
+  "Dostawę, montaż i reklamacje załatwia salon, w którym kupujesz mebel. Do Liveo napiszesz albo zadzwonisz przez stronę Kontakt.": "De la entrega, el montaje y las reclamaciones se encarga la tienda donde compras el mueble. Para escribir o llamar a Liveo, ve a la página de Contacto.",
+  "Meble Liveo kupisz w salonach partnerskich. Wpisz kod pocztowy albo miasto, a zobaczysz najbliższe.": "Puedes comprar los muebles Liveo en tiendas asociadas. Escribe un código postal o una ciudad y verás las más cercanas.",
+  "Znajdź salon": "Encuentra una tienda",
+  "Meble w niższych cenach są na stronie Promocje.": "Los muebles rebajados están en la página de Ofertas.",
+  "Zobacz promocje": "Ver ofertas"
  },
  "src/scripts/analytics.ts": {
   "kod pocztowy": "kod pocztowy"
@@ -536,13 +549,17 @@
   "Usuń": "Eliminar",
   " · dostawa ${deliveryText(r)}": " · entrega ${deliveryText(r)}",
   "Dodaj co najmniej jedną pozycję z katalogu.": "Añade al menos un artículo del catálogo.",
-  "W wersji produkcyjnej zamówienie trafi do Navireo, a jego numer i status zobaczysz w zakładce „Zamówienia”.": "En la versión real, el pedido irá a Navireo y verás su número y su estado en la pestaña «Pedidos»."
+  "W wersji produkcyjnej zamówienie trafi do Navireo, a jego numer i status zobaczysz w zakładce „Zamówienia”.": "En la versión real, el pedido irá a Navireo y verás su número y su estado en la pestaña «Pedidos».",
+  "Dodano": "Añadido",
+  "brak": "ninguno"
  },
  "src/scripts/search.ts": {
   "Pokaż salony przy ${q}": "Ver tiendas cerca de ${q}",
   "Brak mebli dla „${q}”. Wpisz nazwę kolekcji, rodzaj albo symbol, np. DT04, albo kod pocztowy.": "No hay muebles para «${q}». Escribe el nombre de una colección, un tipo o una referencia, p. ej. DT04, o un código postal.",
   "Pokaż salony: ${c}": "Ver tiendas: ${c}",
-  "Pokaż wszystkie: ${countText(hits.length)}": "Ver todos: ${countText(hits.length)}"
+  "Pokaż wszystkie: ${countText(hits.length)}": "Ver todos: ${countText(hits.length)}",
+  "Nie udało się wczytać mebli. Spróbuj ponownie.": "No se han podido cargar los muebles. Inténtalo de nuevo.",
+  "Zobacz wszystkie meble": "Ver todos los muebles"
  },
  "src/content/pages/poradnik.json": {
   "Opublikowano: {date}": "Publicado: {date}",
@@ -618,11 +635,14 @@
   "kolorów": "colores",
   "kolekcja": "colección",
   "kolekcje": "colecciones",
-  "kolekcji": "colecciones"
+  "kolekcji": "colecciones",
+  "Cofnij": "Deshacer",
+  "Kolekcja ${c.name} zastąpiła poprzedni wybór. Wybrane meble: ${draft.length}.": "La colección ${c.name} ha sustituido la selección anterior. Muebles elegidos: ${draft.length}.",
+  "Przywrócono poprzedni wybór. Wybrane meble: ${draft.length}.": "Se ha recuperado la selección anterior. Muebles elegidos: ${draft.length}.",
+  "Kolekcja zastąpiła poprzedni wybór.": "La colección ha sustituido la selección anterior."
  },
  "src/lib/generator-fly.ts": {
   "Dąb Mavuella": "Roble Mavuella",
-  "Nazwy i wymiary robocze: czekamy na dane od Liveo.": "Nombres y medidas provisionales: esperamos los datos de Liveo.",
   "Szafka RTV": "Mueble TV",
   "Komoda": "Cómoda",
   "Komoda z witryną": "Cómoda con vitrina",
@@ -724,7 +744,6 @@
   "Pokaż salony": "Ver tiendas",
   "Salon partnerski": "Tienda asociada",
   "Znajdź salon w pobliżu": "Encuentra una tienda cerca",
-  "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie z wybraną kolekcją.": "Escribe tu código postal y te mostraremos las tiendas asociadas más cercanas con la colección elegida.",
   "Kroki samouczka": "Pasos de la guía",
   "Krok 1": "Paso 1",
   "Krok 2": "Paso 2",
@@ -733,17 +752,36 @@
   "Pomiń": "Omitir",
   "Wstecz": "Atrás",
   "Dalej": "Siguiente",
-  "Zaczynam": "Empezar"
+  "Zaczynam": "Empezar",
+  "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie i zaznaczymy te, które mają wybraną kolekcję w sklepie internetowym.": "Escribe tu código postal y te mostraremos las tiendas asociadas más cercanas y señalaremos las que tienen la colección elegida en su tienda online."
  },
  "src/components/PromoSection.astro": {
   "Kolekcja ${c.name}": "Colección ${c.name}"
  },
  "src/pages/data/szukaj.json.ts": {
-  "z lustrem lustro": "con espejo espejo",
-  "podświetlenie oświetlenie LED": "iluminación LED luz iluminado",
   "z pojemnikiem na pościel": "con almacenaje canapé arcón",
   "rozkładany rozkładana": "extensible",
-  "Kolekcja ${col.name} · ${p.variants.length > 1 ? colorCount(p) : p.variants[0].colorLabel}": "Colección ${col.name} · ${p.variants.length > 1 ? colorCount(p) : p.variants[0].colorLabel}"
+  "z lustrem z lustrami lustro lustrzana": "con espejo con espejos espejo",
+  "podświetlenie oświetlenie LED podświetlana podświetlany": "iluminación LED luz iluminado iluminada",
+  "szafka pod telewizor, szafka TV, stolik RTV": "mueble para televisor, mueble de televisión, mesa para TV",
+  "biblioteczka, regał na książki": "librería, estantería para libros",
+  "stolik nocny": "mesilla, mesilla de noche",
+  "stolik kawowy, stolik, ławka": "mesa baja, mesita, mesa de café",
+  "stół do jadalni": "mesa de comedor",
+  "garderoba": "perchero de entrada",
+  "ze stelażem": "con somier",
+  "szer. ${num(p.dims.w)} cm": "${num(p.dims.w)} cm de ancho",
+  "Kolekcja ${c.name}": "Colección ${c.name}",
+  "Promocje": "Ofertas",
+  "promocje, promocja, wyprzedaż, przecena, rabat": "ofertas, oferta, rebajas, promoción, descuento",
+  "Wszystkie meble": "Todos los muebles",
+  "meble, mebel, wszystkie": "muebles, mueble, todos",
+  "Wszystkie kolekcje": "Todas las colecciones",
+  "kolekcje": "colecciones",
+  "Doradca wnętrz": "Asesor de interiores",
+  "doradca wnętrz, wizualizacja": "asesor de interiores, visualización",
+  "Gdzie kupić": "Dónde comprar",
+  "gdzie kupić, salony, sklepy, salon meblowy": "dónde comprar, tiendas, tienda de muebles"
  },
  "src/scripts/product.ts": {
   "Zamknij powiększenie": "Cerrar la ampliación",

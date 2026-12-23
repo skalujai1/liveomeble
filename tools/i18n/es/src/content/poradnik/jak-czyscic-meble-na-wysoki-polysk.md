@@ -93,7 +93,7 @@ No apliques abrillantadores con cera ni aerosoles para muebles en los frentes ma
 
 Con un paño suave ligeramente húmedo y un limpiador suave, pasándolo en el sentido de la veta, no de través. EGGER recomienda limpiar las superficies en el sentido de su textura.
 
-Los cuerpos, las encimeras y parte de los frentes de los muebles modulares suelen ser de tablero laminado. Los poros con textura del decorativo acumulan polvo: quítalo con una brocha suave o un cepillo suave y luego pasa un paño por la superficie. Seca enseguida el agua derramada, sobre todo en los cantos y las juntas. Puedes leer más sobre el propio material y por qué los cantos son su punto débil en nuestro artículo [sobre el tablero laminado para muebles](/blog/plyta-meblowa-laminowana/).
+Los cuerpos, los tableros superiores y parte de los frentes de los muebles modulares suelen ser de tablero laminado. Los poros con textura del decorativo acumulan polvo: quítalo con una brocha suave o un cepillo suave y luego pasa un paño por la superficie. Seca enseguida el agua derramada, sobre todo en los cantos y las juntas. Puedes leer más sobre el propio material y por qué los cantos son su punto débil en nuestro artículo [sobre el tablero laminado para muebles](/blog/plyta-meblowa-laminowana/).
 
 ## ¿Qué no usar en los muebles de alto brillo y mate?
 
@@ -121,14 +121,14 @@ Uno de ellos recomienda dejar el film hasta terminar el montaje y limpiar los fr
 - Demasiado lavavajillas y sin aclarar: en el frente quedan vetas.
 - Un paño mojado que deja entrar agua en los cantos.
 - Frotar un frente mate hasta que aparece una zona brillante.
-- Una esponja de melamina en frentes y encimeras.
+- Una esponja de melamina en frentes y tableros superiores.
 - Abrillantador con cera en el brillo, en superficies mate o en el laminado.
 - Limpiar un frente con energía justo después de quitar el film protector.
 - Probar un producto nuevo directamente en el centro del frente.
 
 ## ¿Cómo hacerlo, paso a paso?
 
-1. Comprueba en los datos del mueble de qué son los frentes y la encimera.
+1. Comprueba en los datos del mueble de qué son los frentes y el tablero superior.
 2. Prepara agua tibia con unas gotas de lavavajillas, agua limpia y dos paños suaves.
 3. Prueba el paño y el producto de limpieza en una zona poco visible.
 4. Lava el frente sin apretar, y las superficies con textura en el sentido del dibujo.

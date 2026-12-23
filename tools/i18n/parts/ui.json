@@ -225,7 +225,7 @@
  },
  {
   "f": "src/components/AdvisorTour.astro",
-  "s": "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie z wybraną kolekcją."
+  "s": "Wpisz kod pocztowy, a pokażemy najbliższe salony partnerskie i zaznaczymy te, które mają wybraną kolekcję w sklepie internetowym."
  },
  {
   "f": "src/components/AdvisorTour.astro",
@@ -244,10 +244,6 @@
   "s": "Doradca wnętrz"
  },
  {
-  "f": "src/components/CatalogDownload.astro",
-  "s": "Katalog jest po polsku, ceny w złotych."
- },
- {
   "f": "src/components/CollectionHero.astro",
   "s": "Meble w kolekcji"
  },
@@ -261,7 +257,7 @@
  },
  {
   "f": "src/components/CollectionRail.astro",
-  "s": "{\n      const img = collectionShot(c, 'tall'); // bez aranżacji (FLY): packshot wysokiego mebla w całości na lnie\n      return ("
+  "s": "{\r\n      const img = collectionShot(c, 'tall'); // bez aranżacji (FLY): packshot wysokiego mebla w całości na lnie\r\n      return ("
  },
  {
   "f": "src/components/CollectionRail.astro",
@@ -273,19 +269,11 @@
  },
  {
   "f": "src/components/CollectionSpread.astro",
-  "s": "Kolekcja ${c.name}"
- },
- {
-  "f": "src/components/CollectionSpread.astro",
-  "s": "Aranżacja poglądowa: ${img.title}"
- },
- {
-  "f": "src/components/CollectionSpread.astro",
-  "s": "Kolekcja ${c.name}, ${lowerFirst(what)}"
- },
- {
-  "f": "src/components/CollectionSpread.astro",
   "s": "Aranżacja"
+ },
+ {
+  "f": "src/components/CollectionSpread.astro",
+  "s": "Kolekcja ${c.name}"
  },
  {
   "f": "src/components/CollectionSpread.astro",
@@ -345,7 +333,7 @@
  },
  {
   "f": "src/components/Form.astro",
-  "s": "Wpisz pełny adres strony, np. https://sklep.pl."
+  "s": "Wpisz adres strony, np. www.sklep.pl."
  },
  {
   "f": "src/components/Form.astro",
@@ -353,11 +341,11 @@
  },
  {
   "f": "src/components/Form.astro",
-  "s": "adres z zakładki Kontakt"
+  "s": "Wersja demonstracyjna: dane są poprawne, ale formularz niczego nie wysłał."
  },
  {
   "f": "src/components/Form.astro",
-  "s": "Wersja demonstracyjna: dane są poprawne, ale formularz niczego nie wysłał."
+  "s": "Wybierz kolekcje (${opts.length})"
  },
  {
   "f": "src/components/Form.astro",
@@ -366,6 +354,10 @@
  {
   "f": "src/components/Form.astro",
   "s": "Zapoznałem(-am) się z informacją o przetwarzaniu danych osobowych."
+ },
+ {
+  "f": "src/components/HeroPicture.astro",
+  "s": "w tym samym formacie co wygrywające źródło: Chrome pobierał zapasowe src obok wybranego pliku\r\n  // (np. WebP 1280 i AVIF 1920 naraz). Bez AVIF przeglądarka i tak bierze WebP z"
  },
  {
   "f": "src/components/HomeHero.astro",
@@ -437,15 +429,19 @@
  },
  {
   "f": "src/components/PolandMap.astro",
+  "s": "s.country !== 'PL');\r\nconst STEP = 12; // oczko siatki, do której przyciągamy kropki salonów (jednostki mapy)\r\nconst HQ = project(50.2456, 21.9883); // Raniżów — siedziba i fabryka Liveo\r\nconst cells = new Map"
+ },
+ {
+  "f": "src/components/PolandMap.astro",
   "s": "Raniżów"
  },
  {
   "f": "src/components/ProductCard.astro",
-  "s": "${p.name}, aranżacja kolekcji ${col.name}"
+  "s": "Kolory: ${p.variants.map(x => x.colorLabel).join(', ')}"
  },
  {
   "f": "src/components/ProductCard.astro",
-  "s": "Kolory: ${p.variants.map(x => x.colorLabel).join(', ')}"
+  "s": "dotStyle(x.finish));\r\nconst href = url.product(p.slug, v.code === defaultVariant(p).code ? undefined : v.code);\r\n// Drugi widok na najechanie: zdjęcie „otwarte” (_o) tego samego koloru; ładowane dopiero przy najechaniu (motion.ts).\r\n// Pozostałe kolory dla filtra (scripts/listing.ts showLook): klucz pliku zdjęcia, opis i cena, tylko gdy różni się od tej na karcie.\r\nconst priceKey = (x: ReturnType"
  },
  {
   "f": "src/components/ProductListing.astro",
@@ -561,14 +557,6 @@
  },
  {
   "f": "src/components/StoreDirectory.astro",
-  "s": "Słowenia"
- },
- {
-  "f": "src/components/StoreDirectory.astro",
-  "s": ", Słowenia"
- },
- {
-  "f": "src/components/StoreDirectory.astro",
   "s": "Wyznacz trasę do: ${s.name} (otwiera mapę w nowej karcie)"
  },
  {
@@ -585,7 +573,7 @@
  },
  {
   "f": "src/layouts/BaseLayout.astro",
-  "s": "Liveo Meble — kolekcje mebli do całego domu"
+  "s": "(SEO + JSON-LD), skip-link, nagłówek,"
  },
  {
   "f": "src/layouts/GeneratorLayout.astro",
@@ -602,10 +590,6 @@
  {
   "f": "src/lib/generator-fly.ts",
   "s": "Dąb Mavuella"
- },
- {
-  "f": "src/lib/generator-fly.ts",
-  "s": "Nazwy i wymiary robocze: czekamy na dane od Liveo."
  },
  {
   "f": "src/lib/generator-fly.ts",
@@ -733,7 +717,7 @@
  },
  {
   "f": "src/lib/llms.ts",
-  "s": "> Liveo nie ma własnych salonów i nie sprzedaje mebli na tej stronie: meble kupuje się w salonach partnerskich, które podają ostateczną cenę i termin dostawy. Ceny na stronach mebli pochodzą ze sklepu liveomeble.pl."
+  "s": "> Liveo nie ma własnych salonów i nie sprzedaje mebli na tej stronie: meble kupuje się w salonach partnerskich, które podają ostateczną cenę i termin dostawy. Ceny na stronach mebli podaje Liveo."
  },
  {
   "f": "src/lib/llms.ts",
@@ -757,7 +741,7 @@
  },
  {
   "f": "src/lib/llms.ts",
-  "s": "- [Doradca wnętrz](${abs('/doradca-wnetrz/')}): asystent AI, który dobiera komplet z jednej kolekcji do zdjęcia pokoju i pokazuje wybrane meble na tym zdjęciu; kolory odczytuje przeglądarka, a zdjęcie trafia do modelu AI tylko po zgodzie, gdy ktoś prosi o wizualizację."
+  "s": "- [Doradca wnętrz](${abs('/doradca-wnetrz/')}): asystent AI, który dobiera komplet z jednej kolekcji do zdjęcia pokoju i pokazuje wybrane meble na tym zdjęciu; kolory odczytuje przeglądarka, a gdy klient wybierze mebel do wstawienia, zdjęcie trafia za jego zgodą do modeli AI, które odczytują perspektywę pokoju, wstawiają meble i zaznaczają, gdzie stoją."
  },
  {
   "f": "src/lib/llms.ts",
@@ -812,8 +796,28 @@
   "s": "Źródło: ${abs("
  },
  {
+  "f": "src/lib/locator.js",
+  "s": "Zielona Góra"
+ },
+ {
+  "f": "src/lib/locator.js",
+  "s": "Jelenia Góra"
+ },
+ {
+  "f": "src/lib/locator.js",
+  "s": "Szklarska Poręba"
+ },
+ {
   "f": "src/lib/pricing.js",
   "s": "${neg ? '−' : ''}${grouped}${dec === '00' ? '' : ',' + dec}${NBSP}zł"
+ },
+ {
+  "f": "src/lib/redirects.mjs",
+  "s": "_redirects: ${rules.length} reguł"
+ },
+ {
+  "f": "src/lib/search-words.ts",
+  "s": "z ze na do od w we i dla o pod cm szer szerokosc szerokosci meble mebel mebli kolekcja kolekcje kolekcji "
  },
  {
   "f": "src/lib/site.ts",
@@ -824,20 +828,8 @@
   "s": "Brak sekcji \"${id}\" w treści strony"
  },
  {
-  "f": "src/pages/[legal].astro",
-  "s": "Strona prawna ${doc.id}: slug \"${doc.data.slug}\" musi być równy nazwie pliku"
- },
- {
-  "f": "src/pages/[legal].astro",
-  "s": "Strona prawna ${doc.id} ma status \"${doc.data.status}\" — do publikacji potrzebny „zatwierdzony” (weryfikacja prawnika)."
- },
- {
-  "f": "src/pages/[legal].astro",
-  "s": "Spis treści"
- },
- {
-  "f": "src/pages/dla-partnerow.astro",
-  "s": "Meble z kolekcji ${heroCol.name} w aranżacji salonu"
+  "f": "src/pages/blog/[slug].astro",
+  "s": "h.depth === 2);\r\n// Spis treści po leadzie i „Najważniejsze w jednym zdaniu” — przed pierwszym H2.\r\nconst cut = html.indexOf('"
  },
  {
   "f": "src/pages/dla-partnerow.astro",
@@ -989,6 +981,10 @@
  },
  {
   "f": "src/pages/generator/index.astro",
+  "s": "Narzędzie zespołu Liveo. Chcesz zobaczyć meble w swoim pokoju?"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
   "s": "Aranżacje tworzy model AI na podstawie zdjęć mebli z katalogu. Przed publikacją sprawdź kolory, uchwyty i proporcje."
  },
  {
@@ -998,6 +994,10 @@
  {
   "f": "src/pages/generator/index.astro",
   "s": "Nowa aranżacja"
+ },
+ {
+  "f": "src/pages/generator/index.astro",
+  "s": "Otwórz doradcę wnętrz"
  },
  {
   "f": "src/pages/generator/index.astro",
@@ -1093,7 +1093,7 @@
  },
  {
   "f": "src/pages/generator/index.astro",
-  "s": "Wklej klucz od administratora"
+  "s": "Klucz od administratora"
  },
  {
   "f": "src/pages/index.astro",
@@ -1117,7 +1117,7 @@
  },
  {
   "f": "src/pages/index.astro",
-  "s": "Doradca wnętrz rozpozna pomieszczenie i jego kolory, a potem zaproponuje meble z jednej kolekcji, które do nich pasują. Zdjęcie zostaje na Twoim urządzeniu."
+  "s": "Doradca wnętrz rozpozna pomieszczenie i jego kolory, a potem zaproponuje meble z jednej kolekcji, które do nich pasują. Kolory odczytuje Twoja przeglądarka. Gdy wybierzesz mebel do wstawienia, zdjęcie trafia za Twoją zgodą do modeli AI, które odczytują perspektywę pokoju, wstawiają meble i zaznaczają, gdzie stoją."
  },
  {
   "f": "src/pages/index.astro",
@@ -1134,6 +1134,18 @@
  {
   "f": "src/pages/index.astro",
   "s": "Znajdź salon partnerski"
+ },
+ {
+  "f": "src/pages/kolekcje/index.astro",
+  "s": "Pokazane kolekcje: ${n}"
+ },
+ {
+  "f": "src/pages/kolekcje/index.astro",
+  "s": " mebli Liveo"
+ },
+ {
+  "f": "src/pages/kolekcje/index.astro",
+  "s": "Kolekcja ${c.name}"
  },
  {
   "f": "src/pages/kolekcje/[slug].astro",
@@ -1161,10 +1173,6 @@
  },
  {
   "f": "src/pages/kolekcje/[slug].astro",
-  "s": "Kolekcja ${c.name}, kolejna aranżacja"
- },
- {
-  "f": "src/pages/kolekcje/[slug].astro",
   "s": "W kolekcji: ${productCount(list.length)}."
  },
  {
@@ -1174,6 +1182,10 @@
  {
   "f": "src/pages/kolekcje/[slug].astro",
   "s": "Więcej sklepów z tą kolekcją"
+ },
+ {
+  "f": "src/pages/kolekcje/[slug].astro",
+  "s": "i !== gLast);\r\n// Opis alt ma pierwsze zdjęcie galerii, kolejne są bez opisu: czytnik ekranu powtarzałby przy każdym to samo zdanie.\r\n// Bez zdjęć aranżacji (FLY): nagłówek z rzędem mebli na lnie pod zwykłym paskiem nawigacji, bez galerii,\r\n// a podgląd linku to packshot mebla na lnie (og/[...slug].jpg.ts).\r\nconst hasScene = !!collectionImage(c, 'cinema');\r\nconst ogShot = collectionShot(c, 'wide');\r\n---"
  },
  {
   "f": "src/pages/kolekcje/[slug].astro",
@@ -1188,18 +1200,6 @@
   "s": "Otwórz doradcę wnętrz"
  },
  {
-  "f": "src/pages/kolekcje/index.astro",
-  "s": "Pokazane kolekcje: ${n}"
- },
- {
-  "f": "src/pages/kolekcje/index.astro",
-  "s": " mebli Liveo"
- },
- {
-  "f": "src/pages/kolekcje/index.astro",
-  "s": "Kolekcja ${c.name}"
- },
- {
   "f": "src/pages/kontakt.astro",
   "s": "Kupujesz albo reklamujesz mebel?"
  },
@@ -1212,8 +1212,12 @@
   "s": "Znajdź salon"
  },
  {
+  "f": "src/pages/meble/index.astro",
+  "s": "Meble"
+ },
+ {
   "f": "src/pages/meble/[kategoria].astro",
-  "s": "Brak treści kategorii ${t.slug} w kategorie.json"
+  "s": "Kolekcja ${colls[0].name}, aranżacja"
  },
  {
   "f": "src/pages/meble/[kategoria].astro",
@@ -1226,14 +1230,6 @@
  {
   "f": "src/pages/meble/[kategoria].astro",
   "s": "Inne rodzaje mebli"
- },
- {
-  "f": "src/pages/meble/index.astro",
-  "s": "Meble"
- },
- {
-  "f": "src/pages/o-nas.astro",
-  "s": "Aranżacja: ${heroImg.title}"
  },
  {
   "f": "src/pages/o-nas.astro",
@@ -1288,8 +1284,8 @@
   "s": "Przykładowe kolekcje"
  },
  {
-  "f": "src/pages/pomieszczenia/[slug].astro",
-  "s": "Brak treści pomieszczenia ${r.slug} w pomieszczenia.json"
+  "f": "src/pages/pomieszczenia/index.astro",
+  "s": "Pomieszczenia"
  },
  {
   "f": "src/pages/pomieszczenia/[slug].astro",
@@ -1328,28 +1324,12 @@
   "s": "Wstęp"
  },
  {
-  "f": "src/pages/pomieszczenia/index.astro",
-  "s": "Pomieszczenia"
- },
- {
-  "f": "src/pages/produkt/[slug].astro",
-  "s": " Waży ok. ${num(p.weightKg)} kg netto."
- },
- {
-  "f": "src/pages/produkt/[slug].astro",
-  "s": "{name} przychodzi w {n} {word}{weight}. Wymiary paczek są w sekcji „Wymiary”."
- },
- {
   "f": "src/pages/produkt/[slug].astro",
   "s": " o łącznej wadze ok. ${num(Math.round(packagesGross * 10) / 10)} kg"
  },
  {
   "f": "src/pages/produkt/[slug].astro",
-  "s": "do samodzielnego montażu"
- },
- {
-  "f": "src/pages/produkt/[slug].astro",
-  "s": "${p.name}, aranżacja kolekcji ${c.name}"
+  "s": "Kolekcja ${c.name}, aranżacja"
  },
  {
   "f": "src/pages/produkt/[slug].astro",
@@ -1381,7 +1361,7 @@
  },
  {
   "f": "src/pages/robots.txt.ts",
-  "s": "# Liveo Meble — ${SITE_URL}\nUser-agent: *\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# Boty wyszukiwania AI (odpowiedzi z cytowaniem źródła)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /strefa-partnera/\nDisallow: /api/\n\n# [do decyzji klienta] boty trenujące modele (GPTBot, ClaudeBot, Google-Extended, CCBot):\n# aby zablokować, dopisz dla każdego:  User-agent: GPTBot  +  Disallow: /\n\nSitemap: ${SITE_URL}/sitemap-index.xml\n"
+  "s": "# Liveo Meble — ${SITE_URL}\r\nUser-agent: *\r\nAllow: /\r\nDisallow: /strefa-partnera/\r\nDisallow: /api/\r\n\r\n# Boty wyszukiwania AI (odpowiedzi z cytowaniem źródła)\r\nUser-agent: OAI-SearchBot\r\nUser-agent: ChatGPT-User\r\nUser-agent: PerplexityBot\r\nUser-agent: Claude-SearchBot\r\nAllow: /\r\nDisallow: /strefa-partnera/\r\nDisallow: /api/\r\n\r\n# [do decyzji klienta] boty trenujące modele (GPTBot, ClaudeBot, Google-Extended, CCBot):\r\n# aby zablokować, dopisz dla każdego:  User-agent: GPTBot  +  Disallow: /\r\n\r\nSitemap: ${SITE_URL}/sitemap-index.xml\r\n"
  },
  {
   "f": "src/pages/strefa-partnera.astro",
@@ -1422,6 +1402,14 @@
  {
   "f": "src/pages/strefa-partnera.astro",
   "s": "W wersji produkcyjnej zamówienie trafi do Navireo (ERP Liveo). Tu nic nie jest wysyłane."
+ },
+ {
+  "f": "src/pages/[legal].astro",
+  "s": "Strona prawna ${doc.id} ma status \"${doc.data.status}\" — do publikacji potrzebny „zatwierdzony” (weryfikacja prawnika)."
+ },
+ {
+  "f": "src/pages/[legal].astro",
+  "s": "Spis treści"
  },
  {
   "f": "src/scripts/advisor.ts",
@@ -1469,6 +1457,10 @@
  },
  {
   "f": "src/scripts/advisor.ts",
+  "s": "Analiza trwa dłużej niż zwykle. Możesz poczekać albo wybrać pomieszczenie poniżej."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
   "s": "Nie udało się teraz przeanalizować zdjęcia. Sprawdź połączenie z internetem i spróbuj ponownie albo wybierz pomieszczenie poniżej."
  },
  {
@@ -1481,6 +1473,10 @@
  },
  {
   "f": "src/scripts/advisor.ts",
+  "s": "Nie mam pewności, jakie to pomieszczenie. Wybierz je poniżej."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
   "s": "Bez zdjęcia doradca dobiera meble w uniwersalnej, jasnej kolorystyce. Zdjęcie możesz dodać w każdej chwili."
  },
  {
@@ -1490,10 +1486,6 @@
  {
   "f": "src/scripts/advisor.ts",
   "s": ", w ${paletteText(a.palette.words)} barwach"
- },
- {
-  "f": "src/scripts/advisor.ts",
-  "s": "Widzę **kuchnię**${styleTxt}${pal}. Do kuchni z częścią jadalną pasują meble z jadalni, czyli stoły i kredensy, więc zaznaczyłem jadalnię."
  },
  {
   "f": "src/scripts/advisor.ts",
@@ -1510,10 +1502,6 @@
  {
   "f": "src/scripts/advisor.ts",
   "s": "To **puste pomieszczenie**${pal}. Wybierz, czym ma być."
- },
- {
-  "f": "src/scripts/advisor.ts",
-  "s": "Nie mam pewności, jakie to pomieszczenie. Wybierz je poniżej."
  },
  {
   "f": "src/scripts/advisor.ts",
@@ -1534,6 +1522,14 @@
  {
   "f": "src/scripts/advisor.ts",
   "s": "Cały komplet"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Pokaż komplety"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Wybierz pomieszczenie"
  },
  {
   "f": "src/scripts/advisor.ts",
@@ -1629,11 +1625,19 @@
  },
  {
   "f": "src/scripts/advisor.ts",
+  "s": "Wybierz meble"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
   "s": "Wizualizacja: ${ST.made.map(nameOf).join(', ')} we wnętrzu z Twojego zdjęcia"
  },
  {
   "f": "src/scripts/advisor.ts",
   "s": "Zobacz mebel →"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "brak zgody"
  },
  {
   "f": "src/scripts/advisor.ts",
@@ -1645,15 +1649,19 @@
  },
  {
   "f": "src/scripts/advisor.ts",
+  "s": "Zamknij komunikat"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Wizualizacja jest chwilowo niedostępna."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
   "s": "Zaznacz zgodę."
  },
  {
   "f": "src/scripts/advisor.ts",
   "s": "Wstawiam meble do Twojego zdjęcia."
- },
- {
-  "f": "src/scripts/advisor.ts",
-  "s": "Wizualizacja jest chwilowo niedostępna."
  },
  {
   "f": "src/scripts/advisor.ts",
@@ -1753,6 +1761,18 @@
  },
  {
   "f": "src/scripts/advisor.ts",
+  "s": "Dostawę, montaż i reklamacje załatwia salon, w którym kupujesz mebel. Do Liveo napiszesz albo zadzwonisz przez stronę Kontakt."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Meble Liveo kupisz w salonach partnerskich. Wpisz kod pocztowy albo miasto, a zobaczysz najbliższe."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Znajdź salon"
+ },
+ {
+  "f": "src/scripts/advisor.ts",
   "s": "W ofercie Liveo nie ma mebli łazienkowych."
  },
  {
@@ -1765,7 +1785,11 @@
  },
  {
   "f": "src/scripts/advisor.ts",
-  "s": "W sprawach zamówień, dostawy, montażu i gwarancji pomoże obsługa klienta Liveo."
+  "s": "Meble w niższych cenach są na stronie Promocje."
+ },
+ {
+  "f": "src/scripts/advisor.ts",
+  "s": "Zobacz promocje"
  },
  {
   "f": "src/scripts/advisor.ts",
@@ -1949,7 +1973,15 @@
  },
  {
   "f": "src/scripts/catalog-picker.ts",
+  "s": "Kolekcja ${c.name} zastąpiła poprzedni wybór. Wybrane meble: ${draft.length}."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
   "s": "Kolekcja ${c.name}, pomieszczenie: ${room.label}. Wybrane meble: ${draft.length}."
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Przywrócono poprzedni wybór. Wybrane meble: ${draft.length}."
  },
  {
   "f": "src/scripts/catalog-picker.ts",
@@ -1986,6 +2018,10 @@
  {
   "f": "src/scripts/catalog-picker.ts",
   "s": "Usuń z wyboru"
+ },
+ {
+  "f": "src/scripts/catalog-picker.ts",
+  "s": "Kolekcja zastąpiła poprzedni wybór."
  },
  {
   "f": "src/scripts/catalog-picker.ts",
@@ -2336,8 +2372,12 @@
   "s": "W wersji produkcyjnej zamówienie trafi do Navireo, a jego numer i status zobaczysz w zakładce „Zamówienia”."
  },
  {
-  "f": "src/scripts/search.ts",
-  "s": "z ze na do w we i dla o od with and the for in of mit und fur im con y para de en el la"
+  "f": "src/scripts/product.ts",
+  "s": "Dotknij zdjęcia, żeby je przybliżyć"
+ },
+ {
+  "f": "src/scripts/product.ts",
+  "s": "Kliknij zdjęcie, żeby je przybliżyć"
  },
  {
   "f": "src/scripts/search.ts",
@@ -2345,10 +2385,22 @@
  },
  {
   "f": "src/scripts/search.ts",
+  "s": "Nie udało się wczytać mebli. Spróbuj ponownie."
+ },
+ {
+  "f": "src/scripts/search.ts",
+  "s": "Pokaż salony: ${c}"
+ },
+ {
+  "f": "src/scripts/search.ts",
   "s": "Brak mebli dla „${q}”. Wpisz nazwę kolekcji, rodzaj albo symbol, np. DT04, albo kod pocztowy."
  },
  {
   "f": "src/scripts/search.ts",
-  "s": "i jeszcze ${countText(hits.length - 6)}. Doprecyzuj, np. dodaj kolor albo kolekcję."
+  "s": "Zobacz wszystkie meble"
+ },
+ {
+  "f": "src/scripts/search.ts",
+  "s": "Pokaż wszystkie: ${countText(hits.length)}"
  }
 ]

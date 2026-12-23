@@ -128,7 +128,7 @@ function setupFinder(root: HTMLElement) {
     const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr)}`;
     return el('li', { class: 'store', 'data-store-id': s.id },
       el(H, { class: 'store__name' }, s.name),
-      s.distanceKm != null ? el('p', { class: 'store__distance' }, fill(it.distance, { km: km(s.distanceKm) })) : null,
+      s.distanceKm != null && !(s.approx && s.distanceKm < 1) ? el('p', { class: 'store__distance' }, fill(it.distance, { km: km(s.distanceKm) })) : null,
       highlight,
       el('p', { class: 'store__address' }, ...withCode(addr)),
       s.offer ? el('p', { class: 'store__offer' }, s.offer) : null,

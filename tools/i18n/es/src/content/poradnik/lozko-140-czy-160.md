@@ -30,7 +30,7 @@ faq:
   - q: "¿Basta una cama de 200 cm de largo para una persona alta?"
     a: "Normalmente sí, para personas de hasta unos 180–185 cm de estatura. Los vendedores de colchones aconsejan que el colchón mida unos 15–20 cm más que la persona más alta que duerma en él. Si mides más, túmbate en la cama antes de comprarla y comprueba que los pies no sobresalen del colchón."
 factCheck:
-  - "Medidas de las camas Liveo (src/data/products.json, a 17.12.2026): ancho de la estructura de las camas de 140 cm: 145–163 cm (14 modelos), de 160 cm: 165–183 cm (15 modelos), de 180 cm: 185–203 cm (14 modelos), así que la estructura es 5–23 cm más ancha que el colchón; largo de la estructura 201,5–220 cm. VENA VN10: ancho 145,8 y 165,8 cm, largo 217,6 cm (intercambiados en la ficha técnica, corregidos según el dibujo). ARIS AS14: 165 cm (160) y 185 cm (180)."
+  - "Medidas de las camas Liveo (src/data/products.json, a 17.12.2026): ancho de la estructura de las camas de 140 cm: 145–163 cm (14 modelos), de 160 cm: 165–183 cm (15 modelos), de 180 cm: 185–203 cm (14 modelos), así que la estructura es 5–23 cm más ancha que el colchón; largo de la estructura 204,5–220 cm. VENA VN10: ancho 145,8 y 165,8 cm, largo 217,6 cm (intercambiados en la ficha técnica, corregidos según el dibujo). ARIS AS14: 165 cm (160) y 185 cm (180)."
   - "Espacio por persona: cálculo (ancho del colchón dividido entre dos personas). Las camas individuales de 80 × 200 y 90 × 200 cm son medidas de colchón estándar en Europa (IKEA, categorías de colchones «80x200 cm mattresses» y «90x200 cm»)."
   - "Better Sleep Council (organización de divulgación para consumidores de la industria del colchón de EE. UU.), «Mattress Sizes», bettersleep.org/mattress-sizes: un colchón full mide 53 in (unos 135 cm) de ancho y da a cada miembro de la pareja 27 in (unos 69 cm), «más o menos el ancho de una cuna»; recomienda a las parejas un queen (60 in, unos 152 cm) o más grande."
   - "Which?, «UK bed sizes: bed and mattress size guide», which.co.uk: ambas personas deben poder tumbarse boca arriba con las manos detrás de la cabeza sin que los codos se toquen entre sí ni toquen el borde de la cama."
@@ -100,7 +100,7 @@ Un sobrecolchón del tamaño de la cama, por ejemplo de 160 × 200 cm, tapará l
 
 Para la mayoría de las personas, sí. Un colchón estándar mide 200 cm de largo. Los vendedores de colchones aconsejan que mida unos 15–20 cm más que la persona más alta que duerma en él. Así que si mides más de unos 180–185 cm, túmbate en la cama antes de comprarla y comprueba que los pies no sobresalen.
 
-En el plano de la habitación, usa el largo de la estructura, no del colchón. En el catálogo Liveo, las estructuras de las camas miden 201,5–220 cm de largo. Si pasas por los pies de la cama o ahí hay un armario, deja al menos unos 60 cm delante.
+En el plano de la habitación, usa el largo de la estructura, no del colchón. En el catálogo Liveo, las estructuras de las camas miden 204,5–220 cm de largo. Si pasas por los pies de la cama o ahí hay un armario, deja al menos unos 60 cm delante.
 
 ## ¿Cómo probar el ancho de la cama antes de comprarla?
 

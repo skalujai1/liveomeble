@@ -30,7 +30,7 @@ faq:
     a: "Some partner showrooms offer assembly. You can agree the cost and date of assembly directly with the showroom where you are buying the furniture."
 factCheck:
   - "Liveo data from the product data sheets (src/data/products.json, as of 17.12.2026): 509 pieces of furniture, all ‘for self-assembly’; PDF assembly instructions for 497 pieces, including all 56 wardrobes, 87 chests of drawers and 48 beds; the ‘included’ field lists instructions and assembly fittings for 490 pieces and instructions only for 19 (PANDORA and PRISCO collections); the data does not say whether wall plugs are included."
-  - "Packages (products.json): wardrobes 2–7 packages (most often 3, 26 of 56), heaviest package 18.25–51.9 kg, longest 185–244 cm, net weight of the wardrobe 42.63–191.9 kg; chests of drawers 1–4 packages (most often 3, 44 of 87), heaviest package 15.1–34.6 kg, longest 93–200 cm; beds 2–7 packages (most often 6, 20 of 48), heaviest package 23.6–39.1 kg, longest 205–221 cm; beds with bedding storage 65.05–132.55 kg net; adjustable legs on 34 of the 391 pieces with a description of their legs."
+  - "Packages (products.json): wardrobes 2–7 packages (most often 3, 26 of 53), heaviest package 18.25–51.9 kg, longest 185–244 cm, net weight of the wardrobe 42.63–191.9 kg; chests of drawers 1–4 packages (most often 3, 44 of 87), heaviest package 15.1–34.6 kg, longest 93–200 cm; beds 2–7 packages (most often 6, 20 of 48), heaviest package 23.6–39.1 kg, longest 205–221 cm; beds with bedding storage 66.8–132.55 kg net; adjustable legs on 34 of the 391 pieces with a description of their legs."
   - "Drill driver: low torque setting on the clutch, slower speed, driver held in line with the screw, too high a torque risks cracking the board (Media Expert, ‘Jak prawidłowo używać wkrętarki?’); final tightening of delicate parts such as hinges with a hand screwdriver (Castorama, ‘Jak skręcać meble?’, castorama.pl/jak-skrecac-meble-ins-66152.html)."
   - "Carcass assembly order: cam lock dowels, carcass on a flat surface, equal diagonals, then the HDF back panel nailed all the way round (assembly instructions for cabinet furniture, e.g. b2b-partner.pl/file/39757/1261152_pl.pdf); crooked doors and wobbling caused by poor carcass geometry and loose cam locks and confirmat screws (cenauslug.pl, ‘Dlaczego szafa chwieje się po złożeniu?’, ‘Dlaczego drzwi w nowo złożonej szafie są krzywe?’); do not move finished furniture by pulling on the legs (manufacturers' instructions)."
   - "Concealed hinges: adjustment in three dimensions (Blum, CLIP top, assembly and adjustment, blum.com); gradual adjustment, checking with the doors closed (Castorama, ‘Jak wyregulować zawiasy’). Adjustable glides when the legs are not adjustable (Castorama, ‘Szafki stojące i wiszące: jak je odpowiednio wypoziomować’)."
@@ -61,11 +61,11 @@ Wardrobes and chests of drawers most often come in three packages, and beds in s
 
 | Liveo furniture | Number of packages | Heaviest package | Longest package |
 |---|---|---|---|
-| Wardrobes (56) | 2–7, most often 3 | 18–52 kg | 185–244 cm |
+| Wardrobes (53) | 2–7, most often 3 | 18–52 kg | 185–244 cm |
 | Chests of drawers (87) | 1–4, most often 3 | 15–35 kg | 93–200 cm |
 | Beds (48) | 2–7, most often 6 | 24–39 kg | 205–221 cm |
 
-We give the number, dimensions and weight of the packages for each piece of furniture on its product page, in the ‘Packages’ section. This is useful when carrying them up the stairs and into a lift. Carry long and heavy packages with two people. An assembled Liveo wardrobe weighs from approx. 43 to 192 kg, and a bed with bedding storage from approx. 65 to 133 kg.
+We give the number, dimensions and weight of the packages for each piece of furniture on its product page, in the ‘Packages’ section. This is useful when carrying them up the stairs and into a lift. Carry long and heavy packages with two people. An assembled Liveo wardrobe weighs from approx. 43 to 192 kg, and a bed with bedding storage from approx. 67 to 133 kg.
 
 ## What tools do you need to assemble furniture?
 
@@ -103,7 +103,7 @@ Before you start, check the height of the room. As it is lifted, the side of the
 - Assemble the wardrobe next to the spot where it will stand. You need a clear area of floor slightly longer than the wardrobe is tall.
 - Measure the diagonals before fixing the back panel, just as with the chest of drawers. A carcass that is out of square means crooked doors later on.
 - Lift the wardrobe with two people and do not move it by pulling on the legs or plinth.
-- Use a spirit level to check that it stands straight in both directions. In the Liveo range, 34 of the 391 pieces with a description of their legs have adjustable legs. On an uneven floor, shims or adjustable glides will help.
+- Use a spirit level to check that it stands straight in both directions. Only some Liveo furniture has adjustable legs. On an uneven floor, shims or adjustable glides will help.
 - Hang the doors only once the carcass is level.
 - Fix the wardrobe to the wall before you put any clothes in it.
 

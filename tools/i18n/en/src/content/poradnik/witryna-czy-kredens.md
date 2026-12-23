@@ -20,7 +20,7 @@ links:
   room: "jadalnia"
 faq:
   - q: "Which is better for a dining room: a display cabinet or a sideboard?"
-    a: "A sideboard, if you need roomy storage and a top close to the table. A display cabinet, if you want to show off glassware and china but are short of floor space. 17 Liveo collections include both, so you can place them side by side."
+    a: "A sideboard, if you need roomy storage and a top close to the table. A display cabinet, if you want to show off glassware and china but are short of floor space. Many Liveo collections include both, so you can place them side by side."
   - q: "Should books go in a display cabinet or a bookcase?"
     a: "For a lot of books, a bookcase or a display cabinet with chipboard shelves is the better choice, because glass shelves in Liveo furniture take a load of only up to 2.5–3 kg. A chipboard shelf usually takes up to 5 kg, so spread heavy albums over several shelves. Behind the glass of a display cabinet, books gather less dust."
   - q: "How much can you put on a glass shelf in a display cabinet?"
@@ -48,7 +48,7 @@ Display cabinet or sideboard? The question comes up when furnishing almost every
 
 A display cabinet is tall and narrow, has glazed doors and is mainly for showing things off. A sideboard is lower and wider, hides more behind solid doors and has a top. A bookcase has open shelves, sometimes with a closed cupboard.
 
-In shops, these lines become blurred. In the Liveo range, 19 of the 20 sideboards have a glazed section in the front, and a low display cabinet has proportions similar to a sideboard. So look not only at the name, but also at the proportions, the amount of glass and what is hidden behind the solid doors.
+In shops, these lines become blurred. In the Liveo range, almost all sideboards have a glazed section in the front, and a low display cabinet has proportions similar to a sideboard. So look not only at the name, but also at the proportions, the amount of glass and what is hidden behind the solid doors.
 
 | Feature | Display cabinet | Sideboard | Bookcase |
 |---|---|---|---|
@@ -60,15 +60,15 @@ In shops, these lines become blurred. In the Liveo range, 19 of the 20 sideboard
 
 ## What size are display cabinets, sideboards and bookcases?
 
-All three have a similar depth, about 40 cm. They differ in height and width, that is, in how much wall and floor space they take up. The Liveo range includes 71 display cabinets, 20 sideboards and 18 [bookcases](/meble/regaly/). Their dimensions are as follows:
+All three have a similar depth, about 40 cm. They differ in height and width, that is, in how much wall and floor space they take up. These are the dimensions of display cabinets, sideboards and [bookcases](/meble/regaly/) in the Liveo range:
 
-| Piece (number of models) | Width | Height | Depth |
+| Piece | Width | Height | Depth |
 |---|---|---|---|
-| Tall display cabinet (52) | 47.5–93 cm | 191.4–200.4 cm | 37–41.5 cm |
-| Low display cabinet (18) | 83–128 cm | 127.4–160.5 cm | 38.5–40.5 cm |
-| Tall sideboard (12) | 90–128 cm | 130–147 cm | 39–40 cm |
-| Low sideboard (8) | 144.4–159.5 cm | 84–104.6 cm | 39.5–41.5 cm |
-| Bookcase (18) | 54.5–71.5 cm | 192–198 cm | 38.5–40 cm |
+| Tall display cabinet | 47.5–93 cm | 191.4–200.4 cm | 37–41.5 cm |
+| Low display cabinet | 83–128 cm | 127.4–160.5 cm | 38.5–40.5 cm |
+| Tall sideboard | 90–128 cm | 130–147 cm | 39–40 cm |
+| Low sideboard | 144.4–159.5 cm | 84–104.6 cm | 39.5–41.5 cm |
+| Bookcase | 54.5–71.5 cm | 192–198 cm | 38.5–40 cm |
 
 The table leads to a simple conclusion. A narrow display cabinet 55 cm wide takes up about 0.2 m² of floor, while a low sideboard 150 cm wide takes up about 0.6 m², almost three times as much. In return, the sideboard gives you a top at a height of about 85–105 cm, where you can put a lamp or a serving dish during a meal.
 
@@ -82,7 +82,7 @@ The shelf load is what decides. According to Liveo product data sheets, glass sh
 
 Put books on chipboard shelves too. Behind the glass of a display cabinet they gather less dust, and on an open bookcase they are close at hand.
 
-For cutlery and tablecloths you need drawers, and sideboards do not always have them. In the Liveo range, 3 of the 20 sideboards have drawers, for example the [NAOMI NA04 sideboard](/produkt/kredens-naomi-na04/) with three drawers. If the sideboard you choose has none, add a chest of drawers from the same collection.
+For cutlery and tablecloths you need drawers, and sideboards do not always have them. In the Liveo range, only a few sideboards have drawers, for example the [NAOMI NA04 sideboard](/produkt/kredens-naomi-na04/) with three drawers. If the sideboard you choose has none, add a chest of drawers from the same collection.
 
 In Liveo display cabinets, the front usually has toughened glass 4–5 mm thick. If it breaks, this glass shatters into small, blunt pieces. Tinted glass, graphite or bronze, shows less of what is inside, so it is more forgiving of things that are not neatly arranged. LED lighting is available as an option in most Liveo display cabinets.
 
@@ -134,7 +134,7 @@ Use wall plugs suited to the type of wall: concrete and brick need different one
 
 ### Which is better for a dining room: a display cabinet or a sideboard?
 
-A sideboard, if you need roomy storage and a top close to the table. A display cabinet, if you want to show off glassware and china but are short of floor space. 17 Liveo collections include both, so you can place them side by side.
+A sideboard, if you need roomy storage and a top close to the table. A display cabinet, if you want to show off glassware and china but are short of floor space. Many Liveo collections include both, so you can place them side by side.
 
 ### Should books go in a display cabinet or a bookcase?
 

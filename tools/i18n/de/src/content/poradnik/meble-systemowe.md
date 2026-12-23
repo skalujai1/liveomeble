@@ -47,7 +47,7 @@ Systemmöbel sind eine Serie einzelner Möbel, die dafür entworfen sind, mitein
 
 Im Handel heißen sie auch Modulmöbel oder Anbaumöbel. Anders als bei der früheren Schrankwand kaufen Sie kein fertiges Set in einer festen Anordnung. Jedes Möbel hat einen eigenen Preis, eigene Maße und eine eigene Montageanleitung, Sie kaufen also nur, was Sie brauchen.
 
-Zu einer Serie gehören meist ein TV-Lowboard, Kommoden, Vitrinen, Regale, Wandregale und ein Couchtisch, oft auch ein Tisch, ein Kleiderschrank und ein Bett. So funktioniert das gesamte Liveo-Sortiment: 509 Möbel in 36 Kollektionen. Mehr als die Hälfte der Kollektionen umfasst mindestens 13 Möbel, die größte, [ATE](/kolekcje/ate/), sogar 25, vom Wohnzimmer bis zum Schlafzimmer und Arbeitszimmer.
+Zu einer Serie gehören meist ein TV-Lowboard, Kommoden, Vitrinen, Regale, Wandregale und ein Couchtisch, oft auch ein Tisch, ein Kleiderschrank und ein Bett. So funktioniert das gesamte Liveo-Sortiment. Mehr als die Hälfte der Kollektionen umfasst mindestens 13 Möbel, und eine der größten, [ATE](/kolekcje/ate/), reicht vom Wohnzimmer bis zum Schlafzimmer und Arbeitszimmer.
 
 ## Woran erkennen Sie, dass Möbel ein System bilden?
 
@@ -71,7 +71,7 @@ Was das in der Praxis bedeutet:
 - Vitrinen, Regale und Kleiderschrank sind jeweils 198 cm hoch, ihre Oberkanten bilden also eine Linie.
 - TV-Lowboard, Kommoden, Vitrinen und Regale sind 38,5 cm tief, nebeneinander stehen ihre Fronten also bündig.
 
-Das ist keine Ausnahme. In allen 27 Liveo-Kollektionen mit mindestens zwei hohen Vitrinen, Regalen oder Schränken haben diese Möbel dieselbe Höhe. In 27 von 31 Kollektionen mit TV-Lowboard und Kommode ist das TV-Lowboard so breit wie eine der Kommoden. In 27 von 33 Kollektionen haben TV-Lowboard, Kommoden, Vitrinen, Sideboards und Regale dieselbe Tiefe, zwischen 38,5 und 40,5 cm. Vergleichen Sie diese drei Punkte auf den Möbelseiten jeder Serie, bevor Sie sie kaufen.
+Das ist keine Ausnahme. Hohe Vitrinen, Regale und Schränke aus einer Liveo-Kollektion haben dieselbe Höhe. In den meisten Kollektionen ist das TV-Lowboard so breit wie eine der Kommoden, und TV-Lowboard, Kommoden, Vitrinen, Sideboards und Regale haben dieselbe Tiefe, zwischen 38,5 und 40,5 cm. Vergleichen Sie diese drei Punkte auf den Möbelseiten jeder Serie, bevor Sie sie kaufen.
 
 ## Systemmöbel oder Möbel nach Maß: was ist die bessere Wahl?
 
@@ -163,4 +163,4 @@ Meist ja, aber es ist nicht sicher, dass Kollektion und Farbe dann noch im Sorti
 - [Kollektionen](/kolekcje/): alle Liveo-Kollektionen mit Einrichtungsbeispielen, Farben und Möbelliste.
 - [Wohnzimmermöbel](/pomieszczenia/salon/): TV-Lowboards, Kommoden, Vitrinen und Regale aus denselben Kollektionen.
 - [Einrichtungsberater](/doradca-wnetrz/): Senden Sie uns ein Foto Ihres Zimmers, und wir schlagen Ihnen ein Set aus einer Kollektion vor.
-- [Wo kaufen](/gdzie-kupic/): Geben Sie Ihre Postleitzahl ein und sehen Sie sich die gewählte Kollektion in einem Partner-Möbelhaus an.
+- [Wo kaufen](/gdzie-kupic/): Geben Sie Ihre Postleitzahl ein und finden Sie das nächstgelegene Partner-Möbelhaus.

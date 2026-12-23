@@ -94,6 +94,10 @@ const live = u => {
   const all = String(u || '').split(/\s+/).filter(x => /^https?:\/\//.test(x)).map(fixed);
   return (LINKS_OK ? all.find(x => LINKS_OK.has(x) || ON_SERVER.has(x)) : all[0]) ?? null;
 };
+const isManual = u => /\/Instrukcja_[^/]*\.pdf/i.test(String(u || ''));
+/** Instrukcja wpisana w pole rysunku albo podana tylko na karcie tego samego mebla (ten sam EAN) w innej kolekcji. */
+const manual = k => (isManual(k.drawing) ? live(k.drawing) : null)
+  ?? KARTY.products.filter(x => x !== k && x.variants.some(v => v.ean && k.variants.some(w => w.ean === v.ean))).map(x => live(x.instruction)).find(Boolean) ?? null;
 /** Zdjęcie z manifestu (pobrane i przeskalowane) — albo null, gdy go nie ma. */
 const image = u => {
   if (u && typeof u === 'object' && u.base && Array.isArray(u.widths)) return { base: u.base, widths: u.widths, w: u.w, h: u.h }; // zdjęcie z repo (karty-dodatkowe.json)
@@ -319,7 +323,7 @@ for (const [collName, list] of collMap) {
     // wymiary: stoły i ławy — długość × szerokość × wysokość (w kartach długość bywa w osobnej kolumnie)
     let { w, h, d, len } = k.dims;
     if (k.type === 'stol' || k.type === 'lawa') {
-      if (len) { if (!h && d) { h = d; d = undefined; } d = w && w < len ? w : d; w = len; }
+      if (len) { if (!h && d) { h = d; d = undefined; } d = w && w <= len ? w : d; w = len; }
       else if (w && d && d > w) [w, d] = [d, w];
     }
     if (k.type === 'kuchnia') w = k.kitchenLength;
@@ -370,10 +374,10 @@ for (const [collName, list] of collMap) {
       packages: packages.map(x => ({ ean: x.ean ?? null, w: x.w ?? null, h: x.h ?? null, d: x.d ?? null, kg: x.kg ?? null })),
       drawing: image(k.drawing),
       documents: {
-        instruction: live(k.instruction),
+        instruction: live(k.instruction) ?? manual(k),
         // animacja 360°: z karty, gdy plik jest na serwerze Liveo; inaczej z serwera (spis w serwer-liveo.json), na końcu Dysk Google
         animation: SERWER.animations?.[`${collName} ${k.code}`] ?? live(k.animation),
-        drawing: image(k.drawing) ? null : live(k.drawing),
+        drawing: image(k.drawing) ? null : isManual(k.drawing) ? null : live(k.drawing),
       },
       bed: k.bed ?? null, kitchenLength: k.kitchenLength ?? null,
       style: k.style === 'glamour' ? 'glamour' : 'nowoczesny',

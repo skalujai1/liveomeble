@@ -86,7 +86,7 @@ Elige muebles poco profundos, estrechos y altos. Ocupan poco suelo pero guardan 
 
 | Mueble | Medidas en la oferta de Liveo | Qué elegir para un salón pequeño |
 |---|---|---|
-| mueble de TV | ancho 115–190 cm, fondo 37–49,5 cm | uno poco profundo: 30 de los 38 muebles tienen hasta 40 cm de fondo, y el [REMI RM01](/produkt/szafka-rtv-remi-rm01/), solo 37 cm |
+| mueble de TV | ancho 115–190 cm, fondo 37–49,5 cm | uno poco profundo: la mayoría tiene hasta 40 cm de fondo, y el [REMI RM01](/produkt/szafka-rtv-remi-rm01/), solo 37 cm |
 | vitrina alta | ancho 47,5–93 cm, alto 192–200 cm | una estrecha, de unos 55–60 cm; la más estrecha, la [REMI RM07](/produkt/witryna-remi-rm07/), mide 47,5 cm |
 | estantería | ancho 54,5–71,5 cm, alto 192–198 cm | una con estantes abiertos y cerrados en lugar de una segunda cómoda |
 | estante de pared | fondo de unos 20–26,5 cm | sobre el mueble de TV, para libros y adornos |

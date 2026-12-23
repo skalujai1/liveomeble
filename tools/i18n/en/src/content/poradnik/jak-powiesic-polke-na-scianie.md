@@ -108,7 +108,7 @@ Use all the fixing points shown in the instructions. A long shelf is easier to l
 
 As much as the shelf manufacturer states, and no more than the plugs in the wall can hold. The weaker of these two links is what counts.
 
-The Liveo range includes 44 wall shelves. They weigh from approx. 4.6 to 11.5 kg and are 78.5–165 cm wide. For 12 of them, the product data sheet states a permitted load: 3 or 5 kg per shelf. That is room for photos, decorations and lighter odds and ends. Books weigh more than you might think, so with a limit like this, put only a few on it.
+Liveo wall shelves weigh from approx. 4.6 to 11.5 kg and are 78.5–165 cm wide. For some of them, the product data sheet states a permitted load: 3 or 5 kg per shelf. That is room for photos, decorations and lighter odds and ends. Books weigh more than you might think, so with a limit like this, put only a few on it.
 
 Wall cabinets are heavier. The [FORREST FR16 wall cabinet](/produkt/szafka-wiszaca-forrest-fr16/) weighs approx. 22 kg and the [FORREST FR17 wall display cabinet](/produkt/witryna-wiszaca-forrest-fr17/) approx. 32 kg, before you put anything in them. Their glass shelves have a permitted load of 2.5 kg.
 

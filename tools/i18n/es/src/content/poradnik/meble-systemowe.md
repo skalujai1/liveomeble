@@ -47,7 +47,7 @@ Los muebles modulares son una gama de piezas separadas pensadas para combinarse.
 
 Las tiendas también los llaman muebles de sistema o muebles componibles. A diferencia de los antiguos muebles de salón de una sola pieza, no compras un conjunto cerrado con una única distribución. Cada pieza tiene su precio, sus medidas y sus instrucciones de montaje, así que compras solo lo que necesitas.
 
-Una gama suele incluir un mueble de TV, cómodas, vitrinas, estanterías, estantes de pared y una mesa de centro, y a menudo también una mesa, un armario y una cama. Toda la oferta de Liveo funciona así: 509 muebles en 36 colecciones. Más de la mitad de las colecciones tienen al menos 13 muebles, y la más grande, [ATE](/kolekcje/ate/), tiene 25, del salón al dormitorio y el despacho en casa.
+Una gama suele incluir un mueble de TV, cómodas, vitrinas, estanterías, estantes de pared y una mesa de centro, y a menudo también una mesa, un armario y una cama. Toda la oferta de Liveo funciona así. Más de la mitad de las colecciones tienen al menos 13 muebles, y una de las más grandes, [ATE](/kolekcje/ate/), los tiene del salón al dormitorio y el despacho en casa.
 
 ## ¿Cómo saber si unos muebles funcionan como sistema?
 
@@ -71,7 +71,7 @@ Qué significa en la práctica:
 - Las vitrinas, las estanterías y el armario miden 198 cm de alto, así que sus bordes superiores forman una línea.
 - El mueble de TV, las cómodas, las vitrinas y las estanterías tienen 38,5 cm de fondo, así que, colocados uno al lado del otro, sus frentes quedan enrasados.
 
-No es una excepción. En las 27 colecciones de Liveo que tienen al menos dos vitrinas, estanterías o armarios altos, estas piezas tienen la misma altura. En 27 de las 31 colecciones con mueble de TV y cómoda, el mueble de TV es tan ancho como una de las cómodas. En 27 de 33 colecciones, el mueble de TV, las cómodas, las vitrinas, los aparadores y las estanterías tienen el mismo fondo, entre 38,5 y 40,5 cm. Compara estas tres cosas en las fichas de producto de cualquier gama antes de comprarla.
+No es una excepción. Las vitrinas, las estanterías y los armarios altos de una misma colección de Liveo tienen la misma altura. En la mayoría de las colecciones, el mueble de TV es tan ancho como una de las cómodas, y el mueble de TV, las cómodas, las vitrinas, los aparadores y las estanterías tienen el mismo fondo, entre 38,5 y 40,5 cm. Compara estas tres cosas en las fichas de producto de cualquier gama antes de comprarla.
 
 ## ¿Muebles modulares o a medida: cuáles elegir?
 
@@ -163,4 +163,4 @@ Normalmente sí, pero no hay garantía de que la colección y el color sigan dis
 - [Colecciones](/kolekcje/): todas las colecciones de Liveo con ambientes, colores y la lista de muebles.
 - [Muebles de salón](/pomieszczenia/salon/): muebles de TV, cómodas, vitrinas y estanterías de las mismas colecciones.
 - [Asesor de interiores](/doradca-wnetrz/): envía una foto de tu estancia y te propondremos un conjunto de una sola colección.
-- [Dónde comprar](/gdzie-kupic/): introduce tu código postal y mira la colección que has elegido en una tienda asociada.
+- [Dónde comprar](/gdzie-kupic/): introduce tu código postal y encuentra la tienda asociada más cercana.

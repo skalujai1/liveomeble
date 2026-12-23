@@ -261,7 +261,7 @@ for (const [path, page] of pages) {
   }
   for (const el of doc.querySelectorAll('img[src], script[src], source[src]')) refs.push({ kind: 'asset', url: el.getAttribute('src') });
   for (const el of doc.querySelectorAll('img[srcset], source[srcset]')) {
-    for (const part of el.getAttribute('srcset').split(',')) refs.push({ kind: 'asset', url: part.trim().split(/\s+/)[0] });
+    if (!el.getAttribute('srcset').startsWith('data:')) for (const part of el.getAttribute('srcset').split(',')) refs.push({ kind: 'asset', url: part.trim().split(/\s+/)[0] });
   }
   for (const el of doc.querySelectorAll('form[action]')) refs.push({ kind: 'form', url: el.getAttribute('action') });
   for (const { kind, url } of refs) {

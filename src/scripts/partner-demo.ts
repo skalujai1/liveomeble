@@ -152,7 +152,7 @@ export function initPartnerZone() {
   $('[data-export]').addEventListener('click', () => {
     const head = ['Symbol', 'Mebel', 'Kolor', 'Kolekcja', 'EAN', 'Paczki', 'Waga brutto (kg)', 'Dostawa w 72 h'];
     const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
-    const lines = [head.map(esc).join(';'), ...B.rows.map(r => [r.sku, r.name, r.color, r.collectionName, r.ean, r.packages, String(r.grossKg).replace('.', ','), r.delivery72 ? 'tak' : 'nie'].map(esc).join(';'))];
+    const lines = [head.map(esc).join(';'), ...B.rows.map(r => [r.sku, r.name, r.color, r.collectionName, r.ean, r.packages || '', String(r.grossKg).replace('.', ','), r.delivery72 ? 'tak' : 'nie'].map(esc).join(';'))];
     const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = h('a', { href: URL.createObjectURL(blob), download: 'katalog-partnera-liveo.csv' });
     document.body.append(a);

@@ -287,6 +287,8 @@ function initRails() {
     prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce() ? 'auto' : 'smooth' }));
     next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce() ? 'auto' : 'smooth' }));
     track.addEventListener('scroll', sync, { passive: true });
+    // Tab po karcie ukrytej za krawędzią: cała wjeżdża w pasek (klik myszą go nie rusza)
+    track.addEventListener('focusin', e => { const el = e.target as Element; if (el.matches(':focus-visible')) el.scrollIntoView({ inline: 'start', block: 'nearest' }); });
     addEventListener('resize', sync, { passive: true });
     sync();
 

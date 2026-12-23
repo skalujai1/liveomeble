@@ -42,7 +42,7 @@ Der Flur ist meist der schmalste Raum der Wohnung, und doch muss der Kleiderschr
 
 Die Tiefe richtet sich danach, wie die Kleidung hängt. Auf der Kleiderstange hängen die Bügel rechtwinklig zu den Türen. Ratgeber geben an, dass man dafür ca. **60 cm** Tiefe braucht, während für leichtere Kleidung wie Hemden und Blusen **50–55 cm** genügen. Dicke Mäntel und Daunenjacken brauchen mehr Platz als ein Sakko.
 
-Im Liveo-Katalog gibt es 50 Kleiderschränke. Die meisten sind außen **52–57,5 cm** tief. Kleiderschränke mit Schwebetüren sind tiefer, nämlich 62 cm, weil die Türen auf Schienen vor dem Korpus laufen. Prüfen Sie bei der Auswahl auf der Produktseite, ob der Schrank eine Kleiderstange oder Einlegeböden hat, und vergleichen Sie die Tiefe mit der dicksten Jacke im Haushalt.
+Die Kleiderschränke von Liveo sind außen meist **52–57,5 cm** tief. Kleiderschränke mit Schwebetüren sind tiefer, nämlich 62 cm, weil die Türen auf Schienen vor dem Korpus laufen. Prüfen Sie bei der Auswahl auf der Produktseite, ob der Schrank eine Kleiderstange oder Einlegeböden hat, und vergleichen Sie die Tiefe mit der dicksten Jacke im Haushalt.
 
 ## Wie viel Durchgang bleibt im Flur?
 
@@ -75,7 +75,7 @@ Einen hohen Kleiderschrank sollten Sie an der Wand befestigen. Im Flur ist das b
 
 Ein Kleiderschrank steht selten allein. Praktisch sind außerdem:
 
-- **ein Spiegel an der Schranktür:** 18 Kleiderschränke im Liveo-Katalog haben einen Spiegel, Sie brauchen also keinen separaten,
+- **ein Spiegel an der Schranktür:** ein Teil der Liveo-Kleiderschränke hat einen Spiegel, Sie brauchen also keinen separaten,
 - **ein Schuhschrank:** ein flacher, z. B. der [Schuhschrank REMI RM11](/produkt/szafka-na-buty-remi-rm11/) mit 30 cm Tiefe,
 - **eine Garderobe mit Ablage:** für die Jacken, die Sie täglich tragen, z. B. die [Garderobe MATI MI15](/produkt/wieszak-mati-mi15/) oder die niedrigere [Garderobe YORK Y13](/produkt/wieszak-york-y13/) mit 24,5 cm Tiefe,
 - **ein Set aus einer Kollektion:** Die Kleiderschränke der Kollektion [MONTANA](/kolekcje/montana/) gibt es in den Breiten 80, 120 und 160 cm, daher lassen sie sich leicht an die Wand anpassen.

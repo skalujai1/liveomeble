@@ -2,7 +2,7 @@
 title: "What coffee table height suits your sofa, and how far away should it stand?"
 seoTitle: "Coffee table height and distance from the sofa | Liveo"
 slug: "wysokosc-lawy"
-description: "What coffee table height suits your sofa, and how far away should it go? The seat rule, a 40–45 cm gap, two-thirds of the sofa length, 27 Liveo models."
+description: "What coffee table height suits your sofa, and how far away should it go? The seat rule, a 40–45 cm gap, two-thirds of the sofa length, Liveo sizes."
 date: "2026-12-17"
 updated: "2026-12-17"
 author: "Liveo editorial team"
@@ -20,7 +20,7 @@ links:
   room: "salon"
 faq:
   - q: "What is the standard coffee table height?"
-    a: "Guides usually give about 40–46 cm for coffee tables. Coffee tables in the Liveo range are 40–52 cm high: 11 models are 40–48 cm and 16 models are 49–52 cm. What matters most, however, is the seat height of your sofa."
+    a: "Guides usually give about 40–46 cm for coffee tables. Coffee tables in the Liveo range are 40–52 cm high. What matters most, however, is the seat height of your sofa."
   - q: "How far from the sofa should a coffee table be?"
     a: "Place the coffee table about 40–45 cm from the front edge of the seat. In a small living room about 35 cm is enough, but then it is harder to stand up and to walk between the sofa and the table."
   - q: "How long should a coffee table be for your sofa?"
@@ -62,7 +62,7 @@ How to measure the seat:
 | 50 cm | 45–50 cm | ARIS LA03 and BESTO BT30 (49 cm), FORREST FR11 (50 cm) |
 | 52 cm | 47–52 cm | extending coffee tables, e.g. SNOBI SB13 (51.5 cm) and SANDY S10 (52 cm) |
 
-Liveo coffee tables are 40–52 cm high, so you can match one to different sofas. Eleven of the 27 models are 40–48 cm and suit sofas with a typical, lower seat. The taller models, including the ten extending coffee tables (51.5–52 cm), suit sofas with a higher seat and work well when you eat at the table or have guests: with a higher top you bend down less, and the top can be extended.
+Liveo coffee tables are 40–52 cm high, so you can match one to different sofas. Models 40–48 cm high suit sofas with a typical, lower seat. The taller models, including the extending coffee tables (51.5–52 cm), suit sofas with a higher seat and work well when you eat at the table or have guests: with a higher top you bend down less, and the top can be extended.
 
 ## How far from the sofa should a coffee table be?
 
@@ -133,7 +133,7 @@ Choose according to what you want to keep under the top and how many people usua
 
 ### What is the standard coffee table height?
 
-Guides usually give about 40–46 cm for coffee tables. Coffee tables in the Liveo range are 40–52 cm high: 11 models are 40–48 cm and 16 models are 49–52 cm. What matters most, however, is the seat height of your sofa.
+Guides usually give about 40–46 cm for coffee tables. Coffee tables in the Liveo range are 40–52 cm high. What matters most, however, is the seat height of your sofa.
 
 ### How far from the sofa should a coffee table be?
 

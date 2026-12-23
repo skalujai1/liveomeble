@@ -277,8 +277,8 @@ export function initAdvisor() {
 
   // ----- krok 1: zdjęcie albo pomieszczenie ---------------------------------------------
   // Przyciski zdjęcia są w pustym kadrze i na dole pulpitu (styles/advisor-app.css); na dotyku aparat i galeria
+  // (przycisk aparatu pokazuje sam CSS, żeby układ nie skakał po wczytaniu skryptu)
   if (isTouch) {
-    $$<HTMLButtonElement>('[data-pick="camera"]').forEach(b => { b.hidden = false; });
     $$<HTMLButtonElement>('[data-pick="file"]').forEach(b => {
       const text = b.querySelector('[data-pick-text]') ?? b;
       text.textContent = b.dataset.labelTouch || text.textContent;
@@ -828,7 +828,7 @@ export function initAdvisor() {
       onclick: () => { if (!(dragEnd.url === p.url && performance.now() - dragEnd.t < 400)) tapOffer(p); },
     },
       h('span', { class: 'advisor-offer__pic' }, h('img', { src: p.img, alt: '', width: 120, height: 120, loading: 'lazy', decoding: 'async', draggable: 'false' })),
-      h('span', { class: 'advisor-offer__name' }, nameOf(p)),
+      h('span', { class: 'advisor-offer__name' }, shortName(p)),
       mark));
   };
   /** Dotknięty kafel zostaje pod palcem, choć podpowiedź nad paskiem (telefon) właśnie się pojawia albo znika. */
@@ -1581,6 +1581,7 @@ export function initAdvisor() {
       if (!s) { el.svg.style.display = 'none'; el.chip.hidden = true; continue; }
       el.svg.style.display = '';
       el.svg.classList.toggle('is-turning', turning === p.url);
+      el.svg.classList.toggle('is-turned', Math.cos(((box.turn || 0) * Math.PI) / 180) < 0.94); // ponad 20 stopni: obrys zostaje
       row.lay = paintPicture(el, vw, box, s, 48 * k);
       if (!row.lay) {
       row.lay = { ...s.bbox, cx: s.top ? s.top[0] : (s.bbox.x0 + s.bbox.x1) / 2 };
@@ -1683,7 +1684,8 @@ export function initAdvisor() {
     say(p, V.saidMoved, rel);
     saveState();
   }
-  document.addEventListener('focusin', e => { if (sel && !(e.target as Element).closest?.('[data-studio-boxes]')) select(''); });
+  // Safari nie daje fokusu klikniętemu przyciskowi, tylko jego przodkowi (main): to nie jest wyjście ze zdjęcia
+  document.addEventListener('focusin', e => { const t = e.target as Element; if (sel && !t.closest?.('[data-studio-boxes]') && !t.contains(stBoxes)) select(''); });
   /** Podpis przy bryle: z kim się styka albo jaki ma odstęp od sąsiada w jednej linii (cm). */
   function relation(vw: View, p: Product) {
     const box = ST.boxes[p.url];
@@ -2490,7 +2492,7 @@ export function initAdvisor() {
       if (boot.chatUrl) {
         const ai = await askAI(text);
         if (ai) {
-          reply(ai.reply, true);
+          reply(ai.reply, true, LANG === 'pl' && !ai.action && parseQuery(text).promo ? { label: 'Zobacz promocje', href: '/promocje/' } : undefined);
           return applyAction(ai.action);
         }
       }
@@ -2534,6 +2536,7 @@ export function initAdvisor() {
 
   function applyAction(a: any) {
     // Bez cen w katalogu model też nie zawęża po cenie (inaczej tytuł „Komody do 1000 zł” sugerowałby cenę).
+    if (a?.furnitureType === 'zestaw_kuchenny') a = { ...a, furnitureType: 'kuchnia' }; // nazwa z dawnego Workera
     if (a && !hasPrices(productsCache)) a = { ...a, maxPrice: null, cheaper: false };
     switch (a?.type) {
       case 'room':
@@ -2568,9 +2571,13 @@ export function initAdvisor() {
   const NO_PRICE = 'Ceny podaje salon partnerski, więc doradca nie dobiera mebli po cenie.';
   function applyLocal(text: string) {
     const q = parseQuery(text, { prices: hasPrices(productsCache) });
+    const service = () => reply('Dostawę, montaż i reklamacje załatwia salon, w którym kupujesz mebel. Do Liveo napiszesz albo zadzwonisz przez stronę Kontakt.', false, { label: 'Kontakt z Liveo', href: '/kontakt/' });
+    if (q.service) return service();
+    if (q.stores) return reply('Meble Liveo kupisz w salonach partnerskich. Wpisz kod pocztowy albo miasto, a zobaczysz najbliższe.', false, { label: 'Znajdź salon', href: '/gdzie-kupic/' });
     if (q.nofurn) return reply(q.nofurn === 'lazienka' ? 'W ofercie Liveo nie ma mebli łazienkowych.' : 'Do garażu nasze meble raczej się nie sprawdzą.');
     if (q.outdoor && !q.room) return reply('Liveo tworzy meble do wnętrz i nie ma w ofercie mebli ogrodowych ani balkonowych.');
-    if (q.info) return reply('W sprawach zamówień, dostawy, montażu i gwarancji pomoże obsługa klienta Liveo.', false, { label: 'Kontakt z Liveo', href: '/kontakt/' });
+    if (q.promo && !q.type && !q.room) return reply('Meble w niższych cenach są na stronie Promocje.', false, { label: 'Zobacz promocje', href: '/promocje/' });
+    if (q.info && !q.type && !q.room) return service();
 
     const done: string[] = [];
     if (q.room && boot.rooms[q.room] && availableRoom(q.room, productsCache)) {
@@ -2606,7 +2613,7 @@ export function initAdvisor() {
   function renderChosen(set: Set_) {
     $('[data-chosen]').replaceChildren(
       h('p', { class: 'advisor-chosen__title' }, `Twój komplet: kolekcja ${set.collection}`),
-      h('p', { class: 'advisor-chosen__meta' }, finishChip(set.color), h('span', null, pieces(set.items.length))),
+      h('p', { class: 'advisor-chosen__meta' }, finishChip(set.color), h('span', null, pieces((set.all ?? set.items).length))),
       h('div', { class: 'advisor-chosen__thumbs', 'aria-hidden': 'true' }, set.items.slice(0, 6).map(it => h('img', { src: it.img, alt: '', loading: 'lazy', width: 160, height: 160 }))),
       h('button', { class: 'link-button', type: 'button', 'data-go': '2' }, 'Wróć do kompletów'));
     const select = root.querySelector<HTMLSelectElement>('#doradca-sklepy [data-sf-collection]');

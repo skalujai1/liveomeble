@@ -15,5 +15,5 @@ interface Props {
 const { products, code, headingLevel = 3, label, class: cls } = Astro.props;
 ---
 <ul class:list={['product-grid', cls]} aria-label={label}>
-  {products.map((p, i) => <ProductCard product={p} code={code} headingLevel={headingLevel} order={i} />)}
+  {products.map((p, i) => <ProductCard product={p} code={code} headingLevel={headingLevel} order={i} sizes={Astro.props.class?.includes('product-grid--4') ? '(min-width: 75rem) 18rem, (min-width: 60rem) 23vw, 46vw' : undefined} />)}
 </ul>

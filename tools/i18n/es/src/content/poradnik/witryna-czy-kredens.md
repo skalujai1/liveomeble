@@ -10,7 +10,7 @@ readingTime: 8
 cover:
   image: "af179250bd-dorian_r03_2160px"
   alt: "Comedor con muebles de la colección DORIAN: mesa con sillas, cómoda, aparador con vidrio y vitrina"
-keyTakeaway: "Elige una vitrina cuando quieras lucir la cristalería y los recuerdos pero te falte superficie, un aparador cuando necesites un almacenaje amplio y una encimera cerca de la mesa, y una estantería cuando guardes libros y cosas que no necesitan estar tras un cristal."
+keyTakeaway: "Elige una vitrina cuando quieras lucir la cristalería y los recuerdos pero te falte espacio, un aparador cuando necesites un almacenaje amplio y una superficie de apoyo cerca de la mesa, y una estantería cuando guardes libros y cosas que no necesitan estar tras un cristal."
 related:
   - "jak-dobrac-stol-do-jadalni"
   - "meble-systemowe"
@@ -20,7 +20,7 @@ links:
   room: "jadalnia"
 faq:
   - q: "¿Qué es mejor para un comedor: una vitrina o un aparador?"
-    a: "Un aparador, si necesitas un almacenaje amplio y una encimera cerca de la mesa. Una vitrina, si quieres lucir la cristalería y la porcelana pero te falta superficie. 17 colecciones de Liveo incluyen ambos, así que puedes ponerlos uno al lado del otro."
+    a: "Un aparador, si necesitas un almacenaje amplio y una superficie de apoyo cerca de la mesa. Una vitrina, si quieres lucir la cristalería y la porcelana pero te falta espacio. Muchas colecciones de Liveo incluyen ambos, así que puedes ponerlos uno al lado del otro."
   - q: "¿Los libros, en una vitrina o en una estantería?"
     a: "Para muchos libros, es mejor una estantería o una vitrina con estantes de aglomerado, porque los estantes de vidrio de los muebles Liveo solo admiten hasta 2,5–3 kg. Un estante de aglomerado suele admitir hasta 5 kg, así que reparte los álbumes pesados entre varios estantes. Tras el cristal de una vitrina, los libros acumulan menos polvo."
   - q: "¿Cuánto peso admite un estante de vidrio en una vitrina?"
@@ -42,35 +42,35 @@ factCheck:
 
 ¿Vitrina o aparador? La pregunta surge al amueblar casi cualquier comedor y muchos salones, y la estantería es una tercera opción. Las tres guardan vajilla, libros y recuerdos, pero se diferencian en la forma, en cuánto vidrio tienen y en cuánta superficie ocupan. A continuación las comparamos con las medidas de la oferta de Liveo y te sugerimos qué guardar en cada una y cómo colocarlas.
 
-**Lo esencial en breve:** Elige una vitrina cuando quieras lucir la cristalería y los recuerdos pero te falte superficie, un aparador cuando necesites un almacenaje amplio y una encimera cerca de la mesa, y una estantería cuando guardes libros y cosas que no necesitan estar tras un cristal.
+**Lo esencial en breve:** Elige una vitrina cuando quieras lucir la cristalería y los recuerdos pero te falte espacio, un aparador cuando necesites un almacenaje amplio y una superficie de apoyo cerca de la mesa, y una estantería cuando guardes libros y cosas que no necesitan estar tras un cristal.
 
 ## ¿En qué se diferencia una vitrina de un aparador y de una estantería?
 
-Una vitrina es alta y estrecha, tiene puertas de vidrio y sirve sobre todo para exponer. Un aparador es más bajo y más ancho, guarda más detrás de puertas macizas y tiene encimera. Una estantería tiene estantes abiertos, a veces con un armario cerrado.
+Una vitrina es alta y estrecha, tiene puertas de vidrio y sirve sobre todo para exponer. Un aparador es más bajo y más ancho, guarda más detrás de puertas macizas y tiene una superficie de apoyo. Una estantería tiene estantes abiertos, a veces con un armario cerrado.
 
-En las tiendas, estos límites se difuminan. En la oferta de Liveo, 19 de los 20 aparadores tienen una parte acristalada en el frente, y una vitrina baja tiene proporciones parecidas a las de un aparador. Así que fíjate no solo en el nombre, sino también en las proporciones, en cuánto vidrio tiene y en lo que queda oculto tras las puertas macizas.
+En las tiendas, estos límites se difuminan. En la oferta de Liveo, casi todos los aparadores tienen una parte acristalada en el frente, y una vitrina baja tiene proporciones parecidas a las de un aparador. Así que fíjate no solo en el nombre, sino también en las proporciones, en cuánto vidrio tiene y en lo que queda oculto tras las puertas macizas.
 
 | Característica | Vitrina | Aparador | Estantería |
 |---|---|---|---|
 | Para qué | exponer cristalería, porcelana y recuerdos | guardar vajilla, manteles y provisiones | libros, cajas, objetos decorativos |
 | Frentes | puertas de vidrio, a menudo macizas abajo | puertas macizas, a menudo con una parte acristalada | estantes abiertos, a veces puertas |
-| Forma | alta y estrecha | más baja y más ancha, con encimera | alta y estrecha |
+| Forma | alta y estrecha | más baja y más ancha, con superficie de apoyo | alta y estrecha |
 | Polvo | se acumula más despacio tras el vidrio | se acumula más despacio tras las puertas | los estantes abiertos hay que limpiarlos más a menudo |
 | Buen sitio | junto a una ventana, en una esquina, a ambos lados de otros muebles | cerca de la mesa, bajo un cuadro o un espejo | salón, despacho |
 
 ## ¿Qué medidas tienen las vitrinas, los aparadores y las estanterías?
 
-Las tres tienen un fondo parecido, de unos 40 cm. Se diferencian en el alto y el ancho, es decir, en cuánta pared y cuánto suelo ocupan. La oferta de Liveo incluye 71 vitrinas, 20 aparadores y 18 [estanterías](/meble/regaly/). Sus medidas son estas:
+Las tres tienen un fondo parecido, de unos 40 cm. Se diferencian en el alto y el ancho, es decir, en cuánta pared y cuánto suelo ocupan. Estas son las medidas de las vitrinas, los aparadores y las [estanterías](/meble/regaly/) de la oferta de Liveo:
 
-| Mueble (número de modelos) | Ancho | Alto | Fondo |
+| Mueble | Ancho | Alto | Fondo |
 |---|---|---|---|
-| Vitrina alta (52) | 47,5–93 cm | 191,4–200,4 cm | 37–41,5 cm |
-| Vitrina baja (18) | 83–128 cm | 127,4–160,5 cm | 38,5–40,5 cm |
-| Aparador alto (12) | 90–128 cm | 130–147 cm | 39–40 cm |
-| Aparador bajo (8) | 144,4–159,5 cm | 84–104,6 cm | 39,5–41,5 cm |
-| Estantería (18) | 54,5–71,5 cm | 192–198 cm | 38,5–40 cm |
+| Vitrina alta | 47,5–93 cm | 191,4–200,4 cm | 37–41,5 cm |
+| Vitrina baja | 83–128 cm | 127,4–160,5 cm | 38,5–40,5 cm |
+| Aparador alto | 90–128 cm | 130–147 cm | 39–40 cm |
+| Aparador bajo | 144,4–159,5 cm | 84–104,6 cm | 39,5–41,5 cm |
+| Estantería | 54,5–71,5 cm | 192–198 cm | 38,5–40 cm |
 
-La tabla lleva a una conclusión sencilla. Una vitrina estrecha de 55 cm de ancho ocupa unos 0,2 m² de suelo, mientras que un aparador bajo de 150 cm de ancho ocupa unos 0,6 m², casi el triple. A cambio, el aparador te da una encimera a unos 85–105 cm de altura, donde puedes poner una lámpara o una fuente durante la comida.
+La tabla lleva a una conclusión sencilla. Una vitrina estrecha de 55 cm de ancho ocupa unos 0,2 m² de suelo, mientras que un aparador bajo de 150 cm de ancho ocupa unos 0,6 m², casi el triple. A cambio, el aparador te da una superficie de apoyo a unos 85–105 cm de altura, donde puedes poner una lámpara o una fuente durante la comida.
 
 Una vitrina de pared no ocupa nada de suelo. La [vitrina de pared FORREST FR17](/produkt/witryna-wiszaca-forrest-fr17/) mide 98,4 cm de ancho, 80 cm de alto y 29,5 cm de fondo.
 
@@ -82,7 +82,7 @@ Lo que decide es la carga de los estantes. Según las fichas de producto de Live
 
 Pon también los libros en estantes de aglomerado. Tras el cristal de una vitrina acumulan menos polvo, y en una estantería abierta están más a mano.
 
-Para los cubiertos y los manteles necesitas cajones, y los aparadores no siempre los tienen. En la oferta de Liveo, 3 de los 20 aparadores tienen cajones, por ejemplo el [aparador NAOMI NA04](/produkt/kredens-naomi-na04/), con tres cajones. Si el aparador que eliges no tiene, añade una cómoda de la misma colección.
+Para los cubiertos y los manteles necesitas cajones, y los aparadores no siempre los tienen. En la oferta de Liveo, solo unos pocos aparadores tienen cajones, por ejemplo el [aparador NAOMI NA04](/produkt/kredens-naomi-na04/), con tres cajones. Si el aparador que eliges no tiene, añade una cómoda de la misma colección.
 
 En las vitrinas Liveo, el frente suele llevar vidrio templado de 4–5 mm. Si se rompe, este vidrio se hace añicos en trozos pequeños y romos. El vidrio tintado, grafito o bronce, deja ver menos el interior, así que perdona más las cosas que no están bien ordenadas. En la mayoría de las vitrinas Liveo hay iluminación LED opcional.
 
@@ -92,7 +92,7 @@ En un comedor pequeño suele funcionar mejor una vitrina estrecha, porque ocupa 
 
 Delante de un aparador o una vitrina necesitas sitio para abrir las puertas y para ponerte. Las guías de muebles recomiendan 80–100 cm de espacio libre delante de un aparador, y 90–100 cm si hay una mesa enfrente. Si el mueble está detrás de las sillas, mide la distancia desde su frente, no desde la pared: un aparador de 40 cm de fondo le quita 40 cm al paso detrás de las sillas. Explicamos cuánto espacio dejar alrededor de la propia mesa en nuestra guía sobre [cómo elegir una mesa de comedor](/blog/jak-dobrac-stol-do-jadalni/).
 
-Una vitrina baja puede ser un buen término medio. Tiene una parte acristalada y un armario, y en la oferta de Liveo mide 83–128 cm de ancho y 127,4–160,5 cm de alto. Encima puedes poner una lámpara o adornos, pero es demasiado alta para servir la comida. Si necesitas una encimera para servir, elige un aparador bajo de 84–104,6 cm de alto.
+Una vitrina baja puede ser un buen término medio. Tiene una parte acristalada y un armario, y en la oferta de Liveo mide 83–128 cm de ancho y 127,4–160,5 cm de alto. Encima puedes poner una lámpara o adornos, pero es demasiado alta para servir la comida. Si necesitas una superficie para servir, elige un aparador bajo de 84–104,6 cm de alto.
 
 ## ¿Cómo colocar la vitrina y el aparador en el comedor?
 
@@ -134,7 +134,7 @@ Usa tacos adecuados para el tipo de pared: el hormigón y el ladrillo necesitan 
 
 ### ¿Qué es mejor para un comedor: una vitrina o un aparador?
 
-Un aparador, si necesitas un almacenaje amplio y una encimera cerca de la mesa. Una vitrina, si quieres lucir la cristalería y la porcelana pero te falta superficie. 17 colecciones de Liveo incluyen ambos, así que puedes ponerlos uno al lado del otro.
+Un aparador, si necesitas un almacenaje amplio y una superficie de apoyo cerca de la mesa. Una vitrina, si quieres lucir la cristalería y la porcelana pero te falta espacio. Muchas colecciones de Liveo incluyen ambos, así que puedes ponerlos uno al lado del otro.
 
 ### ¿Los libros, en una vitrina o en una estantería?
 

@@ -28,7 +28,7 @@ faq:
     a: "Rellena el formulario de la página Para socios. Alguien del equipo comercial de Liveo te llamará y te explicará las condiciones de la colaboración."
 factCheck:
   - "Datos de Liveo de las fichas de producto (exportación de Navireo, 28.10.2026): 32 colecciones, 469 muebles, 666 variantes de color, código EAN en 656 variantes, instrucciones de montaje en PDF para 461 muebles (archivo operativo para 457), animación para 236 (archivo operativo para 67, comprobado el 23.11.2026), etiqueta de entrega en 72 horas para 460 muebles, todos para montar en casa."
-  - "Buscador de tiendas de liveomeble: 448 tiendas asociadas (443 en Polonia, 5 en Eslovenia), base de datos de tiendas a noviembre de 2026."
+  - "Buscador de tiendas de liveomeble: 446 tiendas asociadas (441 en Polonia, 5 en Eslovenia), base de datos de tiendas a diciembre de 2026."
 ---
 
 Para una tienda, un fabricante de muebles es un socio para muchos años. De él depende que la clientela encuentre en tu tienda un conjunto para toda una estancia, que la mercancía llegue a tiempo y que una reclamación se resuelva sin semanas de correos. Aquí hemos reunido las preguntas que conviene hacer a cualquier fabricante antes de firmar un contrato. En cada una explicamos cómo funciona en Liveo.
@@ -39,13 +39,13 @@ Para una tienda, un fabricante de muebles es un socio para muchos años. De él 
 
 Rara vez se amuebla toda la casa de una vez. Primero se compra un mueble TV, un año después una cómoda y luego un armario para el dormitorio. Si los muebles de un fabricante forman colecciones con los mismos colores y los mismos tiradores, la misma persona vuelve a tu tienda a por el siguiente mueble. Es una venta más fácil que atraer clientela nueva.
 
-**En Liveo:** 32 colecciones y 469 muebles. Las colecciones cubren el salón, el comedor, el dormitorio, el recibidor, la habitación juvenil y el despacho en casa, y los muebles se ofrecen en un total de 666 variantes de color.
+**En Liveo:** los muebles forman colecciones para toda la casa: salón, comedor, dormitorio, recibidor, habitación juvenil y despacho en casa. Puedes verlas todas en la página [Colecciones](/kolekcje/).
 
 ## 2. ¿En qué plazo están disponibles los muebles?
 
 Pregunta por el plazo de un pedido habitual y si el fabricante facilita la disponibilidad actualizada. Quien entra en tu tienda quiere oír una fecha, no un «ya te llamaremos».
 
-**En Liveo:** en las fichas de producto, 460 de los 469 muebles están marcados con entrega en 72 horas. Tu comercial te explicará los detalles de las entregas a tu tienda.
+**En Liveo:** la mayoría de los muebles están marcados en su ficha de producto con entrega en 72 horas. Tu comercial te explicará los detalles de las entregas a tu tienda.
 
 ## 3. ¿Qué requisitos de exposición y qué pedido mínimo hay?
 
@@ -63,7 +63,7 @@ Sin buenos datos, es difícil gestionar un almacén, una tienda online y la aten
 - fotos de los muebles sobre fondo blanco y fotos de ambientes,
 - instrucciones de montaje en PDF.
 
-**En Liveo:** las fichas de producto indican las medidas, los bultos con su peso y los códigos EAN (656 de las 666 variantes tienen código), los materiales y los dibujos con medidas. 457 muebles tienen instrucciones de montaje en PDF, y 67, una animación.
+**En Liveo:** las fichas de producto indican las medidas, los bultos con su peso y los códigos EAN, los materiales y, en la mayoría de los muebles, también las instrucciones de montaje en PDF. En algunos hay además dibujos con medidas y animaciones.
 
 ## 5. ¿Cómo se embalan y se montan los muebles?
 
@@ -75,7 +75,7 @@ Los muebles para montar en casa llegan en bultos. Pregunta en cuántos bultos ll
 
 Pregunta si los pedidos se hacen por correo electrónico, por teléfono o a través de un sistema online. Comprueba si muestra tu tarifa, la disponibilidad y el historial de pedidos. Cada vez que un pedido se vuelve a teclear desde un correo, hay riesgo de errores.
 
-**En Liveo:** las tiendas asociadas tienen su propia Zona de socios. Explicamos lo que incluye en la página [Para socios](/dla-partnerow/).
+**En Liveo:** haces los pedidos a tu comercial, y la forma de hacerlos se acuerda al firmar el contrato. Más información en la página [Para socios](/dla-partnerow/).
 
 ## 7. ¿Cómo se gestionan las reclamaciones y las piezas que faltan?
 
@@ -85,7 +85,7 @@ Pregunta quién envía los herrajes que faltan, en qué plazo y qué necesita el
 
 Mucha gente empieza a comprar en la web del fabricante. Si esa web tiene un buscador de tiendas, la clientela de tu zona llega directamente a ti.
 
-**En Liveo:** la web tiene un buscador de tiendas por código postal y un mapa con 448 tiendas asociadas. Quien busca muebles ve las tiendas más cercanas que tienen la colección elegida.
+**En Liveo:** la web tiene un buscador de tiendas por código postal y un mapa de tiendas asociadas. Quien busca muebles ve las tiendas más cercanas, y las que tienen la colección elegida en su tienda online aparecen señaladas.
 
 ## 9. ¿Cómo comprobar la calidad antes de firmar un contrato?
 

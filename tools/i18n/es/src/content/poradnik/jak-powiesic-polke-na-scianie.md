@@ -108,7 +108,7 @@ Usa todos los puntos de fijación que indican las instrucciones. Un estante larg
 
 Lo que indique el fabricante del estante, y no más de lo que aguanten los tacos de la pared. Lo que cuenta es el más débil de estos dos eslabones.
 
-La oferta de Liveo incluye 44 estantes de pared. Pesan de unos 4,6 a 11,5 kg y miden 78,5–165 cm de ancho. En 12 de ellos, la ficha de producto indica una carga admisible: 3 o 5 kg por estante. Es sitio para fotos, adornos y cosas ligeras. Los libros pesan más de lo que parece, así que con un límite así pon solo unos pocos.
+Los estantes de pared de Liveo pesan de unos 4,6 a 11,5 kg y miden 78,5–165 cm de ancho. En algunos de ellos, la ficha de producto indica una carga admisible: 3 o 5 kg por estante. Es sitio para fotos, adornos y cosas ligeras. Los libros pesan más de lo que parece, así que con un límite así pon solo unos pocos.
 
 Los muebles de pared pesan más. El [mueble de pared FORREST FR16](/produkt/szafka-wiszaca-forrest-fr16/) pesa unos 22 kg y la [vitrina de pared FORREST FR17](/produkt/witryna-wiszaca-forrest-fr17/), unos 32 kg, antes de meter nada en ellos. Sus estantes de vidrio tienen una carga admisible de 2,5 kg.
 

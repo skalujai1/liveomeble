@@ -185,17 +185,19 @@ for (const width of WIDTHS) {
   });
   await page.locator('input[data-file]').setInputFiles(join(ROOT, 'tools/data/aranzacje-hd/brando-0.webp'));
   // rozpoznanie pokoju pobiera model z CDN (tu zablokowane), więc pokój wybieramy ręcznie jak klient
-  await page.locator('[data-show-sets]:not([disabled])').waitFor({ timeout: 4000 }).catch(() => page.evaluate(() => {
+  await page.locator('[data-seen-form]').waitFor({ timeout: 20000 });
+  await page.evaluate(() => {
     const r = document.querySelector('[data-room-radio]');
     r.checked = true;
     r.dispatchEvent(new Event('change', { bubbles: true }));
-  }));
+  });
   await page.locator('[data-show-sets]:not([disabled])').click();
   await page.locator('.advisor-offer--set').first().click();
   const cdp = await ctx.newCDPSession(page);
   const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
-  const swipe = async path => {
+  const swipe = async (path, hold = 0) => {
     await touch('touchStart', ...path[0]);
+    if (hold) await page.waitForTimeout(hold); // kafel podnosi się po przytrzymaniu
     for (let n = 1; n < path.length; n++) for (let k = 1; k <= 10; k++) {
       await touch('touchMove', path[n - 1][0] + (path[n][0] - path[n - 1][0]) * k / 10, path[n - 1][1] + (path[n][1] - path[n - 1][1]) * k / 10);
       await page.waitForTimeout(20);
@@ -207,7 +209,7 @@ for (const width of WIDTHS) {
   const list = page.locator('[data-studio-offer-list]');
   const t = await mid(page.locator('.advisor-offer[aria-pressed="false"]').first());
   const photo = await page.locator('[data-studio-frame]').evaluate(e => { const b = e.getBoundingClientRect(); return { x: b.left + b.width / 2, y: Math.max(100, b.bottom - 60) }; });
-  await swipe([[t.x, t.y], [t.x, t.y - 40], [photo.x, photo.y]]);
+  await swipe([[t.x, t.y], [t.x, t.y - 40], [photo.x, photo.y]], 340);
   if (await page.locator('.advisor-studio__box-svg').count() !== 1) fail('doradca @360', 'kafel mebla przeciągnięty palcem z paska nie stanął na zdjęciu');
   // na zdjęciu stoi sam mebel wycięty z białego tła packshotu (nie szara bryła), w całości w kadrze
   const pic = page.locator('.advisor-studio__box-svg.is-pictured .advisor-studio__pic');

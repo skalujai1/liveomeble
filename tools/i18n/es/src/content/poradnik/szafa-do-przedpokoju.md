@@ -42,7 +42,7 @@ El recibidor suele ser la estancia más estrecha de una vivienda y, aun así, su
 
 El fondo depende de cómo cuelga la ropa. En una barra, las perchas quedan perpendiculares a las puertas. Las guías indican que para colgar así hacen falta unos **60 cm** de fondo, mientras que para ropa más ligera, como camisas y blusas, bastan **50–55 cm**. Los abrigos gruesos y los plumíferos necesitan más espacio que una americana.
 
-En la gama Liveo hay 50 armarios. La mayoría tiene de **52 a 57,5 cm** de fondo exterior. Los armarios de puertas correderas son más profundos, de 62 cm, porque las puertas se deslizan por carriles delante de la estructura. Al elegir, comprueba en la ficha del producto si el armario tiene barra o estantes, y compara su fondo con el abrigo más grueso de casa.
+Los armarios Liveo suelen tener de **52 a 57,5 cm** de fondo exterior. Los armarios de puertas correderas son más profundos, de 62 cm, porque las puertas se deslizan por carriles delante de la estructura. Al elegir, comprueba en la ficha del producto si el armario tiene barra o estantes, y compara su fondo con el abrigo más grueso de casa.
 
 ## ¿Cuánto paso quedará en el recibidor?
 
@@ -75,7 +75,7 @@ Conviene fijar a la pared un armario alto. En el recibidor es especialmente impo
 
 Un armario rara vez está solo. También resultan útiles:
 
-- **un espejo en la puerta del armario:** 18 armarios de la gama Liveo llevan espejo, así que no necesitas uno aparte,
+- **un espejo en la puerta del armario:** algunos armarios Liveo llevan espejo, así que no necesitas uno aparte,
 - **un zapatero:** uno poco profundo, por ejemplo el [zapatero REMI RM11](/produkt/szafka-na-buty-remi-rm11/), de 30 cm de fondo,
 - **un perchero con estante:** para los abrigos que usas a diario, por ejemplo el [perchero MATI MI15](/produkt/wieszak-mati-mi15/) o el más bajo [perchero YORK Y13](/produkt/wieszak-york-y13/), de 24,5 cm de fondo,
 - **un conjunto de una sola colección:** los armarios [MONTANA](/kolekcje/montana/) vienen en anchos de 80, 120 y 160 cm, así que es fácil adaptarlos a tu pared.

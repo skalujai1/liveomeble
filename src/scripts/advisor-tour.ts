@@ -35,6 +35,7 @@ export function initAdvisorTour() {
     });
     dots.forEach((d, i) => (i === at ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current')));
     // „Pomiń” tylko na pierwszym kroku, potem „Wstecz” (zamknąć można zawsze krzyżykiem albo Escape)
+    if (document.activeElement === (at === 0 ? prev : skip)) next.focus({ preventScroll: true }); // znikający przycisk nie gubi fokusu
     prev.hidden = at === 0;
     if (skip) skip.hidden = at !== 0;
     next.textContent = at === slides.length - 1 ? lastLabel : nextLabel;

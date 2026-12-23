@@ -39,7 +39,7 @@ A chest of drawers in the bedroom usually has two jobs. It holds folded clothes,
 
 ## What size is a bedroom chest of drawers?
 
-There are 87 chests of drawers in the Liveo range. Their dimensions give a good idea of what you can choose from:
+The dimensions of Liveo chests of drawers give a good idea of what you can choose from:
 
 - **width:** from 54.5 to 188 cm,
 - **height:** from 75.4 to 193.8 cm, with half of them no taller than 87.5 cm,

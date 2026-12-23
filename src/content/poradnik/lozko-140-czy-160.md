@@ -30,7 +30,7 @@ faq:
   - q: "Czy łóżko o długości 200 cm wystarczy wysokiej osobie?"
     a: "Zwykle tak, do wzrostu ok. 180–185 cm. Sprzedawcy materacy radzą, żeby materac był dłuższy od najwyższej śpiącej osoby o ok. 15–20 cm. Przy wyższym wzroście połóż się na łóżku przed zakupem i sprawdź, czy stopy nie wystają poza materac."
 factCheck:
-  - "Wymiary łóżek Liveo (src/data/products.json, stan na 17.12.2026): szerokość ramy łóżek 140 cm: 145–163 cm (14 modeli), 160 cm: 165–183 cm (15 modeli), 180 cm: 185–203 cm (14 modeli), czyli rama szersza od materaca o 5–23 cm; długość ramy 201,5–220 cm. VENA VN10: szerokość 145,8 i 165,8 cm, długość 217,6 cm (w karcie były zamienione, poprawione wg rysunku). ARIS AS14: 165 cm (160) i 185 cm (180)."
+  - "Wymiary łóżek Liveo (src/data/products.json, stan na 17.12.2026): szerokość ramy łóżek 140 cm: 145–163 cm (14 modeli), 160 cm: 165–183 cm (15 modeli), 180 cm: 185–203 cm (14 modeli), czyli rama szersza od materaca o 5–23 cm; długość ramy 204,5–220 cm. VENA VN10: szerokość 145,8 i 165,8 cm, długość 217,6 cm (w karcie były zamienione, poprawione wg rysunku). ARIS AS14: 165 cm (160) i 185 cm (180)."
   - "Miejsce na osobę: obliczenie (szerokość materaca podzielona na dwie osoby). Łóżka pojedyncze 80 × 200 i 90 × 200 cm to standardowe rozmiary materacy w Europie (IKEA, kategorie materacy „80x200 cm mattresses” i „90x200 cm”)."
   - "Better Sleep Council (organizacja edukacyjna branży materacowej w USA), „Mattress Sizes”, bettersleep.org/mattress-sizes: materac full ma 53 in (ok. 135 cm) szerokości i daje każdemu z partnerów 27 in (ok. 69 cm), „about the width of a crib”; parom zaleca rozmiar queen (60 in, ok. 152 cm) albo większy."
   - "Which?, „UK bed sizes: bed and mattress size guide”, which.co.uk: obie osoby powinny móc leżeć na plecach z dłońmi pod głową tak, żeby łokcie nie dotykały siebie nawzajem ani krawędzi łóżka."
@@ -100,7 +100,7 @@ Szczelinę między dwoma materacami zakryje nakładka na materac, czyli topper, 
 
 Dla większości osób tak. Standardowy materac ma 200 cm długości. Sprzedawcy materacy radzą, żeby był dłuższy od najwyższej śpiącej osoby o ok. 15–20 cm. Przy wzroście powyżej ok. 180–185 cm połóż się więc na łóżku przed zakupem i sprawdź, czy stopy nie wystają.
 
-Na planie pokoju licz długość ramy, a nie materaca. W katalogu Liveo ramy łóżek mają 201,5–220 cm długości. Jeśli w nogach łóżka przechodzisz albo stoi tam szafa, zostaw przed nią co najmniej ok. 60 cm.
+Na planie pokoju licz długość ramy, a nie materaca. W katalogu Liveo ramy łóżek mają 204,5–220 cm długości. Jeśli w nogach łóżka przechodzisz albo stoi tam szafa, zostaw przed nią co najmniej ok. 60 cm.
 
 ## Jak sprawdzić szerokość łóżka przed zakupem?
 

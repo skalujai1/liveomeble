@@ -86,7 +86,7 @@ Choose shallow, narrow and tall furniture. It takes up little floor space but ho
 
 | Furniture | Dimensions in the Liveo range | What to choose for a small living room |
 |---|---|---|
-| TV cabinet | width 115–190 cm, depth 37–49.5 cm | a shallow one: 30 of the 38 cabinets are up to 40 cm deep, and [REMI RM01](/produkt/szafka-rtv-remi-rm01/) only 37 cm |
+| TV cabinet | width 115–190 cm, depth 37–49.5 cm | a shallow one: most cabinets are up to 40 cm deep, and [REMI RM01](/produkt/szafka-rtv-remi-rm01/) only 37 cm |
 | tall display cabinet | width 47.5–93 cm, height 192–200 cm | a narrow one, about 55–60 cm; the narrowest, [REMI RM07](/produkt/witryna-remi-rm07/), is 47.5 cm |
 | bookcase | width 54.5–71.5 cm, height 192–198 cm | one with open and closed shelves instead of a second chest of drawers |
 | wall shelf | depth about 20–26.5 cm | above the TV cabinet, for books and decorations |

@@ -6,7 +6,7 @@ import { roomImage } from '../lib/images';
 import { productCount, productsByRoom, rooms, url } from '../lib/site';
 
 // Zdjęcie pokoju: aranżacja z kart produktu, na której jest to pomieszczenie — z dalszej kolekcji (inna niż w kurtynie).
-const list = rooms.map(r => ({ r, img: roomImage(r.slug, 'wide', 3), n: productsByRoom(r.slug).length })).filter(x => x.n > 0);
+const list = rooms.map(r => ({ r, img: roomImage(r.slug, 'wide', r.slug === 'salon' ? 9 : 3), n: productsByRoom(r.slug).length })).filter(x => x.n > 0);
 ---
 <div class="showcase" data-showcase>
   <ul class="showcase__list">
@@ -26,7 +26,7 @@ const list = rooms.map(r => ({ r, img: roomImage(r.slug, 'wide', 3), n: products
   <div class="showcase__stage" aria-hidden="true">
     {list.map(({ r, img }, i) => (
       <div class:list={['showcase__pic', { 'is-active': i === 0 }]} data-showcase-pic>
-        <Media image={img} alt="" widths={[1280, 2400]} sizes="(min-width: 64rem) 52vw, 0px" ratio="4 / 3" placeholderLabel={r.name} />
+        <Media image={img} alt="" widths={[1280, 2400]} sizes="(min-width: 64rem) 64rem, 0px" ratio="4 / 3" placeholderLabel={r.name} />
       </div>
     ))}
   </div>
