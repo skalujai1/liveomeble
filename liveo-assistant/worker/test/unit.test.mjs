@@ -665,6 +665,8 @@ test('wiązanie BURST: odmowa zatrzymuje płatne zapytanie, klucz to nazwa i sie
 
 test('czat: wszystkie modele mieszczą się w 27 s, także gdy treść wisi po nagłówku 200', async t => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  // AbortSignal.timeout nie podtrzymuje pętli zdarzeń: bez tego Node 22 (CI) kończy proces przed odpowiedzią
+  const alive = setInterval(() => {}, 1000); t.after(() => clearInterval(alive));
   const real = AbortSignal.timeout, given = [];
   t.mock.method(AbortSignal, 'timeout', ms => { given.push(ms); return real.call(AbortSignal, 1); });
   const silent = signal => new Promise((_, reject) => signal.addEventListener('abort', () => { t.mock.timers.tick(given.at(-1)); reject(signal.reason); }));
