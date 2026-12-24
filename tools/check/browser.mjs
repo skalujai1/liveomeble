@@ -211,17 +211,15 @@ for (const width of WIDTHS) {
   const photo = await page.locator('[data-studio-frame]').evaluate(e => { const b = e.getBoundingClientRect(); return { x: b.left + b.width / 2, y: Math.max(100, b.bottom - 60) }; });
   await swipe([[t.x, t.y], [t.x, t.y - 40], [photo.x, photo.y]], 340);
   if (await page.locator('.advisor-studio__box-svg').count() !== 1) fail('doradca @360', 'kafel mebla przeciągnięty palcem z paska nie stanął na zdjęciu');
-  // na zdjęciu stoi sam mebel wycięty z białego tła packshotu (nie szara bryła), w całości w kadrze
-  const pic = page.locator('.advisor-studio__box-svg.is-pictured .advisor-studio__pic');
-  await pic.waitFor({ state: 'attached', timeout: 4000 }).catch(() => {});
+  // na zdjęciu od razu stoi bryła mebla (bez wklejonego zdjęcia, którego nie da się obrócić), w całości w kadrze
   const cut = await page.evaluate(() => {
-    const p = document.querySelector('.advisor-studio__box-svg.is-pictured .advisor-studio__pic'), f = document.querySelector('[data-studio-frame]')?.getBoundingClientRect();
-    if (!p || !f) return null;
+    const p = document.querySelector('.advisor-studio__box-svg .advisor-studio__face.is-front'), f = document.querySelector('[data-studio-frame]')?.getBoundingClientRect();
+    if (!p || !f || document.querySelector('.advisor-studio__box-svg image')) return null;
     const b = p.getBoundingClientRect();
-    return { png: (p.getAttribute('href') || '').startsWith('data:image/png'), inside: b.width > 20 && b.left >= f.left - 2 && b.right <= f.right + 2 && b.bottom <= f.bottom + 2 };
+    return { inside: b.width > 20 && b.left >= f.left - 2 && b.right <= f.right + 2 && b.bottom <= f.bottom + 2 };
   });
-  if (!cut?.png) fail('doradca @360', 'mebel na zdjęciu klienta nie pokazuje się jako wycięte zdjęcie mebla');
-  else if (!cut.inside) fail('doradca @360', 'zdjęcie mebla wychodzi poza kadr zdjęcia klienta');
+  if (!cut) fail('doradca @360', 'mebel na zdjęciu klienta nie jest bryłą');
+  else if (!cut.inside) fail('doradca @360', 'bryła mebla wychodzi poza kadr zdjęcia klienta');
   // mebel w ręku tuż przy nagłówku i tuż nad dolnym przyciskiem: strona stoi, dopóki widać całe zdjęcie; „Cofnij” oddaje miejsce
   const place = () => page.evaluate(() => JSON.stringify(JSON.parse(sessionStorage.getItem('lv-advisor-state')).studio.boxes));
   const undo = page.locator('[data-studio-back]');
@@ -280,6 +278,8 @@ for (const width of WIDTHS) {
     await touch('touchEnd');
     await page.waitForTimeout(500);
     if (!(await page.locator('.advisor-studio__box-svg').count())) fail('doradca @360', 'mebel przytrzymany palcem na wizualizacji nie dał się podnieść');
+    // tło to wizualizacja bez podniesionego mebla (pozostałe meble zostają na niej prawdziwe), nie puste zdjęcie klienta
+    if (!(await page.locator('[data-studio-img]').evaluate(e => e.src)).startsWith('blob:')) fail('doradca @360', 'podczas przestawiania mebla znika wizualizacja z pozostałymi meblami');
     if (await page.evaluate(() => scrollY) !== y0) fail('doradca @360', 'strona przewinęła się podczas przesuwania mebla z wizualizacji');
     if (!/nowym miejscu/i.test(await page.locator('[data-studio-go]').innerText())) fail('doradca @360', 'po przestawieniu mebla przycisk nie mówi „Wstaw w nowym miejscu”');
   }

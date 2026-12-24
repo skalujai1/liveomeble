@@ -260,34 +260,6 @@ export function shapes(V, box) {
 }
 
 /**
- * Mebel „na stojąco”: tak rysuje go studio doradcy, gdy z aparatu widać głównie jego front (wycięte zdjęcie mebla
- * zamiast bryły). `base`: podstawa w pikselach (przód lewy, przód prawy, tył prawy, tył lewy); (x, y): punkt, w którym
- * zdjęcie mebla dotyka podłogi (najbliższy aparatu punkt podstawy, tam stoją przednie nogi); `k`: piksele na centymetr
- * w miejscu mebla; `front`: z aparatu widać front szerzej niż bok (inaczej zdjęcie od frontu by myliło).
- * @returns {{ base: number[][], x: number, y: number, k: number, front: boolean } | null}
- */
-export function standee(V, box) {
-  const o = boxWorld(V, box);
-  if (!o) return null;
-  const e = box.e || 0, w = box.w / 2, d = box.d / 2, dist = Math.hypot(o.x, o.z) || 1;
-  const base = [[-w, -d], [w, -d], [w, d], [-w, d]].map(([lx, lz]) => project(V, corner(o, box, lx, 0, lz)));
-  const lo = project(V, [o.x, e, o.z]), hi = project(V, [o.x, e + box.h, o.z]);
-  if (base.some(p => !p) || !lo || !hi) return null;
-  const near = project(V, [o.x - (o.x / dist) * d, e, o.z - (o.z / dist) * d]) || lo;
-  // kąt między frontem a kierunkiem do aparatu: front widać szerzej niż bok, gdy w·cos ≥ d·sin
-  const t = rad(box.turn || 0), cos = (Math.cos(t) * o.z - Math.sin(t) * o.x) / dist, sin = Math.sqrt(Math.max(0, 1 - cos * cos));
-  return { base: /** @type {number[][]} */ (base), x: near[0], y: near[1], k: Math.hypot(hi[0] - lo[0], hi[1] - lo[1]) / (box.h || 1), front: cos > 0 && box.w * cos >= box.d * sin };
-}
-
-/** Obrys mebla na zdjęciu (px), tak jak widać go w studiu: stojący frontem to prostokąt zdjęcia mebla, inaczej obrys bryły. */
-export function outline(V, box) {
-  const st = standee(V, box);
-  if (!st?.front) return shapes(V, box)?.bbox ?? null;
-  const half = (st.k * box.w) / 2;
-  return { x0: st.x - half, y0: st.y - st.k * box.h, x1: st.x + half, y1: st.y };
-}
-
-/**
  * Mebel w całości w kadrze: gdy wystaje bokiem albo dołem za zdjęcie, kotwica cofa się o tyle, ile wystaje (mebel przy
  * dolnej krawędzi stoi tuż przy aparacie, więc rośnie i ucina go kadr). Góra zostaje: wysoka szafa blisko aparatu może
  * sięgać nad kadr. Mebel szerszy niż zdjęcie tylko podnosi się nad dolną krawędź. Mebel wiszący cofa się po ścianie, tylko w bok.
@@ -296,7 +268,7 @@ export function outline(V, box) {
 export function keepInFrame(V, box, others = []) {
   let b = box;
   for (let i = 0; i < 4; i++) {
-    const r = outline(V, b);
+    const r = shapes(V, b)?.bbox;
     if (!r) break;
     const dx = r.x1 - r.x0 > V.width ? 0 : r.x0 < 0 ? -r.x0 : r.x1 > V.width ? V.width - r.x1 : 0;
     const dy = r.y1 > V.height ? V.height - r.y1 : 0;
@@ -768,7 +740,7 @@ export const FACE_FILL = Object.freeze({ front: '#b4b4b4', back: '#9a9a9a', left
  * Wskazówka dla modelu obrazów: same bryły z numerami (przezroczyste tło), w pikselach zdjęcia width × height.
  * Kolejność rysowania od najdalszej bryły. Numer = numer mebla w zapytaniu (1, 2, 3…): mebel bez bryły to null
  * na swoim miejscu listy, a numery pozostałych się nie przesuwają. `pics` (opcjonalnie, indeksy jak `boxes`): packshot
- * mebla jako data URL, rysowany w bryle stojącej frontem do zdjęcia tak jak w studiu doradcy (bez jasnego tła, 70 %).
+ * mebla jako data URL, rysowany w bryle stojącej frontem do zdjęcia (bez jasnego tła, 70 %).
  * @param {number} width @param {number} height @param {Partial<Camera>} cam @param {(Box | null | undefined)[]} boxes
  * @param {(string | null | undefined)[]} [pics]
  */
@@ -782,7 +754,7 @@ export function guideSvg(width, height, cam, boxes, pics = []) {
   let defs = '';
   const body = list.map(({ n, b, pic, s }) => {
     const faces = s.faces.map(fc => `<polygon points="${pts(fc)}" fill="${FACE_FILL[fc.kind]}" fill-opacity="0.78"/>`).join('');
-    // podgląd mebla jak w studiu doradcy: packshot bez jasnego tła, w obrysie bryły stojącej frontem do zdjęcia
+    // podgląd mebla: packshot bez jasnego tła, w obrysie bryły stojącej frontem do zdjęcia
     let img = '';
     if (pic && b.turn === 0 && s.faces.some(fc => fc.kind === 'front')) {
       defs += `<clipPath id="lv-c${n}">${s.faces.map(fc => `<polygon points="${pts(fc)}"/>`).join('')}</clipPath>`;
@@ -794,7 +766,7 @@ export function guideSvg(width, height, cam, boxes, pics = []) {
     const badge = `<circle cx="${f(at[0])}" cy="${f(at[1])}" r="${r}" fill="#ffffff" stroke="#262626" stroke-width="${stroke}"/><text x="${f(at[0])}" y="${f(at[1])}" dy="0.35em" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${Math.round(r * 1.2)}" fill="#111111">${n}</text>`;
     return `<g>${faces}${img}${edges}${badge}</g>`;
   }).join('');
-  // jasne piksele packshotu → przezroczyste (jak filtr w studiu doradcy, advisor.ts)
+  // jasne piksele packshotu → przezroczyste
   if (defs) defs = `<defs><filter id="lv-bez-tla" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -1.1 -1.1 -1.1 3.25 0"/></filter>${defs}</defs>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${defs}${body}</svg>`;
 }

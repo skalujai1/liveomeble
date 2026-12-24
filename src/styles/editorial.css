@@ -1364,19 +1364,16 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 }
 .advisor-studio__face.is-front { fill: #958f86; fill-opacity: 0.5; }
 .advisor-studio__face.is-top { fill: #cdc7be; fill-opacity: 0.55; }
-/* mebel frontem do aparatu: jego zdjęcie wycięte z białego tła stoi na podłodze z miękkim cieniem. Wybrany ma pod
-   sobą mosiężną linię, a na czas obracania obrys bryły (dokąd patrzy front). Bryła zostaje dla mebla bokiem albo
-   tyłem, już w kolorze mebla. */
-.advisor-studio__pic, .advisor-studio__shadow { pointer-events: none; }
-.advisor-studio__box-svg.is-loading .advisor-studio__shape { visibility: hidden; }
-.advisor-studio__front { stroke: var(--color-brass); stroke-width: 2.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity 160ms ease; }
-.advisor-studio__box-svg.is-selected .advisor-studio__front, .advisor-studio__box:focus-visible .advisor-studio__front { opacity: 1; }
-.advisor-studio__box-svg.is-pictured .advisor-studio__edge { stroke: var(--color-brass); stroke-width: 1.75px; opacity: 0; transition: opacity 200ms ease; }
-.advisor-studio__box-svg.is-pictured:is(.is-turning, .is-turned) .advisor-studio__edge { opacity: 1; }
+/* bryła w kolorze mebla (średni kolor jego zdjęcia, advisor.ts: tint) */
 .advisor-studio__box-svg.is-tinted .advisor-studio__shape .advisor-studio__face { fill: var(--lv-side); fill-opacity: 0.94; stroke-width: 2.5px; }
 .advisor-studio__box-svg.is-tinted .advisor-studio__shape .advisor-studio__face.is-front { fill: var(--lv-front); }
 .advisor-studio__box-svg.is-tinted .advisor-studio__shape .advisor-studio__face.is-top { fill: var(--lv-top); }
 .advisor-studio__edge { fill: none; stroke: #1f1915; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+/* po wizualizacji mebel na swoim miejscu widać na niej naprawdę: bryła niewidoczna, pod myszą sam obrys, że da się go chwycić */
+.advisor-studio__box-svg.is-real .advisor-studio__shape { opacity: 0; }
+.advisor-studio__box-svg.is-real:has(.advisor-studio__hit:hover) .advisor-studio__shape { opacity: 1; }
+.advisor-studio__box-svg.is-real :is(.advisor-studio__shape .advisor-studio__face, .advisor-studio__tags, .advisor-studio__badge) { visibility: hidden; }
+.advisor-studio__box-svg.is-real .advisor-studio__edge { stroke: var(--color-brass); stroke-width: 2px; }
 .advisor-studio__tags text { fill: #1f1915; stroke: rgb(255 255 255 / 0.85); stroke-linejoin: round; paint-order: stroke; font-family: var(--font-sans); font-weight: 600; letter-spacing: 0.08em; text-anchor: middle; pointer-events: none; }
 .advisor-studio__box:hover .advisor-studio__face, .advisor-studio__box-svg.is-dragging .advisor-studio__face { fill-opacity: 0.58; }
 .advisor-studio__box-svg.is-selected .advisor-studio__edge, .advisor-studio__box:focus-visible .advisor-studio__edge { stroke: var(--color-brass); stroke-width: 2.25px; }
@@ -1524,7 +1521,7 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 .advisor-studio__scale-value { flex: none; min-width: 2.75rem; text-align: right; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .advisor-studio__scale-hint { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: var(--color-text-muted); }
 @media (prefers-reduced-motion: reduce) {
-  .advisor-studio__face, .advisor-studio__front, .advisor-studio__edge, .advisor-studio__coach, .advisor-studio__drop, .advisor-studio__frame::before { transition: none; }
+  .advisor-studio__face, .advisor-studio__edge, .advisor-studio__coach, .advisor-studio__drop, .advisor-studio__frame::before { transition: none; }
   .advisor-studio__box-svg.is-new, .advisor-studio__chip.is-new, .advisor-studio__coach, .advisor-studio__tip, .advisor-studio__hold circle + circle, .advisor-studio__spots.is-hinting .advisor-studio__area::after { animation: none; }
   .advisor-studio__hold circle + circle { stroke-dashoffset: 0; }
 }

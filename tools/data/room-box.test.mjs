@@ -12,18 +12,11 @@ import { cutout } from '../../src/lib/cutout.js';
 const near = (a, b, eps, msg) => assert.ok(Math.abs(a - b) <= eps, `${msg ?? ''} ${a} ≉ ${b}`);
 const V = view(1280, 853, { horizon: 46, height: 100, fov: 80, vp: 50 });
 
-test('mebel na stojąco: skala z perspektywy, zdjęcie tylko gdy widać głównie front, mebel nie wychodzi z kadru', () => {
+test('mebel nie wychodzi z kadru', () => {
   const box = { ...placeAt(V, { ax: 50, ay: 80, turn: 0, w: 157, h: 60, d: 39, e: 0 }, 640, 640) };
-  const st = rb.standee(V, box), far = rb.standee(V, placeAt(V, box, 640, 500));
-  assert.ok(st && far && st.front);
-  assert.ok(st.k > far.k, 'bliżej aparatu mebel jest większy');
-  assert.ok(st.y >= Math.max(st.base[2][1], st.base[3][1]), 'zdjęcie mebla stoi przy przedniej krawędzi podstawy, nie przy tylnej');
-  assert.equal(rb.standee(V, { ...box, turn: 90 }).front, false, 'bokiem do aparatu: bryła, nie zdjęcie');
-  assert.equal(rb.standee(V, { ...box, turn: 180 }).front, false, 'tyłem do aparatu: bryła');
-  assert.equal(rb.standee(V, { ...box, turn: 30 }).front, true);
   // przy lewej i dolnej krawędzi zdjęcia mebel wraca w kadr (z dokładnością do zaokrąglenia kotwicy do 0,1 %)
   for (const turn of [0, 90]) {
-    const kept = rb.keepInFrame(V, placeAt(V, { ...box, turn }, 20, 850)), r = rb.outline(V, kept);
+    const kept = rb.keepInFrame(V, placeAt(V, { ...box, turn }, 20, 850)), r = shapes(V, kept).bbox;
     assert.ok(r.x0 >= -2 && r.x1 <= V.width + 2 && r.y1 <= V.height + 2, `obrót ${turn}: ${JSON.stringify(r)}`);
   }
   assert.deepEqual(rb.keepInFrame(V, box), box, 'mebel w kadrze stoi tam, gdzie stał');
@@ -510,8 +503,8 @@ test('głębokość bez odczytanych ścian: mebel ciągnięty w górę zdjęcia 
 test('w kadrze i w pokoju: mebel wiszący przy krawędzi zdjęcia zostaje cały na ścianie, a obrócony o 45° nie wchodzi w ścianę', () => {
   const W = rb.view(1200, 900, { ...rb.DEFAULT_CAMERA, walls: { back: [50, 62], left: null, right: null } }), z = rb.wallsOf(W, []).zb;
   const shelf = rb.placeOnWall(W, { ax: 50, ay: 70, turn: 0, w: 134, h: 22, d: 20, e: 120 }, 1190, 300, []);
-  assert.ok(rb.outline(W, shelf).x1 > 1210, 'przed: wystaje poza zdjęcie');
-  const kept = rb.keepInFrame(W, shelf), r = rb.outline(W, kept);
+  assert.ok(shapes(W, shelf).bbox.x1 > 1210, 'przed: wystaje poza zdjęcie');
+  const kept = rb.keepInFrame(W, shelf), r = shapes(W, kept).bbox;
   assert.ok(r.x1 <= 1201 && r.x0 >= -1, `obrys ${r.x0} do ${r.x1}`);
   near(rb.wallPointOf(W, kept)[1], rb.wallPointOf(W, shelf)[1], 2, 'wysokość bez zmian');
   const box = { ...anchorOf(W, 0, z - 20), turn: 45, w: 134, h: 50, d: 40, e: 0 }; // stał tyłem przy ścianie, obrócony w miejscu
