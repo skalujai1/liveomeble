@@ -267,6 +267,8 @@ for (const width of WIDTHS) {
     contentType: 'application/json', headers: { 'access-control-allow-origin': '*' },
     body: JSON.stringify(r.request().url().includes('kropki') ? { spots: [] } : { image: room }),
   }));
+  // drugi mebel (bez wskazanego miejsca) ma zostać na wizualizacji, gdy przestawiamy pierwszy
+  await page.locator('.advisor-offer[aria-pressed="false"]:not(:disabled)').first().click();
   await page.locator('[data-studio-go]').click();
   const area = page.locator('.advisor-studio__area').first();
   await area.waitFor({ timeout: 20000 }).catch(() => fail('doradca @360', 'na gotowej wizualizacji nie ma obszaru mebla do chwycenia'));

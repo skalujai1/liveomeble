@@ -787,7 +787,8 @@ export function initAdvisor() {
   /** Telefon i tablet bez myszy: meble z listy stawiamy dotknięciem, nie przeciąganiem (lista bywa daleko pod zdjęciem). */
   const touchUI = () => matchMedia('(hover: none) and (pointer: coarse)').matches;
   /** Ustawienie brył wybranych mebli i suwak wielkości (z dokładnością do 0,1, bez szumu przeliczeń). */
-  const sigNow = () => JSON.stringify([ST.picked.map(p => [p.url, ST.boxes[p.url] ?? null]), ST.scale], (_k, v) => (typeof v === 'number' ? Math.round(v * 10) / 10 : v));
+  const sigOf = (layout: unknown) => JSON.stringify(layout, (_k, v) => (typeof v === 'number' ? Math.round(v * 10) / 10 : v));
+  const sigNow = () => sigOf([ST.picked.map(p => [p.url, ST.boxes[p.url] ?? null]), ST.scale]);
   /** Te same meble co na wizualizacji, ale ustawione inaczej: przycisk mówi „Wstaw w nowym miejscu”. */
   const moved = () => !!ST.result && !!ST.sig && ST.sig !== sigNow() && ST.made.length === ST.picked.length && ST.made.every((p, i) => p.url === ST.picked[i].url);
 
@@ -1182,10 +1183,11 @@ export function initAdvisor() {
   /** Mebel z wizualizacji stoi tam, gdzie na niej (ustawienie i wielkość bez zmian). */
   function inPlace(p: Product) {
     const { boxes, scale } = madeLayout(), a = boxes.get(p.url), b = ST.boxes[p.url] ?? null;
-    if (a === undefined || scale !== ST.scale || !ST.picked.some(q => q.url === p.url)) return false;
-    return a === b || (!!a && !!b && (['ax', 'ay', 'turn', 'w', 'h', 'd', 'e'] as const).every(k => Math.abs((a[k] || 0) - (b[k] || 0)) < 0.11));
+    if (a === undefined || !ST.picked.some(q => q.url === p.url)) return false;
+    if (!a && !b) return true; // ustawił go model i nikt go nie ruszał: suwak wielkości dotyczy tylko brył
+    return scale === ST.scale && (!!a && !!b && (['ax', 'ay', 'turn', 'w', 'h', 'd', 'e'] as const).every(k => Math.abs((a[k] || 0) - (b[k] || 0)) < 0.11));
   }
-  const active = (p: Product) => sel === p.url || (!!drag?.on && drag.p.url === p.url) || (turnFor === p.url && stTurn.contains(document.activeElement));
+  const active = (p: Product) => !!ST.boxes[p.url] && (sel === p.url || (!!drag?.on && drag.p.url === p.url) || (turnFor === p.url && stTurn.contains(document.activeElement)));
   function paintBackdrop() {
     if (!editing() || !S.photo || ST.forPhoto !== S.photo) return;
     if (shotsOf.result !== ST.result || shotsOf.spots !== ST.spots) {
@@ -1209,6 +1211,7 @@ export function initAdvisor() {
   }
   /** Wizualizacja bez mebli `gone`. */
   async function withoutPieces(gone: string[]): Promise<Shot> {
+    if (ST.made.every(p => gone.includes(p.url))) return { src: S.photo!, gone }; // nic nie zostaje: samo zdjęcie klienta
     const { boxes, scale } = madeLayout(), spots = ST.spots, made = ST.made;
     const [photo, shot] = await Promise.all([loadImg(S.photo!), loadImg(ST.result!)]);
     const w = shot.naturalWidth, hh = shot.naturalHeight, W = 192, H = Math.max(2, Math.round((W * hh) / w));
@@ -1220,11 +1223,13 @@ export function initAdvisor() {
       return g.getImageData(0, 0, cw, ch);
     };
     // bryły od najdalszej: zdejmowane na czerwono, stojące na niebiesko; bliższa zasłania dalszą tak jak na wizualizacji
+    let lost = false;
     const plan = pixels(W, H, g => {
       g.lineJoin = 'round';
-      g.lineWidth = 2;
+      g.lineWidth = 1;
       const all = made.flatMap((p, i) => {
         const b = boxes.get(p.url) ?? pieceAt(vw, p, spots.find(s => s.n === i + 1)), s = b && shapes(vw, b);
+        if (!s && gone.includes(p.url)) lost = true;
         return s ? [{ s, off: gone.includes(p.url) }] : [];
       });
       for (const { s, off } of all.sort((a, b) => b.s.dist - a.s.dist)) {
@@ -1240,7 +1245,7 @@ export function initAdvisor() {
     }).data;
     const pick = (c: number) => Uint8Array.from({ length: W * H }, (_v, i) => (plan[i * 4 + c] > 127 ? 1 : 0));
     const small = (img: HTMLImageElement) => pixels(W, H, g => g.drawImage(img, 0, 0, W, H)).data;
-    const m = eraseMask(small(photo), small(shot), W, H, pick(0), pick(2));
+    const m = eraseMask(small(photo), small(shot), W, H, pick(0), pick(2), lost);
     const out = pixels(w, hh, g => g.drawImage(shot, 0, 0));
     patchPhoto(out.data, pixels(w, hh, g => g.drawImage(photo, 0, 0, w, hh)).data, w, hh, m, W, H);
     const c = canvasOf(w, hh);
@@ -1383,7 +1388,7 @@ export function initAdvisor() {
       sizing = '';
       if (S.photo !== src) return;
       photoDim = { src, w: img.naturalWidth, h: img.naturalHeight };
-      rebase(null);
+      keepMade(() => rebase(null));
       renderBoxes();
     };
     img.onerror = () => { sizing = ''; };
@@ -1413,11 +1418,19 @@ export function initAdvisor() {
       } catch { return; } // zerwane zapytanie (sieć, wyjście na stronę mebla): typowe ustawienia, następne wejście zapyta jeszcze raz
       if (signal.aborted || ST.forPhoto !== photo || ST.cam !== undefined) return;
       const before = viewNow();
-      ST.cam = cam;
-      rebase(before);
+      keepMade(() => { ST.cam = cam; rebase(before); });
       renderBoxes();
       saveState();
     })();
+  }
+  /** Bryły przeliczone przez program (odczyt aparatu, wymiary zdjęcia), nie przestawione przez klienta: meble dalej stoją jak na wizualizacji. */
+  function keepMade(change: () => void) {
+    const still = ST.made.filter(p => inPlace(p));
+    change();
+    if (!still.length) return;
+    const { boxes, scale } = madeLayout();
+    for (const p of still) boxes.set(p.url, ST.boxes[p.url] ?? null);
+    ST.sig = sigOf([[...boxes], scale]);
   }
   /** Po zmianie aparatu albo suwaka: kotwice brył na podłodze pod (nowym) horyzontem, stykające się bryły dalej się stykają. */
   function rebase(before: View | null) {
