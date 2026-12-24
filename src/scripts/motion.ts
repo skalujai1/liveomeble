@@ -39,7 +39,7 @@ function initHeader() {
   const update = () => {
     ticking = false;
     const y = scrollY;
-    const menuOpen = document.documentElement.classList.contains('menu-open') || header.querySelector('.is-open');
+    const menuOpen = document.documentElement.classList.contains('menu-open') || header.querySelector(':is(.is-open, :popover-open)');
     // chowanie: tylko po wyraźnym ruchu w dół i poza samą górą strony
     if (!menuOpen && y > 240 && y - last > 6) header.classList.add('is-hidden');
     else if (last - y > 6 || y < 120 || menuOpen) header.classList.remove('is-hidden');

@@ -1,8 +1,8 @@
 ---
 // Nagłówek: jeden pasek (decyzje Michała 20 i 23.11). Po lewej logo i jedno menu w jednym stylu: „Meble” i „Kolekcje”
 // z mega-menu, „Promocje” (tylko gdy są; na telefonie także w samym pasku), „Pomieszczenia”, „Doradca wnętrz”, a za cienką kreską „Dla sklepów”, „Blog”, „Kontakt” (od 85rem;
-// węziej są w stopce i w menu mobilnym). Po prawej lupa z wyszukiwarką mebli i salonów (scripts/search.ts, natywny
-// popover) i przycisk „Gdzie kupić”. Strefa partnera jest na razie bez linków (strona zostaje pod swoim adresem).
+// węziej są w stopce i w menu mobilnym). Po prawej narzędzia: szukaj (scripts/search.ts, natywny
+// popover), język (LangSwitch.astro) i przycisk „Gdzie kupić”; na telefonie te same narzędzia jako ikony (24.12.2026). Strefa partnera jest na razie bez linków (strona zostaje pod swoim adresem).
 // Bez JS: „Meble” i „Kolekcje” są zwykłymi linkami, menu mobilne jest listą pod nagłówkiem.
 import Thumb from './Thumb.astro';
 import LangSwitch from './LangSwitch.astro';
@@ -37,7 +37,7 @@ const more = [
 
       <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="menu-glowne" data-menu-toggle>
         <svg class="ico site-header__burger" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></svg>
-        <span data-menu-label data-open={nav.openLabel} data-close={nav.closeLabel}>{nav.openLabel}</span>
+        <span class="site-header__toggle-text" data-menu-label data-open={nav.openLabel} data-close={nav.closeLabel}>{nav.openLabel}</span>
       </button>
 
       <nav id="menu-glowne" class="site-nav" aria-label={nav.ariaLabel} data-menu>
@@ -131,11 +131,11 @@ const more = [
       </nav>
 
       {promoProducts.length > 0 && <a class="site-header__promo" href={url.promotions} aria-current={current(url.promotions)}>Promocje</a>}
-      <LangSwitch {path} />
 
       <button class="site-header__search" type="button" popovertarget="naglowek-szukaj">
-        <span class="visually-hidden">Szukaj mebla albo salonu</span>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+        <span class="site-header__search-text" aria-hidden="true">Szukaj</span>
+        <span class="visually-hidden">Szukaj mebla albo salonu</span>
       </button>
       <form id="naglowek-szukaj" class="site-header__finder" popover action={url.stores()} method="get" role="search" aria-label="Szukaj mebla albo salonu" data-forms={JSON.stringify(site.plural.products)}>
         <label class="site-header__finder-label" for="naglowek-kod">Szukaj mebla albo salonu <kbd>Ctrl K</kbd></label>
@@ -151,6 +151,8 @@ const more = [
         <p class="visually-hidden" role="status" data-search-status></p>
         <div class="site-search" data-search-results></div>
       </form>
+
+      <LangSwitch {path} />
 
       <a class="site-header__where" href={url.stores()} aria-current={current('/gdzie-kupic/')}>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></svg>

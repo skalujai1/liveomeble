@@ -16,8 +16,8 @@ const countries = [
   { code: 'DE', name: 'Deutschland · Österreich · Schweiz', lang: de, flags: ['de', 'at', 'ch'] },
   { code: 'GB', name: 'United Kingdom', lang: 'en', flags: ['en'] },
   ...(has('es') ? [{ code: 'ES', name: 'España', lang: 'es', flags: ['es'] }] : []),
-  { code: 'XX', name: 'Inny kraj · Other country', lang: 'en', flags: ['en'] },
-] as { code: string; name: string; lang: string; flags: ('pl' | 'en' | 'de' | 'es' | 'at' | 'ch')[] }[];
+  { code: 'XX', name: 'Inny kraj · Other country', lang: 'en', flags: ['xx'] },
+] as { code: string; name: string; lang: string; flags: ('pl' | 'en' | 'de' | 'es' | 'at' | 'ch' | 'xx')[] }[];
 const heading = [
   { l: 'pl', t: 'Skąd oglądasz stronę?' }, { l: 'en', t: 'Where are you visiting from?' },
   ...(has('de') ? [{ l: 'de', t: 'Woher besuchen Sie uns?' }] : []), ...(has('es') ? [{ l: 'es', t: '¿Desde dónde nos visitas?' }] : []),

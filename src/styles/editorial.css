@@ -64,7 +64,13 @@ html:active-view-transition-type(kolekcja)::view-transition-new(root) { animatio
 }
 .js.menu-open.has-overlay .site-header { background: var(--color-bg); color: var(--color-text); }
 .has-overlay .site-header:not(.is-solid):not(:hover):not(:focus-within) .site-header__logo img { filter: brightness(0) invert(1); }
-.has-overlay .site-header:not(.is-solid):not(:hover):not(:focus-within) :is(.site-nav__link, .site-nav__mega-toggle, .site-header__where, .site-header__toggle, .site-header__search, .site-header__promo, .lang-switch a) { color: #fff; }
+.has-overlay .site-header:not(.is-solid):not(:hover):not(:focus-within) :is(.site-nav__link, .site-nav__mega-toggle, .site-header__where, .site-header__toggle, .site-header__search, .site-header__promo, .lang-switch__btn) { color: #fff; }
+.has-overlay .site-header:not(.is-solid):not(:hover):not(:focus-within) .site-nav__dot { background: #fff; }
+.has-overlay .site-header:not(.is-solid):not(:hover):not(:focus-within) .site-header__search-text { color: inherit; }
+.has-overlay .site-header:not(.is-solid):not(:hover):not(:focus-within) .site-nav__list::after { background: #fff; }
+@media (min-width: 75rem) and (max-width: 84.99rem), (min-width: 90rem) {
+  .has-overlay .site-header:not(.is-solid):not(:hover):not(:focus-within) .site-header__search { background: rgb(255 255 255 / 0.14); }
+}
 @media (min-width: 60rem) {
   .has-overlay .site-header:not(.is-solid):not(:hover):not(:focus-within) .site-header__where { background: transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.8); }
 }
@@ -672,11 +678,8 @@ h1, h2, .section__title { letter-spacing: -0.01em; }
 /* Italiana ma włosowe kreski: w menu „T”, „L” i „F” traciły poprzeczki (MILTON czytało się „MIITON”), stąd większy stopień i cienki obrys w kolorze tekstu */
 .mega__collection b { font-size: 1.5rem; line-height: 1.15; }
 .site-nav__mobile-collections b { display: block; font-size: 1.5rem; line-height: 1.2; }
-/* Przyciski i menu: małe wersaliki z rozstrzeleniem */
+/* Przyciski: małe wersaliki z rozstrzeleniem (menu od 24.12.2026 zwykłą literą, theme.css) */
 .btn { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8125rem; font-weight: var(--weight-medium); }
-@media (min-width: 60rem) {
-  .site-nav__link { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8125rem; }
-}
 
 /* ---------- Mapa salonów: Polska z rastra kropek ---------- */
 .poland-map { gap: var(--space-4); }
@@ -1847,20 +1850,11 @@ mark.todo { background: none; color: var(--color-text-muted); padding: 0; border
 }
 .site-header__promo { order: 1; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.375rem; font-size: var(--text-sm); font-weight: var(--weight-medium); text-decoration: none; white-space: nowrap; }
 .site-header__promo[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
-/* Ciasny układ telefonu do 467 px: dopiero od 468 px logo 2rem, „Promocje”, cztery flagi, ikona salonów i „Menu”
-   z ikoną mieszczą się w marginesach 16 px (najszerzej po niemiecku, ok. 466 px; pomiar 21.12.2026). */
-@media (max-width: 29.24rem) {
-  .site-header__promo { padding: 0 0.25rem; }
-  .site-header__logo img { height: 1.75rem; }
-  .site-header__toggle { padding: 0 0.25rem; }
-  .site-header__burger { display: none; }
-}
-/* Do 331 px mniejsze logo: logo, cztery flagi, salony i „Menu” potrzebują 327 px. */
-@media (max-width: 20.74rem) { .site-header__logo img { height: 1.5rem; } }
-/* Do 411 px „Promocje” tylko w menu: logo, Promocje, cztery flagi języków, salony i Menu potrzebują do 409 px
-   (po niemiecku) i przycisk Menu wchodził w margines albo za ekran (kontrole 18.12 i 21.12.2026).
-   Przy otwartym menu też tylko w menu (są tam z kropką): napis „Zamknij” jest dłuższy niż „Menu”. */
-@media (min-width: 60rem), (max-width: 25.74rem) { .site-header__promo { display: none; } }
+/* Telefon do 479 px: logo, „Promocje” i cztery ikony po 44 px (24.12.2026: jedna flaga zamiast czterech, „Menu” jako ikona) */
+@media (max-width: 29.99rem) { .site-header__logo img { height: 1.75rem; } }
+@media (max-width: 22.49rem) { .site-header__logo img { height: 1.5rem; } .site-header__promo { padding: 0; } }
+/* Przy otwartym menu „Promocje” są w menu */
+@media (min-width: 60rem) { .site-header__promo { display: none; } }
 @media (max-width: 59.99rem) { .js.menu-open .site-header__promo { display: none; } }
 
 /* Najwęższe telefony (320–360 px): długie słowa w nagłówkach („Datenschutzerklärung”, „Einrichtungsberater”) mieszczą się w ekranie */

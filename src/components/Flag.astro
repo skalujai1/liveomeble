@@ -1,36 +1,24 @@
 ---
-// Flaga w SVG (emoji flag nie działają w Windows: pokazują same litery). EN = flaga Wielkiej Brytanii; at i ch tylko w oknie
-// wyboru kraju (Austria, Szwajcaria).
-interface Props { lang: 'pl' | 'en' | 'de' | 'es' | 'at' | 'ch'; class?: string }
+// Okrągłe flagi w SVG (emoji flag nie działają w Windows: pokazują same litery), w tej samej formie co próbki dekorów
+// mebli. EN = flaga Wielkiej Brytanii; at i ch tylko w oknie wyboru kraju (Austria, Szwajcaria),
+// xx = globus („Inny kraj”). Koło i obwódka: i18n.css.
+interface Props { lang: 'pl' | 'en' | 'de' | 'es' | 'at' | 'ch' | 'xx'; class?: string }
 const { lang, class: cls } = Astro.props;
-// identyfikatory przycinania muszą być unikalne na stronie (flaga jest w nagłówku i w oknie wyboru)
-const id = `fl-${Math.random().toString(36).slice(2, 8)}`;
+const [a, b, c] = { pl: ['#fff', '#d4213d'], de: ['#211d1b', '#d3202a', '#f3c02f'], es: ['#b9202b', '#f3bd2b', '#b9202b'], at: ['#cd2436', '#fff', '#cd2436'], ch: ['#d52b1e'], en: ['#1f3a78'], xx: ['#4a3427'] }[lang];
 ---
-{lang === 'pl' && (
-  <svg class:list={['flag', cls]} viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="5" fill="#fff" /><rect y="5" width="16" height="5" fill="#dc143c" /></svg>
-)}
-{lang === 'de' && (
-  <svg class:list={['flag', cls]} viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000" /><rect y="1" width="5" height="1" fill="#dd0000" /><rect y="2" width="5" height="1" fill="#ffce00" /></svg>
-)}
-{lang === 'es' && (
-  <svg class:list={['flag', cls]} viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#aa151b" /><rect y="0.5" width="3" height="1" fill="#f1bf00" /></svg>
-)}
-{lang === 'at' && (
-  <svg class:list={['flag', cls]} viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#c8102e" /><rect y="0.6667" width="3" height="0.6667" fill="#fff" /></svg>
-)}
-{lang === 'ch' && (
-  <svg class:list={['flag', cls]} viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#da291c" /><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff" /></svg>
-)}
-{lang === 'en' && (
-  <svg class:list={['flag', cls]} viewBox="0 0 60 30" aria-hidden="true">
-    <clipPath id={`${id}-s`}><path d="M0 0v30h60V0z" /></clipPath>
-    <clipPath id={`${id}-t`}><path d="M30 15h30v15zv15H0zH0V0zV0h30z" /></clipPath>
-    <g clip-path={`url(#${id}-s)`}>
-      <path d="M0 0v30h60V0z" fill="#012169" />
-      <path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6" />
-      <path d="M0 0l60 30m0-30L0 30" clip-path={`url(#${id}-t)`} stroke="#c8102e" stroke-width="4" />
-      <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10" />
-      <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6" />
+<svg class:list={['flag', cls]} viewBox="0 0 24 24" aria-hidden="true">
+  <rect width="24" height="24" fill={a} />
+  {lang === 'pl' && <rect y="12" width="24" height="12" fill={b} />}
+  {(lang === 'de' || lang === 'at') && <><rect y="8" width="24" height="8" fill={b} /><rect y="16" width="24" height="8" fill={c} /></>}
+  {lang === 'es' && <rect y="6" width="24" height="12" fill={b} />}
+  {lang === 'ch' && <path d="M10 5.5h4V10h4.5v4H14v4.5h-4V14H5.5v-4H10z" fill="#fff" />}
+  {lang === 'xx' && <path d="M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM4.5 12h15M12 4.5c4.4 4.6 4.4 10.4 0 15-4.4-4.6-4.4-10.4 0-15z" fill="none" stroke="#fff" stroke-width="1.2" />}
+  {lang === 'en' && (
+    <g fill="none">
+      <path d="m0 0 24 24M24 0 0 24" stroke="#fff" stroke-width="4.8" />
+      <path d="m0 0 24 24M24 0 0 24" stroke="#cd2436" stroke-width="1.6" />
+      <path d="M12 0v24M0 12h24" stroke="#fff" stroke-width="8" />
+      <path d="M12 0v24M0 12h24" stroke="#cd2436" stroke-width="4.4" />
     </g>
-  </svg>
-)}
+  )}
+</svg>

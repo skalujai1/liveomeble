@@ -1,24 +1,35 @@
 ---
-// Przełącznik języka w nagłówku: flagi wersji, które mają tłumaczenie (LOCALES). Link prowadzi do tej samej strony
-// w innym języku. Kliknięcie zapamiętuje wybór (scripts/country.ts), żeby okno wyboru kraju już się nie pokazywało.
+// Wybór języka w nagłówku: jeden przycisk (okrągła flaga i kod), a w panelu języki pod własnymi nazwami i waluta cen.
+// Panel to natywny popover (Escape, klik obok i brak JS działają same). Link prowadzi do tej samej strony w innym
+// języku. Kliknięcie zapamiętuje wybór (scripts/country.ts), żeby okno wyboru kraju już się nie pokazywało.
 // data-lang-link: build-locales.mjs nie dokłada do tych adresów przedrostka języka (są już docelowe).
 import Flag from './Flag.astro';
 import { LANG_NAMES, LOCALE, LOCALES, localizePath } from '../i18n/locale.js';
 
 interface Props { path: string }
 const { path } = Astro.props;
+const prices = { pl: 'Ceny w złotych', en: 'Prices in euros', de: 'Preise in Euro', es: 'Precios en euros' };
 ---
 {LOCALES.length > 1 && path !== '/404/' && (
-  <nav class="lang-switch" aria-label="Język · Language · Sprache">
-    <ul>
-      {LOCALES.map(l => (
-        <li>
-          <a href={localizePath(path, l)} hreflang={l} lang={l} data-lang-link={l} aria-current={l === LOCALE ? 'true' : undefined} title={LANG_NAMES[l]}>
-            <Flag lang={l} />
-            <span class="visually-hidden">{LANG_NAMES[l]}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+  <div class="lang-switch">
+    <button class="lang-switch__btn" type="button" popovertarget="wybor-jezyka">
+      <Flag lang={LOCALE} />
+      <span class="lang-switch__code">{LOCALE.toUpperCase()}</span>
+      <span class="visually-hidden">Język · Language · Sprache</span>
+      <svg class="ico lang-switch__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </button>
+    <nav id="wybor-jezyka" class="lang-switch__panel" popover aria-label="Język · Language · Sprache" data-no-translate translate="no">
+      <ul>
+        {LOCALES.map(l => (
+          <li>
+            <a href={localizePath(path, l)} hreflang={l} lang={l} data-lang-link={l} aria-current={l === LOCALE ? 'true' : undefined}>
+              <Flag lang={l} />
+              <span><b>{LANG_NAMES[l]}</b><small>{prices[l]}</small></span>
+              {l === LOCALE && <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
 )}
