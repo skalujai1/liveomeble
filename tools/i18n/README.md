@@ -24,7 +24,27 @@ stron tłumaczą się same.
    szablonów („do ${…}”), których porównanie nie pokaże. Po budowie robi to też `tools/check/run-all.mjs` (ostrzeżenie).
    Ostatnie poprawki na gotowym tekście (opcjonalnie): `tools/i18n/<lang>/out.json` (`{ "tekst": "tłumaczenie" }`).
 
-Nowy język: dodać go do `LOCALES` w `src/i18n/locale.js` (flagi, okno wyboru kraju, hreflang) i katalog z tłumaczeniami.
+Nowy język: dodać go do `LOCALES` w `src/i18n/locale.js` (flagi, okno wyboru kraju) i katalog z tłumaczeniami. Google zobaczy go
+dopiero po dopisaniu do `INDEXED` (niżej).
+
+## Google: język odsłaniamy po sprawdzeniu
+
+Dziś w Google jest tylko polska wersja (`INDEXED = ['pl']` w `src/i18n/locale.js`). Angielska, niemiecka i hiszpańska działają normalnie,
+ale mają `noindex`, nie ma ich w mapie strony i polskie strony nie wskazują na nie przez `hreflang`. Powód: to prawie 1900 stron
+przetłumaczonych bez kontroli osoby znającej język, a [Google może ukarać całą domenę](https://developers.google.com/search/docs/essentials/spam-policies)
+za masowe treści, które nic nie dają czytelnikowi.
+
+Jak odsłonić język (np. niemiecki):
+
+1. Osoba, która zna język, czyta w całości słowniczek (`part-01.json`: nazwy, kolory i etykiety, które powtarzają się na wszystkich kartach),
+   a na podglądzie: stronę główną, doradcę, „Gdzie kupić”, kontakt, blog, regulamin i politykę prywatności. Opisy mebli i kolekcji
+   (`part-02.json` i dalsze): po kilka z każdej części, a gdy trafia się błąd, całą część.
+2. Poprawki trafiają do `tools/i18n/de/` (`part-*.json`, `ui.json`, `out.json`, pliki `.md`).
+3. Dopisać `'de'` do `INDEXED` i zbudować stronę. Wraca indeksowanie, `hreflang` i osobna mapa strony; `tools/check/run-all.mjs` pilnuje,
+   żeby języki spoza listy zostały ukryte.
+4. Po publikacji zgłosić mapę w Search Console i przez kilka tygodni patrzeć na „Strony” i „Skuteczność”. Kolejny język dopiero potem, po jednym.
+
+Nie blokować ukrytych języków w `robots.txt`: Google musi otworzyć stronę, żeby zobaczyć na niej `noindex`.
 
 ## Zasady tłumaczenia
 

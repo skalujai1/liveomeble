@@ -7,7 +7,7 @@ Sprawdzamy na zbudowanym `dist/` (skrypty w `tools/check/`) oraz w przeglądarce
 
 - [ ] Każda strona ma unikalny `<title>` (≤ 60 znaków) i meta description (≤ 155), `lang="pl"`, canonical (absolutny, ze slashem na końcu), Open Graph i Twitter Card z obrazem 1200×630.
 - [ ] Jeden `<h1>` na stronę, nagłówki bez przeskoków (h1 → h2 → h3).
-- [ ] `sitemap.xml` z `lastmod`, w tym wszystkie kolekcje, kategorie, pomieszczenia, produkty i poradniki. Strony DEMO i strefa partnera mają `noindex` i nie trafiają do sitemapy.
+- [ ] `sitemap.xml` z `lastmod`, w tym wszystkie kolekcje, kategorie, pomieszczenia, produkty i poradniki. Strony DEMO, strefa partnera i niesprawdzone wersje językowe (`INDEXED` w `src/i18n/locale.js`) mają `noindex` i nie trafiają do sitemapy.
 - [ ] `robots.txt`: allow all, link do sitemapy. Boty AI (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended, Applebot-Extended) nie są blokowane.
 - [ ] Czyste URL-e po polsku bez znaków diakrytycznych, przekierowania 301 ze starych adresów liveomeble.pl (`dist/_redirects`, opis w `docs/ia.md`, rozdz. 8). Na hostingu bez `_redirects` (GitHub Pages): plik z `meta refresh` + `noindex, follow` + canonical na nowy adres.
 - [ ] Brak martwych linków wewnętrznych i brakujących plików (crawler po `dist/`).

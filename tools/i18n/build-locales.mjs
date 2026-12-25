@@ -15,6 +15,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { SKIP_KEYS, wanted } from './split.mjs';
+import { INDEXED } from '../../src/i18n/locale.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const DIST = join(ROOT, 'dist');
@@ -155,15 +156,20 @@ for (const lang of langs) {
     mkdirSync(dirname(join(to, rel)), { recursive: true });
     writeFileSync(join(to, rel), s);
   }
-  // mapa strony języka: adresy z kopii z przedrostkiem, jako sitemap-<n>.xml obok polskiej i wpis w sitemap-index.xml
-  const smSrc = join(from, 'sitemap-0.xml'), smIdx = join(DIST, 'sitemap-index.xml');
-  if (existsSync(smSrc) && existsSync(smIdx)) {
-    const n = { en: 1, de: 2, es: 3 }[lang] ?? 9, name = `sitemap-${n}.xml`, origin = (/<loc>(https?:\/\/[^/<]+)\//.exec(readFileSync(smSrc, 'utf8')) || [])[1];
+  // mapa strony języka: adresy z kopii z przedrostkiem, jako sitemap-<n>.xml obok polskiej i wpis w sitemap-index.xml.
+  // Język spoza INDEXED (src/i18n/locale.js) mapy nie dostaje, a ta z poprzedniej budowy znika.
+  const smSrc = join(from, 'sitemap-0.xml'), smIdx = join(DIST, 'sitemap-index.xml'), name = `sitemap-${{ en: 1, de: 2, es: 3 }[lang] ?? 9}.xml`;
+  if (!INDEXED.includes(lang)) {
+    rmSync(join(DIST, name), { force: true });
+    const idx = existsSync(smIdx) ? readFileSync(smIdx, 'utf8') : '', left = idx.replace(new RegExp(`<sitemap><loc>[^<]*/${esc(name)}</loc></sitemap>`), '');
+    if (left !== idx) writeFileSync(smIdx, left);
+  } else if (existsSync(smSrc) && existsSync(smIdx)) {
+    const origin = (/<loc>(https?:\/\/[^/<]+)\//.exec(readFileSync(smSrc, 'utf8')) || [])[1];
     writeFileSync(join(DIST, name), readFileSync(smSrc, 'utf8').replace(/<loc>(https?:\/\/[^/<]+)\//g, `<loc>$1/${lang}/`));
     let idx = readFileSync(smIdx, 'utf8');
     if (origin && !idx.includes(`/${name}<`)) idx = idx.replace('</sitemapindex>', `<sitemap><loc>${origin}/${name}</loc></sitemap></sitemapindex>`);
     writeFileSync(smIdx, idx);
   }
   writeFileSync(join(W, 'brakuje.json'), JSON.stringify([...miss], null, 1));
-  console.log(`${lang}: ${pages} stron → dist/${lang}/ · słownik ${dict.size} · brak tłumaczenia ${miss.size} · pliki .md ${md} · interfejs w kodzie ${uiN} · poprawki ${out.size} · kurs EUR ${rate ? `${rate.rate} (NBP ${rate.date})` : 'zapasowy z locale.js'} · ${Math.round((Date.now() - t0) / 1000)} s`);
+  console.log(`${lang}: ${pages} stron → dist/${lang}/ · słownik ${dict.size} · brak tłumaczenia ${miss.size} · pliki .md ${md} · interfejs w kodzie ${uiN} · poprawki ${out.size} · kurs EUR ${rate ? `${rate.rate} (NBP ${rate.date})` : 'zapasowy z locale.js'} · ${INDEXED.includes(lang) ? 'w Google' : 'ukryte przed Google (noindex)'} · ${Math.round((Date.now() - t0) / 1000)} s`);
 }

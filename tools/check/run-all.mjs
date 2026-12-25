@@ -9,7 +9,8 @@
 //   linki      każdy link wewnętrzny i zasób (href, src, srcset) istnieje w dist/, kotwice #id istnieją, adresy stron z „/”
 //   a11y       unikalne id, etykiety pól formularzy, nazwy przycisków, alt/width/height obrazów, lazy poza LCP
 //   sitemap    wszystkie strony indeksowane (i tylko one) z lastmod; robots.txt; llms.txt
-//   języki     teksty po polsku w /en/, /de/, /es/ (tools/i18n/polskie.mjs) = ostrzeżenie
+//   języki     teksty po polsku w /en/, /de/, /es/ (tools/i18n/polskie.mjs) = ostrzeżenie; język spoza INDEXED
+//              (src/i18n/locale.js) bez noindex, w mapie strony albo wskazany przez hreflang = błąd
 //   _redirects 301 ze starego sklepu: limit Cloudflare Pages, istniejące cele, żadna reguła nie zasłania nowej strony
 //   DEMO       przy DEMO = false znaczniki [do potwierdzenia] / [do uzupełnienia] na stronach indeksowanych, formularze
 //              bez adresu wysyłki i pokazowa strefa partnera = błąd
@@ -18,6 +19,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'node-html-parser';
 import { polishIn } from '../i18n/polskie.mjs';
+import { INDEXED } from '../../src/i18n/locale.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const DIST = join(ROOT, 'dist');
@@ -52,6 +54,8 @@ const pathOf = f => '/' + relative(DIST, f).replace(/\\/g, '/').replace(/index\.
 // wersje językowe (tools/i18n): /en/…, /de/…, /es/… — własny lang, strona główna i 404 pod przedrostkiem
 const LANG_OF = { en: 'en-GB', de: 'de-DE', es: 'es-ES' };
 const langPrefix = p => (/^\/(en|de|es)\//.exec(p) || [])[1] || '';
+// język, którego nikt jeszcze nie sprawdził: ukryty przed Google, ale jakość stron pilnowana tak samo jak na indeksowanych
+const isHiddenLang = p => langPrefix(p) !== '' && !INDEXED.includes(langPrefix(p));
 
 /** Czy adres (ścieżka bez parametrów) istnieje w dist/. */
 function resolveTarget(pathname) {
@@ -112,6 +116,7 @@ for (const [path, page] of pages) {
   const doc = parsePage(page.file);
   const is404 = /^\/([a-z]{2}\/)?404$/.test(path);
   const lp = langPrefix(path), isHome = path === '/' || path === `/${lp}/`;
+  const strict = !page.noindex || (isHiddenLang(path) && !is404 && !/nofollow/.test(page.robots));
 
   // Przekierowanie ze starego adresu (astro.config.mjs → redirects): meta refresh + noindex + canonical do celu.
   const refresh = doc.querySelector('meta[http-equiv="refresh"]')?.getAttribute('content');
@@ -135,6 +140,11 @@ for (const [path, page] of pages) {
   if (!desc) err(path, 'brak meta description');
   else if ([...desc].length > 155) err(path, `description ma ${[...desc].length} znaków (> 155)`);
   if (!page.robots) err(path, 'brak meta robots');
+  if (isHiddenLang(path) && !page.noindex) err(path, `język „${lp}” nie jest w INDEXED (src/i18n/locale.js), a strona nie ma noindex`);
+  // hreflang łączy tylko języki widoczne w Google; jeden język = bez hreflang
+  const alts = doc.querySelectorAll('link[rel="alternate"][hreflang]').map(l => l.getAttribute('hreflang')).filter(l => l !== 'x-default');
+  for (const l of alts) if (isHiddenLang(path) || !INDEXED.includes(l)) err(path, `hreflang „${l}”: ${isHiddenLang(path) ? 'strona ukrytego języka' : 'język ukryty przed Google'}`);
+  if (!page.noindex && INDEXED.length > 1) for (const l of INDEXED) if (!alts.includes(l)) err(path, `brak hreflang „${l}”`);
   if (title) titles.set(title, [...(titles.get(title) || []), path]);
   if (desc) descriptions.set(desc, [...(descriptions.get(desc) || []), path]);
   const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
@@ -151,7 +161,7 @@ for (const [path, page] of pages) {
   for (const name of ['twitter:card', 'twitter:title']) {
     if (!doc.querySelector(`meta[name="${name}"]`)) err(path, `brak ${name}`);
   }
-  if (!page.noindex && !doc.querySelector('meta[property="og:image"]')) warn(path, 'brak og:image (obrazy OG 1200×630 powstaną z renderami)');
+  if (strict && !doc.querySelector('meta[property="og:image"]')) warn(path, 'brak og:image (obrazy OG 1200×630 powstaną z renderami)');
 
   // ── nagłówki ──
   const headings = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
@@ -187,7 +197,7 @@ for (const [path, page] of pages) {
       (DEMO ? warn : err)(path, `JSON-LD zawiera znacznik [do …] w ${n['@type']}`);
     }
   }
-  if (!is404 && !ldScripts.length && !page.noindex) err(path, 'brak JSON-LD');
+  if (!is404 && !ldScripts.length && strict) err(path, 'brak JSON-LD');
   for (const [re, req] of REQUIRED_LD) {
     if (!re.test(path)) continue;
     for (const t of req) {
@@ -208,7 +218,7 @@ for (const [path, page] of pages) {
     else if (faqHtml.length) faqHtml[faqHtml.length - 1].a = norm(`${faqHtml[faqHtml.length - 1].a} ${el.text}`);
   }
   const faqLd = nodes.filter(n => n['@type'] === 'FAQPage').flatMap(n => n.mainEntity || []).map(q => ({ q: norm(q.name), a: norm(q.acceptedAnswer?.text) }));
-  if (faqLd.length || (faqHtml.length && !page.noindex)) {
+  if (faqLd.length || (faqHtml.length && strict)) {
     faqPagesChecked++;
     if (faqLd.length !== faqHtml.length) err(path, `FAQ: ${faqHtml.length} pytań na stronie, ${faqLd.length} w JSON-LD`);
     faqLd.forEach((it, i) => {
@@ -225,7 +235,7 @@ for (const [path, page] of pages) {
     return { name: norm(li.text), url: a ? SITE + a.getAttribute('href') : SITE + path };
   });
   const bc = nodes.find(n => n['@type'] === 'BreadcrumbList');
-  if (!isHome && !is404 && !page.noindex && !bc) err(path, 'brak BreadcrumbList');
+  if (!isHome && !is404 && strict && !bc) err(path, 'brak BreadcrumbList');
   if (bc || crumbsHtml.length) {
     breadcrumbsChecked++;
     const ld = (bc?.itemListElement || []).map(i => ({ name: norm(i.name), url: i.item }));
@@ -342,6 +352,11 @@ for (const [c, ps] of canonicals) if (ps.length > 1) err(ps.join(', '), `ten sam
 const sitemapFiles = allFiles.filter(f => /sitemap-\d+\.xml$/.test(f));
 const inSitemap = new Map();
 if (!existsSync(join(DIST, 'sitemap-index.xml'))) err('sitemap', 'brak sitemap-index.xml');
+else {
+  const index = readFileSync(join(DIST, 'sitemap-index.xml'), 'utf8');
+  for (const m of index.matchAll(/<loc>([^<]+)<\/loc>/g)) if (!resolveTarget(new URL(m[1]).pathname)) err('sitemap', `sitemap-index.xml wskazuje na mapę, której nie ma: ${m[1]}`);
+  for (const f of sitemapFiles) if (!index.includes(`/${relative(DIST, f)}<`)) err('sitemap', `mapa poza sitemap-index.xml: ${relative(DIST, f)}`);
+}
 for (const f of sitemapFiles) {
   const xml = readFileSync(f, 'utf8');
   for (const m of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
@@ -386,6 +401,8 @@ const robotsTxt = existsSync(join(DIST, 'robots.txt')) ? readFileSync(join(DIST,
 if (!robotsTxt) err('robots.txt', 'brak pliku');
 else {
   if (!robotsTxt.includes(`Sitemap: ${SITE}/sitemap-index.xml`)) err('robots.txt', 'brak linku do sitemap-index.xml');
+  // zablokowanej strony Google nie otworzy, więc nie zobaczy na niej noindex
+  for (const m of robotsTxt.matchAll(/^Disallow:\s*\/(en|de|es)\b/gm)) err('robots.txt', `zablokowany /${m[1]}/: Google nie zobaczy noindex`);
   for (const bot of ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended']) {
     const block = new RegExp(`User-agent:\\s*${bot}\\s*\\n(?:User-agent:.*\\n)*Disallow:\\s*/\\s*$`, 'm');
     if (block.test(robotsTxt)) err('robots.txt', `${bot} zablokowany`);
@@ -412,8 +429,10 @@ for (const lang of Object.keys(LANG_OF).filter(l => existsSync(join(DIST, l, 'in
 
 // ── raport ──
 const indexable = [...pages.values()].filter(p => !p.noindex).length;
+const hiddenLangs = Object.keys(LANG_OF).filter(l => pages.has(`/${l}/`) && !INDEXED.includes(l));
 console.log(`\nKontrola dist/ — ${pages.size} stron HTML (${indexable} indeksowanych, ${pages.size - indexable - redirects} noindex, ${redirects} przekierowań ze starych adresów), ${allFiles.length} plików`);
 console.log(`  JSON-LD: ${jsonLdBlocks} bloków · FAQ porównane na ${faqPagesChecked} stronach · okruszki na ${breadcrumbsChecked} · linki/zasoby wewnętrzne: ${linksChecked}`);
+console.log(`  Google: języki ${INDEXED.join(', ')}${hiddenLangs.length ? ` · ukryte do sprawdzenia: ${hiddenLangs.join(', ')}` : ''}`);
 console.log(`  sitemap: ${inSitemap.size} adresów · DEMO: ${DEMO ? 'tak' : 'nie'} · strony indeksowane ze znacznikiem [do potwierdzenia]: ${todoPages.length}`);
 const summarize = (list, label, max) => {
   if (!list.length) return;

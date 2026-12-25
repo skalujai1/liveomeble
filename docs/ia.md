@@ -18,7 +18,7 @@ Powiązane: [`brief.md`](brief.md) · [`navireo-integracja.md`](navireo-integrac
 | Tylko małe litery ASCII | Bez polskich znaków, słowa łączone `-`: `pokoj-mlodziezowy`, `szafki-na-buty`. Slugi biorą się z `src/data/*.json` (`slug`). |
 | Jeden adres = jedna treść | `<link rel="canonical">` na każdej stronie, zawsze do wersji bez parametrów. W linkach nigdy `index.html`. |
 | Parametry = noindex | Filtry (`/meble/?pokoj=salon`), wariant koloru (`/produkt/<slug>/?kolor=DN`), wyszukiwarka sklepów (`/gdzie-kupic/?kod=35-060`) → `noindex, follow` + canonical do adresu bazowego. |
-| Strony indeksowane | Wszystkie z mapy poniżej poza: `/strefa-partnera/` (noindex, nofollow) i stroną 404. |
+| Strony indeksowane | Wszystkie z mapy poniżej poza: `/strefa-partnera/` (noindex, nofollow), stroną 404 i językami, których nikt jeszcze nie sprawdził (`INDEXED` w `src/i18n/locale.js`, opis w `tools/i18n/README.md`). |
 | Okruszki | Na każdej stronie poza główną; ta sama ścieżka w HTML i w `BreadcrumbList`. |
 | Język | `<html lang="pl">`. Wersje językowe — [do potwierdzenia]; jeśli powstaną: prefiks `/en/`, `/de/` + `hreflang`, wersja polska bez prefiksu. |
 | Przyszły koszyk | Zarezerwowane adresy: `/koszyk/`, `/zamowienie/`, `/konto/` — nie używać do innych celów (patrz rozdz. 9). |

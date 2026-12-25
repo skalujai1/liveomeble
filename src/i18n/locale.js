@@ -11,6 +11,14 @@ export const LOCALE = 'pl';
 /** @type {Locale[]} */
 export const LOCALES = ['pl', 'en', 'de', 'es'];
 
+/** Języki widoczne w Google. Wersja językowa trafia tu dopiero, gdy jej teksty przeczyta osoba, która zna ten język:
+ *  setki niesprawdzonych tłumaczeń wystawionych naraz Google może uznać za masową treść bez wartości, a kara obejmuje całą
+ *  domenę (developers.google.com/search/docs/essentials/spam-policies). Pozostałe języki działają normalnie (flagi, okno
+ *  wyboru kraju), ale mają noindex, nie ma ich w mapie strony i nie wskazuje na nie hreflang.
+ *  Jak odsłonić język: tools/i18n/README.md. */
+/** @type {Locale[]} */
+export const INDEXED = ['pl'];
+
 /** Nazwy języków we własnym języku (przełącznik, czytnik ekranu). */
 export const LANG_NAMES = { pl: 'Polski', en: 'English', de: 'Deutsch', es: 'Español' };
 
